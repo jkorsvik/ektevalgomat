@@ -276,24 +276,18 @@ func konsistensSummary(items []data.Evidence, years []int, hasPos bool, minPos, 
 		return "Ingen evidens innhentet ennå", ConsistencyInsufficient
 	}
 	// An author-set flag outranks the dates: it records a judgement about the
-	// sources that arithmetic cannot make.
+	// sources that arithmetic cannot make. When multiple flags exist in one
+	// cell, resolve deterministically by severity rank so author flags never
+	// vanish.
 	flags := map[string]bool{}
 	for _, e := range items {
 		if e.ConsistencyFlag != "" {
 			flags[e.ConsistencyFlag] = true
 		}
 	}
-	if len(flags) == 1 {
-		for f := range flags {
-			switch f {
-			case "consistent":
-				return humanConsistencyFlag(f), ConsistencyConsistent
-			case "contradiction", "changed_position", "tension":
-				return humanConsistencyFlag(f), ConsistencyChangedOrSplit
-			default:
-				return humanConsistencyFlag(f), ConsistencyInsufficient
-			}
-		}
+	if len(flags) > 0 {
+		winner := resolveConsistencyFlag(flags)
+		return humanConsistencyFlag(winner), consistencyFlagKind(winner)
 	}
 	// Two dated observations of the same cell can answer the question the flag
 	// used to stand in for. Same-side strength differences (+1 vs +2) are
@@ -418,4 +412,49 @@ func humanConsistencyFlag(flag string) string {
 		return l
 	}
 	return flag
+}
+
+// consistencyFlagRank orders author consistency flags by severity (lowest
+// integer wins). Recognized non-consistent flags outrank unknown custom flags
+// (rank 7), which outrank "consistent" (rank 8). Ties among unknown flags are
+// broken lexicographically so map iteration order never affects output.
+var consistencyFlagRank = map[string]int{
+	"contradiction":         1,
+	"changed_position":      2,
+	"tension":               3,
+	"coalition_constraint":  4,
+	"not_comparable":        5,
+	"insufficient_evidence": 6,
+	"consistent":            8,
+}
+
+func rankForConsistencyFlag(flag string) int {
+	if r, ok := consistencyFlagRank[flag]; ok {
+		return r
+	}
+	return 7
+}
+
+func resolveConsistencyFlag(flags map[string]bool) string {
+	var winner string
+	bestRank := 0
+	for f := range flags {
+		r := rankForConsistencyFlag(f)
+		if winner == "" || r < bestRank || (r == bestRank && f < winner) {
+			winner = f
+			bestRank = r
+		}
+	}
+	return winner
+}
+
+func consistencyFlagKind(flag string) ConsistencyKind {
+	switch flag {
+	case "consistent":
+		return ConsistencyConsistent
+	case "contradiction", "changed_position", "tension":
+		return ConsistencyChangedOrSplit
+	default:
+		return ConsistencyInsufficient
+	}
 }

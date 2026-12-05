@@ -11,7 +11,7 @@ func TestStatementKeepsAuditNotesBehindTechnicalDisclosure(t *testing.T) {
 		t.Error("/utsagn/1 does not render PracticalStakes in the hero")
 	}
 	party := strings.Index(body, `id="party-ap"`)
-	internal := strings.Index(body, "Batchen")
+	internal := strings.Index(body, "Tidligere dato i cellen")
 	if party < 0 || internal < 0 {
 		t.Fatalf("missing fixture: party=%d internal-note=%d", party, internal)
 	}

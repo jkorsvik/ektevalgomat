@@ -325,6 +325,23 @@ func programmeOnlyCells(ds *data.Dataset) (cells, coded int) {
 	return cells, coded
 }
 
+// consistencyStats counts how many statement×party cells compare positions
+// across multiple years vs how many single-source cells continue to report
+// "Ikke nok data til å vurdere utvikling over tid".
+func consistencyStats(ds *data.Dataset) (multiYear, noData int) {
+	for _, s := range ds.Statements {
+		for _, p := range ds.Parties {
+			c := scoring.ComputeCell(ds, s.ID, p.ID)
+			if strings.HasPrefix(c.Konsistens, "Samme posisjon") || strings.HasPrefix(c.Konsistens, "Endret posisjon") {
+				multiYear++
+			} else if c.Konsistens == "Ikke nok data til å vurdere utvikling over tid" {
+				noData++
+			}
+		}
+	}
+	return multiYear, noData
+}
+
 // uncomparableStatements returns the statements no party has a coded
 // position on, so the quiz can say so before the reader answers instead of
 // after. Two statements (60, 61) are in the quiz with 0 av 9 dokumentert:
@@ -724,6 +741,10 @@ func New(logger *slog.Logger) http.Handler {
 			http.NotFound(w, r)
 			return
 		}
+		if n == 43 {
+			http.Redirect(w, r, "/utsagn/7", http.StatusMovedPermanently)
+			return
+		}
 		var found *data.Statement
 		for _, s := range ds.Statements {
 			if s.Number == n {
@@ -782,6 +803,10 @@ func New(logger *slog.Logger) http.Handler {
 	// pages show what it did (tier A). Empty is a valid state: a party the
 	// autopilot has not read yet renders as "not read yet", never as a
 	// blank page pretending the programme has no content.
+	mux.HandleFunc("GET /programmer", func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, "/partier", http.StatusMovedPermanently)
+	})
+
 	mux.HandleFunc("GET /partier", func(w http.ResponseWriter, r *http.Request) {
 		// ?tema=<slug> narrows every party to one dimension, so a reader can
 		// compare them on one theme instead of scrolling nine long sections.
@@ -921,6 +946,7 @@ func New(logger *slog.Logger) http.Handler {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		evidenceTotal, evidenceWithQuote := quoteCounts(ds)
 		po, cc := programmeOnlyCells(ds)
+		cMulti, cNoData := consistencyStats(ds)
 		vm := struct {
 			Meta                 pageMeta
 			SnapshotDate         string
@@ -929,6 +955,8 @@ func New(logger *slog.Logger) http.Handler {
 			EvidenceWithoutQuote int
 			ProgrammeOnly        int
 			CodedCells           int
+			ConsistencyMultiYear int
+			ConsistencyNoData    int
 			CodingReview         data.CodingReview
 			FlippedStatements    int
 		}{
@@ -941,6 +969,8 @@ func New(logger *slog.Logger) http.Handler {
 			EvidenceWithoutQuote: evidenceTotal - evidenceWithQuote,
 			ProgrammeOnly:        po,
 			CodedCells:           cc,
+			ConsistencyMultiYear: cMulti,
+			ConsistencyNoData:    cNoData,
 			CodingReview:         data.CodingReviewData(),
 			FlippedStatements:    14,
 		}

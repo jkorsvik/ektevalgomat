@@ -33,6 +33,5 @@ context_note: >
   hentet fra data.stortinget.no/eksport/voteringsresultat for
   votering_id 27257–27260 (parti-tally: A mot på alle fire, 32 mot/21
   ikke_tilstede per votering). Denne posisjonsvurderingen er en
-  analytisk tolkning av stemmemønsteret, ikke Aps egne ord — bør
-  dobbeltsjekkes i human merge-QA før den brukes til scoring.
+  analytisk tolkning av stemmemønsteret, ikke Aps egen uttalte begrunnelse.
 retrieved_at: "2026-09-23"

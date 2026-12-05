@@ -120,12 +120,18 @@ func TestDataPageStatesTheArchivePolicy(t *testing.T) {
 			t.Errorf("/data is missing %q", want)
 		}
 	}
-	count := regexp.MustCompile(`<strong>(\d+) tekstiutdrag</strong>`).FindStringSubmatch(body)
+	count := regexp.MustCompile(`<strong>(\d+) tekstutdrag</strong>`).FindStringSubmatch(body)
 	if count == nil {
 		t.Fatal("/data does not say how many extracts are stored")
 	}
 	if got, want := count[1], data.SourceWindowCount(); got != itoa(want) {
 		t.Errorf("/data says %s extracts; the embedded archive holds %d", got, want)
+	}
+	if strings.Contains(body, "tekstiutdrag") {
+		t.Error("/data still contains typo 'tekstiutdrag'")
+	}
+	if !strings.Contains(body, "De fire første filene") || strings.Contains(body, "De tre første filene") {
+		t.Error("/data does not accurately state 'De fire første filene'")
 	}
 }
 

@@ -24,12 +24,11 @@ source_name: "Innst. 225 S (2025–2026), flertallsforslag FrP/H/SV; votering 27
 source_url: "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2025-2026/inns-202526-225s/?all=true"
 claim_confidence: dokumentert
 context_note: >
-  Kodet -1. Raden var først kodet +1 fordi SV hadde navnet sitt på
-  flertallsforslaget i Innst. 225 S. Det holder ikke: forslaget var Høyres,
-  SV stemte 5 mot og 0 for på votering 27496, og
-  tools/autopilot/method/position-scale.md sier uttrykkelig at et
-  medforslagsstillerskap ikke er et eget instrument. Retningen kommer fra
-  voteringen, som er handlingen. Raden er dermed enig med fil 737 (-1) i
-  stedet for å motsi den på samme votering. Ingrid Fiskaa (SV) sa til
-  Altinget at forslaget ikke var viktig for partiet (fil 738).
+  Kodet -1. Raden var først kodet +1 fordi SV sto som medforslagsstiller på
+  flertallsforslaget i Innst. 225 S. Ettersom forslaget var Høyres og SV
+  stemte 5 mot og 0 for på votering 27496, gir ikke medforslagsstillerskapet
+  et selvstendig standpunkt etter kodingsskalaen. Retningen kommer fra
+  voteringen, som er handlingen. Raden er dermed på linje med voteringsraden
+  (-1) på samme votering. Ingrid Fiskaa (SV) sa til Altinget at forslaget ikke
+  var viktig for partiet.
 retrieved_at: "2026-10-03"

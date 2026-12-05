@@ -74,3 +74,15 @@ func TestOMQuotesTheDatasetOnAddendumCoverage(t *testing.T) {
 		t.Fatal("checked no statements")
 	}
 }
+
+func TestOmDoesNotClaimUncodedStatementsAreInQuiz(t *testing.T) {
+	body := pageText(t, "/om")
+	if strings.Contains(body, "står i valgomaten uten at noe parti sammenlignes") {
+		t.Error("/om still falsely claims uncoded statements are in the quiz")
+	}
+	if len(uncomparableStatements(data.Store)) > 0 {
+		if !strings.Contains(body, "holdes utenfor valgomaten til minst ett parti har en kodet posisjon") {
+			t.Error("/om does not state that uncoded statements have own pages and are held out of the quiz")
+		}
+	}
+}

@@ -72,7 +72,7 @@ var explorePages = []exploreStep{
 	{
 		Href:     "/eierskap",
 		Label:    "Eierskap",
-		Question: "Hva eier staten, og hvem leder det?",
+		Question: "Hva eier staten, og i hvilke næringer?",
 	},
 }
 
@@ -146,7 +146,7 @@ func exploreSource(href string) string {
 	case "/penger":
 		return "SSB tabell 11233: statlig støtte og bidrag per parti og år."
 	case "/eierskap":
-		return "Statens eierposter og selskapenes ledelse, fra regjeringens eierrapport."
+		return "Statens eierposter per departement og næring, fra regjeringens eierrapport og Brønnøysundregistrene."
 	}
 	return ""
 }

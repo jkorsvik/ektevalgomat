@@ -107,7 +107,7 @@ func TestMaktRendersEveryAudit(t *testing.T) {
 }
 
 // The edges of the map are stated on the page, not only in the data. A reader who
-// does not know about the refusals would assume the gaps are omissions.
+// does not know about the limits would assume the gaps are omissions.
 func TestMaktStatesTheEdgesOfTheMap(t *testing.T) {
 	body := squash(getMakt(t))
 	committee, ok := data.CommitteeMembershipRefusal()
@@ -118,13 +118,45 @@ func TestMaktStatesTheEdgesOfTheMap(t *testing.T) {
 	if !ok {
 		t.Fatal("no archive refusal in the data")
 	}
-	for _, want := range []string{"Komitéplasser", "Revisjonsarkivet", committee.Reason, archive.Reason} {
+	ci := data.CommitteeSummary()
+	rosters := data.CommitteeRosters()
+	seats := 0
+	for _, r := range rosters {
+		seats += len(r.Members)
+	}
+	audits := data.AuditReports()
+
+	for _, want := range []string{
+		"Komitéplasser",
+		"Revisjonsarkivet",
+		"kildens grense",
+		"fremsatte representantforslag",
+		"Stortingets eksport-API",
+		itoa(len(rosters)) + " komiteer",
+		itoa(seats) + " plasser",
+		"/personer",
+		"øyeblikksbilde",
+		itoa(len(audits)) + " siste rapportene",
+		"Riksrevisjonens nettside",
+	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("page does not state %q", truncate(want, 60))
 		}
 	}
-	if !strings.Contains(body, "kildens grense") {
-		t.Error("page does not frame the missing parts as a source limit")
+	if len(ci.Unpublished) > 0 && !strings.Contains(body, itoa(len(ci.Unpublished))) {
+		t.Errorf("page does not mention %d unpublished committee bodies", len(ci.Unpublished))
+	}
+	for _, banned := range []string{
+		"fremmede representantforslag",
+		"not collected",
+		"requires JavaScript",
+		"export API",
+		committee.Reason,
+		archive.Reason,
+	} {
+		if strings.Contains(body, banned) {
+			t.Errorf("page still contains leaked/wrong text %q", truncate(banned, 60))
+		}
 	}
 }
 

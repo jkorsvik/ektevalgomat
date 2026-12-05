@@ -29,6 +29,5 @@ context_note: >
   gruppen på ~47 per votering), men det registrerte flertallet av de
   tilstedeværende stemte mot på alle fire. Individuelle
   representantstemmer hentet fra data.stortinget.no/eksport/voteringsresultat
-  for votering_id 27257–27260. Analytisk posisjonstolkning — bør
-  dobbeltsjekkes i human merge-QA.
+  for votering_id 27257–27260. Analytisk posisjonstolkning av stemmemønsteret.
 retrieved_at: "2026-09-23"

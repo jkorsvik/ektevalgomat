@@ -106,7 +106,16 @@ func (d *Dataset) Budget(id string) (Budget, bool) {
 // enough while every date is either an ISO date or a year range, which
 // sorts correctly as plain text in this small a dataset.
 func (d *Dataset) EvidenceForStatement(statementID string) []Evidence {
-	items := d.evidenceByStmt[statementID]
+	var items []Evidence
+	if d.evidenceByStmt != nil {
+		items = d.evidenceByStmt[statementID]
+	} else if statementID != "" {
+		for _, e := range d.Evidence {
+			if e.AppliesToStatement(statementID) {
+				items = append(items, e)
+			}
+		}
+	}
 	out := make([]Evidence, len(items))
 	copy(out, items)
 	sort.Slice(out, func(i, j int) bool { return out[i].Date < out[j].Date })

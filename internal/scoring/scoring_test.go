@@ -408,3 +408,87 @@ func TestCellPositionIsTheNewestRowNotTheMean(t *testing.T) {
 	}
 	t.Logf("%d multi-row cells checked, %d where newest and mean disagree", checked, differing)
 }
+
+func TestWholeDatasetNeverSaysSammePosisjonWhenMinMaxDiffer(t *testing.T) {
+	ds := data.Store
+	checked := 0
+	for _, st := range ds.Statements {
+		for _, p := range ds.Parties {
+			cell := ComputeCell(ds, st.ID, p.ID)
+			if cell.PartyPosition == nil {
+				continue
+			}
+			checked++
+			if cell.PositionMin != cell.PositionMax && strings.HasPrefix(cell.Konsistens, "Samme posisjon") {
+				t.Errorf("%s/%s: PositionMin=%d, PositionMax=%d, yet Konsistens=%q",
+					st.ID, p.ID, cell.PositionMin, cell.PositionMax, cell.Konsistens)
+			}
+		}
+	}
+	if checked == 0 {
+		t.Fatal("checked zero coded cells")
+	}
+}
+
+func TestKonsistensSummaryAndKindCoversShiftsAndAuthorFlags(t *testing.T) {
+	// (0, -1) across 2 years via ComputeCell -> Endret posisjon, ConsistencyChangedOrSplit (never Samme posisjon).
+	dsZeroShift := &data.Dataset{
+		Statements: []data.Statement{{ID: "s1", Dimension: "D"}},
+		Evidence: []data.Evidence{
+			{ID: "e1", StatementID: "s1", PartyID: "v", Date: "2025-05-20", Position: ptr(-1)},
+			{ID: "e2", StatementID: "s1", PartyID: "v", Date: "2026-03-01", Position: ptr(0)},
+		},
+	}
+	cZero := ComputeCell(dsZeroShift, "s1", "v")
+	if cZero.ConsistencyKind != ConsistencyChangedOrSplit || !strings.HasPrefix(cZero.Konsistens, "Endret posisjon mellom 2025 og 2026") {
+		t.Errorf("(0, -1) cell: Konsistens=%q ConsistencyKind=%q, want Endret posisjon mellom 2025 og 2026 / %q",
+			cZero.Konsistens, cZero.ConsistencyKind, ConsistencyChangedOrSplit)
+	}
+
+	// (+1, +2) across 2 years -> Samme retning, ulik styrke, ConsistencySameDirectionShift.
+	dsSameDir := &data.Dataset{
+		Statements: []data.Statement{{ID: "s1", Dimension: "D"}},
+		Evidence: []data.Evidence{
+			{ID: "e1", StatementID: "s1", PartyID: "sv", Date: "2022-05-01", Position: ptr(1)},
+			{ID: "e2", StatementID: "s1", PartyID: "sv", Date: "2025-06-01", Position: ptr(2)},
+		},
+	}
+	cSameDir := ComputeCell(dsSameDir, "s1", "sv")
+	if cSameDir.ConsistencyKind != ConsistencySameDirectionShift || !strings.HasPrefix(cSameDir.Konsistens, "Samme retning, ulik styrke i 2022 og 2025") {
+		t.Errorf("(+1, +2) cell: Konsistens=%q ConsistencyKind=%q, want Samme retning, ulik styrke i 2022 og 2025 / %q",
+			cSameDir.Konsistens, cSameDir.ConsistencyKind, ConsistencySameDirectionShift)
+	}
+
+	// (+2, +2) across 2 years -> Samme posisjon, ConsistencyConsistent.
+	dsSame := &data.Dataset{
+		Statements: []data.Statement{{ID: "s1", Dimension: "D"}},
+		Evidence: []data.Evidence{
+			{ID: "e1", StatementID: "s1", PartyID: "h", Date: "2022-05-01", Position: ptr(2)},
+			{ID: "e2", StatementID: "s1", PartyID: "h", Date: "2025-06-01", Position: ptr(2)},
+		},
+	}
+	cSame := ComputeCell(dsSame, "s1", "h")
+	if cSame.ConsistencyKind != ConsistencyConsistent || !strings.HasPrefix(cSame.Konsistens, "Samme posisjon i 2022 og 2025") {
+		t.Errorf("(+2, +2) cell: Konsistens=%q ConsistencyKind=%q, want Samme posisjon i 2022 og 2025 / %q",
+			cSame.Konsistens, cSame.ConsistencyKind, ConsistencyConsistent)
+	}
+
+	// Author flags map to their expected ConsistencyKind.
+	flagCases := []struct {
+		flag string
+		want ConsistencyKind
+	}{
+		{"consistent", ConsistencyConsistent},
+		{"contradiction", ConsistencyChangedOrSplit},
+		{"tension", ConsistencyChangedOrSplit},
+		{"changed_position", ConsistencyChangedOrSplit},
+		{"not_comparable", ConsistencyInsufficient},
+	}
+	for _, tc := range flagCases {
+		items := []data.Evidence{{ID: "e1", Date: "2025-01-01", Position: ptr(1), ConsistencyFlag: tc.flag}}
+		_, gotKind := konsistensSummary(items, []int{2025}, true, 1, 1)
+		if gotKind != tc.want {
+			t.Errorf("flag %q -> ConsistencyKind %q, want %q", tc.flag, gotKind, tc.want)
+		}
+	}
+}

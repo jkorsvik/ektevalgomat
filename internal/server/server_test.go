@@ -12,6 +12,7 @@ import (
 	"testing"
 
 	"github.com/jkorsvik/ektevalgomat/internal/data"
+	"github.com/jkorsvik/ektevalgomat/internal/scoring"
 )
 
 // TestNoVisitLog: /personvern tells visitors that nothing they do on the
@@ -462,5 +463,46 @@ func TestOmPublishesEveryCorrection(t *testing.T) {
 	}
 	if strings.Contains(body, "docs/roadmap.md") {
 		t.Error("/om still points readers at docs/roadmap.md, which is inside the private repository")
+	}
+}
+
+func TestStatementPartyCardHeadlineShowsEndretPosisjonWhenSplit(t *testing.T) {
+	ds := data.Store
+	h := New(slog.New(slog.NewTextHandler(os.Stderr, nil)))
+	checked := 0
+	for _, st := range ds.Statements {
+		var body string
+		for _, p := range ds.Parties {
+			cell := scoring.ComputeCell(ds, st.ID, p.ID)
+			if !cell.PositionDisagrees() {
+				continue
+			}
+			if body == "" {
+				w := httptest.NewRecorder()
+				h.ServeHTTP(w, httptest.NewRequest("GET", fmt.Sprintf("/utsagn/%d", st.Number), nil))
+				if w.Code != 200 {
+					t.Fatalf("/utsagn/%d: status %d", st.Number, w.Code)
+				}
+				body = w.Body.String()
+			}
+			marker := fmt.Sprintf(`id="party-%s"`, p.ID)
+			start := strings.Index(body, marker)
+			if start < 0 {
+				t.Fatalf("/utsagn/%d missing %s", st.Number, marker)
+			}
+			rest := body[start:]
+			if next := strings.Index(rest[len(marker):], `class="card party-card"`); next >= 0 {
+				rest = rest[:len(marker)+next]
+			}
+			want := `<span class="party-word">ENDRET POSISJON</span>`
+			if !strings.Contains(rest, want) {
+				t.Errorf("/utsagn/%d #party-%s has PositionDisagrees()==true but does not render %s",
+					st.Number, p.ID, want)
+			}
+			checked++
+		}
+	}
+	if checked == 0 {
+		t.Fatal("found no cell with PositionDisagrees() == true in data.Store")
 	}
 }

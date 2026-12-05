@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/jkorsvik/ektevalgomat/internal/data"
+	"github.com/jkorsvik/ektevalgomat/internal/scoring"
 )
 
 // DimensionRow is one party's record in one dimension, with the time span the
@@ -61,7 +62,7 @@ func (r DimensionRow) MeanLabel() (string, bool) {
 	whole := hundredths / 10
 	tenths := hundredths % 10
 	out := strconv.FormatInt(whole, 10) + "," + strconv.FormatInt(tenths, 10)
-	if neg {
+	if neg && hundredths > 0 {
 		return "\u2212" + out, true
 	}
 	return out, true
@@ -94,54 +95,35 @@ func DimensionProfile(ds *data.Dataset, party string) []DimensionRow {
 		}
 		stmtsByDim[s.Dimension] = append(stmtsByDim[s.Dimension], s.ID)
 	}
-	dimOf := map[string]string{}
-	for _, s := range ds.Statements {
-		dimOf[s.ID] = s.Dimension
-	}
-
-	// cell -> coded? positions, and the distinct dates behind it.
-	type cell struct {
-		coded bool
-		sum   int
-		dates map[string]bool
-	}
-	cells := map[string]*cell{}
-	for _, e := range ds.Evidence {
-		if e.PartyID != party || e.StatementID == "" {
-			continue
-		}
-		c := cells[e.StatementID]
-		if c == nil {
-			c = &cell{dates: map[string]bool{}}
-			cells[e.StatementID] = c
-		}
-		if e.Date != "" {
-			c.dates[e.Date] = true
-		}
-		if e.Position != nil {
-			c.coded = true
-			c.sum += *e.Position
-		}
-	}
-
 	rows := make([]DimensionRow, 0, len(order))
 	for _, dim := range order {
 		row := DimensionRow{Dimension: dim, Statements: len(stmtsByDim[dim])}
 		total := 0
 		for _, sid := range stmtsByDim[dim] {
-			c := cells[sid]
-			if c == nil || !c.coded {
+			cell := scoring.ComputeCell(ds, sid, party)
+			if cell.PartyPosition == nil {
 				continue
 			}
 			row.Coded++
-			total += c.sum
+			total += *cell.PartyPosition
+
+			dates := map[string]bool{}
+			for _, e := range ds.EvidenceForCell(sid, party) {
+				if e.Position == nil {
+					continue
+				}
+				if d := strings.TrimSpace(e.Date); d != "" {
+					dates[d] = true
+				}
+			}
+
 			// The span is built from dates that actually parse. A cell whose only
 			// date is free-form ("2025 (partiprogram)" parses, "ukjent" does not)
 			// cannot support a trend, so it counts as undated rather than as one
 			// observation: counting the string would claim a precision the source
 			// does not have.
 			parsed := 0
-			for d := range c.dates {
+			for d := range dates {
 				y, ok := yearOf(d)
 				if !ok {
 					continue
@@ -221,18 +203,27 @@ func PartyIDs(ds *data.Dataset) []string {
 // duplicate.
 func MultiDateStatements(ds *data.Dataset, party string) map[string]bool {
 	dates := map[string]map[string]bool{}
+	add := func(id, d string) {
+		if id == "" {
+			return
+		}
+		if dates[id] == nil {
+			dates[id] = map[string]bool{}
+		}
+		dates[id][d] = true
+	}
 	for _, e := range ds.Evidence {
 		if e.PartyID != party || e.Position == nil {
 			continue
 		}
 		d := strings.TrimSpace(e.Date)
-		if d == "" {
+		if _, ok := yearOf(d); !ok {
 			continue
 		}
-		if dates[e.StatementID] == nil {
-			dates[e.StatementID] = map[string]bool{}
+		add(e.StatementID, d)
+		for _, secID := range e.SecondaryStatementIDs {
+			add(secID, d)
 		}
-		dates[e.StatementID][d] = true
 	}
 	out := map[string]bool{}
 	for id, set := range dates {

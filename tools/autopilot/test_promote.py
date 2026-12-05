@@ -102,6 +102,237 @@ def test_real_counts_agrees_with_the_dataset():
     assert 0 < counts["full"] <= counts["statements"], counts
 
 
+def _make_mini_repo(root: pathlib.Path) -> pathlib.Path:
+    """Create a self-contained mini repo layout so promote() can run offline."""
+    (root / "internal/data/content/statements").mkdir(parents=True)
+    (root / "internal/data/content/parties").mkdir(parents=True)
+    (root / "internal/data/content/evidence").mkdir(parents=True)
+    (root / "internal/data/archive").mkdir(parents=True)
+    (root / "internal/data/votes").mkdir(parents=True)
+    (root / "docs").mkdir(parents=True)
+
+    (root / "internal/data/content/statements/01.yaml").write_text("id: utsagn-01\ndimension: dim\n")
+    (root / "internal/data/content/parties/ap.yaml").write_text("id: ap\n")
+    (root / "internal/data/votes/index.json").write_text('{"votes": ["orig"]}\n')
+    (root / "internal/data/votes/persons.json").write_text('{"persons": {"A": 1}}\n')
+    (root / "internal/data/loader_test.go").write_text(
+        'if got := len(Store.Statements); got != 1 { t.Errorf("Statements = %d, want 1", got) }\n'
+        'if got := len(Store.Evidence); got != 0 { t.Errorf("Evidence = %d, want 0", got) }\n'
+    )
+    (root / "README.md").write_text(
+        "Current state (2026-10-24): 1 statements, 0 evidence\n"
+        "files. 0 of 1 statements have a coded position. 0 of\n"
+        "the 0 evidence rows carry such an excerpt.\n"
+    )
+    (root / "docs/roadmap.md").write_text(
+        "## Current state (2026-10-03)\n\n- **1 statements, 0 evidence files.**\n"
+        "- **0 of 1 statements have a coded position.**\n"
+    )
+    item = root / "staging/dir-name"
+    item.mkdir(parents=True)
+    (item / "meta.yaml").write_text("id: real-item-id\nkind: evidence\n")
+    (item / "01-ap-vote.yaml").write_text(
+        "id: ev-1\nstatement_id: utsagn-01\nparty_id: ap\nposition: 1\n"
+        "source_name: Votering 27523\n"
+    )
+    return item
+
+
+def _patch_promote(root: pathlib.Path, **overrides):
+    saved = {
+        "ROOT": promote.ROOT,
+        "CONTENT": promote.CONTENT,
+        "EVIDENCE": promote.EVIDENCE,
+        "PROGRAMS": promote.PROGRAMS,
+        "TESTS": promote.TESTS,
+        "ARCHIVE": promote.ARCHIVE,
+        "VOTES": promote.VOTES,
+        "QUEUE": promote.QUEUE,
+    }
+    promote.ROOT = root
+    promote.CONTENT = root / "internal/data/content"
+    promote.EVIDENCE = promote.CONTENT / "evidence"
+    promote.PROGRAMS = promote.CONTENT / "programs"
+    promote.TESTS = root / "internal/data/loader_test.go"
+    promote.ARCHIVE = root / "internal/data/archive"
+    promote.VOTES = root / "internal/data/votes"
+    promote.QUEUE = root / "queue.yaml"
+    for k, v in overrides.items():
+        saved[k] = getattr(promote, k)
+        setattr(promote, k, v)
+    return saved
+
+
+def _restore_promote(saved: dict):
+    for k, v in saved.items():
+        setattr(promote, k, v)
+
+
+def test_promote_rebuilds_person_votes_after_votes_and_cleans_tempdirs():
+    calls: list[str] = []
+    created_tmpdirs: list[pathlib.Path] = []
+    real_tmpdir = tempfile.TemporaryDirectory
+
+    class TrackingTempDir(real_tmpdir):
+        def __enter__(self):
+            name = super().__enter__()
+            created_tmpdirs.append(pathlib.Path(name))
+            return name
+
+    with tempfile.TemporaryDirectory() as d:
+        root = pathlib.Path(d)
+        item = _make_mini_repo(root)
+
+        def fake_rebuild_votes():
+            calls.append("votes")
+            (root / "internal/data/votes/index.json").write_text('{"votes": ["new"]}\n')
+            return True, ""
+
+        def fake_rebuild_person_votes():
+            calls.append("person_votes")
+            (root / "internal/data/votes/persons.json").write_text('{"persons": {"A": 2}}\n')
+            return True, ""
+
+        def fake_run_tests():
+            calls.append("tests")
+            return True, "ok"
+
+        saved = _patch_promote(
+            root,
+            rebuild_votes=fake_rebuild_votes,
+            rebuild_person_votes=fake_rebuild_person_votes,
+            run_tests=fake_run_tests,
+        )
+        old_td = promote.tempfile.TemporaryDirectory
+        promote.tempfile.TemporaryDirectory = TrackingTempDir
+        try:
+            ok, msg = promote.promote(item, dry=False)
+        finally:
+            promote.tempfile.TemporaryDirectory = old_td
+            _restore_promote(saved)
+
+        assert ok, msg
+        assert calls == ["votes", "person_votes", "tests"], calls
+        assert (root / "internal/data/votes/index.json").read_text() == '{"votes": ["new"]}\n'
+        assert (root / "internal/data/votes/persons.json").read_text() == '{"persons": {"A": 2}}\n'
+        assert created_tmpdirs, "expected TemporaryDirectory to be used"
+        for td in created_tmpdirs:
+            assert not td.exists(), f"temp backup dir leaked: {td}"
+
+
+def test_promote_rolls_back_both_vote_indexes_on_person_vote_failure():
+    created_tmpdirs: list[pathlib.Path] = []
+    real_tmpdir = tempfile.TemporaryDirectory
+
+    class TrackingTempDir(real_tmpdir):
+        def __enter__(self):
+            name = super().__enter__()
+            created_tmpdirs.append(pathlib.Path(name))
+            return name
+
+    with tempfile.TemporaryDirectory() as d:
+        root = pathlib.Path(d)
+        item = _make_mini_repo(root)
+
+        def fake_rebuild_votes():
+            (root / "internal/data/votes/index.json").write_text('{"votes": ["mutated"]}\n')
+            return True, ""
+
+        def fake_rebuild_person_votes():
+            (root / "internal/data/votes/persons.json").write_text('{"persons": {"broken": true}}\n')
+            return False, "party-line mismatch"
+
+        saved = _patch_promote(
+            root,
+            rebuild_votes=fake_rebuild_votes,
+            rebuild_person_votes=fake_rebuild_person_votes,
+            run_tests=lambda: (_ for _ in ()).throw(AssertionError("tests must not run")),
+        )
+        old_td = promote.tempfile.TemporaryDirectory
+        promote.tempfile.TemporaryDirectory = TrackingTempDir
+        try:
+            ok, msg = promote.promote(item, dry=False)
+        finally:
+            promote.tempfile.TemporaryDirectory = old_td
+            _restore_promote(saved)
+
+        assert not ok
+        assert "person vote index rebuild failed" in msg, msg
+        assert (root / "internal/data/votes/index.json").read_text() == '{"votes": ["orig"]}\n'
+        assert (root / "internal/data/votes/persons.json").read_text() == '{"persons": {"A": 1}}\n'
+        assert (item / "01-ap-vote.yaml").exists(), "staged file was not restored"
+        assert list((root / "internal/data/content/evidence").glob("*.yaml")) == []
+        for td in created_tmpdirs:
+            assert not td.exists(), f"temp backup dir leaked on rollback: {td}"
+
+
+def test_promote_rolls_back_votes_and_persons_on_go_test_failure():
+    with tempfile.TemporaryDirectory() as d:
+        root = pathlib.Path(d)
+        item = _make_mini_repo(root)
+
+        def fake_rebuild_votes():
+            (root / "internal/data/votes/index.json").write_text('{"votes": ["new"]}\n')
+            return True, ""
+
+        def fake_rebuild_person_votes():
+            (root / "internal/data/votes/persons.json").write_text('{"persons": {"A": 2}}\n')
+            return True, ""
+
+        saved = _patch_promote(
+            root,
+            rebuild_votes=fake_rebuild_votes,
+            rebuild_person_votes=fake_rebuild_person_votes,
+            run_tests=lambda: (False, "--- FAIL: TestSomething"),
+        )
+        try:
+            ok, msg = promote.promote(item, dry=False)
+        finally:
+            _restore_promote(saved)
+
+        assert not ok
+        assert "FAIL" in msg
+        assert (root / "internal/data/votes/index.json").read_text() == '{"votes": ["orig"]}\n'
+        assert (root / "internal/data/votes/persons.json").read_text() == '{"persons": {"A": 1}}\n'
+        assert (item / "01-ap-vote.yaml").exists()
+        assert list((root / "internal/data/content/evidence").glob("*.yaml")) == []
+
+
+def test_subprocess_env_does_not_hardcode_missing_homebrew():
+    import os
+    env = promote._subprocess_env()
+    parts = env.get("PATH", "").split(os.pathsep)
+    if not os.path.isdir("/opt/homebrew/bin"):
+        assert "/opt/homebrew/bin" not in parts, parts
+    assert env.get("PATH")
+
+
+def test_main_uses_meta_id_for_set_status():
+    with tempfile.TemporaryDirectory() as d:
+        root = pathlib.Path(d)
+        item = _make_mini_repo(root)
+        (root / "queue.yaml").write_text(
+            "items:\n  - id: real-item-id\n    status: pending\n"
+        )
+        recorded: list[tuple[str, str, str]] = []
+
+        def fake_set_status(item_id: str, status: str, error: str = "") -> None:
+            recorded.append((item_id, status, error))
+
+        saved = _patch_promote(
+            root,
+            promote=lambda it, dry: (True, "ok"),
+            set_status=fake_set_status,
+        )
+        try:
+            rc = promote.main([str(item)])
+        finally:
+            _restore_promote(saved)
+
+        assert rc == 0
+        assert recorded == [("real-item-id", "passed", "")], recorded
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

@@ -33,6 +33,7 @@ Exit 0 if every checked item passed, 1 if any failed, 2 if nothing was checked
 
 import json
 import pathlib
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "verify"))
@@ -41,6 +42,16 @@ import yaml  # noqa: E402
 
 from verify_excerpts import fetch, fragments, norm, to_text  # noqa: E402
 from verify_votes import PARTY, fetch_votes, party_side, rejects_proposal, vote_ids  # noqa: E402
+
+VOTE_STATUS_RE = re.compile(r"(?:^|_)stemte_(for|mot)(?:_|$)")
+
+
+def cited_vote_ids(d: dict) -> list[str]:
+    """Extract cited votering IDs from source fields, falling back to context_note and claim_action."""
+    return (
+        vote_ids(f"{d.get('source_name') or ''} {d.get('source_url') or ''}")
+        or vote_ids(f"{d.get('context_note') or ''} {d.get('claim_action') or ''}")
+    )
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 STAGING = pathlib.Path(__file__).resolve().parent / "staging"
@@ -103,9 +114,22 @@ def program_errors(d: dict, parties: set[str], dims: set[str], stmts: set[str]) 
         dim = str((pt or {}).get("dimension") or "").strip()
         if dim and dim not in dims:
             errs.append(f"point {i}: unknown dimension {dim!r}")
-        st = str((pt or {}).get("statement") or "").strip()
-        if st and st not in stmts:
-            errs.append(f"point {i}: unknown statement {st!r}")
+        if isinstance(pt, dict) and "statement" in pt:
+            errs.append(f"point {i}: deprecated singular field 'statement'; use 'statements' list")
+        raw_stmts = (pt or {}).get("statements")
+        if raw_stmts is not None:
+            if not isinstance(raw_stmts, list):
+                errs.append(f"point {i}: statements must be a list, got {type(raw_stmts).__name__}")
+            else:
+                seen: set[str] = set()
+                for st in raw_stmts:
+                    st_s = str(st or "").strip()
+                    if not st_s or st_s not in stmts:
+                        errs.append(f"point {i}: unknown statement {st!r}")
+                    elif st_s in seen:
+                        errs.append(f"point {i}: duplicate statement {st_s!r}")
+                    else:
+                        seen.add(st_s)
     return errs
 
 
@@ -143,6 +167,14 @@ def schema_errors(d: dict, stmts: set[str], parties: set[str]) -> list[str]:
              if f not in PRESENT_ONLY and not str(d.get(f, "")).strip()]
     if d.get("statement_id") and d["statement_id"] not in stmts:
         errs.append(f"unknown statement_id {d['statement_id']!r}")
+    sec_ids = d.get("secondary_statement_ids")
+    if sec_ids is not None:
+        if not isinstance(sec_ids, list):
+            errs.append(f"secondary_statement_ids must be a list, got {type(sec_ids).__name__}")
+        else:
+            for sec in sec_ids:
+                if not isinstance(sec, str) or sec not in stmts:
+                    errs.append(f"unknown secondary_statement_id {sec!r}")
     if d.get("party_id") and d["party_id"] not in parties:
         errs.append(f"unknown party_id {d['party_id']!r}")
     if d.get("evidence_class") and d["evidence_class"] not in CLASSES:
@@ -157,11 +189,10 @@ def schema_errors(d: dict, stmts: set[str], parties: set[str]) -> list[str]:
     if pos is not None and (not isinstance(pos, int) or pos not in (-2, -1, 0, 1, 2)):
         errs.append(f"position must be -2..2 or absent, got {pos!r}")
     st = str(d.get("status") or "")
-    if ("stemte_for" in st or "stemte_mot" in st):
+    if VOTE_STATUS_RE.search(st):
         if not d.get("party_id"):
             errs.append("status says a party voted, but party_id is empty")
-        if not (vote_ids(f"{d.get('source_name','')} {d.get('source_url','')}")
-                or vote_ids(str(d.get("context_note", "")))):
+        if not cited_vote_ids(d):
             errs.append("status says a party voted, but no vote id is cited")
     if d.get("verbatim_excerpt") and not d.get("source_url"):
         errs.append("verbatim_excerpt without source_url")
@@ -194,13 +225,11 @@ def excerpt_error(d: dict) -> str | None:
 
 def vote_error(d: dict) -> str | None:
     st, pid = str(d.get("status") or ""), d.get("party_id") or ""
-    import re
-    m = re.search(r"stemte_(for|mot)$", st)
+    m = VOTE_STATUS_RE.search(st)
     if not m or pid not in PARTY:
         return None
     want = m.group(1)
-    ids = vote_ids(f"{d.get('source_name','')} {d.get('source_url','')}") or \
-        vote_ids(str(d.get("context_note", "")))
+    ids = cited_vote_ids(d)
     if not ids:
         return "no vote id cited"
     for vid in ids:

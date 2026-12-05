@@ -1,0 +1,263 @@
+"""Offline unit and regression tests for build_person_vote_index.py.
+
+Run:
+    python3 tools/analytics/test_person_vote_index.py
+    pytest tools/analytics/test_person_vote_index.py
+"""
+
+from __future__ import annotations
+
+import contextlib
+import io
+import json
+import pathlib
+import sys
+import tempfile
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import build_person_vote_index as bpvi  # noqa: E402
+
+
+def _row(pid: str, party_api: str, code: int, first: str = "Test", last: str = "Person") -> dict:
+    return {
+        "representant": {
+            "id": pid,
+            "fornavn": first,
+            "etternavn": last,
+            "parti": {"id": party_api},
+        },
+        "votering": code,
+    }
+
+
+def test_party_switcher_tracks_latest_party_and_history_out_of_order():
+    # Divisions deliberately given OUT OF CHRONOLOGICAL ORDER:
+    # 2025 uav comes before 2022/2023 ap, and same-date tie-breakers are reversed too.
+    divisions = [
+        {"votering_id": 210, "date": "2025-04-01", "session": "2024-2025", "parties": {"ap": "for"}},
+        {"votering_id": 100, "date": "2022-05-01", "session": "2021-2022", "parties": {"ap": "for"}},
+        {"votering_id": 200, "date": "2025-03-01", "session": "2024-2025", "parties": {"ap": "for"}},
+        {"votering_id": 150, "date": "2023-06-01", "session": "2022-2023", "parties": {"ap": "for"}},
+        # Same-date tie-breaking by votering_id for P2: ap -> uav -> ap
+        {"votering_id": 302, "date": "2025-05-01", "session": "2024-2025", "parties": {"ap": "for"}},
+        {"votering_id": 301, "date": "2025-05-01", "session": "2024-2025", "parties": {"ap": "for"}},
+    ]
+
+    by_vid = {
+        100: [
+            _row("P1", "A", 2, "Per", "Bytter"),
+            _row("P2", "A", 2, "Anne", "Tilbake"),
+            _row("A1", "A", 2, "Ola", "Fast"),
+        ],
+        150: [
+            _row("P1", "A", 2, "Per", "Bytter"),
+            _row("P2", "Uav", 3, "Anne", "Tilbake"),
+            _row("A1", "A", 2, "Ola", "Fast"),
+        ],
+        200: [
+            _row("P1", "Uav", 3, "Per", "Bytter"),
+            _row("A1", "A", 2, "Ola", "Fast"),
+        ],
+        210: [
+            _row("P1", "Uav", 3, "Per", "Bytter"),
+            _row("A1", "A", 2, "Ola", "Fast"),
+        ],
+        301: [
+            _row("P2", "Uav", 3, "Anne", "Tilbake"),
+            _row("A1", "A", 2, "Ola", "Fast"),
+        ],
+        302: [
+            _row("P2", "A", 2, "Anne", "Tilbake"),
+            _row("A1", "A", 2, "Ola", "Fast"),
+        ],
+    }
+
+    doc, mismatches = bpvi.build_person_votes(divisions, lambda vid: by_vid[vid], progress=False)
+    assert mismatches == [], mismatches
+    assert doc is not None
+
+    p1 = doc["persons"]["P1"]
+    assert p1["party"] == "uav", f"expected latest party 'uav', got {p1['party']!r}"
+    assert p1["party_history"] == ["ap", "uav"], p1["party_history"]
+
+    p2 = doc["persons"]["P2"]
+    assert p2["party"] == "ap", f"expected latest party 'ap', got {p2['party']!r}"
+    assert p2["party_history"] == ["ap", "uav", "ap"], p2["party_history"]
+
+    a1 = doc["persons"]["A1"]
+    assert a1["party"] == "ap"
+    assert a1["party_history"] == ["ap"], a1["party_history"]
+
+
+def test_limit_refuses_to_overwrite_default_out():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        fake_out = tmp / "persons.json"
+        fake_out.write_text("SENTINEL", encoding="utf-8")
+        party_idx = tmp / "index.json"
+        party_idx.write_text(
+            json.dumps({
+                "votes": [
+                    {"votering_id": 1, "date": "2025-01-01", "session": "2024-2025", "parties": {"ap": "for"}},
+                    {"votering_id": 2, "date": "2025-01-02", "session": "2024-2025", "parties": {"ap": "for"}},
+                ]
+            }),
+            encoding="utf-8",
+        )
+
+        old_out, old_pi, old_rf = bpvi.OUT, bpvi.PARTY_INDEX, bpvi.rows_for
+        bpvi.OUT = fake_out
+        bpvi.PARTY_INDEX = party_idx
+        called = False
+
+        def fail_rows(_vid: int):
+            nonlocal called
+            called = True
+            return [_row("A1", "A", 2)]
+
+        bpvi.rows_for = fail_rows
+        try:
+            # Default --out with --limit 5 must exit 2 without touching OUT or fetching rows
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                rc = bpvi.main(["--limit", "5"])
+            assert rc == 2, f"expected exit code 2, got {rc}"
+            assert "limit" in err.getvalue().lower() or "refus" in err.getvalue().lower(), err.getvalue()
+            assert fake_out.read_text(encoding="utf-8") == "SENTINEL"
+            assert not called
+
+            # Explicit --out resolving to OUT with --limit 5 must also exit 2
+            err2 = io.StringIO()
+            with contextlib.redirect_stderr(err2):
+                rc2 = bpvi.main(["--limit", "5", "--out", str(fake_out)])
+            assert rc2 == 2
+            assert fake_out.read_text(encoding="utf-8") == "SENTINEL"
+            assert not called
+
+            # Non-production --out path IS permitted for smoke tests
+            smoke_out = tmp / "smoke.json"
+            bpvi.rows_for = lambda _vid: [_row("A1", "A", 2)]
+            rc3 = bpvi.main(["--limit", "1", "--out", str(smoke_out)])
+            assert rc3 == 0
+            assert smoke_out.exists()
+            assert fake_out.read_text(encoding="utf-8") == "SENTINEL"
+        finally:
+            bpvi.OUT, bpvi.PARTY_INDEX, bpvi.rows_for = old_out, old_pi, old_rf
+
+
+def test_mismatch_stops_build_without_writing_output_file():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        out_dir = tmp / "out"
+        out_dir.mkdir()
+        out_file = out_dir / "persons.json"
+        out_file.write_text("KEEP_EXISTING", encoding="utf-8")
+        party_idx = tmp / "index.json"
+        party_idx.write_text(
+            json.dumps({
+                "votes": [
+                    {"votering_id": 99, "date": "2025-01-01", "session": "2024-2025", "parties": {"ap": "for"}},
+                ]
+            }),
+            encoding="utf-8",
+        )
+
+        old_out, old_pi, old_rf = bpvi.OUT, bpvi.PARTY_INDEX, bpvi.rows_for
+        bpvi.OUT = out_file
+        bpvi.PARTY_INDEX = party_idx
+        # Rows say "mot" (code 3) while stored party index claims "for" -> mismatch!
+        bpvi.rows_for = lambda _vid: [_row("A1", "A", 3)]
+        try:
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                rc = bpvi.main(["--out", str(out_file)])
+            assert rc == 2, f"expected exit 2 on mismatch, got {rc}"
+            assert "mismatch" in err.getvalue().lower(), err.getvalue()
+            assert out_file.read_text(encoding="utf-8") == "KEEP_EXISTING"
+            assert [p.name for p in out_dir.iterdir()] == ["persons.json"]
+        finally:
+            bpvi.OUT, bpvi.PARTY_INDEX, bpvi.rows_for = old_out, old_pi, old_rf
+
+
+def test_empty_rows_stops_build_without_writing_output_file():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        out_dir = tmp / "out"
+        out_dir.mkdir()
+        out_file = out_dir / "persons.json"
+        party_idx = tmp / "index.json"
+        party_idx.write_text(
+            json.dumps({
+                "votes": [
+                    {"votering_id": 10, "date": "2025-01-01", "session": "2024-2025", "parties": {}},
+                ]
+            }),
+            encoding="utf-8",
+        )
+
+        old_out, old_pi, old_rf = bpvi.OUT, bpvi.PARTY_INDEX, bpvi.rows_for
+        bpvi.OUT = out_file
+        bpvi.PARTY_INDEX = party_idx
+        bpvi.rows_for = lambda _vid: []
+        try:
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                rc = bpvi.main(["--out", str(out_file)])
+            assert rc == 3, rc
+            assert not out_file.exists()
+            assert list(out_dir.iterdir()) == []
+        finally:
+            bpvi.OUT, bpvi.PARTY_INDEX, bpvi.rows_for = old_out, old_pi, old_rf
+
+
+def test_atomic_write_succeeds_without_leftover_tmp_files():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        out_dir = tmp / "out"
+        out_file = out_dir / "persons.json"
+        party_idx = tmp / "index.json"
+        party_idx.write_text(
+            json.dumps({
+                "votes": [
+                    {"votering_id": 10, "date": "2024-01-01", "session": "2023-2024", "parties": {"ap": "for"}},
+                    {"votering_id": 20, "date": "2025-01-01", "session": "2024-2025", "parties": {"ap": "for"}},
+                ]
+            }),
+            encoding="utf-8",
+        )
+
+        old_out, old_pi, old_rf = bpvi.OUT, bpvi.PARTY_INDEX, bpvi.rows_for
+        bpvi.OUT = out_file
+        bpvi.PARTY_INDEX = party_idx
+        bpvi.rows_for = lambda vid: (
+            [_row("P1", "A", 2)] if vid == 10 else [_row("P1", "Uav", 3), _row("A1", "A", 2)]
+        )
+        try:
+            rc = bpvi.main(["--out", str(out_file)])
+            assert rc == 0
+            assert [p.name for p in out_dir.iterdir()] == ["persons.json"]
+            written = json.loads(out_file.read_text(encoding="utf-8"))
+            assert written["persons"]["P1"]["party"] == "uav"
+            assert written["persons"]["P1"]["party_history"] == ["ap", "uav"]
+        finally:
+            bpvi.OUT, bpvi.PARTY_INDEX, bpvi.rows_for = old_out, old_pi, old_rf
+
+
+def main() -> int:
+    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
+    bad = 0
+    for t in tests:
+        try:
+            t()
+            print(f"ok   {t.__name__}")
+        except Exception as e:  # noqa: BLE001
+            bad += 1
+            print(f"FAIL {t.__name__}: {e}")
+    print(f"\n{len(tests) - bad}/{len(tests)} passed")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

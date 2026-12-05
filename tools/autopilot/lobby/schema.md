@@ -45,7 +45,7 @@ hearings:                  # optional; an organisation heard, not the person
    `retrieved_at`.
 5. `source_tier` is `A` or `B`.
 6. `from` parses to a year, and `to` (when set) sorts after `from`.
-7. A company role (`styrerverv`, `daglig_leder`) carries `orgrnr`, nine digits.
+7. A company role (`styrerverv`, `daglig_leder`) carries `orgnr`, nine digits.
 8. No role is dated after `SnapshotDate`.
 9. `source_url` is fetchable (the gate may skip the fetch with `--no-fetch`,
    but a promoted record must have passed with the fetch on).

@@ -29,6 +29,7 @@ Usage:
 """
 
 import argparse
+import datetime
 import hashlib
 import html
 from html.parser import HTMLParser
@@ -48,7 +49,7 @@ PARTY_NAME = {
     "a": "ap", "ap": "ap", "arbeiderpartiet": "ap",
     "sv": "sv", "sosialistisk venstreparti": "sv",
     "sp": "sp", "senterpartiet": "sp",
-    "r": "r", "rødt": "r", "rodt": "r",
+    "r": "rodt", "rødt": "rodt", "rodt": "rodt",
     "mdg": "mdg", "miljøpartiet de grønne": "mdg",
     "frp": "frp", "fremskrittspartiet": "frp",
     "h": "h", "høyre": "h", "hoyre": "h",
@@ -425,7 +426,7 @@ def main(argv: list[str]) -> int:
     if not records:
         print("  no table passed its own arithmetic: treat as failure", file=sys.stderr)
         return 2
-    doc = {"generated_at": "2025-2026", "session": args.session, "tables": records}
+    doc = {"generated_at": datetime.date.today().isoformat(), "session": args.session, "tables": records}
     body = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
     if args.dry_run:
         print(f"  would write {len(records)} tables ({len(body)} bytes)")

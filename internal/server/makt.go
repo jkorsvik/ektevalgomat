@@ -214,15 +214,16 @@ func buildHemicycleSeats(seats map[string]int, short map[string]string) []hemicy
 		return positions[i].ring < positions[j].ring
 	})
 
-	parliamentOrder := []string{"r", "sv", "ap", "sp", "mdg", "v", "krf", "h", "frp"}
+	parliamentOrder := []string{"rodt", "sv", "ap", "sp", "mdg", "v", "krf", "h", "frp"}
 	var partyList []string
 	for _, id := range parliamentOrder {
 		for k := 0; k < seats[id]; k++ {
 			partyList = append(partyList, id)
 		}
 	}
-	// Append any remaining seats if total > len(partyList)
-	for id, n := range seats {
+	// Append any remaining seats in deterministic key order if total > len(partyList)
+	var remaining []string
+	for id := range seats {
 		found := false
 		for _, p := range parliamentOrder {
 			if p == id {
@@ -231,9 +232,13 @@ func buildHemicycleSeats(seats map[string]int, short map[string]string) []hemicy
 			}
 		}
 		if !found {
-			for k := 0; k < n; k++ {
-				partyList = append(partyList, id)
-			}
+			remaining = append(remaining, id)
+		}
+	}
+	sort.Strings(remaining)
+	for _, id := range remaining {
+		for k := 0; k < seats[id]; k++ {
+			partyList = append(partyList, id)
 		}
 	}
 

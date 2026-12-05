@@ -8,7 +8,7 @@ import "testing"
 // re-checked in Go, and a party column always named one of the nine.
 
 var knownParties = map[string]bool{
-	"ap": true, "sv": true, "sp": true, "r": true, "mdg": true,
+	"ap": true, "sv": true, "sp": true, "rodt": true, "mdg": true,
 	"frp": true, "h": true, "krf": true, "v": true,
 }
 
@@ -105,15 +105,30 @@ func TestPartyBudgetCheckNoticesOneKroneOutOfPlace(t *testing.T) {
 	if target == nil {
 		t.Fatal("no table with a party column and an utgifter post to mutate")
 	}
-	rows := target.Posts["utgifter"]
-	m := rows[0].Amounts[col]
+	// Deep-copy the mutated map/slice path so package-level partyBudgetDoc is never
+	// mutated across shuffled tests.
+	cloned := *target
+	cloned.Posts = make(map[string][]PartyBudgetPost, len(target.Posts))
+	for k, v := range target.Posts {
+		cloned.Posts[k] = v
+	}
+	origRows := target.Posts["utgifter"]
+	rows := make([]PartyBudgetPost, len(origRows))
+	copy(rows, origRows)
+	origAmounts := rows[0].Amounts
+	amounts := make(map[string]Money, len(origAmounts))
+	for k, v := range origAmounts {
+		amounts[k] = v
+	}
+	m := amounts[col]
 	m.Change++
-	rows[0].Amounts[col] = m
-	target.Posts["utgifter"] = rows
+	amounts[col] = m
+	rows[0].Amounts = amounts
+	cloned.Posts["utgifter"] = rows
 
-	if bad := CheckPartyBudgetColumns(*target); len(bad) == 0 {
+	if bad := CheckPartyBudgetColumns(cloned); len(bad) == 0 {
 		t.Fatalf("a one-krone mutation in rammeområde %d column %s went unnoticed: the "+
-			"column check cannot fail", target.Area, col)
+			"column check cannot fail", cloned.Area, col)
 	}
 }
 
@@ -134,10 +149,16 @@ func TestPartyBudgetColumnsNameOnlyTheNineParties(t *testing.T) {
 					if !knownParties[p] {
 						t.Errorf("rammeområde %d: forlik names unknown party %q", tb.Area, p)
 					}
+					if _, ok := Store.Party(p); !ok {
+						t.Errorf("rammeområde %d: forlik party %q not in canonical Store", tb.Area, p)
+					}
 				}
 			case "party":
 				if !knownParties[c.Party] {
 					t.Errorf("rammeområde %d: unknown party %q", tb.Area, c.Party)
+				}
+				if _, ok := Store.Party(c.Party); !ok {
+					t.Errorf("rammeområde %d: party %q not in canonical Store", tb.Area, c.Party)
 				}
 			default:
 				t.Errorf("rammeområde %d: unknown column kind %q", tb.Area, c.Kind)
@@ -165,6 +186,9 @@ func TestPartyCoverageIsUnevenAndKnown(t *testing.T) {
 	for p, n := range cov {
 		if !knownParties[p] {
 			t.Errorf("coverage lists unknown party %q", p)
+		}
+		if _, ok := Store.Party(p); !ok {
+			t.Errorf("coverage party %q not in canonical Store", p)
 		}
 		if n < lo {
 			lo = n

@@ -123,13 +123,12 @@ def program_errors(d: dict, parties: set[str], dims: set[str], stmts: set[str]) 
             else:
                 seen: set[str] = set()
                 for st in raw_stmts:
-                    st_s = str(st or "").strip()
-                    if not st_s or st_s not in stmts:
+                    if not isinstance(st, str) or st not in stmts:
                         errs.append(f"point {i}: unknown statement {st!r}")
-                    elif st_s in seen:
-                        errs.append(f"point {i}: duplicate statement {st_s!r}")
+                    elif st in seen:
+                        errs.append(f"point {i}: duplicate statement {st!r}")
                     else:
-                        seen.add(st_s)
+                        seen.add(st)
     return errs
 
 

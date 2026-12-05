@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["pyyaml"]
+# ///
 """Build a per-representative vote index from the same payloads the party index uses.
 
 The division payload (`voteringsresultat`) carries one row per representative, each

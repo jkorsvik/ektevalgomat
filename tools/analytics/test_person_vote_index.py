@@ -11,8 +11,11 @@ import contextlib
 import io
 import json
 import pathlib
+import shutil
+import subprocess
 import sys
 import tempfile
+import tomllib
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -49,15 +52,18 @@ def test_party_switcher_tracks_latest_party_and_history_out_of_order():
         100: [
             _row("P1", "A", 2, "Per", "Bytter"),
             _row("P2", "A", 2, "Anne", "Tilbake"),
+            _row("P3", "A", 2, "Kari", "Ny"),
             _row("A1", "A", 2, "Ola", "Fast"),
         ],
         150: [
             _row("P1", "A", 2, "Per", "Bytter"),
             _row("P2", "Uav", 3, "Anne", "Tilbake"),
+            _row("P3", "SV", 3, "Kari", "Ny"),
             _row("A1", "A", 2, "Ola", "Fast"),
         ],
         200: [
             _row("P1", "Uav", 3, "Per", "Bytter"),
+            _row("P3", "Uav", 3, "Kari", "Ny"),
             _row("A1", "A", 2, "Ola", "Fast"),
         ],
         210: [
@@ -86,9 +92,38 @@ def test_party_switcher_tracks_latest_party_and_history_out_of_order():
     assert p2["party"] == "ap", f"expected latest party 'ap', got {p2['party']!r}"
     assert p2["party_history"] == ["ap", "uav", "ap"], p2["party_history"]
 
+    # P3's first-seen row (div 100, ap) differs from both last-seen (div 150, sv)
+    # and chronologically latest (div 200, uav), so keeping first-seen or last-seen fails directly.
+    p3 = doc["persons"]["P3"]
+    assert p3["party"] == "uav", f"expected latest party 'uav', got {p3['party']!r}"
+    assert p3["party_history"] == ["ap", "sv", "uav"], p3["party_history"]
+
     a1 = doc["persons"]["A1"]
     assert a1["party"] == "ap"
     assert a1["party_history"] == ["ap"], a1["party_history"]
+
+
+def test_pep723_metadata_and_isolated_uv_help():
+    script = HERE / "build_person_vote_index.py"
+    lines = script.read_text(encoding="utf-8").splitlines()
+    assert lines and lines[0].startswith("#!"), "expected shebang on line 1"
+    assert lines[1] == "# /// script", f"expected PEP 723 '# /// script' right after shebang, got {lines[1]!r}"
+    end = lines.index("# ///", 2)
+    toml_src = "\n".join(ln[2:] if ln.startswith("# ") else ln[1:] for ln in lines[2:end])
+    meta = tomllib.loads(toml_src)
+    assert meta.get("requires-python") == ">=3.11", meta
+    deps = [d.lower() for d in meta.get("dependencies", [])]
+    assert any(d == "pyyaml" or d.startswith("pyyaml") for d in deps), deps
+
+    uv = shutil.which("uv")
+    if uv:
+        proc = subprocess.run(
+            [uv, "run", "--isolated", str(script), "--help"],
+            capture_output=True,
+            text=True,
+        )
+        assert proc.returncode == 0, f"uv run --isolated --help failed:\n{proc.stderr}\n{proc.stdout}"
+        assert "--limit" in proc.stdout, proc.stdout
 
 
 def test_limit_refuses_to_overwrite_default_out():

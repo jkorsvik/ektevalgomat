@@ -178,6 +178,35 @@ def test_snapshot_cutoff_full_iso_and_effective_date():
         assert rc_pass == 0
 
 
+def test_trailing_newlines_rejected_in_dates_and_orgnr():
+    scope = _scope()
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        for label, role_kwargs in (
+            ("from_year_nl", {"from": "2025\n", "to": ""}),
+            ("to_year_nl", {"from": "2024", "to": "2025\n"}),
+            ("from_full_nl", {"from": "2025-10-01\n", "to": ""}),
+            ("to_full_nl", {"from": "2025-10-01", "to": "2025-10-30\n"}),
+            ("orgnr_nl", {"role": "styrerverv", "organisation": "Eksempel AS", "orgnr": "123456789\n"}),
+        ):
+            p = _write_person(tmp, roles=[_valid_role(**role_kwargs)], filename=f"{label}.yaml")
+            errs = G.validate(p, scope, "2026-10-30", False)
+            assert errs, f"expected trailing newline in {label} to fail validation"
+
+
+def test_verv_snapshot_date_handles_non_dict_json():
+    with tempfile.TemporaryDirectory() as d:
+        verv_path = pathlib.Path(d) / "index.json"
+        old_verv = G.VERV_INDEX
+        G.VERV_INDEX = verv_path
+        try:
+            for payload in ("[]", "null", '"2026-10-30"', "123"):
+                verv_path.write_text(payload, encoding="utf-8")
+                assert G.verv_snapshot_date() == "", f"expected empty string for {payload}"
+        finally:
+            G.VERV_INDEX = old_verv
+
+
 def test_promote_all_forwards_no_fetch_and_rolls_back_on_test_failure():
     created_tmpdirs: list[pathlib.Path] = []
     real_tmpdir = tempfile.TemporaryDirectory
@@ -290,6 +319,65 @@ def test_promote_single_apply_rolls_back_on_test_failure():
             rc_ok = P.main([str(staging / "ONE"), "--apply", "--no-fetch"])
             assert rc_ok == 0
             assert (dest / "ONE.yaml").exists()
+        finally:
+            P.DEST, P.run_tests = old_dest, old_run_tests
+
+
+def test_promote_all_rolls_back_when_run_tests_raises():
+    with tempfile.TemporaryDirectory() as d:
+        root = pathlib.Path(d)
+        staging = root / "staging"
+        dest = root / "dest"
+        (staging / "EXIST").mkdir(parents=True)
+        (staging / "NEWP").mkdir(parents=True)
+        dest.mkdir(parents=True)
+
+        _write_person(staging / "EXIST", pid="EXIST", roles=[_valid_role(**{"from": "2026-10-30"})])
+        _write_person(staging / "NEWP", pid="NEWP", roles=[_valid_role(**{"from": "2025-10-01"})])
+        orig_exist = "id: EXIST\nname: Original Exist\n"
+        (dest / "EXIST.yaml").write_text(orig_exist, encoding="utf-8")
+
+        def raise_oserror():
+            raise OSError("go binary missing")
+
+        old_staging, old_dest, old_run_tests = P.STAGING, P.DEST, P.run_tests
+        P.STAGING, P.DEST, P.run_tests = staging, dest, raise_oserror
+        try:
+            raised = False
+            try:
+                P.main(["--all", "--apply", "--force", "--no-fetch"])
+            except OSError:
+                raised = True
+            assert raised, "expected OSError from run_tests to propagate"
+            assert not (dest / "NEWP.yaml").exists(), "new file was not rolled back on exception"
+            assert (dest / "EXIST.yaml").read_text(encoding="utf-8") == orig_exist, "existing file not restored"
+        finally:
+            P.STAGING, P.DEST, P.run_tests = old_staging, old_dest, old_run_tests
+
+
+def test_promote_single_rolls_back_when_run_tests_raises():
+    with tempfile.TemporaryDirectory() as d:
+        root = pathlib.Path(d)
+        staging = root / "staging"
+        dest = root / "dest"
+        (staging / "ONE").mkdir(parents=True)
+        dest.mkdir(parents=True)
+        _write_person(staging / "ONE", pid="ONE", roles=[_valid_role(**{"from": "2026-10-30"})])
+        (dest / "ONE.yaml").write_text("id: ONE\nname: Before\n", encoding="utf-8")
+
+        def raise_oserror():
+            raise OSError("go binary missing")
+
+        old_dest, old_run_tests = P.DEST, P.run_tests
+        P.DEST, P.run_tests = dest, raise_oserror
+        try:
+            raised = False
+            try:
+                P.main([str(staging / "ONE"), "--apply", "--force", "--no-fetch"])
+            except OSError:
+                raised = True
+            assert raised, "expected OSError from run_tests to propagate"
+            assert (dest / "ONE.yaml").read_text(encoding="utf-8") == "id: ONE\nname: Before\n"
         finally:
             P.DEST, P.run_tests = old_dest, old_run_tests
 

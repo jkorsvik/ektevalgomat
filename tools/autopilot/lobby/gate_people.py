@@ -37,9 +37,9 @@ SCOPE = pathlib.Path(__file__).resolve().parent / "scope.yaml"
 VIEWMODEL = ROOT / "internal/server/viewmodel.go"
 VERV_INDEX = ROOT / "internal/data/verv/index.json"
 COMPANY_ROLES = {"styrerverv", "daglig_leder"}
-YEAR = re.compile(r"^(\d{4})(?:-\d{2}-\d{2})?$")
-FULL_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-ORGNR = re.compile(r"^\d{9}$")
+YEAR = re.compile(r"^(\d{4})(?:-\d{2}-\d{2})?\Z")
+FULL_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}\Z")
+ORGNR = re.compile(r"^\d{9}\Z")
 
 
 def snapshot_date() -> str:
@@ -55,6 +55,8 @@ def verv_snapshot_date() -> str:
     try:
         data = json.loads(VERV_INDEX.read_text(encoding="utf-8"))
     except (OSError, ValueError):
+        return ""
+    if not isinstance(data, dict):
         return ""
     val = data.get("snapshot_date")
     return val if isinstance(val, str) else ""

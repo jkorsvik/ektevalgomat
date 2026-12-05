@@ -243,13 +243,21 @@ def promote(item: pathlib.Path, dry: bool) -> tuple[bool, str]:
             return True, f"would write {dest.relative_to(ROOT)}"
         PROGRAMS.mkdir(parents=True, exist_ok=True)
         backup = dest.read_text() if dest.exists() else None
-        shutil.copy(yamls[0], dest)
-        ok, msg = run_tests()
-        if not ok:
+
+        def rollback_program() -> None:
             if backup is None:
                 dest.unlink(missing_ok=True)
             else:
                 dest.write_text(backup)
+
+        shutil.copy(yamls[0], dest)
+        try:
+            ok, msg = run_tests()
+        except Exception:
+            rollback_program()
+            raise
+        if not ok:
+            rollback_program()
             return False, msg
         return True, f"wrote {dest.relative_to(ROOT)}"
 
@@ -297,44 +305,48 @@ def promote(item: pathlib.Path, dry: bool) -> tuple[bool, str]:
                 if votes_backup.exists():
                     shutil.copytree(votes_backup, VOTES)
 
-        # The archive is generated from the dataset, so it is restored, not merged:
-        # a half-rebuilt archive would look complete to the coverage test's count.
-        if quoted_claim_added([d for _, d in moved]):
-            archive_backed_up = True
-            if ARCHIVE.exists():
-                shutil.copytree(ARCHIVE, archive_backup)
-            ok, msg = rebuild_archive()
-            if not ok:
-                rollback()
-                return False, f"archive rebuild failed: {msg}"
+        try:
+            # The archive is generated from the dataset, so it is restored, not merged:
+            # a half-rebuilt archive would look complete to the coverage test's count.
+            if quoted_claim_added([d for _, d in moved]):
+                if ARCHIVE.exists():
+                    shutil.copytree(ARCHIVE, archive_backup)
+                archive_backed_up = True
+                ok, msg = rebuild_archive()
+                if not ok:
+                    rollback()
+                    return False, f"archive rebuild failed: {msg}"
 
-        # Both vote indexes (votes/index.json and votes/persons.json) are generated
-        # from the content and checked against each other by go test.
-        if cites_votes([d for _, d in moved]):
-            votes_backed_up = True
-            if VOTES.exists():
-                shutil.copytree(VOTES, votes_backup)
-            ok, msg = rebuild_votes()
-            if not ok:
-                rollback()
-                return False, f"vote index rebuild failed: {msg}"
-            ok, msg = rebuild_person_votes()
-            if not ok:
-                rollback()
-                return False, f"person vote index rebuild failed: {msg}"
+            # Both vote indexes (votes/index.json and votes/persons.json) are generated
+            # from the content and checked against each other by go test.
+            if cites_votes([d for _, d in moved]):
+                if VOTES.exists():
+                    shutil.copytree(VOTES, votes_backup)
+                votes_backed_up = True
+                ok, msg = rebuild_votes()
+                if not ok:
+                    rollback()
+                    return False, f"vote index rebuild failed: {msg}"
+                ok, msg = rebuild_person_votes()
+                if not ok:
+                    rollback()
+                    return False, f"person vote index rebuild failed: {msg}"
 
-        tests_before = TESTS.read_text()
-        counts = real_counts()
-        docs = bump_docs(counts, datetime.date.today().isoformat())
-        docs_before = {rel: (ROOT / rel).read_text() for rel in docs}
-        TESTS.write_text(bump_tests(counts["statements"], counts["evidence"]))
-        for rel, text in docs.items():
-            (ROOT / rel).write_text(text)
-        ok, msg = run_tests()
-        if not ok:
+            tests_before = TESTS.read_text()
+            counts = real_counts()
+            docs = bump_docs(counts, datetime.date.today().isoformat())
+            docs_before = {rel: (ROOT / rel).read_text() for rel in docs}
+            TESTS.write_text(bump_tests(counts["statements"], counts["evidence"]))
+            for rel, text in docs.items():
+                (ROOT / rel).write_text(text)
+            ok, msg = run_tests()
+            if not ok:
+                rollback()
+                return False, msg
+            return True, f"promoted {len(moved)} files ({counts['evidence']} evidence now)"
+        except Exception:
             rollback()
-            return False, msg
-        return True, f"promoted {len(moved)} files ({counts['evidence']} evidence now)"
+            raise
 
 
 def run_tests() -> tuple[bool, str]:

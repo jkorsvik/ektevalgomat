@@ -125,15 +125,22 @@ def main(argv: list[str]) -> int:
         DEST.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, out)
 
+        def rollback() -> None:
+            if backup is not None:
+                shutil.copyfile(backup, out)
+            else:
+                out.unlink(missing_ok=True)
+                if not dest_existed and DEST.exists() and not any(DEST.iterdir()):
+                    DEST.rmdir()
+
         if not args.skip_tests:
-            ok, msg = run_tests()
+            try:
+                ok, msg = run_tests()
+            except Exception:
+                rollback()
+                raise
             if not ok:
-                if backup is not None:
-                    shutil.copyfile(backup, out)
-                else:
-                    out.unlink(missing_ok=True)
-                    if not dest_existed and DEST.exists() and not any(DEST.iterdir()):
-                        DEST.rmdir()
+                rollback()
                 print(f"FAIL go test ./...:\n{msg}", file=sys.stderr)
                 return 1
 
@@ -155,43 +162,51 @@ def promote_all(args) -> int:
         created_set: set[pathlib.Path] = set()
         backups: dict[pathlib.Path, pathlib.Path] = {}
 
-        if args.apply:
-            DEST.mkdir(parents=True, exist_ok=True)
+        def rollback() -> None:
+            for p in created:
+                p.unlink(missing_ok=True)
+            for out, backup in backups.items():
+                shutil.copyfile(backup, out)
+            if not dest_existed and DEST.exists() and not any(DEST.iterdir()):
+                DEST.rmdir()
 
-        for src in sorted(G.collect(STAGING)):
-            errs = G.validate(src, scope, snap, not args.no_fetch)
-            if errs:
-                failed += 1
-                print(f"FAIL {src}: {errs[0]}")
-                continue
-            doc = yaml.safe_load(src.read_text())
-            out = DEST / f"{doc['id']}.yaml"
-            if out.exists() and not args.force:
-                skipped += 1
-                continue
+        try:
             if args.apply:
-                if out.exists():
-                    if out not in backups and out not in created_set:
-                        backup = tmp / f"{len(backups)}-{out.name}"
-                        shutil.copyfile(out, backup)
-                        backups[out] = backup
-                elif out not in created_set:
-                    created.append(out)
-                    created_set.add(out)
-                shutil.copyfile(src, out)
-            ok += 1
+                DEST.mkdir(parents=True, exist_ok=True)
 
-        if args.apply and ok > 0 and not skip_tests:
-            tests_ok, msg = run_tests()
-            if not tests_ok:
-                for p in created:
-                    p.unlink(missing_ok=True)
-                for out, backup in backups.items():
-                    shutil.copyfile(backup, out)
-                if not dest_existed and DEST.exists() and not any(DEST.iterdir()):
-                    DEST.rmdir()
-                print(f"FAIL go test ./...:\n{msg}", file=sys.stderr)
-                return 1
+            for src in sorted(G.collect(STAGING)):
+                errs = G.validate(src, scope, snap, not args.no_fetch)
+                if errs:
+                    failed += 1
+                    print(f"FAIL {src}: {errs[0]}")
+                    continue
+                doc = yaml.safe_load(src.read_text())
+                out = DEST / f"{doc['id']}.yaml"
+                if out.exists() and not args.force:
+                    skipped += 1
+                    continue
+                if args.apply:
+                    if out.exists():
+                        if out not in backups and out not in created_set:
+                            backup = tmp / f"{len(backups)}-{out.name}"
+                            shutil.copyfile(out, backup)
+                            backups[out] = backup
+                    elif out not in created_set:
+                        created.append(out)
+                        created_set.add(out)
+                    shutil.copyfile(src, out)
+                ok += 1
+
+            if args.apply and ok > 0 and not skip_tests:
+                tests_ok, msg = run_tests()
+                if not tests_ok:
+                    rollback()
+                    print(f"FAIL go test ./...:\n{msg}", file=sys.stderr)
+                    return 1
+        except Exception:
+            if args.apply:
+                rollback()
+            raise
 
     print(f"promoted {ok}, unchanged {skipped}, failed {failed}"
           f"{'' if args.apply else ' (dry run)'}")

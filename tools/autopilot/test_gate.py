@@ -149,6 +149,23 @@ def test_program_errors_validates_plural_statements_and_rejects_singular():
     assert any("statement" in e.lower() for e in errs), errs
 
 
+def test_program_errors_rejects_whitespace_and_non_string_statements():
+    stmts = {"utsagn-01", "123"}
+    parties = {"ap"}
+    dims = {"klima"}
+    base = {
+        "id": "ap",
+        "source_url": "https://example.no/prog",
+        "source_name": "Partiprogram",
+    }
+
+    for bad_entry in (" utsagn-01 ", "utsagn-01\n", 123, None, ""):
+        doc = {**base, "points": [{"quote": "Et langt nok sitat fra programmet.",
+                                   "statements": [bad_entry]}]}
+        errs = gate.program_errors(doc, parties, dims, stmts)
+        assert any("unknown statement" in e for e in errs), f"expected rejection for {bad_entry!r}, got {errs}"
+
+
 def test_schema_errors_validates_secondary_statement_ids():
     stmts = {"utsagn-01", "utsagn-02"}
     parties = {"ap"}

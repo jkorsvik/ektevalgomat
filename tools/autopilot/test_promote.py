@@ -333,6 +333,72 @@ def test_main_uses_meta_id_for_set_status():
         assert recorded == [("real-item-id", "passed", "")], recorded
 
 
+def test_promote_evidence_rolls_back_when_run_tests_raises():
+    with tempfile.TemporaryDirectory() as d:
+        root = pathlib.Path(d)
+        item = _make_mini_repo(root)
+        orig_readme = (root / "README.md").read_text()
+        orig_loader = (root / "internal/data/loader_test.go").read_text()
+
+        def fake_rebuild_votes():
+            (root / "internal/data/votes/index.json").write_text('{"votes": ["new"]}\n')
+            return True, ""
+
+        def fake_rebuild_person_votes():
+            (root / "internal/data/votes/persons.json").write_text('{"persons": {"A": 2}}\n')
+            return True, ""
+
+        def raise_oserror():
+            raise OSError("go binary missing")
+
+        saved = _patch_promote(
+            root,
+            rebuild_votes=fake_rebuild_votes,
+            rebuild_person_votes=fake_rebuild_person_votes,
+            run_tests=raise_oserror,
+        )
+        try:
+            raised = False
+            try:
+                promote.promote(item, dry=False)
+            except OSError:
+                raised = True
+            assert raised, "expected OSError from run_tests to propagate"
+            assert (root / "internal/data/votes/index.json").read_text() == '{"votes": ["orig"]}\n'
+            assert (root / "internal/data/votes/persons.json").read_text() == '{"persons": {"A": 1}}\n'
+            assert (root / "README.md").read_text() == orig_readme
+            assert (root / "internal/data/loader_test.go").read_text() == orig_loader
+            assert (item / "01-ap-vote.yaml").exists()
+            assert list((root / "internal/data/content/evidence").glob("*.yaml")) == []
+        finally:
+            _restore_promote(saved)
+
+
+def test_promote_program_rolls_back_when_run_tests_raises():
+    with tempfile.TemporaryDirectory() as d:
+        root = pathlib.Path(d)
+        _make_mini_repo(root)
+        prog_item = root / "staging/prog-ap"
+        prog_item.mkdir(parents=True)
+        (prog_item / "meta.yaml").write_text("id: prog-ap\nkind: program\nparty: ap\n")
+        (prog_item / "ap.yaml").write_text("id: ap\npoints: []\n")
+
+        def raise_oserror():
+            raise OSError("go binary missing")
+
+        saved = _patch_promote(root, run_tests=raise_oserror)
+        try:
+            raised = False
+            try:
+                promote.promote(prog_item, dry=False)
+            except OSError:
+                raised = True
+            assert raised, "expected OSError from run_tests to propagate"
+            assert not (root / "internal/data/content/programs/ap.yaml").exists()
+        finally:
+            _restore_promote(saved)
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

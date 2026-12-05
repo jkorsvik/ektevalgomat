@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import json
 import pathlib
 import re
 import sys
@@ -34,9 +35,11 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 SCOPE = pathlib.Path(__file__).resolve().parent / "scope.yaml"
 VIEWMODEL = ROOT / "internal/server/viewmodel.go"
+VERV_INDEX = ROOT / "internal/data/verv/index.json"
 COMPANY_ROLES = {"styrerverv", "daglig_leder"}
-YEAR = re.compile(r"^(\d{4})(?:-\d{2}-\d{2})?$")
-ORGRNR = re.compile(r"^\d{9}$")
+YEAR = re.compile(r"^(\d{4})(?:-\d{2}-\d{2})?\Z")
+FULL_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}\Z")
+ORGNR = re.compile(r"^\d{9}\Z")
 
 
 def snapshot_date() -> str:
@@ -46,6 +49,33 @@ def snapshot_date() -> str:
         return ""
     m = re.search(r'SnapshotDate\s*=\s*"([^"]+)"', text)
     return m.group(1) if m else ""
+
+
+def verv_snapshot_date() -> str:
+    try:
+        data = json.loads(VERV_INDEX.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    if not isinstance(data, dict):
+        return ""
+    val = data.get("snapshot_date")
+    return val if isinstance(val, str) else ""
+
+
+def effective_snapshot_date() -> str:
+    dates = [d for d in (snapshot_date(), verv_snapshot_date()) if d]
+    return max(dates) if dates else ""
+
+
+def _valid_iso_date(value: str) -> bool:
+    if not YEAR.match(value):
+        return False
+    if FULL_DATE.match(value):
+        try:
+            datetime.date.fromisoformat(value)
+        except ValueError:
+            return False
+    return True
 
 
 def collect(path: pathlib.Path) -> list[pathlib.Path]:
@@ -96,6 +126,7 @@ def validate(path: pathlib.Path, scope: dict, snap: str, do_fetch: bool) -> list
         return ["not a mapping"]
 
     allowed_scope = set(scope.get("in_scope") or [])
+    allowed_roles = set(scope.get("public_roles") or [])
     forbidden = {str(k).lower() for k in scope.get("forbidden_fields") or []}
     required = list(scope.get("required_for_each_role") or [])
     tiers = set(scope.get("source_tiers") or {})
@@ -127,26 +158,42 @@ def validate(path: pathlib.Path, scope: dict, snap: str, do_fetch: bool) -> list
         for k in required:
             if r.get(k) in (None, ""):
                 errs.append(f"{where}: missing {k}")
+        role = r.get("role")
+        if allowed_roles and role not in (None, ""):
+            if not isinstance(role, str) or role not in allowed_roles:
+                errs.append(f"{where}: role {role!r} not in {sorted(allowed_roles)}")
         tier = r.get("source_tier")
-        if tier and tier not in tiers:
+        if tier and (not isinstance(tier, str) or tier not in tiers):
             errs.append(f"{where}: source_tier {tier!r} not in {sorted(tiers)}")
-        frm = str(r.get("from") or "")
-        if frm and not YEAR.match(frm):
-            errs.append(f"{where}: from {frm!r} is not YYYY or YYYY-MM-DD")
-        to = str(r.get("to") or "")
+        raw_frm = r.get("from")
+        frm = "" if raw_frm in (None, "") else str(raw_frm)
+        frm_ok = bool(frm) and _valid_iso_date(frm)
+        if frm and not frm_ok:
+            errs.append(f"{where}: from {frm!r} is not a valid YYYY or YYYY-MM-DD")
+        raw_to = r.get("to")
+        to = "" if raw_to in (None, "") else str(raw_to)
+        to_ok = False
         if to:
-            if not YEAR.match(to):
-                errs.append(f"{where}: to {to!r} is not YYYY or YYYY-MM-DD")
-            elif frm and YEAR.match(frm) and to[:4] < frm[:4]:
-                errs.append(f"{where}: to {to} is before from {frm}")
-        if r.get("role") in COMPANY_ROLES:
-            if not ORGRNR.match(str(r.get("orgrnr") or "")):
+            to_ok = _valid_iso_date(to)
+            if not to_ok:
+                errs.append(f"{where}: to {to!r} is not a valid YYYY or YYYY-MM-DD")
+            elif frm_ok:
+                if FULL_DATE.match(frm) and FULL_DATE.match(to):
+                    before = to < frm
+                else:
+                    before = to[:4] < frm[:4]
+                if before:
+                    errs.append(f"{where}: to {to} is before from {frm}")
+        if isinstance(role, str) and role in COMPANY_ROLES:
+            if not ORGNR.match(str(r.get("orgnr") or "")):
                 errs.append(f"{where}: company role needs a 9-digit orgnr")
         if snap:
-            for field in ("from", "to"):
-                v = str(r.get(field) or "")
-                if v[:4].isdigit() and v[:4] > snap[:4]:
-                    errs.append(f"{where}: {field} {v} is after SnapshotDate {snap}")
+            snap_full = bool(FULL_DATE.match(snap))
+            for field, v, ok in (("from", frm, frm_ok), ("to", to, to_ok)):
+                if ok:
+                    after = (v > snap) if (snap_full and FULL_DATE.match(v)) else (v[:4] > snap[:4])
+                    if after:
+                        errs.append(f"{where}: {field} {v} is after SnapshotDate {snap}")
         if do_fetch:
             ok, why = fetchable(str(r.get("source_url") or ""))
             if not ok:
@@ -158,6 +205,8 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("path", help="a person.yaml, or a directory to scan")
     ap.add_argument("--no-fetch", action="store_true", help="skip the source_url fetch (offline)")
+    ap.add_argument("--snapshot", default=None,
+                    help="override snapshot cutoff date (default: effective snapshot date)")
     args = ap.parse_args(argv)
 
     target = pathlib.Path(args.path)
@@ -165,7 +214,7 @@ def main(argv: list[str]) -> int:
         print(f"no such path: {target}", file=sys.stderr)
         return 2
     scope = yaml.safe_load(SCOPE.read_text())
-    snap = snapshot_date()
+    snap = effective_snapshot_date() if args.snapshot is None else args.snapshot
 
     files = collect(target)
     if not files:

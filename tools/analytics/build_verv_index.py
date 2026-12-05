@@ -22,6 +22,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -176,11 +177,7 @@ def main() -> int:
         },
         "people": people,
     }
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
-
     c = payload["counts"]
-    print(f"wrote {args.out}")
     print(f"people {c['people']}  with roles {c['with_roles']}  roles {c['roles']}")
     print(f"dropped sections: {c['dropped_sections'] or 'none'}")
     if dupes:
@@ -192,8 +189,27 @@ def main() -> int:
     if c["with_roles"] < 80:
         print(f"FAIL: only {c['with_roles']} with roles; the parser is probably misaligned")
         return 1
+
+    _write_json_atomic(args.out, payload)
+    print(f"wrote {args.out}")
     print("PASS")
     return 0
+
+
+def _write_json_atomic(path: Path, data: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    tmp = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(payload)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, path)
+    except Exception:
+        tmp.unlink(missing_ok=True)
+        raise
 
 
 if __name__ == "__main__":

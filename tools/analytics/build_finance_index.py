@@ -28,8 +28,10 @@ from __future__ import annotations
 
 import datetime
 import json
+import os
 import pathlib
 import sys
+import tempfile
 import urllib.request
 
 API = "https://data.ssb.no/api/v0/no/table/11233"
@@ -64,7 +66,8 @@ POSTS = {
     "A.3.5": "Bidrag fra andre, ikke kategoriserte givere",
 }
 
-OUT = pathlib.Path("internal/data/finance/index.json")
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+OUT = ROOT / "internal/data/finance/index.json"
 
 # The second source: Statsforvalteren's register of contributions reported under
 # Partiloven, served behind partifinansiering.no. It answers a different question
@@ -253,6 +256,11 @@ def main() -> int:
     if not out_rows:
         print("every party-year was empty: refusing to write", file=sys.stderr)
         return 2
+    if unreconciled:
+        print(f"UNRECONCILED rows: {len(unreconciled)}", file=sys.stderr)
+        for r in unreconciled[:10]:
+            print("   ", r, file=sys.stderr)
+        return 1
 
     doc = {
         "source": {
@@ -274,32 +282,49 @@ def main() -> int:
         "rows": out_rows,
     }
     doc["register"] = fetch_register()
+    reg = doc["register"]
+    if reg["mismatched_years"] or reg["missing_scored_parties"]:
+        print(
+            f"register validation failed: {len(reg['mismatched_years'])} unreconciled years, "
+            f"{len(reg['missing_scored_parties'])} scored parties missing",
+            file=sys.stderr,
+        )
+        return 1
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+    _write_json_atomic(OUT, doc)
 
     print(f"{title}")
     print(f"wrote {OUT}: {len(out_rows)} party-years, {len(years)} years ({years[0]}-{years[-1]})")
     print(f"absent party-years (no published accounts): {missing_cells}")
-    if unreconciled:
-        print(f"UNRECONCILED rows: {len(unreconciled)}", file=sys.stderr)
-        for r in unreconciled[:10]:
-            print("   ", r, file=sys.stderr)
-        return 1
     # A sanity read on the thing the index exists for: state money, per party.
     latest = years[-1]
     for pid in PARTIES.values():
         r = next((x for x in out_rows if x["party"] == pid and x["year"] == latest), None)
         if r and r["state_support"] is not None:
             print(f"  {pid:5s} {latest}: income {r['income']:>12,}  state {r['state_support']:>11,}")
-    reg = doc["register"]
     print(
         f"register: {len(reg['parties'])} parties, "
         f"{len(reg['totals_by_year'])} years, "
         f"{len(reg['mismatched_years'])} unreconciled years, "
         f"{len(reg['missing_scored_parties'])} scored parties missing"
     )
-    return 1 if reg["mismatched_years"] or reg["missing_scored_parties"] else 0
+    return 0
+
+
+def _write_json_atomic(path: pathlib.Path, data: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    tmp = pathlib.Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(payload)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, path)
+    except Exception:
+        tmp.unlink(missing_ok=True)
+        raise
 
 
 if __name__ == "__main__":

@@ -65,6 +65,7 @@ import os
 import pathlib
 import re
 import sys
+import tempfile
 import threading
 import time
 import urllib.error
@@ -452,10 +453,24 @@ def main(argv: list[str]) -> int:
     if args.dry_run:
         print(f"would write {len(votes)} votes to {OUT}/index.json ({len(body)} bytes)")
         return 0
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "index.json").write_text(body)
+    _write_text_atomic(OUT / "index.json", body)
     print(f"wrote {OUT}/index.json: {len(votes)} votes, {failed} fetch failures")
     return 0
+
+
+def _write_text_atomic(path: pathlib.Path, body: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    tmp = pathlib.Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(body)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, path)
+    except Exception:
+        tmp.unlink(missing_ok=True)
+        raise
 
 
 if __name__ == "__main__":

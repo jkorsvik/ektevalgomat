@@ -28,5 +28,5 @@ context_note: >
   av behovet. Individuelle representantstemmer hentet fra
   data.stortinget.no/eksport/voteringsresultat for votering_id
   27257–27260 (H mot på alle fire, 14 mot/10 ikke_tilstede per votering).
-  Analytisk posisjonstolkning — bør dobbeltsjekkes i human merge-QA.
+  Analytisk posisjonstolkning av stemmemønsteret.
 retrieved_at: "2026-09-23"

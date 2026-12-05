@@ -23,19 +23,15 @@ source_url: "https://data.stortinget.no/eksport/voteringsresultat?voteringid=184
 claim_confidence: dokumentert
 evidensstyrke_cap: moderat
 context_note: >
-  MDG var ikke blant forslagsstillerne i 2022 — forslaget var SV og Rødts — så
-  grunnlaget i denne raden er avstemningen alene, og en avstemning uten eget
-  forslag eller egen tekst er magnituden 1 etter
-  tools/autopilot/method/position-scale.md. Den ble først kodet 2 med
-  2026-medforslagsstillerskapet som begrunnelse, men en datert rad kan ikke låne
-  styrke fra et annet år: da rapporterer 2022-stemmen en styrke bare et
-  2026-dokument støtter, og årssammenligningen blander styrker som aldri ble
-  observert samtidig. Den eksisterende MDG-raden datert 2026-05-12 bærer +2 fra
-  Innst. 232 S forslag 4, som MDG fremmet sammen med SV og Rødt, og den står
-  uendret. Cellen er dermed en middelverdi av 2 og 1, ikke 2 og 2.
-  Sitatet i claim_action er forslagsteksten, ikke stemmetallene: den ligger i
-  https://data.stortinget.no/eksport/voteringsforslag?voteringid=18486 (samme
-  votering). source_url peker på voteringsresultat, som bare inneholder
+  MDG var ikke blant forslagsstillerne i 2022 — forslaget var SVs og Rødts — så
+  grunnlaget i denne raden er avstemningen alene. En avstemning uten eget
+  forslag eller egen tekst kodes til styrke 1 (ikke 2). En datert rad kan ikke
+  låne styrke fra et annet års medforslagsstillerskap: den nyere MDG-raden
+  datert 2026-05-12 bærer +2 fra Innst. 232 S forslag 4, som MDG fremmet sammen
+  med SV og Rødt, mens 2022-avstemningen kodes for seg til +1.
+  Sitatet i påstandsbeskrivelsen er forslagsteksten, ikke stemmetallene: den
+  ligger i https://data.stortinget.no/eksport/voteringsforslag?voteringid=18486
+  (samme votering). Lenken til voteringsresultatet inneholder bare
   representantenes stemmer og ikke ordet «foreldelsesfrist». Begge er nødvendige:
   teksten bærer påstanden, tellingen bærer retningen.
 retrieved_at: "2026-10-28"

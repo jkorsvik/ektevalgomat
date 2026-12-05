@@ -70,8 +70,8 @@
       partiposisjon med en kilde.{{if .NoPosition}} Det gjelder ennå ikke
       {{range $i, $s := .NoPosition}}{{if $i}}, {{end}}<a href="/utsagn/{{$s.Number}}">utsagn {{$s.Number}}</a>{{end}}:
       {{if eq (len .NoPosition) 1}}det har{{else}}de har{{end}} ingen kodet
-      posisjon for noen av partiene, så {{if eq (len .NoPosition) 1}}det{{else}}de{{end}}
-      står i valgomaten uten at noe parti sammenlignes.{{end}} Det betyr ikke at alle ni partiene er
+      posisjon for noen av partiene, så {{if eq (len .NoPosition) 1}}det har sin egen utsagnsside, men holdes{{else}}de har egne utsagnssider, men holdes{{end}}
+      utenfor valgomaten til minst ett parti har en kodet posisjon.{{end}} Det betyr ikke at alle ni partiene er
       dokumentert for hvert utsagn. De fleste utsagnene har en posisjon
       for alle ni. Noen har færre. Du ser hvor mye som er dekket øverst på
       hver utsagn-side. Rettelsene som er gjort underveis står i

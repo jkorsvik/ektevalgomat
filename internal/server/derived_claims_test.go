@@ -63,3 +63,34 @@ func TestFrontPageNamesUncomparableStatements(t *testing.T) {
 		t.Error("/om does not disclose statements with no coded position anywhere")
 	}
 }
+
+func TestMetodeKonsistensReflectsMultiYearCoverage(t *testing.T) {
+	body := pageText(t, "/metode")
+	for _, banned := range []string{
+		"Venter på data",
+		"Datasettet har bare ett øyeblikksbilde per sak ennå",
+		"«utilstrekkelig grunnlag»",
+	} {
+		if strings.Contains(body, banned) {
+			t.Errorf("/metode still contains outdated claim %q", banned)
+		}
+	}
+	if !strings.Contains(body, "Delvis aktiv") {
+		t.Error("/metode Konsistens status should state 'Delvis aktiv'")
+	}
+	if !strings.Contains(body, "flere år") || !strings.Contains(body, "«Ikke nok data»") {
+		t.Error("/metode Konsistens card does not explain multi-year comparisons vs «Ikke nok data»")
+	}
+	multiYear, noData := consistencyStats(data.Store)
+	if multiYear == 0 || noData == 0 {
+		t.Fatalf("unexpected consistencyStats(%d, %d)", multiYear, noData)
+	}
+	for _, want := range []string{
+		fmt.Sprintf("(%d celler) sammenligner", multiYear),
+		fmt.Sprintf("(%d celler) fortsatt viser «Ikke nok data»", noData),
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/metode Konsistens card missing derived count %q", want)
+		}
+	}
+}

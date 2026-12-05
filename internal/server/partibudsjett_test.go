@@ -2,6 +2,7 @@ package server
 
 import (
 	"fmt"
+	"html"
 	"math"
 	"strconv"
 	"strings"
@@ -483,6 +484,53 @@ func TestMrdRoundingAndNoNegativeZero(t *testing.T) {
 	for _, cc := range s.Common.Cols {
 		if cc.Total == "−0,0" {
 			t.Errorf("common total for %s rendered negative zero %q", cc.Party, cc.Total)
+		}
+	}
+}
+
+func TestPartyBudgetLinksPreserveQueryParamsAndFragments(t *testing.T) {
+	srv := newTestServer()
+
+	// Without selected area: #partibudsjett still exists once, and #partibudsjett-poster is absent.
+	base := bodyOf(t, srv, "/budsjett")
+	if got := strings.Count(base, `id="partibudsjett"`); got != 1 {
+		t.Errorf("/budsjett has %d id=\"partibudsjett\", want 1", got)
+	}
+	if !strings.Contains(base, `href="?omrade=0#partibudsjett-poster"`) {
+		t.Error("/budsjett area drill-down link does not target #partibudsjett-poster")
+	}
+
+	// With sort=spredning and omrade=0: both params preserved on sort & area links, unique IDs.
+	both := html.UnescapeString(bodyOf(t, srv, "/budsjett?sort=spredning&omrade=0"))
+	if got := strings.Count(both, `id="partibudsjett"`); got != 1 {
+		t.Errorf("/budsjett?sort=spredning&omrade=0 has %d id=\"partibudsjett\", want 1", got)
+	}
+	if got := strings.Count(both, `id="partibudsjett-poster"`); got != 1 {
+		t.Errorf("/budsjett?sort=spredning&omrade=0 has %d id=\"partibudsjett-poster\", want 1", got)
+	}
+	commonArea := buildPartyBudgetSection(&data.Dataset{}).Common.Areas[0]
+	for _, want := range []string{
+		`href="/budsjett?omrade=0#partibudsjett"`,
+		`href="/budsjett?sort=spredning&omrade=0#partibudsjett"`,
+		`href="/budsjett?sort=storrelse&omrade=0#partibudsjett"`,
+		`href="?omrade=1&sort=spredning#partibudsjett-poster"`,
+		fmt.Sprintf(`href="/budsjett?omrade=%d&sort=spredning#partibudsjett-poster"`, commonArea),
+	} {
+		if !strings.Contains(both, want) {
+			t.Errorf("/budsjett?sort=spredning&omrade=0 missing %s", want)
+		}
+	}
+
+	// With only omrade=0: sort links still preserve omrade=0.
+	areaOnly := html.UnescapeString(bodyOf(t, srv, "/budsjett?omrade=0"))
+	for _, want := range []string{
+		`href="/budsjett?omrade=0#partibudsjett"`,
+		`href="/budsjett?sort=spredning&omrade=0#partibudsjett"`,
+		`href="/budsjett?sort=storrelse&omrade=0#partibudsjett"`,
+		`href="?omrade=1#partibudsjett-poster"`,
+	} {
+		if !strings.Contains(areaOnly, want) {
+			t.Errorf("/budsjett?omrade=0 missing %s", want)
 		}
 	}
 }

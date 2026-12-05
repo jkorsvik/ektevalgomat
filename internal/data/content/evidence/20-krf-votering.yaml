@@ -31,6 +31,5 @@ context_note: >
   partiene, men stemmemønsteret er identisk og entydig på tvers av alle
   fire voteringer. Individuelle representantstemmer hentet fra
   data.stortinget.no/eksport/voteringsresultat for votering_id
-  27257–27260. Analytisk posisjonstolkning — bør dobbeltsjekkes i human
-  merge-QA.
+  27257–27260. Analytisk posisjonstolkning av stemmemønsteret.
 retrieved_at: "2026-09-23"

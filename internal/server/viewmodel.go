@@ -25,12 +25,18 @@ const SnapshotDate = "2026-10-12"
 // never leave the browser (see web/static/js/quiz.js): only this
 // read-only payload crosses the server boundary.
 type quizPayload struct {
-	SnapshotDate string          `json:"snapshot_date"`
-	Statements   []quizStatement `json:"statements"`
-	Parties      []quizParty     `json:"parties"`
+	SnapshotDate   string          `json:"snapshot_date"`
+	Statements     []quizStatement `json:"statements"`
+	Parties        []quizParty     `json:"parties"`
+	EvidenceLegend []legendEntry   `json:"evidence_legend"`
 	// Cells[statementID][partyID] — nil PartyPosition means "not coded
 	// yet"; the client must render that as "ikke vurdert", never as 0.
 	Cells map[string]map[string]scoring.Cell `json:"cells"`
+}
+
+type legendEntry struct {
+	Label string `json:"label"`
+	Text  string `json:"text"`
 }
 
 type quizStatement struct {
@@ -57,7 +63,14 @@ type quizParty struct {
 func buildQuizPayload(ds *data.Dataset) quizPayload {
 	p := quizPayload{
 		SnapshotDate: SnapshotDate,
-		Cells:        make(map[string]map[string]scoring.Cell, len(ds.Statements)),
+		EvidenceLegend: []legendEntry{
+			{Label: "●●● Sterk", Text: "minst én kilde i klasse A: lov, offisielt voteringsresultat, budsjettvedtak, regnskap eller registerdata."},
+			{Label: "●●○ Moderat", Text: "beste kilde er klasse B: primær institusjonell analyse (SSB, FFI, NSM, PST, NVE, Riksrevisjonen)."},
+			{Label: "●○○ Svak", Text: "beste kilde er klasse C eller lavere: partiprogram, pressemelding, debatt eller sekundærkilde."},
+			{Label: "○○○ Ingen kodet posisjon", Text: "kilder er listet, men ingen av dem koder et standpunkt. Vises som kontekst."},
+			{Label: "Ingen evidens innhentet ennå", Text: "vi har ikke funnet noen kilde for denne cellen."},
+		},
+		Cells: make(map[string]map[string]scoring.Cell, len(ds.Statements)),
 	}
 	for _, s := range ds.Statements {
 		qs := quizStatement{

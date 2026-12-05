@@ -37,23 +37,6 @@
   var leaders = EkteScoring.leaders;
   var nearLeaders = EkteScoring.nearLeaders;
 
-  // 2026-09-27: these statements were rewritten to the opposite direction
-  // (and every party code negated) so that always-agree no longer lands on
-  // one side. An answer saved before that date refers to the OLD text, so
-  // it is negated once on load; without this, a returning user's "enig"
-  // would silently count as agreement with the opposite position. The
-  // snapshot date is locked on purpose, so the version field marks this.
-  var DIRECTION_VERSION = 3;
-  var FLIPPED_2026_09_27 = [
-    "utsagn-04", "utsagn-07", "utsagn-08", "utsagn-12", "utsagn-18",
-    "utsagn-19", "utsagn-20", "utsagn-21", "utsagn-24", "utsagn-25",
-    "utsagn-31", "utsagn-37", "utsagn-44",
-  ];
-  // 2026-11-01: the corrected instrument ratings moved the always-agree
-  // spread to 13. Reversing utsagn-09 restores 12 without changing any
-  // reviewed rating. Version 3 negates only this statement for returning users.
-  var FLIPPED_2026_11_01 = ["utsagn-09"];
-
   // Ephemeral mode ("midlertidig økt"): the visitor asked to take the quiz
   // without anything being stored on this device, e.g. on a shared phone.
   // When true, saveAnswers() and clearAllAnswers() never touch localStorage
@@ -125,6 +108,12 @@
       });
     }
     return DATA.statements.filter(function (st) { return !!QUICK_SET[st.id]; });
+  }
+
+  function comparableTotal() {
+    return DATA.statements.filter(function (st) {
+      return hasAnyPartyPosition(st.id);
+    }).length;
   }
 
   // Importance weighting (2026-10-13). A weight says how much a statement
@@ -247,7 +236,7 @@
   function countWeighted() {
     var n = 0;
     DATA.statements.forEach(function (st) {
-      if (weightOf(weights, st.id) > 1) n++;
+      if (isPosition(answers[st.id]) && weightOf(weights, st.id) > 1) n++;
     });
     return n;
   }
@@ -257,24 +246,13 @@
     loadReport = { kept: r.kept, dropped: r.dropped };
     var saved = r.map;
     savedAnswers = Object.assign({}, saved);
-    var version = (r.blob && r.blob.direction_version) || 1;
     // Only migrate what was actually kept: saving an empty set here would
     // overwrite the stored answers a refresh just could not carry over,
     // before the visitor was even told.
-    if (r.blob && r.kept > 0 && (version < DIRECTION_VERSION || r.legacy)) {
-      if (version < 2) {
-        FLIPPED_2026_09_27.forEach(function (id) {
-          if (typeof saved[id] === "number") saved[id] = -saved[id];
-        });
-      }
-      if (version < 3) {
-        FLIPPED_2026_11_01.forEach(function (id) {
-          if (typeof saved[id] === "number") saved[id] = -saved[id];
-        });
-      }
-      // A blob from before fingerprints is rewritten the first time it is
-      // seen, so a returning visitor who only looks still keeps their answers
-      // through the next data refresh.
+    if (r.blob && r.kept > 0 && (r.migrated || r.legacy)) {
+      // A blob from an older direction_version or before fingerprints is
+      // rewritten the first time it is seen, so a returning visitor who only
+      // looks still keeps their answers through the next data refresh.
       saveAnswers(saved);
     }
     return saved;
@@ -285,7 +263,7 @@
     // migration, nothing. This early return is the whole guarantee.
     if (ephemeral) return;
     settleSave(
-      Store.write(storage, STORAGE_KEY, "answers", DATA, a, savedAnswers, { direction_version: DIRECTION_VERSION }),
+      Store.write(storage, STORAGE_KEY, "answers", DATA, a, savedAnswers, { direction_version: Store.DIRECTION_VERSION }),
       a,
       "answers"
     );
@@ -445,6 +423,7 @@
   // cards) and the resultat page (running match) are two different
   // routes now, never two panes of the same page (2026-09-26).
   function renderQuiz() {
+    if (!root) return;
     root.innerHTML = "";
     if (PAGE === "resultat") {
       renderResultatPage();
@@ -517,15 +496,6 @@
   function updateProgress() {
     var text = document.getElementById("quiz-progress-text");
     var fill = document.getElementById("quiz-progress-fill");
-    var stList = activeStatements();
-    var totalN = stList.length;
-    if (viewMode === "utforsker") {
-      var answered = 0;
-      stList.forEach(function (st) { if (isPosition(answers[st.id])) answered++; });
-      if (text) text.textContent = "Besvart " + answered + " av " + totalN + " utsagn" + (quickMode ? " (hurtigmodus)" : "");
-      if (fill) fill.className = "quiz-progress-fill " + progressStepClass(totalN ? answered / totalN : 0);
-      return;
-    }
     if (reviewing) {
       if (text) text.textContent = "Se over svarene dine";
       if (fill) fill.className = "quiz-progress-fill pct-100";
@@ -534,6 +504,15 @@
     if (showingResult) {
       if (text) text.textContent = "Resultat";
       if (fill) fill.className = "quiz-progress-fill pct-100";
+      return;
+    }
+    var stList = activeStatements();
+    var totalN = stList.length;
+    if (viewMode === "utforsker") {
+      var answered = 0;
+      stList.forEach(function (st) { if (isPosition(answers[st.id])) answered++; });
+      if (text) text.textContent = "Besvart " + answered + " av " + totalN + " utsagn" + (quickMode ? " (hurtigmodus)" : "");
+      if (fill) fill.className = "quiz-progress-fill " + progressStepClass(totalN ? answered / totalN : 0);
       return;
     }
     var pos = currentIndex + 1;
@@ -560,6 +539,9 @@
     records = [];
     savedRecords = {};
     avvLater = false;
+    currentIndex = 0;
+    reviewing = false;
+    showingResult = false;
     noteState.dropped = null;
     noteState.resume = null;
     paintNote();
@@ -650,7 +632,7 @@
   function renderResultatPage() {
     var answeredCount = countAnswered();
     var skippedCount = countSkipped();
-    var total = DATA.statements.length;
+    var total = comparableTotal();
     // A skip is a real reply: show the results page as soon as there is
     // anything to show, including a run of "vet ikke" answers (which are
     // then reported as skipped, not silently dropped).
@@ -851,6 +833,9 @@
         announce("Midlertidig økt er slått av. Svarene lagres igjen i denne nettleseren.");
         saveAnswers(answers);
         saveWeights(weights);
+        saveRecords();
+        persistViewMode(viewMode);
+        persistQuickMode(quickMode);
       }
     });
 
@@ -920,9 +905,31 @@
       back.type = "button";
       back.addEventListener("click", function () {
         showingResult = false;
-        showQuestion(currentIndex, true);
+        if (viewMode === "utforsker") {
+          renderQuiz();
+        } else {
+          showQuestion(currentIndex, true);
+        }
       });
       nav.appendChild(back);
+      return;
+    }
+
+    if (viewMode === "utforsker") {
+      if (ephemeral) {
+        var showExp = el("button", "quiz-btn quiz-next", "Se resultatet her");
+        showExp.type = "button";
+        showExp.addEventListener("click", function () {
+          renderInlineResult();
+        });
+        nav.appendChild(showExp);
+      } else {
+        var toResultExp = document.createElement("a");
+        toResultExp.className = "quiz-btn quiz-next quiz-to-result";
+        toResultExp.href = "/resultat";
+        toResultExp.textContent = "Se resultatet ditt";
+        nav.appendChild(toResultExp);
+      }
       return;
     }
 
@@ -1015,6 +1022,7 @@
     reviewing = false;
     showingResult = false;
     var stList = activeStatements();
+    if (!stList.length) return;
     currentIndex = clampIndex(idx);
     var region = document.getElementById("quiz-region");
     if (!region) return;
@@ -1105,7 +1113,13 @@
     var region = document.getElementById("quiz-region");
     if (!region) return;
     region.innerHTML = "";
-    region.appendChild(renderResults(countAnswered(), DATA.statements.length));
+    var answeredCount = countAnswered();
+    var skippedCount = countSkipped();
+    region.appendChild(
+      answeredCount + skippedCount > 0
+        ? renderResults(answeredCount, comparableTotal())
+        : renderResultsEmptyState()
+    );
     region.appendChild(
       el(
         "p",
@@ -1115,7 +1129,7 @@
     );
     updateProgress();
     renderNav();
-    var heading = region.querySelector("h2");
+    var heading = region.querySelector("h2") || region.querySelector(".empty-state-count");
     if (heading) {
       heading.tabIndex = -1;
       heading.focus();
@@ -1142,14 +1156,21 @@
   function renderExplorerPage() {
     root.appendChild(buildProgressHeader());
     root.appendChild(buildSettingsRow());
+    var region = el("div", "quiz-region");
+    region.id = "quiz-region";
     var list = el("div", "quiz-explorer-list");
     list.id = "quiz-explorer-list";
     activeStatements().forEach(function (st) {
       list.appendChild(buildStatementCard(st));
     });
-    root.appendChild(list);
+    region.appendChild(list);
+    root.appendChild(region);
+    var nav = el("div", "quiz-nav");
+    nav.id = "quiz-nav";
+    root.appendChild(nav);
     root.appendChild(buildDeleteControl());
     updateProgress();
+    renderNav();
   }
 
   function renderQuizPage() {
@@ -1223,6 +1244,7 @@
   }
 
   function handleHash() {
+    if (PAGE !== "quiz") return;
     var idx = resolveIndexForHash(window.location.hash);
     if (idx < 0) return;
     var stList = activeStatements();
@@ -1929,7 +1951,7 @@
 
   function renderResults(answeredCount, total) {
     var wrap = el("div", "card results");
-    var complete = answeredCount === total;
+    var complete = total > 0 && answeredCount >= total;
     wrap.appendChild(
       el(
         "h2",
@@ -1962,18 +1984,19 @@
     legendSum.textContent = "Hva betyr evidensstyrken?";
     legend.appendChild(legendSum);
     var legendList = document.createElement("ul");
-    [
-      ["●●● Sterk", "minst én kilde i klasse A: en offisiell avstemning, en lov eller et register."],
-      ["●●○ Moderat", "beste kilde er klasse B: partiets eget program eller en grundig redegjørelse."],
-      ["●○○ Svak", "bare klasse C eller lavere: debatt, intervju eller sekundær omtale."],
-      ["○○○ Ingen kodet posisjon", "kilder er listet, men ingen av dem koder et standpunkt. Vises som kontekst."],
-      ["Ingen evidens innhentet ennå", "vi har ikke funnet noen kilde for denne cellen."]
-    ].forEach(function (row) {
+    var legendRows = (DATA.evidence_legend && DATA.evidence_legend.length) ? DATA.evidence_legend : [
+      { label: "●●● Sterk", text: "minst én kilde i klasse A: lov, offisielt voteringsresultat, budsjettvedtak, regnskap eller registerdata." },
+      { label: "●●○ Moderat", text: "beste kilde er klasse B: primær institusjonell analyse (SSB, FFI, NSM, PST, NVE, Riksrevisjonen)." },
+      { label: "●○○ Svak", text: "beste kilde er klasse C eller lavere: partiprogram, pressemelding, debatt eller sekundærkilde." },
+      { label: "○○○ Ingen kodet posisjon", text: "kilder er listet, men ingen av dem koder et standpunkt. Vises som kontekst." },
+      { label: "Ingen evidens innhentet ennå", text: "vi har ikke funnet noen kilde for denne cellen." }
+    ];
+    legendRows.forEach(function (row) {
       var li = document.createElement("li");
       var strong = document.createElement("strong");
-      strong.textContent = row[0];
+      strong.textContent = row.label;
       li.appendChild(strong);
-      li.appendChild(document.createTextNode(" — " + row[1]));
+      li.appendChild(document.createTextNode(" — " + row.text));
       legendList.appendChild(li);
     });
     legend.appendChild(legendList);

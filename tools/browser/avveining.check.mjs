@@ -30,7 +30,7 @@ const seed = ({ answers = "all2", weights = {}, records = [] } = {}) => `(() => 
   localStorage.clear();
   const a = {}; const spec = ${J(answers)};
   if (spec === 'all2') D.statements.forEach(s => a[s.id] = 2); else Object.assign(a, spec);
-  EkteStore.write(localStorage, '${AK}', 'answers', D, a, {}, { direction_version: 2 });
+  EkteStore.write(localStorage, '${AK}', 'answers', D, a, {}, { direction_version: EkteStore.DIRECTION_VERSION });
   EkteStore.write(localStorage, '${WK}', 'weights', D, ${J(weights)}, {});
   const recs = ${J(records)};
   if (recs.length) EkteStore.write(localStorage, '${RK}', 'avveininger', D, EkteAvveining.toMap(recs), {}, null, EkteAvveining.storeOpts);
@@ -95,7 +95,8 @@ const P3055 = { weights: { "utsagn-30": 3, "utsagn-55": 3 } };
   t("the choice carries no party names (the visitor decides on the statements)", leaked.length === 0, leaked.join(","));
   t("evidence is behind a closed disclosure", await p.eval(`(() => { const d = document.querySelector('.avveining-hvorfor'); return !!d && !d.open && /Hvorfor spør vi om dette\\?/.test(d.textContent); })()`));
   await p.eval(`document.querySelector('.avveining-hvorfor summary').click()`);
-  t("evidence: 7 of 9 parties, with a row per shared party", /7 av 9 partier har en posisjon med kilde på begge/.test(await p.eval(text(".avveining-hvorfor"))) && (await p.eval(`document.querySelectorAll('.avveining-bevis tr').length`)) === 8);
+  const shared3055 = await p.eval(`(() => { const D = JSON.parse(document.getElementById('ektevalgomat-data').textContent); return D.parties.filter(pt => typeof (D.cells['utsagn-30'][pt.id] || {}).party_position === 'number' && typeof (D.cells['utsagn-55'][pt.id] || {}).party_position === 'number').length; })()`);
+  t(`evidence: ${shared3055} of 9 parties, with a row per shared party`, new RegExp(`${shared3055} av 9 partier har en posisjon med kilde på begge`).test(await p.eval(text(".avveining-hvorfor"))) && (await p.eval(`document.querySelectorAll('.avveining-bevis tr').length`)) === shared3055 + 1);
   t("no stored decision yet", (await p.eval(stored)).r === null);
   t("asking: no console errors", errors(p).length === 0, errors(p).join(" | "));
   await p.close(); }
@@ -261,14 +262,53 @@ const P3055 = { weights: { "utsagn-30": 3, "utsagn-55": 3 } };
 
 // ---- 11. a tie at the top is named as a tie ----
 { const p = await open("/", 1200);
-  const pick = await p.eval(`(() => { const D = JSON.parse(document.getElementById('ektevalgomat-data').textContent); let tie = null, single = null;
-    D.statements.forEach(st => [-2, -1, 0, 1, 2].forEach(r => { const m = D.parties.map(pt => EkteScoring.pct(r, (D.cells[st.id][pt.id] || {}).party_position)).filter(x => x !== null);
-      if (!m.length) return; const best = Math.max.apply(null, m), n = m.filter(x => x === best).length;
-      if (n >= 2 && !tie) tie = [st.id, r, n]; if (n === 1 && !single) single = [st.id, r]; })); return { tie, single }; })()`);
-  await p.eval(seed({ answers: { [pick.tie[0]]: pick.tie[1] } })); await p.goto(BASE + "/resultat", 2200);
+  const pick = await p.eval(`(() => {
+    const D = JSON.parse(document.getElementById('ektevalgomat-data').textContent);
+    function computeAgg(ans) {
+      const sums = {}, den = {};
+      D.parties.forEach(pt => { sums[pt.id] = 0; den[pt.id] = 0; });
+      D.statements.forEach(st => {
+        const a = ans[st.id];
+        if (!EkteScoring.isPosition(a)) return;
+        D.parties.forEach(pt => {
+          const pos = (D.cells[st.id][pt.id] || {}).party_position;
+          const m = EkteScoring.pct(a, pos);
+          if (m !== null) { sums[pt.id] += m; den[pt.id] += 1; }
+        });
+      });
+      return D.parties.map(pt => ({ party: pt, avg: den[pt.id] > 0 ? Math.round(sums[pt.id] / den[pt.id]) : null }));
+    }
+    let tie = null, single = null;
+    for (let i = 0; i < D.parties.length && !tie; i++) {
+      for (let j = i + 1; j < D.parties.length && !tie; j++) {
+        const p1 = D.parties[i].id, p2 = D.parties[j].id;
+        const ans = {};
+        D.statements.forEach(st => {
+          const c1 = (D.cells[st.id][p1] || {}).party_position;
+          const c2 = (D.cells[st.id][p2] || {}).party_position;
+          if (typeof c1 === 'number' && c1 === c2) ans[st.id] = c1;
+        });
+        if (Object.keys(ans).length >= 10 && EkteScoring.leaders(computeAgg(ans)).length >= 2) tie = ans;
+      }
+    }
+    for (let i = 0; i < D.parties.length && !single; i++) {
+      const pid = D.parties[i].id;
+      const ans = {};
+      D.statements.forEach(st => {
+        const c = (D.cells[st.id][pid] || {}).party_position;
+        if (typeof c === 'number') ans[st.id] = c;
+      });
+      if (Object.keys(ans).length >= 10) {
+        const agg = computeAgg(ans);
+        if (EkteScoring.leaders(agg).length === 1 && EkteScoring.nearLeaders(agg).length === 1) single = ans;
+      }
+    }
+    return { tie, single };
+  })()`);
+  await p.eval(seed({ answers: pick.tie })); await p.goto(BASE + "/resultat", 2200);
   const h = await p.eval(text(".summary-lede"));
   t("a tie: the headline names every tied party and says 'hver'", /like mye på linje med .+ \(\d+% samsvar hver\)\./.test(h) && (h.match(/ og | og|, /g) || []).length >= 1, h);
-  await p.eval(seed({ answers: { [pick.single[0]]: pick.single[1] } })); await p.goto(BASE + "/resultat", 2200);
+  await p.eval(seed({ answers: pick.single })); await p.goto(BASE + "/resultat", 2200);
   const h2 = await p.eval(text(".summary-lede"));
   t("a single leader keeps the original wording", /mest på linje med [^,]+ \(\d+% samsvar\)\./.test(h2) && !/hver\)/.test(h2), h2);
   await p.close(); }

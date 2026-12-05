@@ -71,7 +71,7 @@ func TestPartyBudgetSectionKeepsTheJointColumnApart(t *testing.T) {
 }
 
 var knownPartiesForServer = map[string]bool{
-	"ap": true, "sv": true, "sp": true, "r": true, "mdg": true,
+	"ap": true, "sv": true, "sp": true, "rodt": true, "mdg": true,
 	"frp": true, "h": true, "krf": true, "v": true,
 }
 
@@ -319,8 +319,8 @@ func TestPartyBudgetCommonSumCoversOnlySharedAreas(t *testing.T) {
 		if !found {
 			t.Fatalf("%s has no printed total", col.Label)
 		}
-		// Each cell truncates to one decimal, so a text-based sum can drift by up to
-		// 0.1 mrd per cell against the exact total.
+		// Each cell rounds to one decimal, so a text-based sum can drift by up to
+		// 0.05 mrd per cell against the exact total.
 		tolerance := int64(len(common)+2) * 100_000_000
 		if diff := got - want; diff > tolerance || diff < -tolerance {
 			t.Errorf("%s: total %s, but its shared cells sum to %s", col.Label, mrd(got), mrd(want))
@@ -381,4 +381,108 @@ func TestPartyBudgetSortPutsTheLargestSpreadFirst(t *testing.T) {
 	}
 	t.Logf("størst uenighet: område %d (%.1f), størst beløp: område %d (%.1f)",
 		bySpread.Rows[0].Area, bySpread.Rows[0].SpreadMrd, bySize.Rows[0].Area, bySize.Rows[0].PeakMrd)
+}
+
+// Every non-joint party column in /budsjett must resolve against the canonical
+// data.Store so party IDs never drift (e.g. "r" instead of "rodt", which made
+// the header print lowercase "r" and broke .rom-dot-rodt lookup).
+func TestPartyBudgetSectionUsesCanonicalPartyLabelsFromStore(t *testing.T) {
+	s := buildPartyBudgetSection(data.Store)
+	if len(s.Cols) == 0 {
+		t.Fatal("no columns built")
+	}
+	sawRodt := false
+	for _, col := range s.Cols {
+		if col.Joint {
+			continue
+		}
+		p, ok := data.Store.Party(col.Party)
+		if !ok {
+			t.Errorf("column party %q does not exist in data.Store", col.Party)
+			continue
+		}
+		if col.Label != p.Short {
+			t.Errorf("column party %q label = %q, want canonical short %q", col.Party, col.Label, p.Short)
+		}
+		if col.Party == "rodt" {
+			sawRodt = true
+		}
+	}
+	if !sawRodt {
+		t.Error("expected canonical party \"rodt\" in party budget columns")
+	}
+	for _, cov := range s.Coverage {
+		p, ok := data.Store.Party(cov.Party)
+		if !ok {
+			t.Errorf("coverage party %q does not exist in data.Store", cov.Party)
+			continue
+		}
+		if cov.Label != p.Short {
+			t.Errorf("coverage party %q label = %q, want %q", cov.Party, cov.Label, p.Short)
+		}
+	}
+	for _, cc := range s.Common.Cols {
+		p, ok := data.Store.Party(cc.Party)
+		if !ok {
+			t.Errorf("common total party %q does not exist in data.Store", cc.Party)
+			continue
+		}
+		if cc.Label != p.Short {
+			t.Errorf("common total party %q label = %q, want %q", cc.Party, cc.Label, p.Short)
+		}
+	}
+}
+
+func TestMrdRoundingAndNoNegativeZero(t *testing.T) {
+	cases := []struct {
+		kr   int64
+		want string
+	}{
+		{0, "0,0"},
+		{40_000_000, "0,0"},
+		{-40_000_000, "0,0"},
+		{49_999_999, "0,0"},
+		{-49_999_999, "0,0"},
+		{50_000_000, "+0,1"},
+		{-50_000_000, "−0,1"},
+		{199_000_000, "+0,2"},
+		{-199_000_000, "−0,2"},
+		{950_000_000, "+1,0"},
+		{-950_000_000, "−1,0"},
+		{33_249_000_000, "+33,2"},
+		{33_250_000_000, "+33,3"},
+		{-51_436_000_000, "−51,4"},
+	}
+	for _, tc := range cases {
+		if got := mrd(tc.kr); got != tc.want {
+			t.Errorf("mrd(%d) = %q, want %q", tc.kr, got, tc.want)
+		}
+	}
+
+	// Ensure no real summary cell, spread, total, or drill-down post renders "−0,0".
+	s := buildPartyBudgetSection(data.Store)
+	for _, r := range s.Rows {
+		if r.Spread == "−0,0" {
+			t.Errorf("rammeområde %d spread rendered negative zero %q", r.Area, r.Spread)
+		}
+		for i, c := range r.Cells {
+			if c.Change == "−0,0" {
+				t.Errorf("rammeområde %d col %s rendered negative zero %q", r.Area, s.Cols[i].Party, c.Change)
+			}
+		}
+		drilled := selectArea(s, r.Area)
+		for _, pr := range drilled.PostRows {
+			for i, c := range pr.Cells {
+				if c.Change == "−0,0" {
+					t.Errorf("rammeområde %d post %s/%s col %s rendered negative zero %q",
+						r.Area, pr.Kap, pr.Post, s.Cols[i].Party, c.Change)
+				}
+			}
+		}
+	}
+	for _, cc := range s.Common.Cols {
+		if cc.Total == "−0,0" {
+			t.Errorf("common total for %s rendered negative zero %q", cc.Party, cc.Total)
+		}
+	}
 }

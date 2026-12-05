@@ -19,7 +19,7 @@ import (
 
 // partyOrder is the canonical reading order of the nine parties, so the columns
 // are the same on every row and on every rebuild.
-var partyOrder = []string{"ap", "sv", "sp", "r", "mdg", "frp", "h", "krf", "v"}
+var partyOrder = []string{"ap", "sv", "sp", "rodt", "mdg", "frp", "h", "krf", "v"}
 
 type partyBudgetSection struct {
 	Session  string
@@ -112,19 +112,29 @@ type partyBudgetCoverage struct {
 	Of    int
 }
 
-// mrd formats a kroner amount as signed billions with one decimal: "+33,2".
-// One decimal is the honest precision for a figure read off a table printed in
-// tusen kroner at this magnitude; more digits would imply a precision the
-// grouping does not carry.
+// mrd formats a kroner amount as signed billions with one decimal: "+33,2",
+// "−1,4", or "0,0". One decimal is the honest precision for a figure read off a
+// table printed in tusen kroner at this magnitude; more digits would imply a
+// precision the grouping does not carry. Values are rounded to the nearest tenth
+// of a billion (half away from zero), and values that round to zero carry no
+// sign so "−0,0" never appears.
 func mrd(kr int64) string {
-	sign := "+"
-	if kr < 0 {
-		sign = "−"
-		kr = -kr
+	neg := kr < 0
+	abs := kr
+	if neg {
+		abs = -abs
 	}
-	whole := kr / 1_000_000_000
-	tenths := (kr % 1_000_000_000) / 100_000_000
-	return sign + strconv.FormatInt(whole, 10) + "," + strconv.FormatInt(tenths, 10)
+	tenths := (abs + 50_000_000) / 100_000_000
+	if tenths == 0 {
+		return "0,0"
+	}
+	sign := "+"
+	if neg {
+		sign = "−"
+	}
+	whole := tenths / 10
+	frac := tenths % 10
+	return sign + strconv.FormatInt(whole, 10) + "," + strconv.FormatInt(frac, 10)
 }
 
 func mrdClass(kr int64) string {

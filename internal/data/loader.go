@@ -106,7 +106,16 @@ func (d *Dataset) Budget(id string) (Budget, bool) {
 // enough while every date is either an ISO date or a year range, which
 // sorts correctly as plain text in this small a dataset.
 func (d *Dataset) EvidenceForStatement(statementID string) []Evidence {
-	items := d.evidenceByStmt[statementID]
+	var items []Evidence
+	if d.evidenceByStmt != nil {
+		items = d.evidenceByStmt[statementID]
+	} else if statementID != "" {
+		for _, e := range d.Evidence {
+			if e.AppliesToStatement(statementID) {
+				items = append(items, e)
+			}
+		}
+	}
 	out := make([]Evidence, len(items))
 	copy(out, items)
 	sort.Slice(out, func(i, j int) bool { return out[i].Date < out[j].Date })
@@ -311,12 +320,8 @@ func load() (*Dataset, error) {
 		if e.ScanSummary == "" {
 			return nil, fmt.Errorf("evidence %s: missing scan_summary", e.ID)
 		}
-		ds.evidenceByStmt[e.StatementID] = append(ds.evidenceByStmt[e.StatementID], e)
-		for _, sec := range e.SecondaryStatementIDs {
-			if _, ok := ds.statementByID[sec]; !ok {
-				return nil, fmt.Errorf("evidence %s: unknown secondary_statement_id %q", e.ID, sec)
-			}
-			ds.evidenceByStmt[sec] = append(ds.evidenceByStmt[sec], e)
+		if err := ds.indexEvidence(e); err != nil {
+			return nil, err
 		}
 	}
 	for _, b := range budgets {
@@ -344,6 +349,28 @@ func load() (*Dataset, error) {
 		ds.budgetByID[b.ID] = b
 	}
 	return ds, nil
+}
+
+func (d *Dataset) indexEvidence(e Evidence) error {
+	if _, ok := d.statementByID[e.StatementID]; !ok {
+		return fmt.Errorf("evidence %s: unknown statement_id %q", e.ID, e.StatementID)
+	}
+	if d.evidenceByStmt == nil {
+		d.evidenceByStmt = make(map[string][]Evidence)
+	}
+	seenStmt := map[string]bool{e.StatementID: true}
+	d.evidenceByStmt[e.StatementID] = append(d.evidenceByStmt[e.StatementID], e)
+	for _, sec := range e.SecondaryStatementIDs {
+		if _, ok := d.statementByID[sec]; !ok {
+			return fmt.Errorf("evidence %s: unknown secondary_statement_id %q", e.ID, sec)
+		}
+		if seenStmt[sec] {
+			continue
+		}
+		seenStmt[sec] = true
+		d.evidenceByStmt[sec] = append(d.evidenceByStmt[sec], e)
+	}
+	return nil
 }
 
 func readYAML(name string, v any) error {

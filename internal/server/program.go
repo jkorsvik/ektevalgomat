@@ -129,13 +129,14 @@ func buildPartyProgramPage(ds *data.Dataset, party data.Party) programPage {
 			PositionLabel:   scoring.PositionLabel(cell.PartyPosition),
 			EvidensLabel:    cell.Evidensstyrke,
 			KonsistensLabel: cell.Konsistens,
-			IsSplit:         strings.HasPrefix(cell.Konsistens, "splittet"),
 		}
-		if rec.IsSplit {
+		switch cell.ConsistencyKind {
+		case scoring.ConsistencyChangedOrSplit:
+			rec.IsSplit = true
 			pp.SplitCount++
-		} else if cell.Konsistens == "konsistent" {
+		case scoring.ConsistencyConsistent, scoring.ConsistencySameDirectionShift:
 			pp.ConsistentCount++
-		} else {
+		default:
 			pp.SingleSource++
 		}
 		for _, pt := range ds.ProgramPointsForStatement(st.ID) {

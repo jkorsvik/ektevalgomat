@@ -189,7 +189,10 @@ check("gap list excludes skipped s5", gapsById.s5 === undefined, true);
 check("docFlag contradiction", A.docFlag({ konsistens: "Motsigelse: x" }), "motstridende");
 check("docFlag tension", A.docFlag({ konsistens: "Spenning: x" }), "spenning");
 check("docFlag changed", A.docFlag({ konsistens: "Endret standpunkt (eksplisitt)" }), "endret standpunkt");
+check("docFlag changed position label", A.docFlag({ konsistens: "Endret posisjon mellom 2022 og 2025" }), "endret posisjon");
+check("docFlag consistency_kind changed_or_split", A.docFlag({ consistency_kind: "changed_or_split" }), "endret posisjon");
 check("docFlag consistent (not a flag)", A.docFlag({ konsistens: "Konsistent: x" }), null);
+check("docFlag same_direction_shift (not a flag)", A.docFlag({ consistency_kind: "same_direction_shift", konsistens: "Samme retning, ulik styrke i 2022 og 2025" }), null);
 check("docFlag no data (not a flag)", A.docFlag({ konsistens: "Ikke nok data til å vurdere utvikling over tid" }), null);
 
 // --- 5. Equal theme weight (Q3). -------------------------------------

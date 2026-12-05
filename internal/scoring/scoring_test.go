@@ -408,3 +408,213 @@ func TestCellPositionIsTheNewestRowNotTheMean(t *testing.T) {
 	}
 	t.Logf("%d multi-row cells checked, %d where newest and mean disagree", checked, differing)
 }
+
+func TestWholeDatasetNeverSaysSammePosisjonWhenMinMaxDiffer(t *testing.T) {
+	ds := data.Store
+	checked := 0
+	for _, st := range ds.Statements {
+		for _, p := range ds.Parties {
+			cell := ComputeCell(ds, st.ID, p.ID)
+			if cell.PartyPosition == nil {
+				continue
+			}
+			checked++
+			if cell.PositionMin != cell.PositionMax && strings.HasPrefix(cell.Konsistens, "Samme posisjon") {
+				t.Errorf("%s/%s: PositionMin=%d, PositionMax=%d, yet Konsistens=%q",
+					st.ID, p.ID, cell.PositionMin, cell.PositionMax, cell.Konsistens)
+			}
+		}
+	}
+	if checked == 0 {
+		t.Fatal("checked zero coded cells")
+	}
+}
+
+func TestKonsistensSummaryAndKindCoversShiftsAndAuthorFlags(t *testing.T) {
+	// (0, -1) across 2 years via ComputeCell -> Endret posisjon, ConsistencyChangedOrSplit (never Samme posisjon).
+	dsZeroShift := &data.Dataset{
+		Statements: []data.Statement{{ID: "s1", Dimension: "D"}},
+		Evidence: []data.Evidence{
+			{ID: "e1", StatementID: "s1", PartyID: "v", Date: "2025-05-20", Position: ptr(-1)},
+			{ID: "e2", StatementID: "s1", PartyID: "v", Date: "2026-03-01", Position: ptr(0)},
+		},
+	}
+	cZero := ComputeCell(dsZeroShift, "s1", "v")
+	if cZero.ConsistencyKind != ConsistencyChangedOrSplit || !strings.HasPrefix(cZero.Konsistens, "Endret posisjon mellom 2025 og 2026") {
+		t.Errorf("(0, -1) cell: Konsistens=%q ConsistencyKind=%q, want Endret posisjon mellom 2025 og 2026 / %q",
+			cZero.Konsistens, cZero.ConsistencyKind, ConsistencyChangedOrSplit)
+	}
+
+	// (+1, +2) across 2 years -> Samme retning, ulik styrke, ConsistencySameDirectionShift.
+	dsSameDir := &data.Dataset{
+		Statements: []data.Statement{{ID: "s1", Dimension: "D"}},
+		Evidence: []data.Evidence{
+			{ID: "e1", StatementID: "s1", PartyID: "sv", Date: "2022-05-01", Position: ptr(1)},
+			{ID: "e2", StatementID: "s1", PartyID: "sv", Date: "2025-06-01", Position: ptr(2)},
+		},
+	}
+	cSameDir := ComputeCell(dsSameDir, "s1", "sv")
+	if cSameDir.ConsistencyKind != ConsistencySameDirectionShift || !strings.HasPrefix(cSameDir.Konsistens, "Samme retning, ulik styrke i 2022 og 2025") {
+		t.Errorf("(+1, +2) cell: Konsistens=%q ConsistencyKind=%q, want Samme retning, ulik styrke i 2022 og 2025 / %q",
+			cSameDir.Konsistens, cSameDir.ConsistencyKind, ConsistencySameDirectionShift)
+	}
+
+	// (+2, +2) across 2 years -> Samme posisjon, ConsistencyConsistent.
+	dsSame := &data.Dataset{
+		Statements: []data.Statement{{ID: "s1", Dimension: "D"}},
+		Evidence: []data.Evidence{
+			{ID: "e1", StatementID: "s1", PartyID: "h", Date: "2022-05-01", Position: ptr(2)},
+			{ID: "e2", StatementID: "s1", PartyID: "h", Date: "2025-06-01", Position: ptr(2)},
+		},
+	}
+	cSame := ComputeCell(dsSame, "s1", "h")
+	if cSame.ConsistencyKind != ConsistencyConsistent || !strings.HasPrefix(cSame.Konsistens, "Samme posisjon i 2022 og 2025") {
+		t.Errorf("(+2, +2) cell: Konsistens=%q ConsistencyKind=%q, want Samme posisjon i 2022 og 2025 / %q",
+			cSame.Konsistens, cSame.ConsistencyKind, ConsistencyConsistent)
+	}
+
+	// Author flags map to their expected ConsistencyKind.
+	flagCases := []struct {
+		flag string
+		want ConsistencyKind
+	}{
+		{"consistent", ConsistencyConsistent},
+		{"contradiction", ConsistencyChangedOrSplit},
+		{"tension", ConsistencyChangedOrSplit},
+		{"changed_position", ConsistencyChangedOrSplit},
+		{"coalition_constraint", ConsistencyInsufficient},
+		{"not_comparable", ConsistencyInsufficient},
+		{"insufficient_evidence", ConsistencyInsufficient},
+	}
+	for _, tc := range flagCases {
+		items := []data.Evidence{{ID: "e1", Date: "2025-01-01", Position: ptr(1), ConsistencyFlag: tc.flag}}
+		_, gotKind := konsistensSummary(items, []int{2025}, true, 1, 1)
+		if gotKind != tc.want {
+			t.Errorf("flag %q -> ConsistencyKind %q, want %q", tc.flag, gotKind, tc.want)
+		}
+	}
+}
+
+func TestKonsistensSummaryMultiFlagSeverityResolution(t *testing.T) {
+	// Multi-flag cell across 2 years with identical numeric positions (+1, +1)
+	// carrying {"consistent", "contradiction"} must NOT drop flags and fall back
+	// to "Samme posisjon"; "contradiction" must win deterministically.
+	for _, order := range [][]string{
+		{"consistent", "contradiction"},
+		{"contradiction", "consistent"},
+	} {
+		ds := &data.Dataset{
+			Statements: []data.Statement{{ID: "s1", Dimension: "D"}},
+			Evidence: []data.Evidence{
+				{ID: "e1", StatementID: "s1", PartyID: "ap", Date: "2024-05-01", Position: ptr(1), ConsistencyFlag: order[0]},
+				{ID: "e2", StatementID: "s1", PartyID: "ap", Date: "2025-05-01", Position: ptr(1), ConsistencyFlag: order[1]},
+			},
+		}
+		cell := ComputeCell(ds, "s1", "ap")
+		wantLabel := humanConsistencyFlag("contradiction")
+		if cell.Konsistens != wantLabel || cell.ConsistencyKind != ConsistencyChangedOrSplit {
+			t.Errorf("order %v (+1,+1 across 2024..2025): Konsistens=%q ConsistencyKind=%q, want %q / %q",
+				order, cell.Konsistens, cell.ConsistencyKind, wantLabel, ConsistencyChangedOrSplit)
+		}
+	}
+
+	// {"consistent", "tension"} on single year must resolve to "tension"
+	// (ConsistencyChangedOrSplit), not "Ikke nok data".
+	dsSingleYear := &data.Dataset{
+		Statements: []data.Statement{{ID: "s1", Dimension: "D"}},
+		Evidence: []data.Evidence{
+			{ID: "e1", StatementID: "s1", PartyID: "h", Date: "2025-02-01", Position: ptr(1), ConsistencyFlag: "consistent"},
+			{ID: "e2", StatementID: "s1", PartyID: "h", Date: "2025-06-01", Position: ptr(1), ConsistencyFlag: "tension"},
+		},
+	}
+	cSingle := ComputeCell(dsSingleYear, "s1", "h")
+	if cSingle.Konsistens != humanConsistencyFlag("tension") || cSingle.ConsistencyKind != ConsistencyChangedOrSplit {
+		t.Errorf("{\"consistent\",\"tension\"} single year: Konsistens=%q ConsistencyKind=%q, want %q / %q",
+			cSingle.Konsistens, cSingle.ConsistencyKind, humanConsistencyFlag("tension"), ConsistencyChangedOrSplit)
+	}
+
+	// Pairwise severity priority checks, repeated to catch map iteration non-determinism.
+	cases := []struct {
+		name     string
+		flags    []string
+		wantFlag string
+		wantKind ConsistencyKind
+	}{
+		{
+			name:     "tension_vs_changed_position",
+			flags:    []string{"tension", "changed_position"},
+			wantFlag: "changed_position",
+			wantKind: ConsistencyChangedOrSplit,
+		},
+		{
+			name:     "changed_position_vs_contradiction",
+			flags:    []string{"changed_position", "contradiction"},
+			wantFlag: "contradiction",
+			wantKind: ConsistencyChangedOrSplit,
+		},
+		{
+			name:     "coalition_constraint_vs_tension",
+			flags:    []string{"coalition_constraint", "tension"},
+			wantFlag: "tension",
+			wantKind: ConsistencyChangedOrSplit,
+		},
+		{
+			name:     "not_comparable_vs_coalition_constraint",
+			flags:    []string{"not_comparable", "coalition_constraint"},
+			wantFlag: "coalition_constraint",
+			wantKind: ConsistencyInsufficient,
+		},
+		{
+			name:     "insufficient_evidence_vs_not_comparable",
+			flags:    []string{"insufficient_evidence", "not_comparable"},
+			wantFlag: "not_comparable",
+			wantKind: ConsistencyInsufficient,
+		},
+		{
+			name:     "consistent_vs_insufficient_evidence",
+			flags:    []string{"consistent", "insufficient_evidence"},
+			wantFlag: "insufficient_evidence",
+			wantKind: ConsistencyInsufficient,
+		},
+		{
+			name:     "unknown_after_recognized_non_consistent",
+			flags:    []string{"custom_flag", "not_comparable"},
+			wantFlag: "not_comparable",
+			wantKind: ConsistencyInsufficient,
+		},
+		{
+			name:     "unknown_beats_consistent",
+			flags:    []string{"consistent", "custom_flag"},
+			wantFlag: "custom_flag",
+			wantKind: ConsistencyInsufficient,
+		},
+		{
+			name:     "multiple_unknown_sorted_deterministically",
+			flags:    []string{"z_custom", "a_custom", "consistent"},
+			wantFlag: "a_custom",
+			wantKind: ConsistencyInsufficient,
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			items := make([]data.Evidence, 0, len(tc.flags))
+			for i, f := range tc.flags {
+				items = append(items, data.Evidence{
+					ID:              "e" + string(rune('1'+i)),
+					Date:            "2025-01-01",
+					Position:        ptr(1),
+					ConsistencyFlag: f,
+				})
+			}
+			wantLabel := humanConsistencyFlag(tc.wantFlag)
+			for i := 0; i < 20; i++ {
+				gotLabel, gotKind := konsistensSummary(items, []int{2024, 2025}, true, 1, 1)
+				if gotLabel != wantLabel || gotKind != tc.wantKind {
+					t.Fatalf("iter %d: flags=%v -> (%q, %q), want (%q, %q)",
+						i, tc.flags, gotLabel, gotKind, wantLabel, tc.wantKind)
+				}
+			}
+		})
+	}
+}

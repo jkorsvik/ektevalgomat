@@ -924,3 +924,48 @@ func TestAPositionBelongsToAParty(t *testing.T) {
 	}
 	t.Logf("%d coded rows checked, %d without a party", withPos, withoutParty)
 }
+
+func TestEvidenceForStatementParityWithFallbackNoDuplicates(t *testing.T) {
+	items := []Evidence{
+		{
+			ID:                    "ev-1",
+			StatementID:           "s1",
+			SecondaryStatementIDs: []string{"s1", "s2", "s2"},
+			Date:                  "2025-05-01",
+		},
+	}
+
+	fallback := &Dataset{
+		Statements: []Statement{{ID: "s1"}, {ID: "s2"}},
+		Evidence:   items,
+	}
+
+	indexed := &Dataset{
+		Statements:     []Statement{{ID: "s1"}, {ID: "s2"}},
+		Evidence:       items,
+		statementByID:  map[string]Statement{"s1": {ID: "s1"}, "s2": {ID: "s2"}},
+		evidenceByStmt: make(map[string][]Evidence),
+	}
+	for _, e := range indexed.Evidence {
+		if err := indexed.indexEvidence(e); err != nil {
+			t.Fatalf("indexEvidence(%s): %v", e.ID, err)
+		}
+	}
+
+	for _, stmtID := range []string{"s1", "s2"} {
+		gotFallback := fallback.EvidenceForStatement(stmtID)
+		gotIndexed := indexed.EvidenceForStatement(stmtID)
+		if len(gotFallback) != 1 {
+			t.Fatalf("fallback EvidenceForStatement(%q) returned %d items, want 1", stmtID, len(gotFallback))
+		}
+		if len(gotIndexed) != len(gotFallback) {
+			t.Errorf("indexed EvidenceForStatement(%q) returned %d items, want %d (fallback parity)",
+				stmtID, len(gotIndexed), len(gotFallback))
+			continue
+		}
+		if gotIndexed[0].ID != gotFallback[0].ID {
+			t.Errorf("indexed EvidenceForStatement(%q)[0].ID = %q, want %q",
+				stmtID, gotIndexed[0].ID, gotFallback[0].ID)
+		}
+	}
+}

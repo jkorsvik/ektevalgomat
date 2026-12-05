@@ -131,7 +131,7 @@
     <div class="party-card-head">
       <h3>{{.Party.Name}} ({{.Party.Short}})</h3>
       <div class="party-verdict">
-        <span class="party-word">{{positionWord .Cell.PartyPosition}}</span>
+        {{if .Cell.PositionDisagrees}}<span class="party-word">ENDRET POSISJON</span>{{else}}<span class="party-word">{{positionWord .Cell.PartyPosition}}</span>{{end}}
         {{if .Cell.PartyPosition}}<span class="party-value">{{positionText .Cell}}</span>{{end}}
       </div>
     </div>

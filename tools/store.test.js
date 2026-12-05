@@ -240,6 +240,88 @@ check("all dropped: does not pretend anything was kept",
   E.droppedMessage(0, 12),
   "Siden er oppdatert siden sist, og svarene dine fra den gangen kunne ikke tas med.");
 
+// --- 10. direction migration (single source in store.js) ---------------
+check("DIRECTION_VERSION is 3", E.DIRECTION_VERSION, 3);
+var migData = {
+  snapshot_date: "2026-10-12",
+  parties: [],
+  cells: {},
+  statements: [
+    { id: "utsagn-01", number: 1, text: "U1" },
+    { id: "utsagn-04", number: 4, text: "U4" },
+    { id: "utsagn-09", number: 9, text: "U9" },
+    { id: "utsagn-44", number: 44, text: "U44" },
+  ],
+};
+var migPrints = E.prints(migData);
+
+var v1 = fakeStorage();
+v1.setItem(KEY, JSON.stringify({
+  snapshot_date: "2026-10-12",
+  direction_version: 1,
+  answers: { "utsagn-01": 2, "utsagn-04": 2, "utsagn-09": -1, "utsagn-44": -2 },
+  texts: migPrints,
+}));
+var r1 = E.read(v1, KEY, "answers", migData);
+check("v1 migration flags migrated: true", r1.migrated, true);
+check("v1 migration negates both 2026-09-27 and 2026-11-01 statements, keeps unflipped",
+  r1.map,
+  { "utsagn-01": 2, "utsagn-04": -2, "utsagn-09": 1, "utsagn-44": 2 });
+
+var v2 = fakeStorage();
+v2.setItem(KEY, JSON.stringify({
+  snapshot_date: "2026-10-12",
+  direction_version: 2,
+  answers: { "utsagn-01": 1, "utsagn-04": 2, "utsagn-09": 2, "utsagn-44": -1 },
+  texts: migPrints,
+}));
+var r2 = E.read(v2, KEY, "answers", migData);
+check("v2 migration flags migrated: true", r2.migrated, true);
+check("v2 migration negates ONLY utsagn-09",
+  r2.map,
+  { "utsagn-01": 1, "utsagn-04": 2, "utsagn-09": -2, "utsagn-44": -1 });
+
+var vZeroSkip = fakeStorage();
+vZeroSkip.setItem(KEY, JSON.stringify({
+  snapshot_date: "2026-10-12",
+  direction_version: 1,
+  answers: { "utsagn-04": 0, "utsagn-09": "vet-ikke" },
+  texts: migPrints,
+}));
+var rZeroSkip = E.read(vZeroSkip, KEY, "answers", migData);
+check("migration preserves +0 (no -0)", Object.is(0, rZeroSkip.map["utsagn-04"]), true);
+check("migration preserves vet-ikke", rZeroSkip.map["utsagn-09"], "vet-ikke");
+
+var v2Zero = fakeStorage();
+v2Zero.setItem(KEY, JSON.stringify({
+  snapshot_date: "2026-10-12",
+  direction_version: 2,
+  answers: { "utsagn-09": 0, "utsagn-04": "vet-ikke" },
+  texts: migPrints,
+}));
+var r2Zero = E.read(v2Zero, KEY, "answers", migData);
+check("v2 migration preserves +0 on utsagn-09", Object.is(0, r2Zero.map["utsagn-09"]), true);
+check("v2 migration preserves vet-ikke on utsagn-04", r2Zero.map["utsagn-04"], "vet-ikke");
+
+var v3 = fakeStorage();
+v3.setItem(KEY, JSON.stringify({
+  snapshot_date: "2026-10-12",
+  direction_version: 3,
+  answers: { "utsagn-01": 2, "utsagn-04": 2, "utsagn-09": 2, "utsagn-44": -1 },
+  texts: migPrints,
+}));
+var r3 = E.read(v3, KEY, "answers", migData);
+check("v3 blob is not migrated", r3.migrated, false);
+check("v3 blob leaves answers untouched",
+  r3.map,
+  { "utsagn-01": 2, "utsagn-04": 2, "utsagn-09": 2, "utsagn-44": -1 });
+
+var autoStamp = fakeStorage();
+var ws = E.write(autoStamp, KEY, "answers", migData, { "utsagn-01": 1, "utsagn-09": -2 }, {});
+check("Store.write succeeds without explicit extra", ws.ok, true);
+check("Store.write stamps direction_version: 3 automatically for answers",
+  JSON.parse(autoStamp.raw(KEY)).direction_version, 3);
+
 if (failures > 0) {
   console.error("\n" + failures + " check(s) failed");
   process.exit(1);

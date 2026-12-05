@@ -40,6 +40,48 @@
 
   var has = Object.prototype.hasOwnProperty;
 
+  // 2026-09-27: these statements were rewritten to the opposite direction
+  // (and every party code negated) so that always-agree no longer lands on
+  // one side. An answer saved before that date refers to the OLD text, so
+  // it is negated on read; without this, a returning user's "enig"
+  // would silently count as agreement with the opposite position. The
+  // snapshot date is locked on purpose, so the version field marks this.
+  var DIRECTION_VERSION = 3;
+  var FLIPPED_2026_09_27 = [
+    "utsagn-04", "utsagn-07", "utsagn-08", "utsagn-12", "utsagn-18",
+    "utsagn-19", "utsagn-20", "utsagn-21", "utsagn-24", "utsagn-25",
+    "utsagn-31", "utsagn-37", "utsagn-44",
+  ];
+  // 2026-11-01: the corrected instrument ratings moved the always-agree
+  // spread to 13. Reversing utsagn-09 restores 12 without changing any
+  // reviewed rating. Version 3 negates only this statement for returning users.
+  var FLIPPED_2026_11_01 = ["utsagn-09"];
+
+  // migrateDirections negates stored numeric answers for statements whose
+  // wording polarity was reversed after `version`. Living in store.js (and
+  // running inside read()) guarantees quiz.js and analyse.js always see the
+  // exact same signs, even when storage is read-only or ephemeral is active.
+  // Returns true whenever `version` is behind DIRECTION_VERSION.
+  function migrateDirections(map, version) {
+    var v = version || 1;
+    if (v >= DIRECTION_VERSION) return false;
+    if (v < 2) {
+      FLIPPED_2026_09_27.forEach(function (id) {
+        if (has.call(map, id) && typeof map[id] === "number") {
+          map[id] = map[id] === 0 ? 0 : -map[id];
+        }
+      });
+    }
+    if (v < 3) {
+      FLIPPED_2026_11_01.forEach(function (id) {
+        if (has.call(map, id) && typeof map[id] === "number") {
+          map[id] = map[id] === 0 ? 0 : -map[id];
+        }
+      });
+    }
+    return true;
+  }
+
   // fingerprint is FNV-1a over UTF-16 code units, base 36. It is a change
   // detector for statement wording, not a security hash.
   function fingerprint(text) {
@@ -78,11 +120,14 @@
   }
 
   // read returns the entries of blob[field] that are still valid.
-  //   { map, kept, dropped, blob, ok, corrupt, legacy }
+  //   { map, kept, dropped, blob, ok, corrupt, legacy, migrated }
   // legacy is true for a blob written before fingerprints existed. Its
   // entries are only trusted while snapshot_date matches, so the caller
   // should rewrite it (write() with no changes) the first time it is seen,
   // or a returning visitor who only LOOKS would lose it at the next refresh.
+  // migrated is true when field is "answers" and the stored blob carried an
+  // older direction_version; out.map already has the migrated signs, so
+  // read-only callers (analyse.js, blocked storage) agree with quiz.js.
   // ok is false only when storage itself cannot be read. A missing or corrupt
   // blob is an empty result, not an error: there is nothing to lose.
   //
@@ -93,7 +138,7 @@
   //   opts.accept(value)   -> whether the stored value has the right shape
   // The defaults are one id per entry and a plain number or string.
   function read(storage, key, field, data, opts) {
-    var out = { map: {}, kept: 0, dropped: 0, blob: null, ok: true, corrupt: false, legacy: false };
+    var out = { map: {}, kept: 0, dropped: 0, blob: null, ok: true, corrupt: false, legacy: false, migrated: false };
     if (!storage) { out.ok = false; return out; }
     var raw;
     try { raw = storage.getItem(key); } catch (e) { out.ok = false; return out; }
@@ -112,6 +157,9 @@
       if (ids.length > 0 && ids.every(valid) && accept(src[k])) { out.map[k] = src[k]; out.kept++; } else { out.dropped++; }
     });
     out.legacy = !blob.texts && out.kept > 0;
+    if (field === "answers" && out.kept > 0) {
+      out.migrated = migrateDirections(out.map, blob.direction_version);
+    }
     return out;
   }
 
@@ -126,7 +174,7 @@
     var latest = read(storage, key, field, data, opts);
     if (!latest.ok) return { ok: false, map: current };
     var merged = Object.assign({}, latest.map);
-    var seen = {};
+    var seen = Object.create(null);
     Object.keys(current).concat(Object.keys(base)).forEach(function (id) {
       if (seen[id]) return;
       seen[id] = true;
@@ -138,6 +186,9 @@
       if (!idsOf(k).every(function (id) { return has.call(now, id); })) delete merged[k];
     });
     var blob = Object.assign({}, extra || {}, { snapshot_date: data.snapshot_date });
+    if (field === "answers" && !(extra && has.call(extra, "direction_version"))) {
+      blob.direction_version = DIRECTION_VERSION;
+    }
     blob[field] = merged;
     blob.texts = {};
     Object.keys(merged).forEach(function (k) {
@@ -187,6 +238,8 @@
     "Nettleseren din lar ikke siden lagre svarene. De forsvinner hvis du laster siden på nytt eller lukker den.";
 
   return {
+    DIRECTION_VERSION: DIRECTION_VERSION,
+    migrateDirections: migrateDirections,
     fingerprint: fingerprint,
     prints: prints,
     read: read,

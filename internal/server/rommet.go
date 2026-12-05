@@ -186,6 +186,9 @@ func buildRommetView(ds *data.Dataset, query url.Values) rommetView {
 			}
 			if cell.PartyPosition == nil {
 				chip.AriaLabel = party.Name + ": ikke vurdert. Se saken."
+				if !cell.HasEvidence() {
+					chip.Href = statementHref + "#ikke-vurdert"
+				}
 				undocumented = append(undocumented, chip)
 				continue
 			}

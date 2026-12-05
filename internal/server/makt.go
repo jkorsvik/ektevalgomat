@@ -153,12 +153,34 @@ func buildMaktView(snapshotDate string) maktView {
 		})
 	}
 
-	committeeRefusal, archiveRefusal := "", ""
-	if r, ok := data.CommitteeMembershipRefusal(); ok {
-		committeeRefusal = r.Reason
+	ci := data.CommitteeSummary()
+	rosters := data.CommitteeRosters()
+	committeeSeats := 0
+	for _, r := range rosters {
+		committeeSeats += len(r.Members)
 	}
-	if r, ok := data.AuditArchiveRefusal(); ok {
-		archiveRefusal = r.Reason
+	committeeRefusal := ""
+	if _, ok := data.CommitteeMembershipRefusal(); ok || len(rosters) > 0 {
+		if len(rosters) > 0 {
+			extra := ""
+			if len(ci.Unpublished) > 0 {
+				extra = fmt.Sprintf(", pluss %d upubliserte organer uten medlemsliste", len(ci.Unpublished))
+			}
+			committeeRefusal = fmt.Sprintf(
+				"Stortingets eksport-API utleverer ikke historiske komitémedlemskap, men dagens sammensetning for %d komiteer (%d plasser%s) er hentet fra Stortingets komitésider og vises som øyeblikksbilde på /personer (uten start- eller sluttdato).",
+				len(rosters), committeeSeats, extra,
+			)
+		} else {
+			committeeRefusal = "Stortingets eksport-API utleverer ikke historiske komitémedlemskap."
+		}
+	}
+
+	archiveRefusal := ""
+	if _, ok := data.AuditArchiveRefusal(); ok || len(audits) > 0 {
+		archiveRefusal = fmt.Sprintf(
+			"Riksrevisjonens nettside lister bare de %d siste rapportene statisk; eldre rapporter i arkivet krever JavaScript/søk hos kilden og er ikke samlet inn her.",
+			len(audits),
+		)
 	}
 
 	return maktView{

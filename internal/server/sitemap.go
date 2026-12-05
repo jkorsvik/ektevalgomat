@@ -1,12 +1,21 @@
 package server
 
 import (
+	"encoding/xml"
 	"net/http"
 	"strconv"
-	"strings"
 
 	"github.com/jkorsvik/ektevalgomat/internal/data"
 )
+
+type sitemapURL struct {
+	Loc string `xml:"loc"`
+}
+
+type sitemapURLSet struct {
+	XMLName xml.Name     `xml:"http://www.sitemaps.org/schemas/sitemap/0.9 urlset"`
+	URLs    []sitemapURL `xml:"url"`
+}
 
 // The sitemap (2026-10-13). The site has 77 public pages and had no sitemap,
 // so a crawler had to find them by following links. Every page is reachable
@@ -21,11 +30,9 @@ import (
 // with a copyright content-signals reservation, and replacing it would drop
 // that reservation. The Sitemap line belongs there instead.
 func sitemap(w http.ResponseWriter, r *http.Request, ds *data.Dataset) {
-	var b strings.Builder
-	b.WriteString(`<?xml version="1.0" encoding="UTF-8"?>` + "\n")
-	b.WriteString(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` + "\n")
+	set := sitemapURLSet{}
 	add := func(path string) {
-		b.WriteString("  <url><loc>" + siteBase + path + "</loc></url>\n")
+		set.URLs = append(set.URLs, sitemapURL{Loc: siteBase + path})
 	}
 	// Derived from navLinks so a new page cannot quietly miss the sitemap: the
 	// hardcoded list this replaces had lost /kart, /stemmer, /penger, /eierskap,
@@ -39,9 +46,10 @@ func sitemap(w http.ResponseWriter, r *http.Request, ds *data.Dataset) {
 		add(l.Href)
 		seen[l.Href] = true
 	}
-	for _, p := range []string{"/personvern", "/programmer"} {
+	for _, p := range []string{"/personvern"} {
 		if !seen[p] {
 			add(p)
+			seen[p] = true
 		}
 	}
 	for _, s := range ds.Statements {
@@ -50,10 +58,18 @@ func sitemap(w http.ResponseWriter, r *http.Request, ds *data.Dataset) {
 	for _, p := range ds.Parties {
 		add("/parti/" + p.ID)
 	}
-	b.WriteString("</urlset>\n")
+
+	out, err := xml.MarshalIndent(set, "", "  ")
+	if err != nil {
+		http.Error(w, "internal error", http.StatusInternalServerError)
+		return
+	}
 
 	w.Header().Set("Content-Type", "application/xml; charset=utf-8")
-	if _, err := w.Write([]byte(b.String())); err != nil {
+	if _, err := w.Write([]byte(xml.Header)); err != nil {
+		return
+	}
+	if _, err := w.Write(append(out, '\n')); err != nil {
 		return
 	}
 }

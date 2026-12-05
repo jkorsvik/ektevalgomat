@@ -25,11 +25,8 @@ context_note: >
   Tidligere dato i cellen: avstemningen er fra 2022-06-02, før den
   eksisterende H-raden datert 2026-04-21 som er kodet -1 (Voteringsdetaljer,
   forslag nr. 1–4, 21.04.2026). Retningen er den samme i begge sesjoner.
-  Batchen gir cellen tre tidligere datoer fra tre ulike sesjoner (2021–2022,
-  2022–2023, 2024–2025); denne raden koder bare det som ble stemt denne dagen
-  og forutsetter ingen kontinuitet mellom dem. Om radene skal slås sammen til
-  én celle, er det en eieravgjørelse; her rapporteres bare hva avstemningen
-  viser.
+  Denne raden dokumenterer bare avstemningen denne dagen,
+  uavhengig av avstemninger i andre sesjoner.
 
   Magnituden er 1 og ikke 2: raden hviler på en avstemning partiet deltok i,
   ikke på et eget dokument som uttrykker kravet med et tall. Forslaget ber om

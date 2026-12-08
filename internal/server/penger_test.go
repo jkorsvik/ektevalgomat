@@ -209,3 +209,23 @@ func TestPengerRegisterPartyFiguresComeFromTheRegister(t *testing.T) {
 		t.Errorf("/penger renders %d stacked income composition tracks, want %d", got, checked)
 	}
 }
+
+func TestSelectFinancePartiesHandlesEmptyYears(t *testing.T) {
+	short := map[string]string{"ap": "Ap", "h": "H"}
+	name := map[string]string{"ap": "Arbeiderpartiet", "h": "Høyre"}
+	alwaysTrue := func(id, year string) bool { return true }
+
+	for _, years := range [][]string{nil, {}} {
+		got := selectFinanceParties([]string{"ap", "h"}, years, short, name, alwaysTrue)
+		if len(got) != 0 {
+			t.Errorf("selectFinanceParties with empty years = %v, want empty", got)
+		}
+	}
+
+	got := selectFinanceParties([]string{"ap", "h"}, []string{"2022", "2023"}, short, name, func(id, year string) bool {
+		return id == "h" && year == "2023"
+	})
+	if len(got) != 1 || got[0].ID != "h" {
+		t.Errorf("selectFinanceParties late-year match = %v, want [h]", got)
+	}
+}

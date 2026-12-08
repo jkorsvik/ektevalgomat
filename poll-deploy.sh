@@ -53,9 +53,9 @@ before="$(git rev-parse HEAD)"
 # another consumer of this clone; a timeout remains a failure.
 flock --timeout 120 "$REPO_DIR/.git" bash -c '
   set -euo pipefail
-  git fetch origin "'"$BRANCH"'" --quiet
-  git merge --ff-only "origin/'"$BRANCH"'" --quiet
-'
+  git fetch origin "$1" --quiet
+  git merge --ff-only "origin/$1" --quiet
+' _ "$BRANCH"
 after="$(git rev-parse HEAD)"
 
 [ "$before" != "$after" ] && echo "$LOG_PREFIX $before -> $after"
@@ -79,6 +79,9 @@ if ! docker exec "$CONTAINER" /server healthcheck; then
   docker logs "$CONTAINER" --tail 20 >&2 || true
   exit 1
 fi
+
+# Reclaim old unused images after a healthy deploy so repeated cron runs do not fill disk.
+docker image prune -f --filter "until=168h" >/dev/null 2>&1 || true
 
 if [ "$before" != "$after" ]; then
   echo "$LOG_PREFIX deployed $after, $CONTAINER running and serving"

@@ -5,6 +5,7 @@
 package server
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
@@ -580,6 +581,22 @@ func evidensstyrkeDots(label string) string {
 	}
 }
 
+// renderHTML executes a template into a buffer before writing to w, so a
+// template failure returns a clean HTTP 500 instead of 200 OK followed by
+// partial HTML and an appended error line.
+func renderHTML(w http.ResponseWriter, logger *slog.Logger, name string, tmpl *template.Template, data any, attrs ...any) {
+	var buf bytes.Buffer
+	if err := tmpl.Execute(&buf, data); err != nil {
+		logger.Error("render "+name, append([]any{"err", err}, attrs...)...)
+		http.Error(w, "internal error", http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	if _, err := w.Write(buf.Bytes()); err != nil {
+		logger.Error("write "+name, append([]any{"err", err}, attrs...)...)
+	}
+}
+
 // New builds the full handler. Panics on template or dataset errors —
 // build-time bugs, not runtime conditions, so failing fast at startup
 // beats serving a half-broken evidence page.
@@ -677,7 +694,6 @@ func New(logger *slog.Logger) http.Handler {
 	mux.Handle("GET /static/", cacheStatic(http.FileServerFS(web.Static)))
 
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		data := struct {
 			Meta             pageMeta
 			SnapshotDate     string
@@ -703,19 +719,12 @@ func New(logger *slog.Logger) http.Handler {
 			AddendumCount:    addendumCount(ds),
 			NoPosition:       uncomparableStatements(ds),
 		}
-		if err := indexTmpl.Execute(w, data); err != nil {
-			logger.Error("render index", "err", err)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "index", indexTmpl, data)
 	})
 
 	mux.HandleFunc("GET /utforsk", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		view := buildExploreHub(ds, r.URL.Query().Get("q"), r.URL.Query().Get("tema"))
-		if err := exploreHubTmpl.Execute(w, view); err != nil {
-			logger.Error("render explore hub", "err", err)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "explore hub", exploreHubTmpl, view)
 	})
 
 	mux.HandleFunc("GET /utsagn/{number}", func(w http.ResponseWriter, r *http.Request) {
@@ -736,7 +745,6 @@ func New(logger *slog.Logger) http.Handler {
 			http.NotFound(w, r)
 			return
 		}
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		page := buildStatementPage(ds, *found)
 		// Return only to a known read-only view with an allowlisted query.
 		// Arbitrary return URLs and unrelated request parameters never survive.
@@ -770,10 +778,7 @@ func New(logger *slog.Logger) http.Handler {
 				page.ExploreTopicHref = "/utforsk?" + returnQuery.Encode() + "#saker"
 			}
 		}
-		if err := statementTmpl.Execute(w, page); err != nil {
-			logger.Error("render statement", "err", err, "number", n)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "statement", statementTmpl, page, "number", n)
 	})
 
 	// Party programme pages (2026-10-03). /partier is every party's
@@ -786,11 +791,7 @@ func New(logger *slog.Logger) http.Handler {
 		// ?tema=<slug> narrows every party to one dimension, so a reader can
 		// compare them on one theme instead of scrolling nine long sections.
 		view := buildProgramIndex(ds, buildProgramPages(ds), r.URL.Query().Get("tema"))
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		if err := programsTmpl.Execute(w, view); err != nil {
-			logger.Error("render programs index", "err", err)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "programs index", programsTmpl, view)
 	})
 
 	mux.HandleFunc("GET /parti/{id}", func(w http.ResponseWriter, r *http.Request) {
@@ -800,11 +801,7 @@ func New(logger *slog.Logger) http.Handler {
 			return
 		}
 		page := buildPartyProgramPage(ds, party)
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		if err := programTmpl.Execute(w, page); err != nil {
-			logger.Error("render party program", "err", err, "party", party.ID)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "party program", programTmpl, page, "party", party.ID)
 	})
 
 	// The budget page (2026-10-12): /budsjett is the whole statsbudsjett as
@@ -818,79 +815,47 @@ func New(logger *slog.Logger) http.Handler {
 	// Public-office records: who holds which post, when, on what source. Read
 	// from content/people/, which the privacy gate and a verifier have passed.
 	mux.HandleFunc("GET /personer", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		if err := personerTmpl.Execute(w, buildPersonerView(ds, SnapshotDate)); err != nil {
-			logger.Error("render personer", "err", err)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "personer", personerTmpl, buildPersonerView(ds, SnapshotDate))
 	})
 
 	mux.HandleFunc("GET /stemmer", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		if err := stemmerTmpl.Execute(w, buildStemmerView(ds, SnapshotDate)); err != nil {
-			logger.Error("render stemmer", "err", err)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "stemmer", stemmerTmpl, buildStemmerView(ds, SnapshotDate))
 	})
 
 	// The map: dimension by party, plus the time span behind each party's record.
 	// Derived from the dataset at request time; see internal/analysis/profile.go
 	// for why it draws no trend line.
 	mux.HandleFunc("GET /kart", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		if err := kartTmpl.Execute(w, buildKartView(ds, SnapshotDate)); err != nil {
-			logger.Error("render kart", "err", err)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "kart", kartTmpl, buildKartView(ds, SnapshotDate))
 	})
 
 	// Derived from the party-finance index at request time; the index is generated
 	// by tools/analytics/build_finance_index.py and carries its own provenance.
 	mux.HandleFunc("GET /penger", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		if err := pengerTmpl.Execute(w, buildPengerView(ds, SnapshotDate)); err != nil {
-			logger.Error("render penger", "err", err)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "penger", pengerTmpl, buildPengerView(ds, SnapshotDate))
 	})
 
 	// Derived from the state-ownership index at request time; the index is
 	// generated by tools/analytics/build_ownership_index.py.
 	mux.HandleFunc("GET /eierskap", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		if err := eierskapTmpl.Execute(w, buildEierskapView(SnapshotDate)); err != nil {
-			logger.Error("render eierskap", "err", err)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "eierskap", eierskapTmpl, buildEierskapView(SnapshotDate))
 	})
 
 	// Derived from the dataset at request time: the same cells as /kart, with the
 	// years kept instead of averaged away.
 	mux.HandleFunc("GET /tidslinje", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		if err := tidslinjeTmpl.Execute(w, buildYearView(SnapshotDate)); err != nil {
-			logger.Error("render tidslinje", "err", err)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "tidslinje", tidslinjeTmpl, buildYearView(SnapshotDate))
 	})
 
 	// Concrete statement comparisons. Topic and party-pair filters are ordinary
 	// GET parameters, so the full reader journey also works without JavaScript.
 	mux.HandleFunc("GET /rommet", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		if err := rommetTmpl.Execute(w, buildRommetView(ds, r.URL.Query())); err != nil {
-			logger.Error("render rommet", "err", err)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "rommet", rommetTmpl, buildRommetView(ds, r.URL.Query()))
 	})
 
 	// Derived from the storting, proposals and audits indexes at request time.
 	mux.HandleFunc("GET /makt", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		if err := maktTmpl.Execute(w, buildMaktView(SnapshotDate)); err != nil {
-			logger.Error("render makt", "err", err)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "makt", maktTmpl, buildMaktView(SnapshotDate))
 	})
 
 	mux.HandleFunc("GET /budsjett", func(w http.ResponseWriter, r *http.Request) {
@@ -910,15 +875,10 @@ func New(logger *slog.Logger) http.Handler {
 		// Ordering is a parameter too: the administrative order answers "what did this
 		// committee do", the two alternatives answer "where do the parties differ".
 		view.PartyBudget = sortRows(view.PartyBudget, r.URL.Query().Get("sort"))
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		if err := budgetTmpl.Execute(w, view); err != nil {
-			logger.Error("render budget", "err", err)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "budget", budgetTmpl, view)
 	})
 
 	mux.HandleFunc("GET /metode", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		evidenceTotal, evidenceWithQuote := quoteCounts(ds)
 		po, cc := programmeOnlyCells(ds)
 		vm := struct {
@@ -944,17 +904,13 @@ func New(logger *slog.Logger) http.Handler {
 			CodingReview:         data.CodingReviewData(),
 			FlippedStatements:    14,
 		}
-		if err := metodeTmpl.Execute(w, vm); err != nil {
-			logger.Error("render metode", "err", err)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "metode", metodeTmpl, vm)
 	})
 
 	// Open data. The JSON and CSV are generated from the same dataset the
 	// pages render, so a reader checking the export and a reader checking a
 	// statement card are looking at one source.
 	mux.HandleFunc("GET /data", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		total, withQuote := quoteCounts(ds)
 		vm := struct {
 			Meta           pageMeta
@@ -981,18 +937,11 @@ func New(logger *slog.Logger) http.Handler {
 			ArchiveCount:   data.SourceWindowCount(),
 			Columns:        evidenceColumns,
 		}
-		if err := dataTmpl.Execute(w, vm); err != nil {
-			logger.Error("render data", "err", err)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "data", dataTmpl, vm)
 	})
 
 	mux.HandleFunc("GET /bidra", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		if err := bidraTmpl.Execute(w, buildBidraPage(ds, SnapshotDate)); err != nil {
-			logger.Error("render bidra", "err", err)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "bidra", bidraTmpl, buildBidraPage(ds, SnapshotDate))
 	})
 
 	mux.HandleFunc("GET /data/utsagn.json", func(w http.ResponseWriter, r *http.Request) {
@@ -1016,7 +965,6 @@ func New(logger *slog.Logger) http.Handler {
 	})
 
 	mux.HandleFunc("GET /om", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		c44 := statementCoverage(ds, 44)
 		c45 := statementCoverage(ds, 45)
 		vm := struct {
@@ -1040,14 +988,10 @@ func New(logger *slog.Logger) http.Handler {
 			C45:           c45,
 			NoPosition:    uncomparableStatements(ds),
 		}
-		if err := omTmpl.Execute(w, vm); err != nil {
-			logger.Error("render om", "err", err)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "om", omTmpl, vm)
 	})
 
 	mux.HandleFunc("GET /personvern", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		vm := struct {
 			Meta         pageMeta
 			SnapshotDate string
@@ -1057,10 +1001,7 @@ func New(logger *slog.Logger) http.Handler {
 				"/personvern"),
 			SnapshotDate: SnapshotDate,
 		}
-		if err := personvernTmpl.Execute(w, vm); err != nil {
-			logger.Error("render personvern", "err", err)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "personvern", personvernTmpl, vm)
 	})
 
 	// /resultat is a dedicated, linkable page (2026-09-26) — previously
@@ -1071,7 +1012,6 @@ func New(logger *slog.Logger) http.Handler {
 	// quiz.js can score the answers already sitting in localStorage —
 	// nothing here ever sees a user's actual answers.
 	mux.HandleFunc("GET /resultat", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		vm := struct {
 			Meta         pageMeta
 			SnapshotDate string
@@ -1083,10 +1023,7 @@ func New(logger *slog.Logger) http.Handler {
 			SnapshotDate: SnapshotDate,
 			PayloadJSON:  template.JS(payloadJSON), //nolint:gosec // our own generated JSON, never user input
 		}
-		if err := resultatTmpl.Execute(w, vm); err != nil {
-			logger.Error("render resultat", "err", err)
-			http.Error(w, "internal error", http.StatusInternalServerError)
-		}
+		renderHTML(w, logger, "resultat", resultatTmpl, vm)
 	})
 
 	logger.Info(fmt.Sprintf("loaded dataset: %d statements, %d parties, %d evidence items",

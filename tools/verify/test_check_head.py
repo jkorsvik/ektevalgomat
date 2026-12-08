@@ -14,7 +14,9 @@ good one.
 
 import os
 import pathlib
+import stat
 import subprocess
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "tools" / "verify" / "check_head.sh"
@@ -58,6 +60,61 @@ def test_the_hook_is_wired_through_a_committed_hooks_path():
     assert "core.hooksPath .githooks" in contrib, (
         "CONTRIBUTING.md must tell a fresh clone how to install the hook"
     )
+
+
+def test_the_check_fails_when_go_test_exits_nonzero_without_fail_line():
+    """Exit-code swallowing regression guard.
+
+    If `go test` passes one package (so PKGS > 0) and then exits non-zero
+    without emitting a `^FAIL` / `^--- FAIL` line (e.g. build/setup crash or
+    signal), check_head.sh must still fail non-zero and surface the log.
+    """
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = pathlib.Path(tmp)
+        repo = tmp_path / "repo"
+        repo.mkdir()
+        subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+        subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=repo, check=True)
+        subprocess.run(["git", "config", "user.name", "Test"], cwd=repo, check=True)
+        (repo / "go.mod").write_text("module example.com/dummy\n\ngo 1.23\n")
+        subprocess.run(["git", "add", "go.mod"], cwd=repo, check=True)
+        subprocess.run(["git", "commit", "-q", "-m", "init"], cwd=repo, check=True)
+
+        fake_bin = tmp_path / "bin"
+        fake_bin.mkdir()
+        fake_go = fake_bin / "go"
+        fake_go.write_text(
+            "#!/bin/sh\n"
+            "if [ \"$1\" = \"build\" ]; then\n"
+            "  exit 0\n"
+            "fi\n"
+            "if [ \"$1\" = \"test\" ]; then\n"
+            "  printf 'ok  \\texample.com/dummy\\t0.01s\\n'\n"
+            "  printf 'panic: simulated crash without FAIL prefix\\n'\n"
+            "  exit 2\n"
+            "fi\n"
+            "exit 0\n"
+        )
+        fake_go.chmod(fake_go.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+
+        env = os.environ.copy()
+        env["PATH"] = f"{fake_bin}:{env.get('PATH', '')}"
+        result = subprocess.run(
+            [str(SCRIPT), "HEAD"],
+            cwd=repo,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        combined = result.stdout + result.stderr
+        assert result.returncode != 0, (
+            f"check_head.sh swallowed go test exit 2 and returned 0:\n{combined}"
+        )
+        assert "FAIL" in combined, f"expected FAIL message in output:\n{combined}"
+        assert "panic: simulated crash without FAIL prefix" in combined, (
+            f"expected failure details from test log in output:\n{combined}"
+        )
 
 
 def test_the_check_fails_on_a_ref_that_does_not_build():

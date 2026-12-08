@@ -36,13 +36,18 @@ fi
 echo "check_head: building $REF from an archive ($(git -C "$ROOT" rev-parse --short "$REF"))"
 go build ./... || { echo "check_head: FAIL build" >&2; exit 1; }
 
-go test ./... -count=1 2>&1 | tee "$TMP/.test.log" >/dev/null || true
+STATUS=0
+go test ./... -count=1 >"$TMP/.test.log" 2>&1 || STATUS=$?
 PKGS=$(grep -cE '^ok[[:space:]]' "$TMP/.test.log" || true)
 FAILED=$(grep -cE '^(FAIL|---[[:space:]]*FAIL)' "$TMP/.test.log" || true)
 
-if [ "$FAILED" -gt 0 ]; then
-	grep -E '^(FAIL|---[[:space:]]*FAIL)' "$TMP/.test.log" >&2
-	echo "check_head: FAIL tests ($PKGS packages ok, $FAILED failing)" >&2
+if [ "$STATUS" -ne 0 ] || [ "$FAILED" -gt 0 ]; then
+	if [ "$FAILED" -gt 0 ]; then
+		grep -E '^(FAIL|---[[:space:]]*FAIL)' "$TMP/.test.log" >&2
+	else
+		cat "$TMP/.test.log" >&2
+	fi
+	echo "check_head: FAIL tests (exit $STATUS, $PKGS packages ok, $FAILED failing)" >&2
 	exit 1
 fi
 if [ "$PKGS" -eq 0 ]; then

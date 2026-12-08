@@ -78,22 +78,22 @@ func TestStatementHeadlineCountsCodedPositions(t *testing.T) {
 }
 
 // TestMetodeStatementFormNumbers ties the /metode text to its sources:
-// the flip count to FLIPPED_2026_09_27 in quiz.js (the list that migrates
-// returning users' answers), and the spread to the same function the
-// ratchet test uses.
+// the flip count to FLIPPED_2026_09_27 / FLIPPED_2026_11_01 in store.js (the
+// single source that migrates returning users' answers), and the spread to the
+// same function the ratchet test uses.
 func TestMetodeStatementFormNumbers(t *testing.T) {
-	js, err := os.ReadFile("../../web/static/js/quiz.js")
+	js, err := os.ReadFile("../../web/static/js/store.js")
 	if err != nil {
 		t.Fatal(err)
 	}
 	m := regexp.MustCompile(`(?s)FLIPPED_2026_09_27 = \[(.*?)\]`).FindSubmatch(js)
 	if m == nil {
-		t.Fatal("FLIPPED_2026_09_27 not found in quiz.js")
+		t.Fatal("FLIPPED_2026_09_27 not found in store.js")
 	}
 	flipped := len(regexp.MustCompile(`"utsagn-\d+"`).FindAll(m[1], -1))
 	m2 := regexp.MustCompile(`(?s)FLIPPED_2026_11_01 = \[(.*?)\]`).FindSubmatch(js)
 	if m2 == nil {
-		t.Fatal("FLIPPED_2026_11_01 not found in quiz.js")
+		t.Fatal("FLIPPED_2026_11_01 not found in store.js")
 	}
 	flipped += len(regexp.MustCompile(`"utsagn-\d+"`).FindAll(m2[1], -1))
 	if flipped == 0 {

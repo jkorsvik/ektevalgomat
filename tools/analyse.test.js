@@ -324,6 +324,59 @@ check("flip: stability baseTop equals the weighted aggregate's top",
 check("flip: leave-one-out holds under weights",
   A.stability(flip, flipAnswers, flipIds, flipWeights).unchanged >= 1, true);
 
+// --- 12. loadAnswers migrates v1 and v2 even when setItem throws. ------
+var migFixture = {
+  snapshot_date: "2026-10-12",
+  statements: [
+    { id: "utsagn-01", number: 1, text: "U1" },
+    { id: "utsagn-04", number: 4, text: "U4" },
+    { id: "utsagn-09", number: 9, text: "U9" },
+  ],
+};
+var savedLS = global.localStorage;
+global.localStorage = {
+  getItem: function () {
+    return JSON.stringify({
+      snapshot_date: "2026-10-12",
+      direction_version: 1,
+      answers: { "utsagn-01": 1, "utsagn-04": 2, "utsagn-09": -2 },
+    });
+  },
+  setItem: function () { throw new Error("read-only storage"); },
+};
+check("loadAnswers migrates v1 blob even when setItem throws",
+  A.loadAnswers(migFixture),
+  { "utsagn-01": 1, "utsagn-04": -2, "utsagn-09": 2 });
+
+global.localStorage = {
+  getItem: function () {
+    return JSON.stringify({
+      snapshot_date: "2026-10-12",
+      direction_version: 2,
+      answers: { "utsagn-01": 1, "utsagn-04": 2, "utsagn-09": 2 },
+    });
+  },
+  setItem: function () { throw new Error("read-only storage"); },
+};
+check("loadAnswers migrates v2 blob even when setItem throws",
+  A.loadAnswers(migFixture),
+  { "utsagn-01": 1, "utsagn-04": 2, "utsagn-09": -2 });
+
+global.localStorage = {
+  getItem: function () {
+    return JSON.stringify({
+      snapshot_date: "2026-10-12",
+      direction_version: 3,
+      answers: { "utsagn-01": 1, "utsagn-04": 2, "utsagn-09": 2 },
+    });
+  },
+  setItem: function () { throw new Error("read-only storage"); },
+};
+check("loadAnswers leaves v3 blob untouched when setItem throws",
+  A.loadAnswers(migFixture),
+  { "utsagn-01": 1, "utsagn-04": 2, "utsagn-09": 2 });
+global.localStorage = savedLS;
+
 if (failures > 0) {
   console.error("\n" + failures + " check(s) failed");
   process.exit(1);

@@ -118,6 +118,22 @@ func percent(v float64) string {
 	return strings.Replace(s, ".", ",", 1)
 }
 
+func selectFinanceParties(partyIDs, years []string, short, name map[string]string, hasFinance func(id, year string) bool) []pengerParty {
+	var parties []pengerParty
+	if len(years) == 0 {
+		return parties
+	}
+	for _, id := range partyIDs {
+		for _, y := range years {
+			if hasFinance(id, y) {
+				parties = append(parties, pengerParty{ID: id, Short: short[id], Name: name[id]})
+				break
+			}
+		}
+	}
+	return parties
+}
+
 func buildPengerView(ds *data.Dataset, snapshotDate string) pengerView {
 	short := map[string]string{}
 	name := map[string]string{}
@@ -128,22 +144,11 @@ func buildPengerView(ds *data.Dataset, snapshotDate string) pengerView {
 
 	// Party order follows the dataset's own party order, so the columns match the
 	// rest of the site rather than SSB's numbering.
-	var parties []pengerParty
-	for _, id := range analysis.PartyIDs(ds) {
-		if _, ok := data.FinanceFor(id, data.FinanceYears()[0]); ok {
-			parties = append(parties, pengerParty{ID: id, Short: short[id], Name: name[id]})
-			continue
-		}
-		// A party may be missing the first year and present later; check any year.
-		for _, y := range data.FinanceYears() {
-			if _, ok := data.FinanceFor(id, y); ok {
-				parties = append(parties, pengerParty{ID: id, Short: short[id], Name: name[id]})
-				break
-			}
-		}
-	}
-
 	years := data.FinanceYears()
+	parties := selectFinanceParties(analysis.PartyIDs(ds), years, short, name, func(id, year string) bool {
+		_, ok := data.FinanceFor(id, year)
+		return ok
+	})
 	var rows []pengerRow
 	for _, y := range years {
 		row := pengerRow{Year: y}

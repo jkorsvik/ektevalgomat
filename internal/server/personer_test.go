@@ -207,3 +207,39 @@ func TestPersonerPageStatesCommitteeCoverageAndGaps(t *testing.T) {
 		t.Error("the page does not name the bodies the source omits")
 	}
 }
+
+func TestISODatePrefixAndShortGeneratedAtDoNotPanic(t *testing.T) {
+	cases := []struct {
+		in   string
+		want string
+	}{
+		{"", ""},
+		{"2026", "2026"},
+		{"2026-12-08", "2026-12-08"},
+		{"2026-12-08T10:00:00Z", "2026-12-08"},
+	}
+	for _, tc := range cases {
+		if got := isoDatePrefix(tc.in); got != tc.want {
+			t.Errorf("isoDatePrefix(%q) = %q, want %q", tc.in, got, tc.want)
+		}
+	}
+
+	gotCommittee := formatCommitteeCoverage(data.CommitteeIndex{
+		GeneratedAt: "",
+		Committees:  []data.CommitteeRoster{{ID: "FIN", Name: "Finanskomiteen"}},
+		Counts:      map[string]int{"memberships": 1},
+	})
+	if !strings.Contains(gotCommittee, "1 komiteer, 1 medlemskap") {
+		t.Errorf("formatCommitteeCoverage with empty GeneratedAt = %q", gotCommittee)
+	}
+
+	gotVote := formatVoteCoverage(data.PersonVotes{
+		GeneratedAt:        "2026",
+		DivisionsChecked:   10,
+		DivisionsWithRows:  5,
+		RepresentativeRows: 50,
+	})
+	if !strings.Contains(gotVote, "bygget 2026.") {
+		t.Errorf("formatVoteCoverage with short GeneratedAt = %q", gotVote)
+	}
+}

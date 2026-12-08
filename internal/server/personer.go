@@ -283,16 +283,28 @@ func committeeSentence(seats []data.CommitteeSeat) string {
 	return "Komité: " + strings.Join(parts, ", ") + "."
 }
 
+// isoDatePrefix returns the YYYY-MM-DD prefix of an ISO timestamp, or s
+// unchanged when shorter than 10 bytes.
+func isoDatePrefix(s string) string {
+	if len(s) >= 10 {
+		return s[:10]
+	}
+	return s
+}
+
 // committeeCoverage states the artefact's reach, including the bodies the source
 // publishes no member list for. Naming them is the point: silence would read as
 // "nobody sits there".
 func committeeCoverage() string {
-	ci := data.CommitteeSummary()
+	return formatCommitteeCoverage(data.CommitteeSummary())
+}
+
+func formatCommitteeCoverage(ci data.CommitteeIndex) string {
 	if len(ci.Committees) == 0 {
 		return ""
 	}
 	text := fmt.Sprintf("Komitémedlemskap er hentet fra Stortingets komitésider %s: %d komiteer, %d medlemskap. Sidene oppgir ingen start- eller sluttdato, så dette er et øyeblikksbilde, ikke en datert rolle.",
-		ci.GeneratedAt[:10], len(ci.Committees), ci.Counts["memberships"])
+		isoDatePrefix(ci.GeneratedAt), len(ci.Committees), ci.Counts["memberships"])
 	if len(ci.Unpublished) > 0 {
 		names := make([]string, 0, len(ci.Unpublished))
 		for _, u := range ci.Unpublished {
@@ -307,11 +319,14 @@ func committeeCoverage() string {
 // voteCoverage reports how much of the division record is per-person, so nobody
 // reads one person's number as if it covered every division the Storting held.
 func voteCoverage() string {
-	pv := data.PersonVoteSummary()
+	return formatVoteCoverage(data.PersonVoteSummary())
+}
+
+func formatVoteCoverage(pv data.PersonVotes) string {
 	if pv.DivisionsWithRows == 0 {
 		return ""
 	}
 	return fmt.Sprintf("Navngitte stemmer: %s av %s divisjoner, %s rader. Personopplysningene er bygget %s.",
 		thousands(pv.DivisionsWithRows), thousands(pv.DivisionsChecked),
-		thousands(pv.RepresentativeRows), pv.GeneratedAt[:10])
+		thousands(pv.RepresentativeRows), isoDatePrefix(pv.GeneratedAt))
 }

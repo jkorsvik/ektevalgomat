@@ -47,23 +47,36 @@ jobs:
             [ "$passed" -ge 40 ] || { echo "only $passed tests ran, expected at least 40"; exit 1; }
           '
 
-      # The Go suite never touches the client-side arithmetic, yet the rule
-      # this project is most often judged on — that "vet ikke" is excluded
-      # from the match rather than counted as a neutral middle answer —
-      # lives only in web/static/js/scoring.js, and the robustness panel's
-      # leave-one-out arithmetic only in analyse.js. Plain node, no
-      # dependencies, no network. Without this step those two can regress
-      # with every Go test still green.
-      # tools/autopilot/queue.yaml names every unit of work, and nothing
-      # parsed it: an edit that left an orphaned quote sat undetected until
-      # the gate started reading the file. The gate itself is not run here
-      # (staging/ is gitignored, so a CI checkout would report an empty
-      # estate); these are the checks on the gate and the queue, offline.
-      - name: autopilot gate and queue checks (python)
+      # The Dockerfile builder is Alpine (musl, no gcc), where Go's -race
+      # detector cannot run. Run the race detector directly on the Ubuntu
+      # runner (glibc + gcc) using the toolchain declared in go.mod.
+      - name: go test -race on ubuntu runner
         run: |
           set -euo pipefail
-          python3 -m pip install --quiet --disable-pip-version-check pyyaml
-          python3 tools/autopilot/test_gate.py
+          CGO_ENABLED=1 GOTOOLCHAIN=auto go test -race -count=1 -v ./... > /tmp/race-test.log 2>&1 || { cat /tmp/race-test.log; exit 1; }
+          grep -E "^(ok|FAIL|---)" /tmp/race-test.log | grep -v "^--- PASS" || true
+          passed=$(grep -c "^--- PASS" /tmp/race-test.log || true)
+          echo "race tests passed: $passed"
+          [ "$passed" -ge 40 ] || { echo "only $passed race tests ran, expected at least 40"; exit 1; }
+
+      # Discover and run every offline Python test suite under tools/ rather
+      # than a hand-maintained list (which previously left test_promote.py,
+      # test_check_merknad_packet.py, test_innstilling_locate.py,
+      # test_harvest.py, test_check_head.py, and test_extract.py unrun in CI).
+      # Also run the offline people privacy/provenance gate on committed records.
+      - name: offline python test suites and people gate (python)
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet --disable-pip-version-check pyyaml pytest
+          mapfile -t py_tests < <(find tools -name 'test_*.py' | sort)
+          if [ "${#py_tests[@]}" -lt 7 ]; then
+            echo "expected at least 7 python test files under tools/, found ${#py_tests[@]}"
+            exit 1
+          fi
+          echo "discovered ${#py_tests[@]} python test files:"
+          printf '  %s\n' "${py_tests[@]}"
+          python3 -m pytest --rootdir=. -v "${py_tests[@]}"
+          python3 tools/autopilot/lobby/gate_people.py internal/data/content/people --no-fetch
 
       # The archive is committed, so it can be checked without network: this
       # is the gate that decides whether the stored windows still cover every
@@ -75,6 +88,13 @@ jobs:
           python3 -m pip install --quiet --disable-pip-version-check pyyaml
           python3 tools/archive/check_archive.py --archive internal/data/archive
 
+      # The Go suite never touches the client-side arithmetic, yet the rule
+      # this project is most often judged on — that "vet ikke" is excluded
+      # from the match rather than counted as a neutral middle answer —
+      # lives only in web/static/js/scoring.js, and the robustness panel's
+      # leave-one-out arithmetic only in analyse.js. Plain node, no
+      # dependencies, no network. Without this step those two can regress
+      # with every Go test still green.
       - name: client-side scoring and robustness checks (node)
         run: |
           set -euo pipefail
@@ -92,3 +112,11 @@ jobs:
             echo "--- $t"
             node "$t"
           done
+
+      # Verify the production Dockerfile builds cleanly on PRs so missing COPY
+      # paths, broken go:embed assets, or build-stage test regressions fail
+      # before merge rather than at deploy time.
+      - name: docker build verifies the production Dockerfile
+        run: |
+          set -euo pipefail
+          docker build -t ektevalgomat:ci .

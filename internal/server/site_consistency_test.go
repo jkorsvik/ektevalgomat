@@ -15,12 +15,22 @@ import (
 // on every page and no page named itself. /rommet then added its own h1 and had two.
 // These guards keep the structure fixed.
 //
-// readerPages is every page a reader is meant to reach from the navigation. Utility
-// and detail pages are deliberately absent: they are reached from a statement or a
-// party, not from the menu.
+// readerPages is every page a reader is meant to reach from the navigation,
+// derived directly from navLinks so a newly added page (such as /personer)
+// cannot drift outside the consistency guards. Utility and detail pages are
+// deliberately absent: they are reached from a statement or a party, not from
+// the menu.
 func readerPages() []string {
-	return []string{"/", "/resultat", "/partier", "/utforsk", "/kart", "/stemmer", "/tidslinje",
-		"/rommet", "/budsjett", "/penger", "/eierskap", "/makt", "/bidra", "/data", "/metode", "/om"}
+	seen := make(map[string]bool, len(navLinks))
+	pages := make([]string, 0, len(navLinks))
+	for _, l := range navLinks {
+		if l.Href == "" || seen[l.Href] {
+			continue
+		}
+		seen[l.Href] = true
+		pages = append(pages, l.Href)
+	}
+	return pages
 }
 
 func newTestServer() http.Handler {
@@ -105,6 +115,28 @@ func TestTheNavReachesEveryReaderPage(t *testing.T) {
 		t.Error("the current page is not the one marked")
 	}
 	t.Logf("nav reaches all %d reader pages and marks the current one", reached)
+}
+
+// TestReaderPagesCoversEveryNavLink: readerPages must not drift behind navLinks.
+// A hand-maintained slice missed /personer, leaving it outside the heading and
+// dot-decimal consistency guards.
+func TestReaderPagesCoversEveryNavLink(t *testing.T) {
+	pages := readerPages()
+	seen := make(map[string]bool, len(pages))
+	for _, p := range pages {
+		if seen[p] {
+			t.Errorf("readerPages() contains duplicate path %q", p)
+		}
+		seen[p] = true
+	}
+	for _, l := range navLinks {
+		if !seen[l.Href] {
+			t.Errorf("navLink %q (%s) is missing from readerPages()", l.Href, l.Label)
+		}
+	}
+	if !seen["/personer"] {
+		t.Error("/personer must be covered by readerPages()")
+	}
 }
 
 // TestNoPagePrintsADotDecimal: Norwegian text uses a comma. /kart shipped 108 cells

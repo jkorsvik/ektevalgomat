@@ -15,6 +15,16 @@ import (
 	"github.com/jkorsvik/ektevalgomat/internal/data"
 )
 
+// ConsistencyKind is the machine-readable classification behind Cell.Konsistens.
+type ConsistencyKind string
+
+const (
+	ConsistencyConsistent         ConsistencyKind = "consistent"
+	ConsistencySameDirectionShift ConsistencyKind = "same_direction_shift"
+	ConsistencyChangedOrSplit     ConsistencyKind = "changed_or_split"
+	ConsistencyInsufficient       ConsistencyKind = "insufficient"
+)
+
 // Cell is the fully computed result for one statement×party pair, ready
 // to render or serialize to the quiz's client-side JSON.
 type Cell struct {
@@ -48,10 +58,11 @@ type Cell struct {
 	// time, which is what the consistency label needs and never used to read.
 	PositionYears []int `json:"position_years"`
 
-	Evidensstyrke      string `json:"evidensstyrke"`       // Ingen evidens / Ingen kodet posisjon / Svak / Moderat / Sterk
-	EvidensstyrkeCount int    `json:"evidensstyrke_count"` // how many evidence items are listed for this cell
-	EvidensstyrkeBasis int    `json:"evidensstyrke_basis"` // how many of them the label is computed from, see strengthBasis
-	Konsistens         string `json:"konsistens"`          // human-readable, see konsistensLabel
+	Evidensstyrke      string          `json:"evidensstyrke"`       // Ingen evidens / Ingen kodet posisjon / Svak / Moderat / Sterk
+	EvidensstyrkeCount int             `json:"evidensstyrke_count"` // how many evidence items are listed for this cell
+	EvidensstyrkeBasis int             `json:"evidensstyrke_basis"` // how many of them the label is computed from, see strengthBasis
+	Konsistens         string          `json:"konsistens"`          // human-readable, see konsistensSummary
+	ConsistencyKind    ConsistencyKind `json:"consistency_kind"`    // typed classification, see ConsistencyKind
 }
 
 // noCodedPosition is the strength label for a cell that lists sources
@@ -142,7 +153,13 @@ func ComputeCell(ds *data.Dataset, statementID, partyID string) Cell {
 	cell.EvidensstyrkeCount = len(items)
 	cell.EvidensstyrkeBasis = len(basis)
 	cell.Evidensstyrke = evidensstyrkeLabel(len(items), basis)
-	cell.Konsistens = konsistensLabel(items, cell.PositionYears, cell.PositionDisagrees())
+	cell.Konsistens, cell.ConsistencyKind = konsistensSummary(
+		items,
+		cell.PositionYears,
+		cell.PartyPosition != nil,
+		cell.PositionMin,
+		cell.PositionMax,
+	)
 
 	return cell
 }
@@ -247,44 +264,56 @@ func clampToCap(label, cap string) string {
 	return label
 }
 
-// konsistensLabel reflects each item's own consistency_flag when the
-// author of that evidence set one. Phase 1's real dataset is almost all
-// single-snapshot observations (one vote, one law, one proposal) with no
-// repeated action over time to compare — so for nearly every cell this
-// honestly reports "ikke nok data" rather than computing a score the
-// underlying data can't support yet. Deliberately short (2026-09-23
-// design review: don't repeat "ingen evidens innhentet ennå" three times
-// on one row) — templates decide whether to show this field at all;
-// see Cell.HasEvidence.
-func konsistensLabel(items []data.Evidence, years []int, disagrees bool) string {
+// konsistensSummary computes both the human-readable consistency label and its
+// typed ConsistencyKind. Phase 1's real dataset is mostly single-snapshot
+// observations — so for single-source cells this honestly reports "ikke nok
+// data" rather than computing a score the underlying data can't support.
+// Deliberately short (2026-09-23 design review: don't repeat "ingen evidens
+// innhentet ennå" three times on one row) — templates decide whether to show
+// this field at all; see Cell.HasEvidence.
+func konsistensSummary(items []data.Evidence, years []int, hasPos bool, minPos, maxPos int) (string, ConsistencyKind) {
 	if len(items) == 0 {
-		return "Ingen evidens innhentet ennå"
+		return "Ingen evidens innhentet ennå", ConsistencyInsufficient
 	}
 	// An author-set flag outranks the dates: it records a judgement about the
-	// sources that arithmetic cannot make.
+	// sources that arithmetic cannot make. When multiple flags exist in one
+	// cell, resolve deterministically by severity rank so author flags never
+	// vanish.
 	flags := map[string]bool{}
 	for _, e := range items {
 		if e.ConsistencyFlag != "" {
 			flags[e.ConsistencyFlag] = true
 		}
 	}
-	if len(flags) == 1 {
-		for f := range flags {
-			return humanConsistencyFlag(f)
-		}
+	if len(flags) > 0 {
+		winner := resolveConsistencyFlag(flags)
+		return humanConsistencyFlag(winner), consistencyFlagKind(winner)
 	}
 	// Two dated observations of the same cell can answer the question the flag
-	// used to stand in for. This is the case the label used to miss: it read no
-	// dates at all, so a cell with a documented change of position still said
-	// "ikke nok data".
-	if len(years) >= 2 {
+	// used to stand in for. Same-side strength differences (+1 vs +2) are
+	// separated from position reversals or neutral-to-stance shifts (0 vs -1).
+	if len(years) >= 2 && hasPos {
 		span := strconv.Itoa(years[0]) + " og " + strconv.Itoa(years[len(years)-1])
-		if disagrees {
-			return "Endret posisjon mellom " + span
+		switch {
+		case minPos == maxPos:
+			return "Samme posisjon i " + span, ConsistencyConsistent
+		case (minPos > 0 && maxPos > 0) || (minPos < 0 && maxPos < 0):
+			return "Samme retning, ulik styrke i " + span, ConsistencySameDirectionShift
+		default:
+			return "Endret posisjon mellom " + span, ConsistencyChangedOrSplit
 		}
-		return "Samme posisjon i " + span
 	}
-	return "Ikke nok data til å vurdere utvikling over tid"
+	return "Ikke nok data til å vurdere utvikling over tid", ConsistencyInsufficient
+}
+
+// konsistensLabel is kept as a thin compatibility wrapper over konsistensSummary.
+func konsistensLabel(items []data.Evidence, years []int, disagrees bool) string {
+	minPos, maxPos := 1, 1
+	if disagrees {
+		minPos, maxPos = -1, 1
+	}
+	label, _ := konsistensSummary(items, years, len(items) > 0, minPos, maxPos)
+	return label
 }
 
 // PositionText renders this cell's position the way a reader must see it.
@@ -383,4 +412,49 @@ func humanConsistencyFlag(flag string) string {
 		return l
 	}
 	return flag
+}
+
+// consistencyFlagRank orders author consistency flags by severity (lowest
+// integer wins). Recognized non-consistent flags outrank unknown custom flags
+// (rank 7), which outrank "consistent" (rank 8). Ties among unknown flags are
+// broken lexicographically so map iteration order never affects output.
+var consistencyFlagRank = map[string]int{
+	"contradiction":         1,
+	"changed_position":      2,
+	"tension":               3,
+	"coalition_constraint":  4,
+	"not_comparable":        5,
+	"insufficient_evidence": 6,
+	"consistent":            8,
+}
+
+func rankForConsistencyFlag(flag string) int {
+	if r, ok := consistencyFlagRank[flag]; ok {
+		return r
+	}
+	return 7
+}
+
+func resolveConsistencyFlag(flags map[string]bool) string {
+	var winner string
+	bestRank := 0
+	for f := range flags {
+		r := rankForConsistencyFlag(f)
+		if winner == "" || r < bestRank || (r == bestRank && f < winner) {
+			winner = f
+			bestRank = r
+		}
+	}
+	return winner
+}
+
+func consistencyFlagKind(flag string) ConsistencyKind {
+	switch flag {
+	case "consistent":
+		return ConsistencyConsistent
+	case "contradiction", "changed_position", "tension":
+		return ConsistencyChangedOrSplit
+	default:
+		return ConsistencyInsufficient
+	}
 }

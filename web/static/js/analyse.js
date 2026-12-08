@@ -67,15 +67,21 @@
   // payload's konsistens is a full sentence from internal/scoring; these
   // prefixes are the ones that mean the party's record is not clean:
   // "Motsigelse" (a real contradiction), "Spenning" (a tension the
-  // evidence itself names), and "Endret standpunkt" (an explicit change).
-  // Positive labels ("Konsistent", "Ikke nok data", "Sakene ligner") are
-  // not flags.
+  // evidence itself names), "Endret standpunkt" (an explicit change),
+  // and "Endret posisjon" (a documented change across dates, also keyed by
+  // consistency_kind === "changed_or_split"). Positive or same-direction
+  // labels ("Konsistent", "Ikke nok data", "Sakene ligner",
+  // "same_direction_shift") are not flags.
   function docFlag(cell) {
-    var k = cell && cell.konsistens;
-    if (!k) return null;
-    if (k.indexOf("Motsigelse") === 0) return "motstridende";
-    if (k.indexOf("Spenning") === 0) return "spenning";
-    if (k.indexOf("Endret standpunkt") === 0) return "endret standpunkt";
+    if (!cell) return null;
+    var k = cell.konsistens;
+    if (k) {
+      if (k.indexOf("Motsigelse") === 0) return "motstridende";
+      if (k.indexOf("Spenning") === 0) return "spenning";
+      if (k.indexOf("Endret standpunkt") === 0) return "endret standpunkt";
+      if (k.indexOf("Endret posisjon") === 0) return "endret posisjon";
+    }
+    if (cell.consistency_kind === "changed_or_split") return "endret posisjon";
     return null;
   }
 
@@ -323,6 +329,7 @@
     "motstridende": "motstridende",
     "spenning": "spenning",
     "endret standpunkt": "endret standpunkt",
+    "endret posisjon": "endret posisjon",
   };
 
   function el(tag, cls, text) {

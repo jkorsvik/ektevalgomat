@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/jkorsvik/ektevalgomat/internal/data"
+	"github.com/jkorsvik/ektevalgomat/internal/scoring"
 )
 
 func pos(n int) *int { return &n }
@@ -198,5 +199,117 @@ func TestMultiDateStatementsCountsDistinctDatesOnly(t *testing.T) {
 	// And the other party sees its own answer, not ap's.
 	if h := MultiDateStatements(ds, "h"); !h["s2"] {
 		t.Error("h has two dates on s2 and must be marked for h")
+	}
+}
+
+func TestMeanLabelDoesNotPrintMinusZeroForSmallNegativeMeans(t *testing.T) {
+	if got, ok := (DimensionRow{Coded: 2, Mean: -0.04}).MeanLabel(); !ok || got != "0,0" {
+		t.Errorf("MeanLabel for -0.04 = %q/%v, want \"0,0\"/true", got, ok)
+	}
+}
+
+func TestDimensionProfileUsesCellPositionNotSumOfRows(t *testing.T) {
+	ds := &data.Dataset{
+		Statements: []data.Statement{
+			{ID: "s1", Dimension: "Demo"},
+		},
+		Evidence: []data.Evidence{
+			{ID: "e1", StatementID: "s1", PartyID: "ap", Date: "2024-01-01", Position: pos(2)},
+			{ID: "e2", StatementID: "s1", PartyID: "ap", Date: "2025-01-01", Position: pos(2)},
+		},
+	}
+	rows := DimensionProfile(ds, "ap")
+	if len(rows) != 1 {
+		t.Fatalf("got %d rows, want 1", len(rows))
+	}
+	if rows[0].Coded != 1 {
+		t.Fatalf("Coded = %d, want 1", rows[0].Coded)
+	}
+	if rows[0].Mean != 2.0 {
+		t.Errorf("Mean = %v, want 2.0 (two +2 rows on one statement must not sum to 4.0)", rows[0].Mean)
+	}
+}
+
+func TestDimensionProfileAndMultiDateHonorSecondaryStatementIDs(t *testing.T) {
+	ds := &data.Dataset{
+		Statements: []data.Statement{
+			{ID: "s1", Dimension: "Dim1"},
+			{ID: "s2", Dimension: "Dim2"},
+			{ID: "s3", Dimension: "Dim3"},
+		},
+		Evidence: []data.Evidence{
+			{
+				ID:                    "e1",
+				StatementID:           "s1",
+				SecondaryStatementIDs: []string{"s2", "s3"},
+				PartyID:               "ap",
+				Date:                  "2023-05-01",
+				Position:              pos(2),
+			},
+			{
+				ID:          "e2",
+				StatementID: "s2",
+				PartyID:     "ap",
+				Date:        "2025-05-01",
+				Position:    pos(2),
+			},
+		},
+	}
+	rows := DimensionProfile(ds, "ap")
+	if len(rows) != 3 {
+		t.Fatalf("got %d rows, want 3", len(rows))
+	}
+	dim2 := rows[1]
+	if dim2.Dimension != "Dim2" || dim2.Coded != 1 || dim2.Mean != 2.0 {
+		t.Errorf("Dim2 = %+v, want Coded=1, Mean=2.0 via SecondaryStatementIDs", dim2)
+	}
+	if dim2.MultiDate != 1 || dim2.OldestYear != 2023 || dim2.NewestYear != 2025 {
+		t.Errorf("Dim2 dates = %+v, want MultiDate=1, 2023..2025", dim2)
+	}
+	dim3 := rows[2]
+	if dim3.Dimension != "Dim3" || dim3.Coded != 1 || dim3.Mean != 2.0 || dim3.SingleDate != 1 {
+		t.Errorf("Dim3 = %+v, want Coded=1, Mean=2.0, SingleDate=1 via SecondaryStatementIDs only", dim3)
+	}
+	multi := MultiDateStatements(ds, "ap")
+	if !multi["s2"] {
+		t.Errorf("MultiDateStatements(ap) = %v, want s2 marked via SecondaryStatementIDs", multi)
+	}
+	if multi["s3"] {
+		t.Errorf("MultiDateStatements(ap) = %v, s3 has only 1 date and must not be marked", multi)
+	}
+}
+
+func TestDimensionProfileAgreesWithScoringComputeCellOnRealDataset(t *testing.T) {
+	ds := data.Store
+	stmtsByDim := map[string][]string{}
+	for _, s := range ds.Statements {
+		stmtsByDim[s.Dimension] = append(stmtsByDim[s.Dimension], s.ID)
+	}
+	for _, party := range PartyIDs(ds) {
+		rows := DimensionProfile(ds, party)
+		for _, r := range rows {
+			coded, sum := 0, 0
+			for _, sid := range stmtsByDim[r.Dimension] {
+				cell := scoring.ComputeCell(ds, sid, party)
+				if cell.PartyPosition == nil {
+					continue
+				}
+				coded++
+				sum += *cell.PartyPosition
+			}
+			if r.Coded != coded {
+				t.Errorf("%s/%s: Coded = %d, scoring has %d", party, r.Dimension, r.Coded, coded)
+			}
+			wantMean := 0.0
+			if coded > 0 {
+				wantMean = float64(sum) / float64(coded)
+			}
+			if r.Mean != wantMean {
+				t.Errorf("%s/%s: Mean = %v, want %v from scoring.ComputeCell", party, r.Dimension, r.Mean, wantMean)
+			}
+			if (party == "ap" || party == "sp") && r.Dimension == "Demokratisk åpenhet" && r.Mean <= 0 {
+				t.Errorf("%s/%s: Mean = %v, want > 0 (old row-summing flipped sign to -0.4)", party, r.Dimension, r.Mean)
+			}
+		}
 	}
 }

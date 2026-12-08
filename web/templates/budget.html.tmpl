@@ -163,15 +163,15 @@
     </table>
   </details>
 
-  <details class="budget-section" open>
+  <details class="budget-section" id="partibudsjett" open>
     <summary class="budget-section-sum"><h2>Partienes egne budsjetter</h2></summary>
     <p class="budget-lede">{{.PartyBudgetLede}}</p>
     <p class="budget-status">{{.PartyBudget.Areas}} rammeområder, {{.PartyBudget.Posts}} bevilgninger, sesjonen {{.PartyBudget.Session}}. Kilde: komiteinnstillingene for 2025–2026, kolonnekartet lest fra hver tabells egen overskrift.</p>
     <p class="party-budget-sort">
       Rekkefølge:
-      <a href="/budsjett#partibudsjett"{{if not .PartyBudget.Sort}} aria-current="true"{{end}}>rammeområde</a>
-      <a href="/budsjett?sort=spredning#partibudsjett"{{if eq .PartyBudget.Sort "spredning"}} aria-current="true"{{end}}>størst uenighet</a>
-      <a href="/budsjett?sort=storrelse#partibudsjett"{{if eq .PartyBudget.Sort "storrelse"}} aria-current="true"{{end}}>størst beløp</a>
+      <a href="/budsjett{{if ge .PartyBudget.SelectedArea 0}}?omrade={{.PartyBudget.SelectedArea}}{{end}}#partibudsjett"{{if not .PartyBudget.Sort}} aria-current="true"{{end}}>rammeområde</a>
+      <a href="/budsjett?sort=spredning{{if ge .PartyBudget.SelectedArea 0}}&omrade={{.PartyBudget.SelectedArea}}{{end}}#partibudsjett"{{if eq .PartyBudget.Sort "spredning"}} aria-current="true"{{end}}>størst uenighet</a>
+      <a href="/budsjett?sort=storrelse{{if ge .PartyBudget.SelectedArea 0}}&omrade={{.PartyBudget.SelectedArea}}{{end}}#partibudsjett"{{if eq .PartyBudget.Sort "storrelse"}} aria-current="true"{{end}}>størst beløp</a>
     </p>
     <div class="table-scroll">
       <table class="budget-table party-budget">
@@ -185,7 +185,7 @@
         <tbody>
           {{range .PartyBudget.Rows}}
           <tr{{if eq .Area $.PartyBudget.SelectedArea}} class="party-budget-open"{{end}}>
-            <td><a href="?omrade={{.Area}}#partibudsjett">{{.Area}}</a> <span class="party-budget-posts">{{.Posts}} poster</span></td>
+            <td><a href="?omrade={{.Area}}{{if $.PartyBudget.Sort}}&sort={{$.PartyBudget.Sort}}{{end}}#partibudsjett-poster">{{.Area}}</a> <span class="party-budget-posts">{{.Posts}} poster</span></td>
             {{range .Cells}}<td class="num change {{.Class}}{{if eq .Kind "fig"}} fig{{end}}">{{if eq .Kind "fig"}}<span class="party-bar b{{.Bucket}} {{.Class}}" aria-hidden="true"></span><span class="party-num">{{.Change}}</span>{{else if eq .Kind "blank"}}<span class="party-blank" title="Partiet har en kolonne her, men dokumentet oppgir ingen sum">?</span>{{else}}<span class="party-absent" title="Partiet er ikke med i denne komiteen og la ikke fram noe alternativ her">–</span>{{end}}</td>{{end}}
             <td class="num">{{.Spread}}</td>
           </tr>
@@ -214,10 +214,10 @@
         {{range .PartyBudget.Common.Cols}}<li><span class="party-budget-common-name">{{.Label}}</span> <span class="num {{.Class}}">{{.Total}}</span></li>{{end}}
       </ul>
       <p class="party-budget-common-areas">Rammeområdene i summen:
-        {{range $i, $a := .PartyBudget.Common.Areas}}{{if $i}}, {{end}}<a href="/budsjett?omrade={{$a}}#partibudsjett">{{$a}}</a>{{end}}.</p>
+        {{range $i, $a := .PartyBudget.Common.Areas}}{{if $i}}, {{end}}<a href="/budsjett?omrade={{$a}}{{if $.PartyBudget.Sort}}&sort={{$.PartyBudget.Sort}}{{end}}#partibudsjett-poster">{{$a}}</a>{{end}}.</p>
     </div>
     {{if ge .PartyBudget.SelectedArea 0}}
-    <div id="partibudsjett" class="party-posts">
+    <div id="partibudsjett-poster" class="party-posts">
       <h3>Bevilgningene i rammeområde {{.PartyBudget.SelectedArea}}</h3>
       <p class="budget-lede">{{.PartyBudget.SelectedDoc}}. Hver kolonne viser avviket fra regjeringens forslag for posten, i milliarder kroner. {{len .PartyBudget.PostRows}} poster.</p>
       <div class="table-scroll">

@@ -73,7 +73,7 @@
         {{end}}
       </table>
       {{if .UndocumentedRows}}
-      <details class="disclosure undocumented-toggle">
+      <details class="disclosure undocumented-toggle" id="ikke-vurdert">
         <summary>{{len .UndocumentedRows}} {{if eq (len .UndocumentedRows) 1}}parti{{else}}partier{{end}} er ikke vurdert ennå</summary>
         <table class="party-overview party-overview-empty">
           {{range .UndocumentedRows}}

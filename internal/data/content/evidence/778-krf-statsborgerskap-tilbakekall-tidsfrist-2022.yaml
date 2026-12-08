@@ -22,23 +22,19 @@ source_url: "https://data.stortinget.no/eksport/voteringsresultat?voteringid=184
 claim_confidence: dokumentert
 evidensstyrke_cap: svak
 context_note: >
-  Ingen posisjon kodet, og det er et resultat, ikke en mangel på arbeid.
+  Ingen posisjon kodet, og det er et resultat, ikke en mangel på data.
   KrF stemte for det saklige forslaget om foreldelsesfrist (18486) og for
-  tilrådingen som forkastet hele dokumentet (18487). En stemme kan ikke
-  leses som retning når partiet selv gikk begge veier i samme sak, og
-  ingen posisjon kan utledes, og raden skriver derfor position: null eksplisitt.
-  history.md sier bare at en deling ikke er en posisjon, og KrF delte seg ikke:
-  partiet stemte 2 for / 0 mot i begge avstemningene. Det er ikke en deling, men
-  to stemmer i hver sin retning i samme sak, og det finnes ingen regel i
-  tools/autopilot/method/ som avgjør den. Den tidligere lyden av denne raden viste
-  til en regel om «selvmotsigende kilde» som ikke står i noen metodefil; den er
-  fjernet. Cellen har fra før en KrF-rad datert 2026-05-12 kodet +1 (votering
-  27523, KrF 2 for / 0 mot); den står uendret. Denne raden gir cellen en andre
-  dato for atferd, men ingen andre kodet posisjon.
+  tilrådingen som forkastet hele dokumentet (18487). Partiet delte seg ikke
+  (2 for / 0 mot i begge avstemningene), men avga to samlede stemmer i hver
+  sin retning i samme sak. Når partiet selv gikk begge veier i samme sak, kan
+  ingen entydig posisjon utledes for denne avstemningen, og raden står derfor
+  uten kodet posisjon (null). Den andre KrF-raden i samme celle, datert
+  2026-05-12 (votering 27523, KrF 2 for / 0 mot), er kodet +1; denne raden gir
+  cellen en tidligere dato for atferd.
   Les votering 18487 invertert: «vedtas ikke» betyr at ja er nei til forslaget.
-  Sitatet i claim_action er forslagsteksten, ikke stemmetallene: den ligger i
-  https://data.stortinget.no/eksport/voteringsforslag?voteringid=18486 (samme
-  votering). source_url peker på voteringsresultat, som bare inneholder
+  Sitatet i påstandsbeskrivelsen er forslagsteksten, ikke stemmetallene: den
+  ligger i https://data.stortinget.no/eksport/voteringsforslag?voteringid=18486
+  (samme votering). Lenken til voteringsresultatet inneholder bare
   representantenes stemmer og ikke ordet «foreldelsesfrist». Begge er nødvendige:
   teksten bærer påstanden, tellingen bærer retningen.
 retrieved_at: "2026-10-28"

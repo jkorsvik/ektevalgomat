@@ -135,3 +135,20 @@ func TestEierskapCarriesItsSource(t *testing.T) {
 		t.Errorf("/eierskap renders %d share bars, want at least 50", got)
 	}
 }
+
+func TestEierskapExploreContractDescribesRealColumns(t *testing.T) {
+	body := squash(getEierskap(t))
+	for _, banned := range []string{"hvem leder det", "selskapenes ledelse"} {
+		if strings.Contains(body, banned) {
+			t.Errorf("/eierskap explore contract falsely mentions %q", banned)
+		}
+	}
+	for _, want := range []string{
+		"Hva eier staten, og i hvilke næringer?",
+		"Statens eierposter per departement og næring, fra regjeringens eierrapport og Brønnøysundregistrene.",
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/eierskap explore contract missing %q", want)
+		}
+	}
+}

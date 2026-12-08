@@ -253,3 +253,13 @@ func TestTidslinjeRendersYearDensityStrip(t *testing.T) {
 		t.Errorf("/tidslinje renders %d year density columns, want %d", got, len(years))
 	}
 }
+
+func TestTidslinjeUsesCorrectNorwegianGrammar(t *testing.T) {
+	body := squash(getTidslinje(t))
+	if strings.Contains(body, " en årstall") {
+		t.Error("/tidslinje contains grammatical error 'en årstall'")
+	}
+	if !strings.Contains(body, " et årstall") {
+		t.Error("/tidslinje missing 'et årstall'")
+	}
+}

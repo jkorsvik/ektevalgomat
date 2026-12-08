@@ -149,6 +149,56 @@ func TestMaktRendersHemicycleAndPairedBars(t *testing.T) {
 	}
 }
 
+// TestBuildHemicycleSeatsPlacesRodtLeftmost ensures the parliamentary left-to-right
+// order uses canonical party ID "rodt" (not "r") so Rødt sits on the far left
+// instead of falling into the unknown-party fallback on the far right, and that
+// any unknown fallback party keys are ordered deterministically.
+func TestBuildHemicycleSeatsPlacesRodtLeftmost(t *testing.T) {
+	short := map[string]string{}
+	for _, p := range data.Store.Parties {
+		short[p.ID] = p.Short
+	}
+	seats := data.SeatCounts()
+	rodtSeats := seats["rodt"]
+	if rodtSeats == 0 {
+		t.Fatal("expected Rødt to hold at least 1 seat")
+	}
+	got := buildHemicycleSeats(seats, short)
+	if len(got) != data.SeatTotal() {
+		t.Fatalf("buildHemicycleSeats returned %d seats, want %d", len(got), data.SeatTotal())
+	}
+	for i := 0; i < rodtSeats; i++ {
+		if got[i].Party != "rodt" {
+			t.Fatalf("leftmost seat %d belongs to %q, want %q", i, got[i].Party, "rodt")
+		}
+		if got[i].Short != "R" {
+			t.Errorf("leftmost seat %d short label = %q, want %q", i, got[i].Short, "R")
+		}
+	}
+	frpSeats := seats["frp"]
+	for i := len(got) - frpSeats; i < len(got); i++ {
+		if got[i].Party != "frp" {
+			t.Fatalf("rightmost seat %d belongs to %q, want %q", i, got[i].Party, "frp")
+		}
+	}
+
+	// Unknown fallback keys must be ordered deterministically regardless of map iteration order.
+	fallbackSeats := map[string]int{"rodt": 1, "zeta": 2, "alpha": 2, "mid": 1}
+	fallbackShort := map[string]string{"rodt": "R", "zeta": "Z", "alpha": "A", "mid": "M"}
+	wantOrder := []string{"rodt", "alpha", "alpha", "mid", "zeta", "zeta"}
+	for run := 0; run < 20; run++ {
+		hs := buildHemicycleSeats(fallbackSeats, fallbackShort)
+		if len(hs) != len(wantOrder) {
+			t.Fatalf("got %d seats, want %d", len(hs), len(wantOrder))
+		}
+		for i, want := range wantOrder {
+			if hs[i].Party != want {
+				t.Fatalf("run %d seat %d = %q, want %q", run, i, hs[i].Party, want)
+			}
+		}
+	}
+}
+
 func truncate(s string, n int) string {
 	if len(s) <= n {
 		return s

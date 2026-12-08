@@ -99,8 +99,6 @@
   white-space: nowrap;
 }
 
-.rom-dot-r { background: var(--parti-rodt); }
-
 /* Horizontal bar rows & paired comparison bars */
 .viz-bars {
   display: flex;
@@ -270,7 +268,6 @@
 .seat-h { fill: var(--parti-h); }
 .seat-sv { fill: var(--parti-sv); }
 .seat-sp { fill: var(--parti-sp); }
-.seat-r { fill: var(--parti-rodt); }
 .seat-rodt { fill: var(--parti-rodt); }
 .seat-mdg { fill: var(--parti-mdg); }
 .seat-krf { fill: var(--parti-krf); }

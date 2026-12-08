@@ -65,6 +65,10 @@ type budgetView struct {
 	TopDepartments []budgetDeptBar
 	Findings       []budgetFinding
 
+	// Rammer2027 is the adopted 2027 rammevedtak (7 Dec 2026) and all six
+	// single-party 2027 alternatives across all 22 rammeområder from Innst. 2 S.
+	Rammer2027 rammer2027Section
+
 	// PartyBudget is what each party would spend per rammeområde, read out of the
 	// committee innstillinger. It is a different question from the government's
 	// proposal above it, so it stands in its own section with its own caveats.
@@ -96,9 +100,10 @@ type budgetObservation struct {
 // what the government asked for, the other is what the Stortinget granted.
 func budgetStageLabel(stage string) string {
 	labels := map[string]string{
-		"forslag":  "Regjeringens forslag",
-		"saldert":  "Saldert budsjett (vedtatt)",
-		"regnskap": "Regnskap",
+		"forslag":     "Regjeringens forslag",
+		"rammevedtak": "Rammevedtak (Stortinget)",
+		"saldert":     "Saldert budsjett (vedtatt)",
+		"regnskap":    "Regnskap",
 	}
 	if l, ok := labels[stage]; ok {
 		return l
@@ -171,6 +176,7 @@ func buildBudgetView(ds *data.Dataset, budgetID string) (budgetView, bool) {
 		}
 		v.Findings = append(v.Findings, bf)
 	}
+	v.Rammer2027 = buildRammer2027Section(ds)
 	v.PartyBudget = buildPartyBudgetSection(ds)
 	v.PartyBudgetLede = partyBudgetLede(v.PartyBudget)
 	return v, true

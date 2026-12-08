@@ -336,9 +336,10 @@ func ValidCorrectionKind(kind string) bool { return validCorrectionKinds[kind] }
 // validBudgetStages are the stages an observation may name. Deliberately
 // narrow: adding one means deciding what it compares against.
 var validBudgetStages = map[string]bool{
-	"forslag":  true, // regjeringens forslag, lagt fram
-	"saldert":  true, // Stortingets vedtatte budsjett
-	"regnskap": true, // faktisk regnskap
+	"forslag":     true, // regjeringens forslag, lagt fram
+	"rammevedtak": true, // Stortingets vedtatte budsjettrammer (finansinnstillingen)
+	"saldert":     true, // Stortingets vedtatte budsjett
+	"regnskap":    true, // faktisk regnskap
 }
 
 // ValidBudgetStage reports whether stage is one the loader accepts.

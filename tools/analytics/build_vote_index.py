@@ -60,10 +60,12 @@ totals: 2 = for, 3 = mot, 1 = ikke tilstede.
 import argparse
 import datetime
 import hashlib
+import http.client
 import json
 import os
 import pathlib
 import re
+import socket
 import sys
 import tempfile
 import threading
@@ -110,8 +112,99 @@ def wait_for_slot() -> None:
         time.sleep(delay)
 
 
-def fetch(url: str, tries: int = 12) -> dict:
-    """GET + JSON, cached by URL under CACHE; 429-backed-off so a burst is safe.
+RETRYABLE_HTTP_CODES = {429, 500, 502, 503, 504}
+
+
+def _create_connection_ipv4_first(
+    address: tuple[str, int],
+    timeout: float | None = socket._GLOBAL_DEFAULT_TIMEOUT,
+    source_address: tuple[str, int] | None = None,
+) -> socket.socket:
+    """Connect preferring IPv4 (AF_INET) before falling back to IPv6 (AF_INET6).
+
+    data.stortinget.no advertises AAAA records, and in environments without IPv6
+    routing urllib can hit OSError(ENETUNREACH) or stall before trying IPv4.
+    Trying AF_INET first avoids IPv6 failures while still falling back cleanly
+    to AF_INET6 if a host has no IPv4 records.
+    """
+    host, port = address
+    last_err: OSError | None = None
+    for family in (socket.AF_INET, socket.AF_INET6):
+        try:
+            infos = socket.getaddrinfo(host, port, family, socket.SOCK_STREAM)
+        except socket.gaierror as err:
+            last_err = err
+            continue
+        for af, socktype, proto, _, sa in infos:
+            sock = None
+            try:
+                sock = socket.socket(af, socktype, proto)
+                if timeout is not socket._GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+                sock.connect(sa)
+                return sock
+            except OSError as err:
+                last_err = err
+                if sock is not None:
+                    sock.close()
+    if last_err is not None:
+        raise last_err
+    raise OSError(f"getaddrinfo returns an empty list for {host!r}:{port}")
+
+
+class _IPv4FirstHTTPConnection(http.client.HTTPConnection):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._create_connection = _create_connection_ipv4_first
+
+
+class _IPv4FirstHTTPSConnection(http.client.HTTPSConnection):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._create_connection = _create_connection_ipv4_first
+
+
+class _IPv4FirstHTTPHandler(urllib.request.HTTPHandler):
+    def http_open(self, req):
+        return self.do_open(_IPv4FirstHTTPConnection, req)
+
+
+class _IPv4FirstHTTPSHandler(urllib.request.HTTPSHandler):
+    def https_open(self, req):
+        return self.do_open(_IPv4FirstHTTPSConnection, req, context=self._context)
+
+
+_OPENER = urllib.request.build_opener(_IPv4FirstHTTPHandler(), _IPv4FirstHTTPSHandler())
+
+
+def _urlopen(req: urllib.request.Request, timeout: float = 60):
+    return _OPENER.open(req, timeout=timeout)
+
+
+def _write_text_atomic(path: pathlib.Path, body: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    tmp = pathlib.Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(body)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, path)
+    except Exception:
+        tmp.unlink(missing_ok=True)
+        raise
+
+
+def fetch(url: str, tries: int = 12, use_cache: bool = True) -> dict:
+    """GET + JSON, cached by URL under CACHE; retries transient HTTP and network errors.
+
+    Uses an IPv4-first opener so hosts advertising unreachable AAAA records do not
+    stall or fail with ENETUNREACH. Set use_cache=False for mutable session
+    listings (SAKER / VOTERINGER on an open session) while keeping immutable
+    RESULTAT / FORSLAG payloads cached by votering_id.
 
     Safe to call from several threads: the cache file is written to a temp name that
     includes the thread id, then moved into place, so two workers meeting the same
@@ -119,26 +212,38 @@ def fetch(url: str, tries: int = 12) -> dict:
     """
     CACHE.mkdir(parents=True, exist_ok=True)
     f = CACHE / hashlib.sha256(url.encode()).hexdigest()
-    if f.exists() and f.stat().st_size > 0:
+    if use_cache and f.exists() and f.stat().st_size > 0:
         return json.loads(f.read_bytes())
     backoff = 3.0
-    for _ in range(tries):
+    last_err: Exception | None = None
+    for attempt in range(tries):
         try:
             wait_for_slot()
             req = urllib.request.Request(url, headers={"User-Agent": "ektevalgomat vote index"})
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with _urlopen(req, timeout=60) as r:
                 body = r.read()
+            parsed = json.loads(body)
             tmp = f.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")
             tmp.write_bytes(body)
             os.replace(tmp, f)
-            return json.loads(body)
+            return parsed
         except urllib.error.HTTPError as e:
-            if e.code == 429:
-                time.sleep(backoff)
-                backoff = min(backoff * 1.7, 30)
-                continue
+            if e.code in RETRYABLE_HTTP_CODES:
+                last_err = e
+                if attempt + 1 < tries:
+                    time.sleep(backoff)
+                    backoff = min(backoff * 1.7, 30.0)
+                    continue
+                break
             raise
-    raise RuntimeError(f"gave up after {tries} tries: {url}")
+        except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as e:
+            last_err = e
+            if attempt + 1 < tries:
+                time.sleep(backoff)
+                backoff = min(backoff * 1.7, 30.0)
+                continue
+            break
+    raise RuntimeError(f"gave up after {tries} tries ({last_err}): {url}") from last_err
 
 
 def strip_html(s: str | None) -> str:
@@ -237,7 +342,7 @@ def session_from_date(d: str) -> str:
     return f"{start}-{start + 1}"
 
 
-def session_votes(sessions: list[str]) -> tuple[dict[int, str], dict[int, str]]:
+def session_votes(sessions: list[str], use_cache: bool = True) -> tuple[dict[int, str], dict[int, str]]:
     """votering id -> session, from every sak in every named session.
 
     A case that spans two sessions is listed by both, and each listing returns the
@@ -254,14 +359,14 @@ def session_votes(sessions: list[str]) -> tuple[dict[int, str], dict[int, str]]:
     claims: dict[int, set[str]] = {}
     dates: dict[int, str] = {}
     for ses in sessions:
-        sak_list = fetch(SAKER.format(ses)).get("saker_liste") or []
+        sak_list = fetch(SAKER.format(ses), use_cache=use_cache).get("saker_liste") or []
         got = 0
         for sak in sak_list:
             sid = sak.get("id")
             if not sid:
                 continue
             try:
-                body = fetch(VOTERINGER.format(sid))
+                body = fetch(VOTERINGER.format(sid), use_cache=use_cache)
             except Exception as e:  # noqa: BLE001 - report, never hide
                 print(f"  sak {sid} ({ses}): fetch failed: {e}", file=sys.stderr)
                 continue
@@ -336,9 +441,19 @@ def main(argv: list[str]) -> int:
                     help="parallel fetchers; the shared gate keeps the request rate polite")
     ap.add_argument("--replace", action="store_true",
                     help="replace the index instead of merging with its existing sessions")
+    ap.add_argument("--incremental", action="store_true",
+                    help="preserve existing votes in index.json, walk only --sessions, and fetch only missing voterings")
+    ap.add_argument("--use-cached-listings", action="store_true",
+                    help="with --incremental, read cached SAKER/VOTERINGER listings instead of refreshing them")
+    ap.add_argument("--allow-partial", action="store_true",
+                    help="with --incremental, allow writing even if some missing votering fetches failed")
     ap.add_argument("--sessions", default="",
                     help="comma-separated sessions to walk exhaustively, e.g. 2025-2026,2024-2025")
     args = ap.parse_args(argv)
+
+    if args.incremental and args.replace:
+        print("--incremental and --replace cannot be combined", file=sys.stderr)
+        return 2
 
     cites = cited_votes()
     if not cites:
@@ -349,38 +464,60 @@ def main(argv: list[str]) -> int:
     wide: dict[int, str] = {}
     dates: dict[int, str] = {}
     sessions = [x.strip() for x in args.sessions.split(",") if x.strip()]
-    # A union with the sessions the index already holds, not a replacement.
-    # The artefact is regenerated from the sessions named, so running one session
-    # on its own used to DELETE every other session's votes: 2075 became 0 while the
-    # run reported success and wrote a smaller file. A partial run may only grow
-    # the corpus. --replace is there for a deliberate rebuild.
-    #
-    # This applies to the bare invocation too, which is the one in the usage block
-    # above and the easiest to reach by accident: with no --sessions it names no
-    # session at all, so 6848 votes were rewritten as the 104 the content cites.
-    # Measured with --dry-run before the guard was widened, 2026-10-27.
-    if not args.replace and (OUT / "index.json").exists():
-        try:
-            prev = json.loads((OUT / "index.json").read_text()).get("votes") or []
-        except Exception:  # noqa: BLE001 - a broken index is rebuilt, not trusted
-            prev = []
-        keep = sorted({v.get("session") for v in prev if v.get("session")})
-        added = [x for x in keep if x not in sessions]
-        if added:
-            print(f"keeping {len(added)} session(s) already in the index: {', '.join(added)}",
-                  file=sys.stderr)
-            sessions = added + sessions
-    if sessions:
-        wide, dates = session_votes(sessions)
-        print(f"{len(wide)} voterings found by walking {len(sessions)} session(s)", file=sys.stderr)
+    index_path = OUT / "index.json"
+    existing_by_vid: dict[int, dict] = {}
 
-    allvids = sorted({int(v) for v in cites} | set(wide))
+    if args.incremental:
+        if not index_path.exists():
+            print(f"--incremental requires an existing index at {index_path}", file=sys.stderr)
+            return 2
+        try:
+            existing_doc = json.loads(index_path.read_text())
+            existing_votes = existing_doc["votes"]
+            if not isinstance(existing_votes, list):
+                raise ValueError("votes is not a list")
+        except Exception as e:  # noqa: BLE001 - fail loudly on unreadable index
+            print(f"cannot read existing index {index_path}: {e}", file=sys.stderr)
+            return 2
+        existing_by_vid = {int(v["votering_id"]): dict(v) for v in existing_votes}
+        if sessions:
+            wide, dates = session_votes(sessions, use_cache=args.use_cached_listings)
+            print(f"{len(wide)} voterings found by walking {len(sessions)} session(s)", file=sys.stderr)
+        to_fetch = sorted((set(wide) | {int(v) for v in cites}) - set(existing_by_vid))
+        print(f"incremental: {len(existing_by_vid)} existing, {len(to_fetch)} missing to fetch",
+              file=sys.stderr)
+    else:
+        # A union with the sessions the index already holds, not a replacement.
+        # The artefact is regenerated from the sessions named, so running one session
+        # on its own used to DELETE every other session's votes: 2075 became 0 while the
+        # run reported success and wrote a smaller file. A partial run may only grow
+        # the corpus. --replace is there for a deliberate rebuild.
+        #
+        # This applies to the bare invocation too, which is the one in the usage block
+        # above and the easiest to reach by accident: with no --sessions it names no
+        # session at all, so 6848 votes were rewritten as the 104 the content cites.
+        # Measured with --dry-run before the guard was widened, 2026-10-27.
+        if not args.replace and index_path.exists():
+            try:
+                prev = json.loads(index_path.read_text()).get("votes") or []
+            except Exception:  # noqa: BLE001 - a broken index is rebuilt, not trusted
+                prev = []
+            keep = sorted({v.get("session") for v in prev if v.get("session")})
+            added = [x for x in keep if x not in sessions]
+            if added:
+                print(f"keeping {len(added)} session(s) already in the index: {', '.join(added)}",
+                      file=sys.stderr)
+                sessions = added + sessions
+        if sessions:
+            wide, dates = session_votes(sessions)
+            print(f"{len(wide)} voterings found by walking {len(sessions)} session(s)", file=sys.stderr)
+        to_fetch = sorted({int(v) for v in cites} | set(wide))
 
     def build(vid: int):
         """One vote record, or None when its tally could not be fetched."""
         key = str(vid)
         try:
-            rows = fetch(RESULTAT.format(key)).get("voteringsresultat_liste") or []
+            rows = fetch(RESULTAT.format(key), use_cache=True).get("voteringsresultat_liste") or []
         except Exception as e:  # noqa: BLE001 - report, never hide
             print(f"  votering {key}: fetch failed: {type(e).__name__}: {e}", file=sys.stderr)
             return None
@@ -388,7 +525,7 @@ def main(argv: list[str]) -> int:
             print(f"  votering {key}: no per-representative rows (unanimous or not a vote)",
                   file=sys.stderr)
         try:
-            fl = fetch(FORSLAG.format(key)).get("voteringsforslag_liste") or []
+            fl = fetch(FORSLAG.format(key), use_cache=True).get("voteringsforslag_liste") or []
         except Exception as e:  # noqa: BLE001 - one unreadable proposal must not end the run
             print(f"  votering {key}: forslag fetch failed: {type(e).__name__}: {e}", file=sys.stderr)
             return None
@@ -416,29 +553,52 @@ def main(argv: list[str]) -> int:
             **({"unmapped_parties": um} if (um := unmapped(rows)) else {}),
             "cited_by": (cites.get(key) or {}).get("evidence_ids") or [],
             "coded_parties": (cites.get(key) or {}).get("parties") or [],
-            # The session is the walk's answer when it has one. A vote reached
-            # through a citation before any walk ran had no session at all, and the
-            # session the index kept could not pull it in: the union of sessions is
-            # derived from the labels themselves, so an unlabelled vote was invisible
-            # to the very walk that would have labelled it (measured 2026-10-29: 4 179
-            # votes across 15 sessions). Its own date closes that loop.
-            "session": wide.get(int(key)) or session_from_date(date),
+            # Prefer the vote's own date when known (a carried-over sak walked in one
+            # session can still list an older vote from the prior session); fall back
+            # to the walk claim when no date was returned.
+            "session": session_from_date(date) or wide.get(int(key), ""),
             "date": date,
         }
 
     votes, failed = [], 0
-    if args.workers > 1:
-        from concurrent.futures import ThreadPoolExecutor
-        with ThreadPoolExecutor(max_workers=args.workers) as pool:
-            results = list(pool.map(build, allvids))
+    if args.incremental:
+        for vid, rec in existing_by_vid.items():
+            key = str(vid)
+            rec["cited_by"] = (cites.get(key) or {}).get("evidence_ids") or []
+            rec["coded_parties"] = (cites.get(key) or {}).get("parties") or []
+            if not rec.get("date") and dates.get(vid):
+                rec["date"] = dates[vid]
+            if not rec.get("session"):
+                rec["session"] = session_from_date(rec.get("date", "")) or wide.get(vid, "")
+            votes.append(rec)
+
+    if to_fetch:
+        if args.workers > 1:
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=args.workers) as pool:
+                results = list(pool.map(build, to_fetch))
+        else:
+            results = [build(v) for v in to_fetch]
     else:
-        results = [build(v) for v in allvids]
+        results = []
+
     for r in results:
         if r is None:
             failed += 1
         else:
             votes.append(r)
     votes.sort(key=lambda v: v["votering_id"])
+
+    if args.incremental:
+        if failed > 0 and not args.allow_partial:
+            print(f"incremental sync had {failed} fetch failure(s); refusing to write "
+                  f"(re-run or pass --allow-partial)", file=sys.stderr)
+            return 2
+        min_expected = max(len(existing_by_vid), len(existing_votes))
+        if len(votes) < min_expected:
+            print(f"incremental sync would shrink index from {min_expected} to {len(votes)}; "
+                  f"refusing to write", file=sys.stderr)
+            return 2
 
     if not votes:
         print("fetched no votes at all: treat as failure", file=sys.stderr)
@@ -451,26 +611,11 @@ def main(argv: list[str]) -> int:
           f"(a vote with neither a listing claim nor a date)", file=sys.stderr)
     body = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
     if args.dry_run:
-        print(f"would write {len(votes)} votes to {OUT}/index.json ({len(body)} bytes)")
+        print(f"would write {len(votes)} votes to {index_path} ({len(body)} bytes)")
         return 0
-    _write_text_atomic(OUT / "index.json", body)
-    print(f"wrote {OUT}/index.json: {len(votes)} votes, {failed} fetch failures")
+    _write_text_atomic(index_path, body)
+    print(f"wrote {index_path}: {len(votes)} votes, {failed} fetch failures")
     return 0
-
-
-def _write_text_atomic(path: pathlib.Path, body: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
-    tmp = pathlib.Path(tmp_name)
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as fh:
-            fh.write(body)
-            fh.flush()
-            os.fsync(fh.fileno())
-        os.replace(tmp, path)
-    except Exception:
-        tmp.unlink(missing_ok=True)
-        raise
 
 
 if __name__ == "__main__":

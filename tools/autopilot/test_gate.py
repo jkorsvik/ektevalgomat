@@ -91,6 +91,145 @@ def test_empty_item_with_ok_false_is_still_not_a_failure():
     assert failed == 0, "a zero-file item must not count as failed even when ok is False"
     assert empty == [("leftover", "already promoted")], empty
 
+def _valid_evidence(**overrides) -> dict:
+    base = {
+        "id": "ev-test-1",
+        "statement_id": "utsagn-01",
+        "party_id": "ap",
+        "actor": "Arbeiderpartiet",
+        "date": "2026-01-15",
+        "evidence_type": "votering",
+        "evidence_class": "fakta",
+        "scan_summary": "Stemte for forslaget.",
+        "claim_action": "Stemte for forslaget i Stortinget.",
+        "status": "stemte_for",
+        "source_tier": "A",
+        "source_name": "Stortinget votering 27523",
+        "source_url": "https://stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/Voteringsoversikt/?p=100&dnid=1#vt=27523",
+        "claim_confidence": "dokumentert",
+        "context_note": "Kontekst.",
+        "retrieved_at": "2026-02-01",
+    }
+    base.update(overrides)
+    return base
+
+
+def test_program_errors_validates_plural_statements_and_rejects_singular():
+    stmts = {"utsagn-01", "utsagn-02"}
+    parties = {"ap"}
+    dims = {"klima"}
+    base = {
+        "id": "ap",
+        "source_url": "https://example.no/prog",
+        "source_name": "Partiprogram",
+    }
+
+    ok_doc = {**base, "points": [{"quote": "Et langt nok sitat fra programmet.", "dimension": "klima",
+                                  "statements": ["utsagn-01", "utsagn-02"]}]}
+    assert gate.program_errors(ok_doc, parties, dims, stmts) == []
+
+    bad_unknown = {**base, "points": [{"quote": "Et langt nok sitat fra programmet.",
+                                       "statements": ["utsagn-01", "utsagn-99"]}]}
+    errs = gate.program_errors(bad_unknown, parties, dims, stmts)
+    assert any("utsagn-99" in e for e in errs), errs
+
+    bad_dup = {**base, "points": [{"quote": "Et langt nok sitat fra programmet.",
+                                   "statements": ["utsagn-01", "utsagn-01"]}]}
+    errs = gate.program_errors(bad_dup, parties, dims, stmts)
+    assert any("duplicate" in e.lower() or "twice" in e.lower() for e in errs), errs
+
+    bad_type = {**base, "points": [{"quote": "Et langt nok sitat fra programmet.",
+                                    "statements": "utsagn-01"}]}
+    errs = gate.program_errors(bad_type, parties, dims, stmts)
+    assert any("list" in e.lower() for e in errs), errs
+
+    bad_singular = {**base, "points": [{"quote": "Et langt nok sitat fra programmet.",
+                                        "statement": "utsagn-01"}]}
+    errs = gate.program_errors(bad_singular, parties, dims, stmts)
+    assert any("statement" in e.lower() for e in errs), errs
+
+
+def test_program_errors_rejects_whitespace_and_non_string_statements():
+    stmts = {"utsagn-01", "123"}
+    parties = {"ap"}
+    dims = {"klima"}
+    base = {
+        "id": "ap",
+        "source_url": "https://example.no/prog",
+        "source_name": "Partiprogram",
+    }
+
+    for bad_entry in (" utsagn-01 ", "utsagn-01\n", 123, None, ""):
+        doc = {**base, "points": [{"quote": "Et langt nok sitat fra programmet.",
+                                   "statements": [bad_entry]}]}
+        errs = gate.program_errors(doc, parties, dims, stmts)
+        assert any("unknown statement" in e for e in errs), f"expected rejection for {bad_entry!r}, got {errs}"
+
+
+def test_schema_errors_validates_secondary_statement_ids():
+    stmts = {"utsagn-01", "utsagn-02"}
+    parties = {"ap"}
+
+    ok_ev = _valid_evidence(secondary_statement_ids=["utsagn-02"])
+    assert gate.schema_errors(ok_ev, stmts, parties) == []
+
+    bad_ev = _valid_evidence(secondary_statement_ids=["utsagn-02", "utsagn-99"])
+    errs = gate.schema_errors(bad_ev, stmts, parties)
+    assert any("secondary_statement_id" in e and "utsagn-99" in e for e in errs), errs
+
+    bad_type = _valid_evidence(secondary_statement_ids="utsagn-02")
+    errs = gate.schema_errors(bad_type, stmts, parties)
+    assert any("secondary_statement_ids" in e for e in errs), errs
+
+
+def test_vote_status_regex_catches_suffixed_statuses_and_reads_claim_action():
+    stmts = {"utsagn-01"}
+    parties = {"ap"}
+
+    # Vote id present ONLY in claim_action must satisfy schema_errors and be verified by vote_error.
+    ev = _valid_evidence(
+        status="stemte_for_forslaget",
+        source_name="Stortinget sak 100",
+        source_url="https://stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=100",
+        context_note="Kontekst uten nummer.",
+        claim_action="Stemte for i votering 27523.",
+    )
+    assert gate.schema_errors(ev, stmts, parties) == []
+
+    # Missing vote id on suffixed status must fail schema_errors.
+    ev_no_id = {**ev, "claim_action": "Stemte for uten id."}
+    errs = gate.schema_errors(ev_no_id, stmts, parties)
+    assert any("no vote id" in e for e in errs), errs
+
+    # vote_error must NOT silently skip suffixed stemte_for_* / stemte_mot_*!
+    seen_vids: list[str] = []
+    old_fetch = gate.fetch_votes
+    old_rejects = gate.rejects_proposal
+    old_side = gate.party_side
+    try:
+        gate.fetch_votes = lambda vid: (seen_vids.append(vid) or [])
+        gate.rejects_proposal = lambda vid: False
+        # Party actually voted "mot", while status claims "stemte_for_forslaget" -> MUST fail!
+        gate.party_side = lambda rows, party: ("mot", {"for": 0, "mot": 40})
+        err = gate.vote_error(ev)
+        assert err is not None and "not for" in err, err
+        assert seen_vids == ["27523"], seen_vids
+
+        # Suffixed stemte_mot_forslag when party voted "for" -> MUST fail!
+        ev_mot = {**ev, "status": "stemte_mot_forslag"}
+        gate.party_side = lambda rows, party: ("for", {"for": 40, "mot": 0})
+        err_mot = gate.vote_error(ev_mot)
+        assert err_mot is not None and "not mot" in err_mot, err_mot
+
+        # Matching side passes.
+        gate.party_side = lambda rows, party: ("for", {"for": 40, "mot": 0})
+        assert gate.vote_error(ev) is None
+    finally:
+        gate.fetch_votes = old_fetch
+        gate.rejects_proposal = old_rejects
+        gate.party_side = old_side
+
+
 def main() -> int:
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     bad = 0

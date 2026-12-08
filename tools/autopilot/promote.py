@@ -20,6 +20,7 @@ so the loop knows what is done.
 """
 
 import datetime
+import os
 import pathlib
 import re
 import shutil
@@ -38,6 +39,7 @@ ARCHIVE = ROOT / "internal/data/archive"
 ARCHIVE_TOOL = ROOT / "tools/archive/build_archive.py"
 VOTES = ROOT / "internal/data/votes"
 VOTE_TOOL = ROOT / "tools/analytics/build_vote_index.py"
+PERSON_VOTE_TOOL = ROOT / "tools/analytics/build_person_vote_index.py"
 QUEUE = pathlib.Path(__file__).resolve().parent / "queue.yaml"
 
 
@@ -166,11 +168,35 @@ def cites_votes(paths: list[pathlib.Path]) -> bool:
     return False
 
 
+def _subprocess_env() -> dict[str, str]:
+    env = os.environ.copy()
+    homebrew = "/opt/homebrew/bin"
+    path = env.get("PATH", "")
+    if os.path.isdir(homebrew) and homebrew not in path.split(os.pathsep):
+        env["PATH"] = homebrew + (os.pathsep + path if path else "")
+    return env
+
+
 def rebuild_votes() -> tuple[bool, str]:
     p = subprocess.run(["uv", "run", str(VOTE_TOOL)],
                        cwd=ROOT, capture_output=True, text=True,
-                       env={**__import__("os").environ,
-                            "PATH": "/opt/homebrew/bin:" + __import__("os").environ["PATH"]})
+                       env=_subprocess_env())
+    if p.returncode != 0:
+        return False, (p.stdout + p.stderr).strip()[-500:]
+    return True, ""
+
+
+def rebuild_person_votes() -> tuple[bool, str]:
+    """Rebuild internal/data/votes/persons.json alongside votes/index.json.
+
+    TestPersonVotesAgreeWithPartyIndex (internal/data/person_votes_test.go)
+    fails whenever votes/persons.json checks a different number of divisions
+    than votes/index.json. Rebuilding only the party index therefore forced
+    go test to fail and rolled back every vote-bearing promotion.
+    """
+    p = subprocess.run(["uv", "run", str(PERSON_VOTE_TOOL)],
+                       cwd=ROOT, capture_output=True, text=True,
+                       env=_subprocess_env())
     if p.returncode != 0:
         return False, (p.stdout + p.stderr).strip()[-500:]
     return True, ""
@@ -179,11 +205,16 @@ def rebuild_votes() -> tuple[bool, str]:
 def rebuild_archive() -> tuple[bool, str]:
     p = subprocess.run(["uv", "run", str(ARCHIVE_TOOL), "--out", str(ARCHIVE), "--quiet"],
                        cwd=ROOT, capture_output=True, text=True,
-                       env={**__import__("os").environ,
-                            "PATH": "/opt/homebrew/bin:" + __import__("os").environ["PATH"]})
+                       env=_subprocess_env())
     if p.returncode != 0:
         return False, (p.stdout + p.stderr).strip()[-500:]
     return True, ""
+
+
+def item_id_for(item: pathlib.Path) -> str:
+    meta_path = item / "meta.yaml"
+    meta = (yaml.safe_load(meta_path.read_text()) or {}) if meta_path.exists() else {}
+    return str(meta.get("id") or item.name)
 
 
 def set_status(item_id: str, status: str, error: str = "") -> None:
@@ -199,9 +230,8 @@ def set_status(item_id: str, status: str, error: str = "") -> None:
 
 
 def promote(item: pathlib.Path, dry: bool) -> tuple[bool, str]:
-    meta = yaml.safe_load((item / "meta.yaml").read_text()) if (item / "meta.yaml").exists() else {}
+    meta = (yaml.safe_load((item / "meta.yaml").read_text()) or {}) if (item / "meta.yaml").exists() else {}
     kind = meta.get("kind", "evidence")
-    item_id = meta.get("id", item.name)
     yamls = [f for f in item.glob("*.yaml") if f.name != "meta.yaml"]
     if not yamls:
         return False, "no yaml to promote"
@@ -213,13 +243,21 @@ def promote(item: pathlib.Path, dry: bool) -> tuple[bool, str]:
             return True, f"would write {dest.relative_to(ROOT)}"
         PROGRAMS.mkdir(parents=True, exist_ok=True)
         backup = dest.read_text() if dest.exists() else None
-        shutil.copy(yamls[0], dest)
-        ok, msg = run_tests()
-        if not ok:
+
+        def rollback_program() -> None:
             if backup is None:
                 dest.unlink(missing_ok=True)
             else:
                 dest.write_text(backup)
+
+        shutil.copy(yamls[0], dest)
+        try:
+            ok, msg = run_tests()
+        except Exception:
+            rollback_program()
+            raise
+        if not ok:
+            rollback_program()
             return False, msg
         return True, f"wrote {dest.relative_to(ROOT)}"
 
@@ -238,61 +276,82 @@ def promote(item: pathlib.Path, dry: bool) -> tuple[bool, str]:
     if dry:
         return True, "would move " + ", ".join(d.name for _, d in moved)
 
-    # The archive is generated from the dataset, so it is restored, not merged:
-    # a half-rebuilt archive would look complete to the coverage test's count.
-    archive_backup = None
-    if quoted_claim_added([d for _, d in moved]):
-        archive_backup = pathlib.Path(tempfile.mkdtemp()) / "archive"
-        shutil.copytree(ARCHIVE, archive_backup)
-        ok, msg = rebuild_archive()
-        if not ok:
-            for src, dest in moved:
-                shutil.move(str(dest), str(src))
-            return False, f"archive rebuild failed: {msg}"
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp = pathlib.Path(tmpdir)
+        archive_backed_up = False
+        archive_backup = tmp / "archive"
+        votes_backed_up = False
+        votes_backup = tmp / "votes"
+        tests_before: str | None = None
+        docs_before: dict[str, str] | None = None
 
-    # The vote index is generated from the content too: if the new rows cite a
-    # votering the index does not hold, every later test run fails on it.
-    votes_backup = None
-    if cites_votes([d for _, d in moved]):
-        votes_backup = pathlib.Path(tempfile.mkdtemp()) / "votes"
-        if VOTES.exists():
-            shutil.copytree(VOTES, votes_backup)
-        ok, msg = rebuild_votes()
-        if not ok:
+        def rollback() -> None:
             for src, dest in moved:
-                shutil.move(str(dest), str(src))
-            if archive_backup is not None:
-                shutil.rmtree(ARCHIVE)
-                shutil.copytree(archive_backup, ARCHIVE)
-            return False, f"vote index rebuild failed: {msg}"
+                if dest.exists():
+                    shutil.move(str(dest), str(src))
+            if tests_before is not None:
+                TESTS.write_text(tests_before)
+            if docs_before is not None:
+                for rel, text in docs_before.items():
+                    (ROOT / rel).write_text(text)
+            if archive_backed_up:
+                if ARCHIVE.exists():
+                    shutil.rmtree(ARCHIVE)
+                if archive_backup.exists():
+                    shutil.copytree(archive_backup, ARCHIVE)
+            if votes_backed_up:
+                if VOTES.exists():
+                    shutil.rmtree(VOTES)
+                if votes_backup.exists():
+                    shutil.copytree(votes_backup, VOTES)
 
-    tests_before = TESTS.read_text()
-    counts = real_counts()
-    docs = bump_docs(counts, datetime.date.today().isoformat())
-    docs_before = {rel: (ROOT / rel).read_text() for rel in docs}
-    TESTS.write_text(bump_tests(counts["statements"], counts["evidence"]))
-    for rel, text in docs.items():
-        (ROOT / rel).write_text(text)
-    ok, msg = run_tests()
-    if not ok:
-        for src, dest in moved:
-            shutil.move(str(dest), str(src))
-        TESTS.write_text(tests_before)
-        for rel, text in docs_before.items():
-            (ROOT / rel).write_text(text)
-        if archive_backup is not None:
-            shutil.rmtree(ARCHIVE)
-            shutil.copytree(archive_backup, ARCHIVE)
-        if votes_backup is not None and votes_backup.exists():
-            shutil.rmtree(VOTES)
-            shutil.copytree(votes_backup, VOTES)
-        return False, msg
-    return True, f"promoted {len(moved)} files ({counts['evidence']} evidence now)"
+        try:
+            # The archive is generated from the dataset, so it is restored, not merged:
+            # a half-rebuilt archive would look complete to the coverage test's count.
+            if quoted_claim_added([d for _, d in moved]):
+                if ARCHIVE.exists():
+                    shutil.copytree(ARCHIVE, archive_backup)
+                archive_backed_up = True
+                ok, msg = rebuild_archive()
+                if not ok:
+                    rollback()
+                    return False, f"archive rebuild failed: {msg}"
+
+            # Both vote indexes (votes/index.json and votes/persons.json) are generated
+            # from the content and checked against each other by go test.
+            if cites_votes([d for _, d in moved]):
+                if VOTES.exists():
+                    shutil.copytree(VOTES, votes_backup)
+                votes_backed_up = True
+                ok, msg = rebuild_votes()
+                if not ok:
+                    rollback()
+                    return False, f"vote index rebuild failed: {msg}"
+                ok, msg = rebuild_person_votes()
+                if not ok:
+                    rollback()
+                    return False, f"person vote index rebuild failed: {msg}"
+
+            tests_before = TESTS.read_text()
+            counts = real_counts()
+            docs = bump_docs(counts, datetime.date.today().isoformat())
+            docs_before = {rel: (ROOT / rel).read_text() for rel in docs}
+            TESTS.write_text(bump_tests(counts["statements"], counts["evidence"]))
+            for rel, text in docs.items():
+                (ROOT / rel).write_text(text)
+            ok, msg = run_tests()
+            if not ok:
+                rollback()
+                return False, msg
+            return True, f"promoted {len(moved)} files ({counts['evidence']} evidence now)"
+        except Exception:
+            rollback()
+            raise
 
 
 def run_tests() -> tuple[bool, str]:
     p = subprocess.run(["go", "test", "./..."], cwd=ROOT, capture_output=True, text=True,
-                       env={**__import__("os").environ, "PATH": "/opt/homebrew/bin:" + __import__("os").environ["PATH"]})
+                       env=_subprocess_env())
     lines = p.stdout.strip().splitlines() + p.stderr.strip().splitlines()
     if p.returncode == 0:
         return True, "\n".join(lines[-4:])
@@ -316,10 +375,11 @@ def main(argv: list[str]) -> int:
         return 2
     fails = 0
     for item in items:
+        item_id = item_id_for(item)
         ok, msg = promote(item, dry)
-        print(f"{'PASS' if ok else 'FAIL'} {item.name}: {msg}")
+        print(f"{'PASS' if ok else 'FAIL'} {item_id}: {msg}")
         if not dry:
-            set_status(item.name, "passed" if ok else "failed", "" if ok else msg)
+            set_status(item_id, "passed" if ok else "failed", "" if ok else msg)
         fails += not ok
     return 1 if fails else 0
 

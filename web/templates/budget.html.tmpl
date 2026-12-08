@@ -18,9 +18,12 @@
      utsagn pages). A finding with no statement says so rather than being
      forced into the nearest one.
 
-     This is a PROPOSAL page, not a result page. The budget presented
-     2026-10-07 is the government's forslag; Stortinget has not voted yet.
-     Nothing here may be phrased as something the budget "decided". */}}
+     Three distinct budget stages are kept separate here:
+     (1) Prop. 1 S (2026-10-07) — the government's proposal,
+     (2) Rammevedtak (2026-12-07, sak 200449, vid=28829) — Stortinget's adopted
+         22 rammeområder and companion proposals,
+     (3) Fagkomiteenes innstillinger (Innst. 3 S–16 S) og endelig saldering —
+         pending post-level decisions. */}}
 <main>
   <h1>Budsjettet</h1>
 
@@ -37,11 +40,14 @@
       {{if .Budget.Presented}}· lagt fram {{.Budget.Presented}}{{end}}
       {{if .Budget.RetrievedAt}}· hentet {{.Budget.RetrievedAt}}{{end}}
     </p>
-    <p class="budget-status"><strong>Dette er et forslag, ikke et vedtak.</strong>
-      Regjeringen la fram forslaget 7. oktober 2026. Stortinget behandler det nå,
-      med finansinnstilling 30. november og rammevedtak 7. desember. Tallene på
-      denne siden er regjeringens forslag. Ingenting er vedtatt ennå, og et parti
-      kan derfor ikke få «brutt løfte» for et beløp som bare mangler i forslaget.</p>
+    <p class="budget-status"><strong>Status per 7. desember 2026: Rammevedtaket er vedtatt, saldering gjenstår.</strong>
+      Regjeringen la fram forslaget (Prop. 1 S) 7. oktober 2026. Stortinget vedtok
+      rammevedtaket 7. desember 2026 med 52 mot 49 stemmer (sak 200449, votering 28829).
+      Fagkomiteenes budsjettinnstillinger (Innst. 3 S–16 S) og den endelige salderingen
+      gjenstår fortsatt. Departementstallene og postfunnene under viser regjeringens
+      forslag — et parti kan fortsatt ikke få «brutt løfte» bare for et beløp som mangler
+      i forslaget — mens rammevedtaket og partienes 2027-alternativer vises i egen seksjon
+      under.</p>
   </section>
 
   <section class="budget-figures">
@@ -53,6 +59,73 @@
     </div>
     {{end}}
   </section>
+
+  <details class="budget-section" id="rammevedtak-2027" open>
+    <summary class="budget-section-sum"><h2>Rammevedtaket 2027 og partienes alternativer</h2></summary>
+    <p class="budget-lede">Den {{.Rammer2027.VoteDateHuman}} vedtok Stortinget budsjettrammene for alle 22 rammeområder i {{.Rammer2027.Year}}-budsjettet ({{.Rammer2027.Totals.VedtattChange}} mrd. kr netto mot Prop. 1 S, totalt {{.Rammer2027.Totals.VedtattAmount}} mrd. kr før lånetransaksjoner og SPU). Tabellen viser regjeringens Prop. 1 S, det vedtatte rammevedtaket (Forslag nr. 84) og alle seks opposisjonspartienes alternative budsjetter fra {{.Rammer2027.InnstDoc}} Tabell 3.2.</p>
+
+    <div class="party-budget-common">
+      <h3>Vedtatt {{.Rammer2027.VoteDateHuman}} · {{.Rammer2027.VoteFor}} for – {{.Rammer2027.VoteMot}} mot</h3>
+      <p>Sak {{.Rammer2027.SakID}}, votering {{.Rammer2027.VoteringID}} ({{.Rammer2027.VoteringTema}}). {{.Rammer2027.VoteAbsent}} representanter var ikke til stede (utjevnet votering). Kilder: <a href="{{.Rammer2027.InnstURL}}" rel="noopener">{{.Rammer2027.InnstDoc}} ({{.Rammer2027.InnstTitle}}, {{.Rammer2027.InnstDate}})</a> · <a href="{{.Rammer2027.SakURL}}" rel="noopener">Sak {{.Rammer2027.SakID}}</a> · <a href="{{.Rammer2027.VoteringURL}}" rel="noopener">Voteringsoversikt</a>.</p>
+      <ul class="party-budget-common-list">
+        <li><span class="party-budget-common-name">For ({{.Rammer2027.VoteFor}}):</span></li>
+        {{range .Rammer2027.PartiesFor}}<li><span class="rom-dot rom-dot-{{.Party}}"></span><span class="party-budget-common-name">{{.Label}}</span> <span class="num up">{{.Seats}}</span></li>{{end}}
+      </ul>
+      <ul class="party-budget-common-list">
+        <li><span class="party-budget-common-name">Mot ({{.Rammer2027.VoteMot}}):</span></li>
+        {{range .Rammer2027.PartiesMot}}<li><span class="rom-dot rom-dot-{{.Party}}"></span><span class="party-budget-common-name">{{.Label}}</span> <span class="num down">{{.Seats}}</span></li>{{end}}
+      </ul>
+      <p><strong>Vedtatt samtidig (Forslag nr. 76–83, Ap, SV, Sp, R og MDG):</strong> Blant de åtte anmodningsvedtakene som ble vedtatt sammen med rammene er forslag nr. 82 og 83 om +3 mrd. kroner til Klima- og energifondet / Enova rettet mot nullutslippsmaskiner i anlegg og tungtransport, samt forslag nr. 76 om iskantsonen (TFO), nr. 78–79 om teknisk beregningsutvalg og ekspertutvalg for klimagassutslipp, nr. 80 om opptrappingsmål for CO₂-pris på sokkelen fram til 2035 og nr. 81 om modell for utslippskutt fra Bionova.</p>
+      <details>
+        <summary>Vis alle {{len .Rammer2027.Proposals}} vedtatte forslag (nr. 76–83)</summary>
+        <ul>
+          {{range .Rammer2027.Proposals}}
+          <li><strong>Forslag nr. {{.Number}}</strong> ({{.Proposer}} på vegne av {{.PartyLabels}}): {{.Text}}</li>
+          {{end}}
+        </ul>
+      </details>
+    </div>
+
+    <p class="budget-status">Alle beløp i milliarder kroner, avrundet til én desimal (halvveis vekk fra null). Kolonnene etter Prop. 1 S viser avviket fra regjeringens forslag. Fordi alle seks alternative partibudsjetter og flertallets rammevedtak dekker samtlige 22 rammeområder i {{.Rammer2027.InnstDoc}} Tabell 3.2, er sumraden 100 % sammenlignbar på tvers av kolonnene (i motsetning til 2025–2026-tabellen lenger ned, der komitédekningen varierer). Vedtatt Forslag nr. 84 ligger +62,5 mill. kr over innstillingsforliket i Tabell 3.2 (begge avrunder til {{.Rammer2027.Totals.VedtattChange}} mrd. kr).</p>
+
+    <p class="party-budget-sort">
+      Rekkefølge:
+      <a href="/budsjett#rammevedtak-2027"{{if not .Rammer2027.Sort}} aria-current="true"{{end}}>rammeområde (1–22)</a>
+      <a href="/budsjett?rammesort=spredning#rammevedtak-2027"{{if eq .Rammer2027.Sort "spredning"}} aria-current="true"{{end}}>størst uenighet</a>
+      <a href="/budsjett?rammesort=storrelse#rammevedtak-2027"{{if eq .Rammer2027.Sort "storrelse"}} aria-current="true"{{end}}>størst beløp</a>
+    </p>
+
+    <div class="table-scroll">
+      <table class="budget-table party-budget">
+        <thead>
+          <tr>
+            <th>Rammeområde</th>
+            <th class="num">Prop. 1 S</th>
+            {{range .Rammer2027.Cols}}<th class="num{{if .Joint}} joint{{end}}">{{.Label}}</th>{{end}}
+            <th class="num">Spredning</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Rammer2027.Rows}}
+          <tr>
+            <td><strong>{{.Area}}</strong> {{.Name}} <span class="party-budget-posts">{{.Committee}}</span></td>
+            <td class="num">{{.Prop1s}}</td>
+            {{range .Cells}}<td class="num change {{.Class}} fig">{{if gt .Bucket 0}}<span class="party-bar b{{.Bucket}} {{.Class}}" aria-hidden="true"></span>{{end}}<span class="party-num">{{.Change}}</span></td>{{end}}
+            <td class="num">{{.Spread}}</td>
+          </tr>
+          {{end}}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th>{{.Rammer2027.Totals.Label}}</th>
+            <th class="num">{{.Rammer2027.Totals.Prop1s}}</th>
+            {{range .Rammer2027.Totals.Cells}}<th class="num change {{.Class}} fig"><span class="party-num">{{.Change}}</span></th>{{end}}
+            <th class="num">{{.Rammer2027.Totals.Spread}}</th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </details>
 
   <details class="budget-section" open>
     <summary class="budget-section-sum"><h2>Utgifter per departement</h2></summary>

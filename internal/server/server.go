@@ -909,6 +909,7 @@ func New(logger *slog.Logger) http.Handler {
 		}
 		// Ordering is a parameter too: the administrative order answers "what did this
 		// committee do", the two alternatives answer "where do the parties differ".
+		view.Rammer2027 = sortRammer2027Rows(view.Rammer2027, r.URL.Query().Get("rammesort"))
 		view.PartyBudget = sortRows(view.PartyBudget, r.URL.Query().Get("sort"))
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		if err := budgetTmpl.Execute(w, view); err != nil {

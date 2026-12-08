@@ -1,0 +1,1282 @@
+{
+  "year": 2027,
+  "session": "2026-2027",
+  "unit": "kr",
+  "sources": {
+    "innst_2s": {
+      "document": "Innst. 2 S (2026–2027)",
+      "title": "Finansinnstillingen (BERIKTIGET)",
+      "date": "2026-11-30",
+      "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-002s/?all=true"
+    },
+    "rammevedtak": {
+      "sak_id": 200449,
+      "votering_id": 28829,
+      "date": "2026-12-07",
+      "sak_url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=200449",
+      "votering_url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/Voteringsoversikt/?p=200449&dnid=1",
+      "forslag_nr": 84,
+      "forslag_title": "Forslag nr. 84 fra Even A. Røed på vegne av Arbeiderpartiet, Sosialistisk Venstreparti, Senterpartiet og Rødt",
+      "votering_tema": "Forslag 76-84 samt romertallene III-LX."
+    }
+  },
+  "vote": {
+    "sak_id": 200449,
+    "votering_id": 28829,
+    "date": "2026-12-07",
+    "adopted": true,
+    "votering_tema": "Forslag 76-84 samt romertallene III-LX.",
+    "for": 52,
+    "mot": 49,
+    "ikke_tilstede": 68,
+    "parties": [
+      {
+        "party": "ap",
+        "for": 32,
+        "mot": 0,
+        "ikke_tilstede": 21
+      },
+      {
+        "party": "sv",
+        "for": 5,
+        "mot": 0,
+        "ikke_tilstede": 4
+      },
+      {
+        "party": "sp",
+        "for": 5,
+        "mot": 0,
+        "ikke_tilstede": 4
+      },
+      {
+        "party": "rodt",
+        "for": 5,
+        "mot": 0,
+        "ikke_tilstede": 4
+      },
+      {
+        "party": "mdg",
+        "for": 5,
+        "mot": 0,
+        "ikke_tilstede": 3
+      },
+      {
+        "party": "frp",
+        "for": 0,
+        "mot": 29,
+        "ikke_tilstede": 18
+      },
+      {
+        "party": "h",
+        "for": 0,
+        "mot": 14,
+        "ikke_tilstede": 10
+      },
+      {
+        "party": "krf",
+        "for": 0,
+        "mot": 4,
+        "ikke_tilstede": 3
+      },
+      {
+        "party": "v",
+        "for": 0,
+        "mot": 2,
+        "ikke_tilstede": 1
+      }
+    ]
+  },
+  "adopted_proposals": [
+    {
+      "number": 76,
+      "proposer": "Tuva Moflag",
+      "parties": [
+        "ap",
+        "sv",
+        "sp",
+        "rodt",
+        "mdg"
+      ],
+      "betegnelse": "Forslag nr. 76 fra Tuva Moflag på vegne av Arbeiderpartiet, Sosialistisk Venstreparti, Senterpartiet, Rødt og Miljøpartiet De Grønne",
+      "text": "Stortinget ber regjeringen ikke utvide TFO-området til å inneholde områder der det forekommer havis mer enn 0,5 prosent av dagene i april, beregnet på grunnlag av isdata for 30-årsperioden 1996-2025, i inneværende stortingsperiode. Det skal i samme periode ikke utlyses areal i dette området gjennom en ordinær nummerert konsesjonsrunde. Ved neste revisjon av helhetlige forvaltningsplaner for norske havområder skal regjeringen legge til grunn at SVO Iskantsonen omfatter områder der det forekommer havis mer enn det er i gjennomsnitt 0,5 prosent av dagene i april, beregnet på grunnlag av isdata for 30-årsperioden 1996-2025."
+    },
+    {
+      "number": 77,
+      "proposer": "Tuva Moflag",
+      "parties": [
+        "ap",
+        "sv",
+        "sp",
+        "rodt",
+        "mdg"
+      ],
+      "betegnelse": "Forslag nr. 77 fra Tuva Moflag på vegne av Arbeiderpartiet, Sosialistisk Venstreparti, Senterpartiet, Rødt og Miljøpartiet De Grønne",
+      "text": "Stortinget ber regjeringen videreutvikle beregningsverktøyene for norske klimagassutslipp i Grønn bok, med mål om at det kan tallfestes utslippseffekter av flere virkemidler i både ikke-kvotepliktig og kvotepliktig sektor, herunder også effekter av lavere kollektivpriser."
+    },
+    {
+      "number": 78,
+      "proposer": "Tuva Moflag",
+      "parties": [
+        "ap",
+        "sv",
+        "sp",
+        "rodt",
+        "mdg"
+      ],
+      "betegnelse": "Forslag nr. 78 fra Tuva Moflag på vegne av Arbeiderpartiet, Sosialistisk Venstreparti, Senterpartiet, Rødt og Miljøpartiet De Grønne",
+      "text": "Stortinget ber regjeringen opprette et teknisk beregningsutvalg for klimagassutslipp."
+    },
+    {
+      "number": 79,
+      "proposer": "Tuva Moflag",
+      "parties": [
+        "ap",
+        "sv",
+        "sp",
+        "rodt",
+        "mdg"
+      ],
+      "betegnelse": "Forslag nr. 79 fra Tuva Moflag på vegne av Arbeiderpartiet, Sosialistisk Venstreparti, Senterpartiet, Rødt og Miljøpartiet De Grønne",
+      "text": "Det opprettes et hurtigarbeidende ekspertutvalg som skal vurdere utslippstallene som følger av statsbudsjettet for 2027. Regjeringen kommer tilbake til Stortinget med en oversikt og beregninger, samt forslag til hvordan dette skal følges opp, senest i forbindelse med Revidert nasjonalbudsjett 2027."
+    },
+    {
+      "number": 80,
+      "proposer": "Tuva Moflag",
+      "parties": [
+        "ap",
+        "sv",
+        "sp",
+        "rodt",
+        "mdg"
+      ],
+      "betegnelse": "Forslag nr. 80 fra Tuva Moflag på vegne av Arbeiderpartiet, Sosialistisk Venstreparti, Senterpartiet, Rødt og Miljøpartiet De Grønne",
+      "text": "Stortinget ber regjeringen legge frem et mål for opptrapping av CO2-pris på sokkelen frem til 2035 i Revidert nasjonalbudsjett 2027."
+    },
+    {
+      "number": 81,
+      "proposer": "Tuva Moflag",
+      "parties": [
+        "ap",
+        "sv",
+        "sp",
+        "rodt",
+        "mdg"
+      ],
+      "betegnelse": "Forslag nr. 81 fra Tuva Moflag på vegne av Arbeiderpartiet, Sosialistisk Venstreparti, Senterpartiet, Rødt og Miljøpartiet De Grønne",
+      "text": "Stortinget ber regjeringen utvikle en modell som beregner utslippskutt fra Bionova på både kort og lang sikt. En slik modell må vurdere effekten både av tilskudd til Bionova over jordbruksavtalen og over statsbudsjettet, og modellen må synliggjøre både forventet utslippskutt og opptak av karbon gjennom tiltakene."
+    },
+    {
+      "number": 82,
+      "proposer": "Tuva Moflag",
+      "parties": [
+        "ap",
+        "sv",
+        "sp",
+        "rodt",
+        "mdg"
+      ],
+      "betegnelse": "Forslag nr. 82 fra Tuva Moflag på vegne av Arbeiderpartiet, Sosialistisk Venstreparti, Senterpartiet, Rødt og Miljøpartiet De Grønne",
+      "text": "Stortinget ber regjeringen sørge for at den økte bevilgningen til Klima- og energifondet på 3 mrd. kroner mill. kroner benyttes av Enova til raskere overgang til nullutslippsmaskiner innenfor anleggsmaskiner og tungtransport som vil bidra til å nå nullutslippsmålet lastebiler fastsatt i Klimastatus og -plan, og at regjeringen i neste års rapportering redegjør for fremdrift, teknologiutvikling, utslippseffekter og nødvendig virkemiddelbruk for å nå nullutslippsmålene."
+    },
+    {
+      "number": 83,
+      "proposer": "Tuva Moflag",
+      "parties": [
+        "ap",
+        "sv",
+        "sp",
+        "rodt",
+        "mdg"
+      ],
+      "betegnelse": "Forslag nr. 83 fra Tuva Moflag på vegne av Arbeiderpartiet, Sosialistisk Venstreparti, Senterpartiet, Rødt og Miljøpartiet De Grønne",
+      "text": "Stortinget viser til forslag om å tildele 3 mrd. kroner til Enova. Midlene skal rettes mot omstilling av tungtransporten. Stortinget ber regjeringen be Enova vurdere ekspressløsninger for høy fart i omstillingen av tungtransport og anleggsmaskiner, og prioritere tiltak som kan iverksettes i løpet av første halvår og gi raske utslippskutt i 2027. Et av tiltakene som skal vurderes er å heve taket for maksimal støttesats opp mot 80 prosent, hvis dette kan bidra til å utløse flere prosjekter utslippskutt.»"
+    }
+  ],
+  "columns": [
+    {
+      "key": "prop1s",
+      "kind": "government",
+      "label": "Prop. 1 S (2026–2027)",
+      "header": "Prop. 1 S (2026-2027)"
+    },
+    {
+      "key": "vedtatt",
+      "kind": "adopted",
+      "label": "Vedtatt 7. des.",
+      "header": "Forslag nr. 84",
+      "parties": [
+        "ap",
+        "sv",
+        "sp",
+        "rodt",
+        "mdg"
+      ]
+    },
+    {
+      "key": "forlik",
+      "kind": "forlik",
+      "label": "Innst. 2 S forlik",
+      "header": "A, SV (subs.), Sp og R",
+      "parties": [
+        "ap",
+        "sv",
+        "sp",
+        "rodt"
+      ]
+    },
+    {
+      "key": "frp",
+      "kind": "party",
+      "party": "frp",
+      "label": "FrP",
+      "header": "FrP"
+    },
+    {
+      "key": "h",
+      "kind": "party",
+      "party": "h",
+      "label": "H",
+      "header": "H"
+    },
+    {
+      "key": "sv",
+      "kind": "party",
+      "party": "sv",
+      "label": "SV",
+      "header": "SV"
+    },
+    {
+      "key": "mdg",
+      "kind": "party",
+      "party": "mdg",
+      "label": "MDG",
+      "header": "MDG"
+    },
+    {
+      "key": "krf",
+      "kind": "party",
+      "party": "krf",
+      "label": "KrF",
+      "header": "KrF"
+    },
+    {
+      "key": "v",
+      "kind": "party",
+      "party": "v",
+      "label": "V",
+      "header": "V"
+    }
+  ],
+  "areas": [
+    {
+      "area": 1,
+      "name": "Statsforvaltning mv.",
+      "committee": "Kommunal- og forvaltningskomiteen",
+      "prop1s_kr": 21169123000,
+      "values": {
+        "prop1s": {
+          "amount_kr": 21169123000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": 21192972000,
+          "change_kr": 23849000
+        },
+        "frp": {
+          "amount_kr": 20910587000,
+          "change_kr": -258536000
+        },
+        "h": {
+          "amount_kr": 16972853000,
+          "change_kr": -4196270000
+        },
+        "sv": {
+          "amount_kr": 21095623000,
+          "change_kr": -73500000
+        },
+        "mdg": {
+          "amount_kr": 21191123000,
+          "change_kr": 22000000
+        },
+        "krf": {
+          "amount_kr": 21061272000,
+          "change_kr": -107851000
+        },
+        "v": {
+          "amount_kr": 20742223000,
+          "change_kr": -426900000
+        },
+        "vedtatt": {
+          "amount_kr": 21192972000,
+          "change_kr": 23849000
+        }
+      }
+    },
+    {
+      "area": 2,
+      "name": "Familie, forbruker, kirke og trossamfunn",
+      "committee": "Familie- og kulturkomiteen",
+      "prop1s_kr": 85006035000,
+      "values": {
+        "prop1s": {
+          "amount_kr": 85006035000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": 85112635000,
+          "change_kr": 106600000
+        },
+        "frp": {
+          "amount_kr": 83087483000,
+          "change_kr": -1918552000
+        },
+        "h": {
+          "amount_kr": 85049035000,
+          "change_kr": 43000000
+        },
+        "sv": {
+          "amount_kr": 86419535000,
+          "change_kr": 1413500000
+        },
+        "mdg": {
+          "amount_kr": 88424035000,
+          "change_kr": 3418000000
+        },
+        "krf": {
+          "amount_kr": 88443035000,
+          "change_kr": 3437000000
+        },
+        "v": {
+          "amount_kr": 84666835000,
+          "change_kr": -339200000
+        },
+        "vedtatt": {
+          "amount_kr": 85112635000,
+          "change_kr": 106600000
+        }
+      }
+    },
+    {
+      "area": 3,
+      "name": "Kultur og likestilling mv.",
+      "committee": "Familie- og kulturkomiteen",
+      "prop1s_kr": 28342621000,
+      "values": {
+        "prop1s": {
+          "amount_kr": 28342621000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": 28520221000,
+          "change_kr": 177600000
+        },
+        "frp": {
+          "amount_kr": 21700323000,
+          "change_kr": -6642298000
+        },
+        "h": {
+          "amount_kr": 27861059000,
+          "change_kr": -481562000
+        },
+        "sv": {
+          "amount_kr": 28948121000,
+          "change_kr": 605500000
+        },
+        "mdg": {
+          "amount_kr": 29248150000,
+          "change_kr": 905529000
+        },
+        "krf": {
+          "amount_kr": 27352121000,
+          "change_kr": -990500000
+        },
+        "v": {
+          "amount_kr": 28721401000,
+          "change_kr": 378780000
+        },
+        "vedtatt": {
+          "amount_kr": 28520221000,
+          "change_kr": 177600000
+        }
+      }
+    },
+    {
+      "area": 4,
+      "name": "Utenriks",
+      "committee": "Utenriks- og forsvarskomiteen",
+      "prop1s_kr": 59355349000,
+      "values": {
+        "prop1s": {
+          "amount_kr": 59355349000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": 59350849000,
+          "change_kr": -4500000
+        },
+        "frp": {
+          "amount_kr": 46213612000,
+          "change_kr": -13141737000
+        },
+        "h": {
+          "amount_kr": 56095649000,
+          "change_kr": -3259700000
+        },
+        "sv": {
+          "amount_kr": 64593349000,
+          "change_kr": 5238000000
+        },
+        "mdg": {
+          "amount_kr": 69044349000,
+          "change_kr": 9689000000
+        },
+        "krf": {
+          "amount_kr": 64109592000,
+          "change_kr": 4754243000
+        },
+        "v": {
+          "amount_kr": 61787249000,
+          "change_kr": 2431900000
+        },
+        "vedtatt": {
+          "amount_kr": 59350849000,
+          "change_kr": -4500000
+        }
+      }
+    },
+    {
+      "area": 5,
+      "name": "Justis",
+      "committee": "Justiskomiteen",
+      "prop1s_kr": 54226920000,
+      "values": {
+        "prop1s": {
+          "amount_kr": 54226920000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": 54375620000,
+          "change_kr": 148700000
+        },
+        "frp": {
+          "amount_kr": 56348473000,
+          "change_kr": 2121553000
+        },
+        "h": {
+          "amount_kr": 54754034000,
+          "change_kr": 527114000
+        },
+        "sv": {
+          "amount_kr": 54506108000,
+          "change_kr": 279188000
+        },
+        "mdg": {
+          "amount_kr": 54895920000,
+          "change_kr": 669000000
+        },
+        "krf": {
+          "amount_kr": 55496820000,
+          "change_kr": 1269900000
+        },
+        "v": {
+          "amount_kr": 54442820000,
+          "change_kr": 215900000
+        },
+        "vedtatt": {
+          "amount_kr": 54374920000,
+          "change_kr": 148000000
+        }
+      }
+    },
+    {
+      "area": 6,
+      "name": "Innvandring, regional utvikling og bolig",
+      "committee": "Kommunal- og forvaltningskomiteen",
+      "prop1s_kr": 22329851000,
+      "values": {
+        "prop1s": {
+          "amount_kr": 22329851000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": 22604351000,
+          "change_kr": 274500000
+        },
+        "frp": {
+          "amount_kr": 17845954000,
+          "change_kr": -4483897000
+        },
+        "h": {
+          "amount_kr": 21196661000,
+          "change_kr": -1133190000
+        },
+        "sv": {
+          "amount_kr": 25299717000,
+          "change_kr": 2969866000
+        },
+        "mdg": {
+          "amount_kr": 25606851000,
+          "change_kr": 3277000000
+        },
+        "krf": {
+          "amount_kr": 21947108000,
+          "change_kr": -382743000
+        },
+        "v": {
+          "amount_kr": 23083451000,
+          "change_kr": 753600000
+        },
+        "vedtatt": {
+          "amount_kr": 22670751000,
+          "change_kr": 340900000
+        }
+      }
+    },
+    {
+      "area": 7,
+      "name": "Arbeid og sosial",
+      "committee": "Arbeids- og sosialkomiteen",
+      "prop1s_kr": 755212769000,
+      "values": {
+        "prop1s": {
+          "amount_kr": 755212769000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": 755112269000,
+          "change_kr": -100500000
+        },
+        "frp": {
+          "amount_kr": 754544019000,
+          "change_kr": -668750000
+        },
+        "h": {
+          "amount_kr": 751964600000,
+          "change_kr": -3248169000
+        },
+        "sv": {
+          "amount_kr": 756582769000,
+          "change_kr": 1370000000
+        },
+        "mdg": {
+          "amount_kr": 756157769000,
+          "change_kr": 945000000
+        },
+        "krf": {
+          "amount_kr": 755417869000,
+          "change_kr": 205100000
+        },
+        "v": {
+          "amount_kr": 745210969000,
+          "change_kr": -10001800000
+        },
+        "vedtatt": {
+          "amount_kr": 755116069000,
+          "change_kr": -96700000
+        }
+      }
+    },
+    {
+      "area": 8,
+      "name": "Forsvar",
+      "committee": "Utenriks- og forsvarskomiteen",
+      "prop1s_kr": 180983958000,
+      "values": {
+        "prop1s": {
+          "amount_kr": 180983958000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": 180989458000,
+          "change_kr": 5500000
+        },
+        "frp": {
+          "amount_kr": 180983958000,
+          "change_kr": 0
+        },
+        "h": {
+          "amount_kr": 181838958000,
+          "change_kr": 855000000
+        },
+        "sv": {
+          "amount_kr": 180876958000,
+          "change_kr": -107000000
+        },
+        "mdg": {
+          "amount_kr": 195983958000,
+          "change_kr": 15000000000
+        },
+        "krf": {
+          "amount_kr": 182033958000,
+          "change_kr": 1050000000
+        },
+        "v": {
+          "amount_kr": 180987958000,
+          "change_kr": 4000000
+        },
+        "vedtatt": {
+          "amount_kr": 180989458000,
+          "change_kr": 5500000
+        }
+      }
+    },
+    {
+      "area": 9,
+      "name": "Næring",
+      "committee": "Næringskomiteen",
+      "prop1s_kr": 11672383000,
+      "values": {
+        "prop1s": {
+          "amount_kr": 11672383000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": 11193883000,
+          "change_kr": -478500000
+        },
+        "frp": {
+          "amount_kr": 8510400000,
+          "change_kr": -3161983000
+        },
+        "h": {
+          "amount_kr": 9033883000,
+          "change_kr": -2638500000
+        },
+        "sv": {
+          "amount_kr": 11623383000,
+          "change_kr": -49000000
+        },
+        "mdg": {
+          "amount_kr": 12841983000,
+          "change_kr": 1169600000
+        },
+        "krf": {
+          "amount_kr": 9404383000,
+          "change_kr": -2268000000
+        },
+        "v": {
+          "amount_kr": 10746483000,
+          "change_kr": -925900000
+        },
+        "vedtatt": {
+          "amount_kr": 11189383000,
+          "change_kr": -483000000
+        }
+      }
+    },
+    {
+      "area": 10,
+      "name": "Fiskeri",
+      "committee": "Næringskomiteen",
+      "prop1s_kr": 2774940000,
+      "values": {
+        "prop1s": {
+          "amount_kr": 2774940000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": 2774940000,
+          "change_kr": 0
+        },
+        "frp": {
+          "amount_kr": 2279840000,
+          "change_kr": -495100000
+        },
+        "h": {
+          "amount_kr": 2754833000,
+          "change_kr": -20107000
+        },
+        "sv": {
+          "amount_kr": 2442940000,
+          "change_kr": -332000000
+        },
+        "mdg": {
+          "amount_kr": 1819940000,
+          "change_kr": -955000000
+        },
+        "krf": {
+          "amount_kr": 2754833000,
+          "change_kr": -20107000
+        },
+        "v": {
+          "amount_kr": 2414033000,
+          "change_kr": -360907000
+        },
+        "vedtatt": {
+          "amount_kr": 2774940000,
+          "change_kr": 0
+        }
+      }
+    },
+    {
+      "area": 11,
+      "name": "Landbruk",
+      "committee": "Næringskomiteen",
+      "prop1s_kr": 37509601000,
+      "values": {
+        "prop1s": {
+          "amount_kr": 37509601000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": 37664401000,
+          "change_kr": 154800000
+        },
+        "frp": {
+          "amount_kr": 33513927000,
+          "change_kr": -3995674000
+        },
+        "h": {
+          "amount_kr": 34689783000,
+          "change_kr": -2819818000
+        },
+        "sv": {
+          "amount_kr": 37534601000,
+          "change_kr": 25000000
+        },
+        "mdg": {
+          "amount_kr": 38285821000,
+          "change_kr": 776220000
+        },
+        "krf": {
+          "amount_kr": 37573601000,
+          "change_kr": 64000000
+        },
+        "v": {
+          "amount_kr": 36589201000,
+          "change_kr": -920400000
+        },
+        "vedtatt": {
+          "amount_kr": 37664901000,
+          "change_kr": 155300000
+        }
+      }
+    },
+    {
+      "area": 12,
+      "name": "Olje og energi",
+      "committee": "Energi- og miljøkomiteen",
+      "prop1s_kr": -160762077000,
+      "values": {
+        "prop1s": {
+          "amount_kr": -160762077000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": -160927577000,
+          "change_kr": -165500000
+        },
+        "frp": {
+          "amount_kr": -161700077000,
+          "change_kr": -938000000
+        },
+        "h": {
+          "amount_kr": -159917077000,
+          "change_kr": 845000000
+        },
+        "sv": {
+          "amount_kr": -160368077000,
+          "change_kr": 394000000
+        },
+        "mdg": {
+          "amount_kr": -163743577000,
+          "change_kr": -2981500000
+        },
+        "krf": {
+          "amount_kr": -161222477000,
+          "change_kr": -460400000
+        },
+        "v": {
+          "amount_kr": -161047580000,
+          "change_kr": -285503000
+        },
+        "vedtatt": {
+          "amount_kr": -160927577000,
+          "change_kr": -165500000
+        }
+      }
+    },
+    {
+      "area": 13,
+      "name": "Miljø",
+      "committee": "Energi- og miljøkomiteen",
+      "prop1s_kr": 21080246000,
+      "values": {
+        "prop1s": {
+          "amount_kr": 21080246000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": 21384346000,
+          "change_kr": 304100000
+        },
+        "frp": {
+          "amount_kr": 13241782000,
+          "change_kr": -7838464000
+        },
+        "h": {
+          "amount_kr": 17898746000,
+          "change_kr": -3181500000
+        },
+        "sv": {
+          "amount_kr": 24318246000,
+          "change_kr": 3238000000
+        },
+        "mdg": {
+          "amount_kr": 31914518000,
+          "change_kr": 10834272000
+        },
+        "krf": {
+          "amount_kr": 14523297000,
+          "change_kr": -6556949000
+        },
+        "v": {
+          "amount_kr": 19760322000,
+          "change_kr": -1319924000
+        },
+        "vedtatt": {
+          "amount_kr": 21384346000,
+          "change_kr": 304100000
+        }
+      }
+    },
+    {
+      "area": 14,
+      "name": "Kontroll og konstitusjon",
+      "committee": "Kontroll- og konstitusjonskomiteen",
+      "prop1s_kr": 1007439000,
+      "values": {
+        "prop1s": {
+          "amount_kr": 1007439000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": 1002439000,
+          "change_kr": -5000000
+        },
+        "frp": {
+          "amount_kr": 987439000,
+          "change_kr": -20000000
+        },
+        "h": {
+          "amount_kr": 957439000,
+          "change_kr": -50000000
+        },
+        "sv": {
+          "amount_kr": 1007439000,
+          "change_kr": 0
+        },
+        "mdg": {
+          "amount_kr": 1007439000,
+          "change_kr": 0
+        },
+        "krf": {
+          "amount_kr": 1007439000,
+          "change_kr": 0
+        },
+        "v": {
+          "amount_kr": 973339000,
+          "change_kr": -34100000
+        },
+        "vedtatt": {
+          "amount_kr": 1002439000,
+          "change_kr": -5000000
+        }
+      }
+    },
+    {
+      "area": 15,
+      "name": "Helse",
+      "committee": "Helse- og omsorgskomiteen",
+      "prop1s_kr": 304652099000,
+      "values": {
+        "prop1s": {
+          "amount_kr": 304652099000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": 305572699000,
+          "change_kr": 920600000
+        },
+        "frp": {
+          "amount_kr": 308741368000,
+          "change_kr": 4089269000
+        },
+        "h": {
+          "amount_kr": 305116689000,
+          "change_kr": 464590000
+        },
+        "sv": {
+          "amount_kr": 305964699000,
+          "change_kr": 1312600000
+        },
+        "mdg": {
+          "amount_kr": 306182099000,
+          "change_kr": 1530000000
+        },
+        "krf": {
+          "amount_kr": 306530699000,
+          "change_kr": 1878600000
+        },
+        "v": {
+          "amount_kr": 304359699000,
+          "change_kr": -292400000
+        },
+        "vedtatt": {
+          "amount_kr": 305569699000,
+          "change_kr": 917600000
+        }
+      }
+    },
+    {
+      "area": 16,
+      "name": "Utdanning og forskning",
+      "committee": "Utdannings- og forskningskomiteen",
+      "prop1s_kr": 102124957000,
+      "values": {
+        "prop1s": {
+          "amount_kr": 102124957000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": 102630957000,
+          "change_kr": 506000000
+        },
+        "frp": {
+          "amount_kr": 101406819000,
+          "change_kr": -718138000
+        },
+        "h": {
+          "amount_kr": 99765766000,
+          "change_kr": -2359191000
+        },
+        "sv": {
+          "amount_kr": 105138357000,
+          "change_kr": 3013400000
+        },
+        "mdg": {
+          "amount_kr": 105412709000,
+          "change_kr": 3287752000
+        },
+        "krf": {
+          "amount_kr": 103879357000,
+          "change_kr": 1754400000
+        },
+        "v": {
+          "amount_kr": 105346059000,
+          "change_kr": 3221102000
+        },
+        "vedtatt": {
+          "amount_kr": 102630957000,
+          "change_kr": 506000000
+        }
+      }
+    },
+    {
+      "area": 17,
+      "name": "Samferdsel",
+      "committee": "Samferdselskomiteen",
+      "prop1s_kr": 101733798000,
+      "values": {
+        "prop1s": {
+          "amount_kr": 101733798000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": 103872298000,
+          "change_kr": 2138500000
+        },
+        "frp": {
+          "amount_kr": 106106598000,
+          "change_kr": 4372800000
+        },
+        "h": {
+          "amount_kr": 100681498000,
+          "change_kr": -1052300000
+        },
+        "sv": {
+          "amount_kr": 99035798000,
+          "change_kr": -2698000000
+        },
+        "mdg": {
+          "amount_kr": 98526198000,
+          "change_kr": -3207600000
+        },
+        "krf": {
+          "amount_kr": 101276098000,
+          "change_kr": -457700000
+        },
+        "v": {
+          "amount_kr": 103142998000,
+          "change_kr": 1409200000
+        },
+        "vedtatt": {
+          "amount_kr": 103872298000,
+          "change_kr": 2138500000
+        }
+      }
+    },
+    {
+      "area": 18,
+      "name": "Rammeoverføringer til kommunesektoren mv.",
+      "committee": "Kommunal- og forvaltningskomiteen",
+      "prop1s_kr": 292166607000,
+      "values": {
+        "prop1s": {
+          "amount_kr": 292166607000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": 297204207000,
+          "change_kr": 5037600000
+        },
+        "frp": {
+          "amount_kr": 289666857000,
+          "change_kr": -2499750000
+        },
+        "h": {
+          "amount_kr": 296864053000,
+          "change_kr": 4697446000
+        },
+        "sv": {
+          "amount_kr": 301555507000,
+          "change_kr": 9388900000
+        },
+        "mdg": {
+          "amount_kr": 299844307000,
+          "change_kr": 7677700000
+        },
+        "krf": {
+          "amount_kr": 295773807000,
+          "change_kr": 3607200000
+        },
+        "v": {
+          "amount_kr": 293541007000,
+          "change_kr": 1374400000
+        },
+        "vedtatt": {
+          "amount_kr": 297204207000,
+          "change_kr": 5037600000
+        }
+      }
+    },
+    {
+      "area": 19,
+      "name": "Tilfeldige utgifter og inntekter",
+      "committee": "Finanskomiteen",
+      "prop1s_kr": 4700000000,
+      "values": {
+        "prop1s": {
+          "amount_kr": 4700000000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": 4700000000,
+          "change_kr": 0
+        },
+        "frp": {
+          "amount_kr": -6890000000,
+          "change_kr": -11590000000
+        },
+        "h": {
+          "amount_kr": 754000000,
+          "change_kr": -3946000000
+        },
+        "sv": {
+          "amount_kr": 4700000000,
+          "change_kr": 0
+        },
+        "mdg": {
+          "amount_kr": 4700000000,
+          "change_kr": 0
+        },
+        "krf": {
+          "amount_kr": -1340000000,
+          "change_kr": -6040000000
+        },
+        "v": {
+          "amount_kr": 1680000000,
+          "change_kr": -3020000000
+        },
+        "vedtatt": {
+          "amount_kr": 4700000000,
+          "change_kr": 0
+        }
+      }
+    },
+    {
+      "area": 20,
+      "name": "Stortinget, finansadministrasjon mv.",
+      "committee": "Finanskomiteen",
+      "prop1s_kr": 60085395000,
+      "values": {
+        "prop1s": {
+          "amount_kr": 60085395000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": 60080395000,
+          "change_kr": -5000000
+        },
+        "frp": {
+          "amount_kr": 59585395000,
+          "change_kr": -500000000
+        },
+        "h": {
+          "amount_kr": 59400395000,
+          "change_kr": -685000000
+        },
+        "sv": {
+          "amount_kr": 60045395000,
+          "change_kr": -40000000
+        },
+        "mdg": {
+          "amount_kr": 60160395000,
+          "change_kr": 75000000
+        },
+        "krf": {
+          "amount_kr": 59580395000,
+          "change_kr": -505000000
+        },
+        "v": {
+          "amount_kr": 59225895000,
+          "change_kr": -859500000
+        },
+        "vedtatt": {
+          "amount_kr": 60080395000,
+          "change_kr": -5000000
+        }
+      }
+    },
+    {
+      "area": 21,
+      "name": "Skatter og avgifter",
+      "committee": "Finanskomiteen",
+      "prop1s_kr": -1919324572000,
+      "values": {
+        "prop1s": {
+          "amount_kr": -1919324572000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": -1915293072000,
+          "change_kr": 4031500000
+        },
+        "frp": {
+          "amount_kr": -1869622572000,
+          "change_kr": 49702000000
+        },
+        "h": {
+          "amount_kr": -1895119572000,
+          "change_kr": 24205000000
+        },
+        "sv": {
+          "amount_kr": -1968553572000,
+          "change_kr": -49229000000
+        },
+        "mdg": {
+          "amount_kr": -2134655572000,
+          "change_kr": -215331000000
+        },
+        "krf": {
+          "amount_kr": -1919242772000,
+          "change_kr": 81800000
+        },
+        "v": {
+          "amount_kr": -1916283072000,
+          "change_kr": 3041500000
+        },
+        "vedtatt": {
+          "amount_kr": -1915293072000,
+          "change_kr": 4031500000
+        }
+      }
+    },
+    {
+      "area": 22,
+      "name": "Utbytte mv.",
+      "committee": "Finanskomiteen",
+      "prop1s_kr": -72733354000,
+      "values": {
+        "prop1s": {
+          "amount_kr": -72733354000,
+          "change_kr": 0
+        },
+        "forlik": {
+          "amount_kr": -73831354000,
+          "change_kr": -1098000000
+        },
+        "frp": {
+          "amount_kr": -76581354000,
+          "change_kr": -3848000000
+        },
+        "h": {
+          "amount_kr": -76531354000,
+          "change_kr": -3798000000
+        },
+        "sv": {
+          "amount_kr": -72733354000,
+          "change_kr": 0
+        },
+        "mdg": {
+          "amount_kr": -72733354000,
+          "change_kr": 0
+        },
+        "krf": {
+          "amount_kr": -75081354000,
+          "change_kr": -2348000000
+        },
+        "v": {
+          "amount_kr": -74031354000,
+          "change_kr": -1298000000
+        },
+        "vedtatt": {
+          "amount_kr": -73831354000,
+          "change_kr": -1098000000
+        }
+      }
+    }
+  ],
+  "totals": {
+    "label": "Sum før lånetransaksjoner og overføringer til og fra Statens pensjonsfond utland",
+    "prop1s_kr": -6685912000,
+    "values": {
+      "prop1s": {
+        "amount_kr": -6685912000,
+        "change_kr": 0
+      },
+      "forlik": {
+        "amount_kr": 5286937000,
+        "change_kr": 11972849000
+      },
+      "frp": {
+        "amount_kr": -9119169000,
+        "change_kr": -2433257000
+      },
+      "h": {
+        "amount_kr": -7918069000,
+        "change_kr": -1232157000
+      },
+      "sv": {
+        "amount_kr": -29966458000,
+        "change_kr": -23280546000
+      },
+      "mdg": {
+        "amount_kr": -169884939000,
+        "change_kr": -163199027000
+      },
+      "krf": {
+        "amount_kr": -8720919000,
+        "change_kr": -2035007000
+      },
+      "v": {
+        "amount_kr": -13940064000,
+        "change_kr": -7254152000
+      },
+      "vedtatt": {
+        "amount_kr": 5349437000,
+        "change_kr": 12035349000
+      }
+    }
+  }
+}

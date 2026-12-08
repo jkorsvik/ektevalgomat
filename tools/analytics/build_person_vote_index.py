@@ -20,6 +20,7 @@ person, not the party, and it is the reason to build this at all.
 Usage:
     uv run tools/analytics/build_person_vote_index.py            # full pass
     uv run tools/analytics/build_person_vote_index.py --limit 50 # smoke test
+    uv run tools/analytics/build_person_vote_index.py --incremental --prev-index /tmp/prev_index.json
 """
 
 from __future__ import annotations
@@ -55,25 +56,123 @@ def person_of(row: dict) -> tuple[str, str, str]:
     return rep.get("id") or "", parti, name
 
 
-def build_person_votes(
-    divisions: list[dict],
-    get_rows: Callable[[int], list[dict]] = rows_for,
-    *,
-    divisions_in_party_index: int | None = None,
-    progress: bool = False,
-) -> tuple[dict | None, list[dict]]:
-    """Build the per-representative vote artefact from divisions and a row fetcher."""
+def select_incremental_delta(
+    new_divisions: list[dict],
+    prev_persons: dict,
+    prev_divisions: list[dict] | None = None,
+) -> list[dict]:
+    """Validate strict mathematical invariants and return only untallied divisions.
+
+    Raises ValueError without mutating anything if the previous artefact and the
+    party indices cannot be proven consistent.
+    """
+    if prev_persons.get("party_line_mismatches", 0) != 0:
+        raise ValueError(
+            "previous persons index records party-line mismatches; run a full rebuild"
+        )
+    prev_checked = prev_persons.get("divisions_checked")
+    if not isinstance(prev_checked, int) or isinstance(prev_checked, bool) or prev_checked < 0:
+        raise ValueError("previous persons index has an invalid divisions_checked count")
+
+    new_vids = {int(d["votering_id"]) for d in new_divisions}
+    if len(new_vids) != len(new_divisions):
+        raise ValueError("new party index contains duplicate votering_id entries")
+
+    if prev_divisions is not None:
+        prev_vids = {int(d["votering_id"]) for d in prev_divisions}
+        if len(prev_vids) != len(prev_divisions):
+            raise ValueError("prev-index contains duplicate votering_id entries")
+        if len(prev_vids) != prev_checked:
+            raise ValueError(
+                f"prev-index has {len(prev_vids)} divisions, but previous persons index "
+                f"checked {prev_checked}; refusing incremental update"
+            )
+        missing = sorted(prev_vids - new_vids)
+        if missing:
+            raise ValueError(
+                f"{len(missing)} previously tallied division(s) disappeared from the new "
+                f"party index (first: {missing[:5]}); refusing incremental update"
+            )
+        return [d for d in new_divisions if int(d["votering_id"]) not in prev_vids]
+
+    max_vid = prev_persons.get("tallied_max_votering_id")
+    if not isinstance(max_vid, int) or isinstance(max_vid, bool):
+        raise ValueError(
+            "previous persons index has no tallied_max_votering_id and --prev-index was "
+            "not supplied; pass --prev-index <path> or run a full rebuild"
+        )
+    already = [d for d in new_divisions if int(d["votering_id"]) <= max_vid]
+    if len(already) != prev_checked:
+        raise ValueError(
+            f"new party index has {len(already)} division(s) with votering_id <= {max_vid}, "
+            f"but previous persons index checked {prev_checked}; pass --prev-index <path> "
+            f"or run a full rebuild"
+        )
+    return [d for d in new_divisions if int(d["votering_id"]) > max_vid]
+
+
+def _seed_people_state(
+    prev_persons: dict | None,
+) -> tuple[dict[str, dict], dict[str, set[str]], dict[str, list[str]], int, int, int]:
+    if prev_persons is None:
+        return {}, collections.defaultdict(set), {}, 0, 0, 0
+
     people: dict[str, dict] = {}
-    mismatches: list[dict] = []
-    checked = 0
-    with_rows = 0
-    row_total = 0
     sessions_seen: dict[str, set[str]] = collections.defaultdict(set)
-    party_events: dict[str, list[tuple[tuple[str, int], str]]] = collections.defaultdict(list)
+    prev_party_history: dict[str, list[str]] = {}
+    for pid, rec in (prev_persons.get("persons") or {}).items():
+        party = rec.get("party", "")
+        people[pid] = {
+            "name": rec.get("name", ""),
+            "party": party,
+            "for": int(rec.get("for", 0)),
+            "mot": int(rec.get("mot", 0)),
+            "absent": int(rec.get("absent", 0)),
+            "deviation": int(rec.get("deviation", 0)),
+            "divisions": int(rec.get("divisions", 0)),
+        }
+        sessions_seen[pid] = set(rec.get("sessions") or ())
+        if isinstance(rec.get("party_history"), list):
+            prev_party_history[pid] = [str(pt) for pt in rec["party_history"] if pt]
+        elif party:
+            prev_party_history[pid] = [party]
+        else:
+            prev_party_history[pid] = []
+
+    return (
+        people,
+        sessions_seen,
+        prev_party_history,
+        int(prev_persons.get("divisions_checked", 0)),
+        int(prev_persons.get("divisions_with_rows", 0)),
+        int(prev_persons.get("representative_rows", 0)),
+    )
+
+
+def tally_divisions(
+    divisions: list[dict],
+    rows_fn: Callable[[int], list[dict]],
+    *,
+    people: dict[str, dict] | None = None,
+    sessions_seen: dict[str, set[str]] | None = None,
+    party_events: dict[str, list[tuple[tuple[str, int], str]]] | None = None,
+    checked: int = 0,
+    with_rows: int = 0,
+    row_total: int = 0,
+    progress_every: int = 2000,
+) -> dict:
+    """Tally divisions into per-representative counts and check party-line agreement."""
+    if people is None:
+        people = {}
+    if sessions_seen is None:
+        sessions_seen = collections.defaultdict(set)
+    if party_events is None:
+        party_events = collections.defaultdict(list)
+    mismatches: list[dict] = []
 
     for n, division in enumerate(divisions, 1):
         vid = int(division["votering_id"])
-        rows = get_rows(vid)
+        rows = rows_fn(vid)
         checked += 1
         if not rows:
             continue
@@ -134,19 +233,32 @@ def build_person_votes(
             if session:
                 sessions_seen[pid].add(session)
 
-        if progress and n % 2000 == 0:
+        if progress_every and n % progress_every == 0:
             print(f"  {n}/{len(divisions)} divisions, {len(people)} people", flush=True)
 
-    # A gate that cannot fail is not a gate: the party line is re-derived here
-    # from rows this script read itself, and any disagreement with the stored
-    # index stops the build.
-    if mismatches:
-        return None, mismatches
-    if with_rows == 0:
-        return None, []
+    return {
+        "people": people,
+        "sessions_seen": sessions_seen,
+        "party_events": party_events,
+        "checked": checked,
+        "with_rows": with_rows,
+        "row_total": row_total,
+        "mismatches": mismatches,
+    }
 
+
+def _finalize_person_doc(
+    divisions: list[dict],
+    tallied: dict,
+    *,
+    prev_party_history: dict[str, list[str]] | None = None,
+    total_divisions_in_index: int | None = None,
+) -> dict:
+    people = tallied["people"]
+    sessions_seen = tallied["sessions_seen"]
+    party_events = tallied["party_events"]
     for pid, p in people.items():
-        history: list[str] = []
+        history: list[str] = list((prev_party_history or {}).get(pid, ()))
         for _, pt in sorted(party_events.get(pid, ()), key=lambda item: item[0]):
             if not history or history[-1] != pt:
                 history.append(pt)
@@ -156,19 +268,106 @@ def build_person_votes(
         p["sessions"] = sorted(sessions_seen.get(pid, ()))
         p["voted"] = p["for"] + p["mot"]
 
-    total_divisions = len(divisions) if divisions_in_party_index is None else divisions_in_party_index
-    out = {
+    max_vid = max((int(d["votering_id"]) for d in divisions), default=0)
+    total_in_index = len(divisions) if total_divisions_in_index is None else total_divisions_in_index
+
+    return {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": "data.stortinget.no voteringsresultat, one row per representative",
         "codes": {str(k): v for k, v in bvi.CODE.items()},
-        "divisions_in_party_index": total_divisions,
-        "divisions_checked": checked,
-        "divisions_with_rows": with_rows,
-        "representative_rows": row_total,
+        "divisions_in_party_index": total_in_index,
+        "divisions_checked": tallied["checked"],
+        "divisions_with_rows": tallied["with_rows"],
+        "representative_rows": tallied["row_total"],
         "party_line_mismatches": 0,
+        "tallied_max_votering_id": max_vid,
         "persons": dict(sorted(people.items())),
     }
-    return out, []
+
+
+def build_person_votes(
+    divisions: list[dict],
+    get_rows: Callable[[int], list[dict]] = rows_for,
+    *,
+    divisions_in_party_index: int | None = None,
+    progress: bool = False,
+) -> tuple[dict | None, list[dict]]:
+    """Build the per-representative vote artefact from divisions and a row fetcher."""
+    tallied = tally_divisions(
+        divisions,
+        get_rows,
+        progress_every=2000 if progress else 0,
+    )
+    if tallied["mismatches"]:
+        return None, tallied["mismatches"]
+    if tallied["with_rows"] == 0:
+        return None, []
+    return (
+        _finalize_person_doc(
+            divisions,
+            tallied,
+            total_divisions_in_index=divisions_in_party_index,
+        ),
+        [],
+    )
+
+
+def build_person_index(
+    divisions: list[dict],
+    rows_fn: Callable[[int], list[dict]],
+    *,
+    prev_persons: dict | None = None,
+    prev_divisions: list[dict] | None = None,
+    total_divisions_in_index: int | None = None,
+    progress_every: int = 2000,
+) -> tuple[dict | None, int, str]:
+    """Build or incrementally update the persons.json document.
+
+    Returns (doc, exit_code, error_message). On non-zero exit_code, doc is None.
+    """
+    if prev_persons is not None:
+        try:
+            to_tally = select_incremental_delta(divisions, prev_persons, prev_divisions)
+        except ValueError as e:
+            return None, 2, f"FAIL: {e}"
+    else:
+        to_tally = divisions
+
+    people, sessions_seen, prev_party_history, checked, with_rows, row_total = _seed_people_state(
+        prev_persons
+    )
+    tallied = tally_divisions(
+        to_tally,
+        rows_fn,
+        people=people,
+        sessions_seen=sessions_seen,
+        checked=checked,
+        with_rows=with_rows,
+        row_total=row_total,
+        progress_every=progress_every,
+    )
+
+    mismatches = tallied["mismatches"]
+    # A gate that cannot fail is not a gate: the party line is re-derived here
+    # from rows this script read itself, and any disagreement with the stored
+    # index stops the build.
+    if mismatches:
+        return (
+            None,
+            2,
+            f"FAIL: {len(mismatches)} party-line mismatches between the per-person "
+            f"rows and the stored party index; first: {mismatches[:3]}",
+        )
+    if tallied["with_rows"] == 0:
+        return None, 3, "FAIL: no division yielded representative rows; nothing was measured"
+
+    doc = _finalize_person_doc(
+        divisions,
+        tallied,
+        prev_party_history=prev_party_history,
+        total_divisions_in_index=total_divisions_in_index,
+    )
+    return doc, 0, ""
 
 
 def _write_json_atomic(path: pathlib.Path, data: dict) -> None:
@@ -194,13 +393,34 @@ def main(
 ) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0, help="only the first N divisions")
-    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--index", default="", help="path to party vote index JSON")
+    ap.add_argument("--out", default="", help="output path for persons.json")
+    ap.add_argument(
+        "--incremental",
+        action="store_true",
+        help="tally only divisions added since the previous build",
+    )
+    ap.add_argument(
+        "--prev-index",
+        default="",
+        help="path to the previous party index.json corresponding to the existing persons.json",
+    )
+    ap.add_argument(
+        "--prev-persons",
+        default="",
+        help="path to the existing persons.json (defaults to --out)",
+    )
     args = ap.parse_args(argv)
 
-    out_path = pathlib.Path(args.out)
     if args.limit < 0:
         print("FAIL: --limit must be >= 0", file=sys.stderr)
         return 2
+    if args.incremental and args.limit:
+        print("FAIL: --incremental and --limit cannot be combined", file=sys.stderr)
+        return 2
+
+    index_path = pathlib.Path(args.index) if args.index else PARTY_INDEX
+    out_path = pathlib.Path(args.out) if args.out else OUT
     if args.limit > 0 and out_path.resolve() == OUT.resolve():
         print(
             f"FAIL: refusing to overwrite {OUT} with --limit {args.limit}; "
@@ -209,33 +429,54 @@ def main(
         )
         return 2
 
-    index = json.loads(PARTY_INDEX.read_text())
+    index = json.loads(index_path.read_text())
     all_divisions = index["votes"]
     divisions = all_divisions[: args.limit] if args.limit else all_divisions
 
-    out, mismatches = build_person_votes(
+    prev_persons: dict | None = None
+    prev_divisions: list[dict] | None = None
+    if args.incremental:
+        prev_persons_path = pathlib.Path(args.prev_persons) if args.prev_persons else out_path
+        if not prev_persons_path.exists():
+            print(
+                f"FAIL: --incremental requires an existing persons index at {prev_persons_path}",
+                file=sys.stderr,
+            )
+            return 2
+        try:
+            prev_persons = json.loads(prev_persons_path.read_text())
+        except Exception as e:  # noqa: BLE001
+            print(f"FAIL: cannot read previous persons index {prev_persons_path}: {e}", file=sys.stderr)
+            return 2
+        if args.prev_index:
+            prev_index_path = pathlib.Path(args.prev_index)
+            if not prev_index_path.exists():
+                print(f"FAIL: --prev-index not found: {prev_index_path}", file=sys.stderr)
+                return 2
+            try:
+                prev_divisions = json.loads(prev_index_path.read_text())["votes"]
+            except Exception as e:  # noqa: BLE001
+                print(f"FAIL: cannot read --prev-index {prev_index_path}: {e}", file=sys.stderr)
+                return 2
+
+    doc, rc, err = build_person_index(
         divisions,
         fetch_rows or rows_for,
-        divisions_in_party_index=len(all_divisions),
-        progress=True,
+        prev_persons=prev_persons,
+        prev_divisions=prev_divisions,
+        total_divisions_in_index=len(all_divisions),
     )
-    if mismatches:
-        print(
-            f"FAIL: {len(mismatches)} party-line mismatches between the per-person "
-            f"rows and the stored party index; first: {mismatches[:3]}",
-            file=sys.stderr,
-        )
-        return 2
-    if out is None:
-        print("FAIL: no division yielded representative rows; nothing was measured", file=sys.stderr)
-        return 3
+    if rc != 0 or doc is None:
+        print(err, file=sys.stderr)
+        return rc
 
-    _write_json_atomic(out_path, out)
-    people = out["persons"]
+    _write_json_atomic(out_path, doc)
+    people = doc["persons"]
     devs = sum(1 for p in people.values() if p["deviation"])
     print(
-        f"wrote {out_path}: {len(people)} people, {out['representative_rows']} rows over "
-        f"{out['divisions_with_rows']} divisions, {devs} with at least one deviation, 0 party-line mismatches"
+        f"wrote {out_path}: {len(people)} people, {doc['representative_rows']} rows over "
+        f"{doc['divisions_with_rows']} divisions, {devs} with at least one deviation, "
+        f"0 party-line mismatches"
     )
     return 0
 

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-11",
+ "generated_at": "2026-12-08",
  "votes": [
   {
    "votering_id": 1461,
@@ -485745,6 +485745,4296 @@
    "coded_parties": [],
    "session": "2026-2027",
    "date": "2026-10-22"
+  },
+  {
+   "votering_id": 28605,
+   "unanimous": true,
+   "forslag": "Dokument 17 (2025–2026) – Rapport til Stortinget fra Stortingets delegasjon til Nordisk råd 2025 – vedlegges protokollen.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-10-22"
+  },
+  {
+   "votering_id": 28606,
+   "unanimous": false,
+   "forslag": "Dokument 12:9 (2023–2024) – Grunnlovsforslag fra Bjørnar Moxnes, Marie Sneve Martinussen og Sofie Marhaug om endring i §§ 115 og 26 (om å avklare terskelen for suverenitetsavståelse) – alternativ A – vert vedteke.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "split",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-03"
+  },
+  {
+   "votering_id": 28607,
+   "unanimous": false,
+   "forslag": "Dokument 12:9 (2023–2024) – Grunnlovsforslag fra Bjørnar Moxnes, Marie Sneve Martinussen og Sofie Marhaug om endring i §§ 115 og 26 (om å avklare terskelen for suverenitetsavståelse) – samtlege alternativ – vert ikkje vedteke.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-03"
+  },
+  {
+   "votering_id": 28608,
+   "unanimous": false,
+   "forslag": "Dokument 12:33 (2023–2024) – Grunnlovsforslag fra Bjørnar Moxnes og Seher Aydar om endring i §§ 25 og 26 (om bruk av forsvarsmakten utenfor rikets grenser og regjeringens plikt til å konsultere Stortinget) alternativ 2 – bifalles.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-03"
+  },
+  {
+   "votering_id": 28609,
+   "unanimous": false,
+   "forslag": "Dokument 12:12 (2023–2024) – Grunnlovsforslag fra Audun Lysbakken og Ingrid Fiskaa om endring i §§ 25 og 26 (om krav om Stortingets samtykke for bruk av norske styrker i utlandet og om konsultasjoner mellom Stortinget og regjeringen i viktige utenriks- og forsvarssaker) alternativ 1 – bifalles.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-03"
+  },
+  {
+   "votering_id": 28610,
+   "unanimous": false,
+   "forslag": "Dokument 12:12 (2023–2024) – Grunnlovsforslag fra Audun Lysbakken og Ingrid Fiskaa om endring i §§ 25 og 26 (om krav om Stortingets samtykke for bruk av norske styrker i utlandet og om konsultasjoner mellom Stortinget og regjeringen i viktige utenriks- og forsvarssaker) alternativ 2 – bifalles.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-03"
+  },
+  {
+   "votering_id": 28611,
+   "unanimous": false,
+   "forslag": "§ 26 nytt tredje ledd skal lyde: Kongen rådfører seg med Stortinget eller dets organer før viktige avgjørelser tas i utenriks- og forsvarssaker. Konsultasjonene kan skje i fortrolighet. – Kongen rådfører seg med Stortinget eller eit stortingsorgan før viktige avgjerder blir tekne i utanriks- og forsvarssaker. Konsultasjonane kan skje i trumål.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-03"
+  },
+  {
+   "votering_id": 28612,
+   "unanimous": false,
+   "forslag": "§ 25 første ledd skal lyde: Kongen har høyeste befaling over rikets forsvarsmakt. Kongen har rett til å mobilisere forsvarsmakten, begynne krig til forsvar av landet og slutte fred. – Kongen har høgste befalinga over forsvarsmakta til riket. Kongen har rett til å mobilisere forsvarsmakta, byrje krig til forsvar av landet og slutte fred. | § 25 tredje ledd skal lyde: Forsvarsmakten må ikke forøkes eller forminskes uten Stortingets samtykke. – Forsvarsmakta må ikkje aukast eller minkast utan samtykke frå Stortinget. | § 25 sjette ledd skal lyde: Kongen har ikke rett til å bruke militær makt mot ",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-03"
+  },
+  {
+   "votering_id": 28613,
+   "unanimous": false,
+   "forslag": "§ 25 andre ledd skal lyde: Forsvarsmakten må ikke overlates til fremmede makter, men begrenset kommandomyndighet kan tildeles rikets allierte for den tid riket deltar i en operasjon sammen med allierte. – Forsvarsmakta må ikkje overlatast til framande makter, men avgrensa kommandoråderett kan gjevast til allierte av riket for den tid riket er med i ein operasjon saman med allierte. | § 25 femte ledd skal lyde: Ingen fremmede stridskrefter, unntatt allierte styrker, må gis adgang til riket uten Stortingets samtykke. – Ingen framande stridskrefter, så nær som allierte styrkar, må dragast inn i r",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-03"
+  },
+  {
+   "votering_id": 28614,
+   "unanimous": false,
+   "forslag": "§ 25 fjerde ledd skal lyde: Forsvarsmakten må ikke uten Stortingets samtykke sendes ut av riket dersom det medfører en vesentlig svekkelse av rikets forsvar. – Forsvarsmakta må ikkje utan samtykke frå Stortinget sendast ut av riket dersom det fører med seg ei monaleg svekking av forsvaret av riket.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-03"
+  },
+  {
+   "votering_id": 28615,
+   "unanimous": true,
+   "forslag": "Stortinget får fullmakt til ved alminnelig flertallsvedtak å redigere leddnummer i Grunnloven §§ 25 og 26 som følge av at ledd i herværende forslag ikke blir vedtatt, eller som følge av at andre grunnlovsforslag fremsatt i sesjonen 2023–2024 om endringer i §§ 25 og 26 blir vedtatt.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-03"
+  },
+  {
+   "votering_id": 28616,
+   "unanimous": false,
+   "forslag": "§ 41 nytt annet punktum skal lyde: Kan heller ikke den nærmest arveberettigede forestå regjeringen, forestår dennes barn regjeringen som kongemaktens midlertidige utøver, så fremt han eller hun er neste arveberettigede til tronen og har oppnådd den for kongen fastsatte myndighetsalder. – Kan heller ikkje den næraste arvingen stå for regjeringa, står hennar eller hans barn for regjeringa som mellombels utøvar av kongemakta, så framt ho eller han er neste arvingen til trona og har nådd myndig alder for kongen. Nåværende § 41 annet punktum blir nytt tredje punktum.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-03"
+  },
+  {
+   "votering_id": 28617,
+   "unanimous": false,
+   "forslag": "Dokument 12:31 (2023–2024) – Grunnlovsframlegg frå Marian Hussein, Lars Haltbrekken, Birgit Oline Kjerstad, Kirsti Bergstø og Ingrid Fiskaa om endring i § 25 (om forbod mot atomvåpen på norsk jord) – alternativ 4 – vert vedteke.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-03"
+  },
+  {
+   "votering_id": 28618,
+   "unanimous": false,
+   "forslag": "Dokument 12:31 – Grunnlovsframlegg frå Marian Hussein, Lars Haltbrekken, Birgit Oline Kjerstad, Kirsti Bergstø og Ingrid Fiskaa om endring i § 25 (om forbod mot atomvåpen på norsk jord) – samtlege alternativ – vert ikkje vedteke.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-03"
+  },
+  {
+   "votering_id": 28619,
+   "unanimous": false,
+   "forslag": "Dokument 12:34 (2023–2024) – Grunnlovsforslag fra Grete Wold, Kari Elisabeth Kaski, Guri Melby og Grunde Almeland om endring i §§ 2, 4, 9, 16 og 44, ny § 99 og endring i tittel på kapittel B (om å fullføre skillet mellom staten og Den norske kirke) – bifalles.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-03"
+  },
+  {
+   "votering_id": 28620,
+   "unanimous": false,
+   "forslag": "Dokument 12:34 (2023–2024) – Grunnlovsforslag fra Grete Wold, Kari Elisabeth Kaski, Guri Melby og Grunde Almeland om endring i §§ 2, 4, 9, 16 og 44, ny § 99 og endring i tittel på kapittel B (om å fullføre skillet mellom staten og Den norske kirke) – bifalles ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-03"
+  },
+  {
+   "votering_id": 28622,
+   "unanimous": false,
+   "forslag": "Dokument 8:275 S (2025–2026) – Representantforslag fra stortingsrepresentantene Erlend Wiborg, Rune Midtun, Helge André Njåstad og Bjørn Larsen om en tydelig og forpliktende integreringskontrakt – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-10"
+  },
+  {
+   "votering_id": 28623,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sørge for at det innføres en tydelig og forpliktende integreringskontrakt for alle ikke-vestlige flyktninger, asylsøkere og familiegjenforente. Kontrakten skal være obligatorisk å signere. | Stortinget ber regjeringen sørge for at en integreringskontrakt for alle ikke-vestlige flyktninger, asylsøkere og familiegjenforente skal inneholde krav om å anerkjenne norske lover, regler og verdier. Det skal tydeliggjøres at Norge er et sekulært samfunn, bygd på demokratiske prinsipper som likestilling mellom kjønn, muligheten til å utøve religionsfrihet uten tvang, at ytrings",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-10"
+  },
+  {
+   "votering_id": 28624,
+   "unanimous": false,
+   "forslag": "Dokument 8:281 S (2025–2026) – Representantforslag fra stortingsrepresentantene Erlend Wiborg, Kristian August Eilertsen, Rune Midtun, Bjørn Larsen og Helge André Njåstad om egenbetaling for tolketjenester etter tre års opphold i Norge – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-10"
+  },
+  {
+   "votering_id": 28625,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen komme tilbake med forslag til nødvendige lovendringer slik at utlendinger selv må betale for tolketjenester etter at de har hatt opphold i Norge i tre år, unntatt i situasjoner som krever øyeblikkelig hjelp og helsehjelp.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-10"
+  },
+  {
+   "votering_id": 28626,
+   "unanimous": true,
+   "forslag": "Kultur- og likestillingsministerens redegjørelse om mediepolitikk og ytringsfrihet (Redegjørelsen holdt i Stortingets møte 10. november 2026) - vedlegges protokollen.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-12"
+  },
+  {
+   "votering_id": 28627,
+   "unanimous": false,
+   "forslag": "Dokument 8:276 S (2025–2026) – Representantforslag frå stortingsrepresentantane Erling Sande, Kjersti Toppe og Ole Herman Sveian om å be regjeringa greie ut alternativet «Ny framtid for Nationaltheatret» grundigare – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "split",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-12"
+  },
+  {
+   "votering_id": 28628,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringa gjennomføre ei ny og grundig vurdering av alternativet ‘Ny framtid for Nationaltheatret’, inkludert moglegheita for justeringar av forslaget, for å avklare om dette alternativet kan gi Nationaltheatret ei rimelegare, raskare og betre løysing enn den regjeringa til no har valt.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "split",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-12"
+  },
+  {
+   "votering_id": 28630,
+   "unanimous": false,
+   "forslag": "om endringer i tobakksskadeloven (endringer i gebyr- og avgiftssystemet og høyere strafferammer) I I lov 9. mars 1973 nr. 14 om vern mot tobakksskader gjøres følgende endringer: § 2 skal lyde: § 2 Definisjoner I denne loven gjelder følgende definisjoner: a. tobakk: tobakksblader og andre naturlige, bearbeidede eller ubearbeidede deler av tobakksplanten, herunder ekspandert og rekonstituert tobakk b. tobakksvarer: varer som kan brukes, og som helt eller delvis består av tobakk, uavhengig av om varen er genmodifisert eller ikke c. tobakksutstyr: varer som etter sitt formål hovedsakelig benyttes ",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "h": "for",
+    "krf": "split",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for",
+    "v": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-17"
+  },
+  {
+   "votering_id": 28631,
+   "unanimous": false,
+   "forslag": "om endringer i tobakksskadeloven (endringer i gebyr- og avgiftssystemet og høyere strafferammer) I I lov 9. mars 1973 nr. 14 om vern mot tobakksskader gjøres følgende endringer: § 2 skal lyde: § 2 Definisjoner I denne loven gjelder følgende definisjoner: a. tobakk: tobakksblader og andre naturlige, bearbeidede eller ubearbeidede deler av tobakksplanten, herunder ekspandert og rekonstituert tobakk b. tobakksvarer: varer som kan brukes, og som helt eller delvis består av tobakk, uavhengig av om varen er genmodifisert eller ikke c. tobakksutstyr: varer som etter sitt formål hovedsakelig benyttes ",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for",
+    "v": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-17"
+  },
+  {
+   "votering_id": 28632,
+   "unanimous": true,
+   "forslag": "om endringer i tobakksskadeloven (endringer i gebyr- og avgiftssystemet og høyere strafferammer) I I lov 9. mars 1973 nr. 14 om vern mot tobakksskader gjøres følgende endringer: § 2 skal lyde: § 2 Definisjoner I denne loven gjelder følgende definisjoner: a. tobakk: tobakksblader og andre naturlige, bearbeidede eller ubearbeidede deler av tobakksplanten, herunder ekspandert og rekonstituert tobakk b. tobakksvarer: varer som kan brukes, og som helt eller delvis består av tobakk, uavhengig av om varen er genmodifisert eller ikke c. tobakksutstyr: varer som etter sitt formål hovedsakelig benyttes ",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-17"
+  },
+  {
+   "votering_id": 28633,
+   "unanimous": true,
+   "forslag": "om endringer i tobakksskadeloven (endringer i gebyr- og avgiftssystemet og høyere strafferammer) I I lov 9. mars 1973 nr. 14 om vern mot tobakksskader gjøres følgende endringer: § 2 skal lyde: § 2 Definisjoner I denne loven gjelder følgende definisjoner: a. tobakk: tobakksblader og andre naturlige, bearbeidede eller ubearbeidede deler av tobakksplanten, herunder ekspandert og rekonstituert tobakk b. tobakksvarer: varer som kan brukes, og som helt eller delvis består av tobakk, uavhengig av om varen er genmodifisert eller ikke c. tobakksutstyr: varer som etter sitt formål hovedsakelig benyttes ",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-17"
+  },
+  {
+   "votering_id": 28634,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen etablere en overgangsordning på minimum 36 måneder for virksomheter som på ikrafttredelsestidspunktet lovlig produserer produkter i Norge for eksport til markeder hvor produktene lovlig kan omsettes, dersom produksjonen omfattes av forbud fastsatt med hjemmel i tobakksskadeloven § 42. I overgangsperioden skal virksomhetene kunne videreføre produksjon for eksport i samsvar med gjeldende tillatelser og øvrig regelverk.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot",
+    "v": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-17"
+  },
+  {
+   "votering_id": 28635,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen ved gjennomføringen legge til rette for en 18 måneders overgangsperiode, slik at arbeidsgiverne kan ivareta sitt ansvar etter arbeidsmiljøregelverket, gjennomføre nødvendige organisatoriske og bemanningsmessige tilpasninger og sikre reell medvirkning fra ansatte og tillitsvalgte.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for",
+    "v": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-17"
+  },
+  {
+   "votering_id": 28636,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede om og på hvilken måte retten til selvbestemt livsavslutning kan innarbeides i norsk lov. Utredningen skal fremlegges for Stortinget senest i løpet av første halvår 2028. Utredningen skal bygge på erfaringer fra andre land, belyse etiske, juridiske og medisinske spørsmål knyttet til selvbestemt livsavslutning, samt vurdere hvordan lindrende behandling og omsorg ved livets slutt kan styrkes. Arbeidet skal inkludere erfaringer og perspektiver fra pasienter, pårørende, relevante fagmiljøer og organisasjoner med ulike syn på spørsmålet.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot",
+    "v": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-17"
+  },
+  {
+   "votering_id": 28637,
+   "unanimous": true,
+   "forslag": "Stortinget ber regjeringen på egnet måte sikre at pasienter gjøres godt kjent med de muligheter de har for medbestemmelse i livets siste fase, og at god lindrende behandling skal tilbys, også innenfor dagens lovverk.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-17"
+  },
+  {
+   "votering_id": 28638,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen innen utgangen av 2027 legge frem en forpliktende handlingsplan for å redusere antallet aborter.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot",
+    "v": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-17"
+  },
+  {
+   "votering_id": 28639,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen revidere strategien for seksuell helse, God seksuell helse – vårt felles ansvar, slik at forebygging av uønskede svangerskap og aborter blir et nytt innsatsområde i strategien.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot",
+    "v": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-17"
+  },
+  {
+   "votering_id": 28640,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen legge til rette for at Amathea kan bli et reelt landsdekkende tilbud for å sikre gravide samme tilgang til god veiledning og oppfølging uavhengig av hvor de bor.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "mot",
+    "v": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-17"
+  },
+  {
+   "votering_id": 28641,
+   "unanimous": false,
+   "forslag": "Dokument 8:294 S (2025–2026) – Representantforslag fra stortingsrepresentantene Joel Ystebø, Ida Lindtveit Røse og Jorunn Gleditsch Lossius om en handlingsplan for å redusere antall aborter – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for",
+    "v": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-17"
+  },
+  {
+   "votering_id": 28642,
+   "unanimous": true,
+   "forslag": "Som medlem av Stortingets kontrollutvalg for etterretnings-, overvåkings- og sikkerhetstjeneste med tiltredelse straks og frem til 30. juni 2027 velges Liv Signe Navarsete.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-19"
+  },
+  {
+   "votering_id": 28643,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen legge frem forslag om å pålegge arbeidsgivere å forskuttere sykepenger til arbeidstakere som har krav på sykepenger etter folketrygdloven.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "for",
+    "v": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-19"
+  },
+  {
+   "votering_id": 28644,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede en midlertidig ordning for forskuttering av sykepenger fra Nav frem til saksbehandlingstiden er betydelig redusert.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot",
+    "v": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-19"
+  },
+  {
+   "votering_id": 28645,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen legge frem en plan for hvordan Nav konkret skal gå frem for å bidra til at saksbehandlingstiden for sykepenger går ned, og sikre at arbeidstakere får sykepengene de har krav på.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "mot",
+    "v": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-19"
+  },
+  {
+   "votering_id": 28646,
+   "unanimous": false,
+   "forslag": "Dokument 8:285 S (2025–2026) – Representantforslag fra stortingsrepresentantene Anna Molberg, Henrik Asheim, Amalie Gunnufsen og Mahmoud Farahmand om forskuttering av sykepenger – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for",
+    "v": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-19"
+  },
+  {
+   "votering_id": 28647,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme nødvendige forslag til endringer i lov om folketrygd, slik at en kan sikre likebehandling av personer som er innlagt i psykiatriske behandlingsinstitusjoner eller rusinstitusjoner, og personer som er innlagt i somatiske sykehusavdelinger, slik at begge pasientgrupper likestilles når det gjelder reduksjon i sine ytelser fra folketrygden.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "h": "mot",
+    "krf": "split",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for",
+    "v": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-19"
+  },
+  {
+   "votering_id": 28648,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen komme tilbake til Stortinget med en helhetlig vurdering av reduksjon av ytelser ved opphold på institusjon, med mål om likebehandling på tvers av ytelser og ulike institusjoner.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for",
+    "v": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-19"
+  },
+  {
+   "votering_id": 28649,
+   "unanimous": false,
+   "forslag": "Dokument 8:307 S (2025–2026) – Representantforslag fra stortingsrepresentantene Sebastian Saltrø Ytrevik, Alf Erik Andersen, Julia Brännström Nordtug og Bjørnar Laabak om likhet i folketrygden for rusbehandling, psykiatri og somatikk under innleggelse i behandlingsinstitusjoner –vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot",
+    "v": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-19"
+  },
+  {
+   "votering_id": 28650,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen opprette 1 000 nye traineestillinger i statsforvaltningen, med særlig prioritet til nyutdannede innen teknologi, realfag og andre fag med dokumentert underskudd på inngangsstillinger i arbeidsmarkedet. | Stortinget ber regjeringen innføre et krav om at statlige virksomheter skal ha som mål at minst ti prosent av nyansettelsene er av nyutdannede. | Stortinget ber regjeringen på egnet måte sikre at offentlige anbud på konsulenttjenester med mer skal stille krav om at minimum ti prosent av oppdraget utføres av juniormedarbeidere eller nyutdannede medarbeidere, der det e",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot",
+    "v": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-19"
+  },
+  {
+   "votering_id": 28651,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen gjøre arbeidslivsrelevans obligatorisk i alle studieprogram ved universiteter og høyskoler, ved at alle studenter i løpet av studiet møter arbeidslivet gjennom praksis, prosjektsamarbeid med næringsliv eller tilsvarende ordninger. | Stortinget ber regjeringen innføre en tilskuddsordning for sommerjobb for ungdom mellom 15 og 18 år med minimum 50 mill. kroner, og sikre at ordningen gjøres enkelt tilgjengelig for private og offentlige arbeidsgivere.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "mot",
+    "v": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-19"
+  },
+  {
+   "votering_id": 28652,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fjerne erfaringskrav som ikke er faglig begrunnet, fra statlige stillingsutlysninger, og innføre en regel om at krav til tidligere arbeidserfaring i statlige utlysninger skal begrunnes eksplisitt.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot",
+    "v": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-19"
+  },
+  {
+   "votering_id": 28653,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen øke lærlingtilskuddet for å sikre at flere unge fullfører fagbrev og går direkte over i arbeidslivet.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot",
+    "v": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-19"
+  },
+  {
+   "votering_id": 28654,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag om å endre arbeidsmiljøloven § 10-8 fjerde ledd slik at det er mulig å jobbe mer enn tre søndager på rad.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot",
+    "v": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-19"
+  },
+  {
+   "votering_id": 28655,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede handlingsrommet for å, innenfor Norges folkerettslige forpliktelser, gi noen flere unntak i arbeidstidsbestemmelsene for ungdom, slik at flere ungdommer under 15 år kan arbeide noe mer enn to timer på skoledager. | Stortinget ber regjeringen fremme forslag om å endre arbeidsmiljøloven § 11-3 andre ledd slik at flere ungdommer mellom 15 og 18 år har anledning til å arbeide frem til midnatt.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "mot",
+    "v": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-19"
+  },
+  {
+   "votering_id": 28656,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag om å endre arbeidsmiljøloven § 14-12 slik at det generelle forbudet mot innleie fra bemanningsselskap oppheves.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot",
+    "v": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-19"
+  },
+  {
+   "votering_id": 28657,
+   "unanimous": false,
+   "forslag": "Dokument 8:308 S (2025–2026) – Representantforslag fra stortingsrepresentantene Grunde Almeland, Ane Breivik og Guri Melby om tiltak mot ungdomsledighet og ledighet blant nyutdannede – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for",
+    "v": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-19"
+  },
+  {
+   "votering_id": 28658,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre at Arbeids- og velferdsdirektoratet fortsetter gjennomgangen av etatens praksis for bruk av varig lønnstilskudd, og sikre at ordningen benyttes i samsvar med tiltaksforskriftens formål. | Stortinget ber regjeringen sikre at Arbeids- og velferdsetaten legger opp til at varig lønnstilskudd skal vurderes som alternativ til uføretrygd for personer med varig og vesentlig nedsatt arbeidsevne, når fortsatt arbeidsdeltakelse er mulig. | Stortinget ber regjeringen sikre at Arbeids- og velferdsdirektoratet fortsetter gjennomgangen av etatens praksis knyttet til bruk av u",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "h": "mot",
+    "krf": "split",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot",
+    "v": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-19"
+  },
+  {
+   "votering_id": 28659,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen gjennomgå Arbeids- og velferdsetatens praksis for bruk av varig lønnstilskudd og sikre at ordningen benyttes i samsvar med tiltaksforskriftens formål om å forebygge varig utstøting fra arbeidslivet. | Stortinget ber regjeringen sikre at personer med varig og vesentlig nedsatt arbeidsevne får en reell og individuell vurdering av varig lønnstilskudd når fortsatt arbeidsdeltakelse er mulig. | Stortinget ber regjeringen gjennomgå Arbeids- og velferdsetatens praksis knyttet til bruk av unntaksadgangen fra krav om forutgående sykefravær ved fremadskridende sykdomstilstande",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for",
+    "v": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-19"
+  },
+  {
+   "votering_id": 28660,
+   "unanimous": true,
+   "forslag": "",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28661,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede og legge frem for Stortinget en plan for innføring av et obligatorisk beredskapskurs for alle i vernepliktig alder som ikke gjennomfører førstegangstjeneste, herunder innhold, organisering, kostnader og lovhjemmel.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28662,
+   "unanimous": true,
+   "forslag": "Dokument 8:277 S (2025–2026) – Representantforslag fra stortingsrepresentantene Jonas Andersen Sayed, Jørgen H. Kristiansen og Hans Edvard Askjer om obligatorisk beredskapskurs for alle i vernepliktig alder som ikke gjennomfører førstegangstjenesten – vedlegges protokollen.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28663,
+   "unanimous": true,
+   "forslag": "Stortinget samtykker i godkjennelse av EØS-komiteens beslutning nr. 228/2026 av 10. juli 2026 om innlemmelse i EØS-avtalen av forordning (EU) 2023/558 om opprettelse av EUs program for sikker konnektivitet for perioden 2023–2027 og GOVSATCOM-komponenten i forordning (EU) 2021/696 om opprettelse av EUs romprogram samt inngåelse av avtale mellom Norge og EU om regler for Norges deltakelse i GOVSATCOM-komponenten av EUs romprogram og i EUs program for sikker konnektivitet, samt for tilgang til GOVSATCOM-tjenester og til offentlige tjenester i EUs program for sikker konnektivitet, undertegnet i Br",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28664,
+   "unanimous": true,
+   "forslag": "Dokument 3:11 (2025–2026) – Riksrevisjonens undersøkelse av Norads kontroll og oppfølging av tilskudd til sivil støtte gjennom Nansen-programmet – vedlegges protokollen. | Dokument 3:12 (2025–2026) – Riksrevisjonens undersøkelse av norsk støtte gjennom den sivile delen av Nansen-programmet – vedlegges protokollen.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28665,
+   "unanimous": true,
+   "forslag": "Dokument 3:13 (2025–2026) – Riksrevisjonens undersøkelse av Forsvarsdepartementets forvaltning av tilskudd til militær støtte gjennom Nansen-programmet – vedlegges protokollen. | Dokument 3:14 (2025–2026) – Riksrevisjonens undersøkelse av effektiviteten i forvaltningen av den norske militære støtten til Ukraina – vedlegges protokollen.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28666,
+   "unanimous": true,
+   "forslag": "Dokument 3:17 (2025–2026) – Riksrevisjonen si undersøking av Kunnskapsdepartementet sitt arbeid for å styrkje lese-, skrive- og rekneferdigheitene hos elevane – vedlegges protokollen.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28667,
+   "unanimous": true,
+   "forslag": "Dokument 3:9 (2025–2026) Riksrevisjonens undersøkelse av myndighetenes arbeid med å kartlegge naturverdier og klimaeffekter som grunnlag for beslutninger i arealforvaltningen – vedlegges protokollen.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28668,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen endre forskrift om tekniske krav til byggverk, med mål om en vesentlig reduksjon i byggekostnader gjennom forenklinger, fjerning av unødvendige krav og harmonisering med øvrig nordisk regelverk.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28669,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utarbeide en tydeligere nasjonal veiledning for kommunenes bruk av plan- og bygningsloven § 31-4 med sikte på å gjøre det enklere og mer forutsigbart å transformere eksisterende bygg til boliger.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28670,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen frem til 2030 avstå fra å fremme eller fastsette nye krav i plan- og bygningsloven, byggteknisk forskrift og andre forskrifter som vil øke byggekostnader eller forlenge saksbehandlingstid. | Stortinget ber regjeringen legge frem forslag om å fjerne innsigelsesretten til kommunale plan- og arealvedtak for fylkeskommunen, statsforvalteren, Sametinget, Statens vegvesen og andre offentlige instanser. Større nasjonale interesser som landets sikkerhet, forsvarsinstallasjoner, nasjonale samferdselsprosjekter og beredskapsmessige hensyn ivaretas ved at regjeringen gjennom re",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28671,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen snarest mulig og senest i 2028 legge frem forslag om å redusere verdsettelsen av sekundærboliger i formuesskatten fra 100 til 80 pst. av beregnet markedsverdi, for å stimulere til økt tilbud av utleieboliger.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28672,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag om økonomiske insentiver for kommuner som vedtar konkrete og tallfestede mål for boligbygging. | Stortinget ber regjeringen innføre nye KOSTRA-indikatorer som måler kompleksitet og effektivitet i kommunale plan- og byggesaker, og som muliggjør sammenligning på tvers av sammenlignbare kommuner. | Stortinget ber regjeringen oppheve utlånsforskriften og tilbakeføre ansvaret for kredittvurdering til bankene, som gjennom finansavtaleloven § 5-4 allerede har en avslagsplikt overfor lånesøkere uten tilstrekkelig betjeningsevne. | Stortinget ber regjeringen sn",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28673,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen legge frem en ordning for fradrag for dokumentavgiften for førstegangsetablerere.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28674,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sørge for at byggteknisk forskrift endres med sikte på å fjerne tekniske særkrav som går ut over nivået i Sverige og Danmark, og harmoniseres med regelverket i Danmark og Sverige. | Stortinget ber regjeringen fremme forslag om lovfestede frister i plan- og byggesaksprosesser, herunder tidsfrister for innsigelser, klagebehandling, offentlig ettersyn og kommunens egen saksbehandling. | Stortinget ber regjeringen innføre nasjonal regulering av momsrefusjon ved bygging av offentlig infrastruktur ved å gi utbyggere rett til frivillig registrering i Merverdiavgiftsregister",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28675,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag om å oppheve og fjerne kommunenes adgang til å fastsette bolignormer, herunder minstekrav til leilighetsstørrelse og leilighetsfordeling, som bidrar til høyere byggekostnader eller hindrer bygging av mindre boliger.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28676,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme lovforslag som presiserer at kommuner ikke kan vedta lokale særkrav i planbestemmelser eller reguleringsplaner som går ut over kravene i plan- og bygningsloven og tilhørende forskrifter.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28677,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen legge til rette for nasjonale standarder og maler for kommunal saksbehandling av plan- og byggesaker, for å redusere variasjon og skjønnsvurderinger mellom kommuner. | Stortinget ber regjeringen fremme forslag som tilrettelegger for mer automatisert og digital byggesaksbehandling, herunder bruk av ByggSøk eller tilsvarende digital plattform for alle kommuner. | Stortinget ber regjeringen sørge for at det innføres forpliktende fremdriftsplan mellom kommuner og utbyggere i plan- og byggesaker. | Stortinget ber regjeringen fremme forslag om en lovfestet hovedregel om at",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28678,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen redusere antall statlige føringsdokumenter overfor kommunene og statsforvalteren i arealpolitikken, og uten ugrunnet opphold instruere statsforvalterne om å redusere antall innsigelser som ikke har nasjonal betydning.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28679,
+   "unanimous": true,
+   "forslag": "Stortinget samtykker til godkjenning av EØS-komiteens beslutning nr. 332/2023 og 333/2023 av 8. desember 2023 om innlemmelse i EØS-avtalen av direktiv (EU) 2019/789 (nett- og videresendingsdirektivet) og (EU) 2019/790 (digitalmarkedsdirektivet). | Stortinget samtykker til tiltredelse til WIPO-traktatene av 20. desember 1996 om opphavsrett (WCT) og om fremføringer og fonogrammer (WPPT).",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28680,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede og etablere en nasjonal eller nordisk registerordning for verk brukt i KI-trening, i tråd med utviklingen i EU. | Stortinget ber regjeringen legge frem en strategi for kunstig intelligens og kultursektoren, med mål om å beskytte kunstnerisk arbeid og sikre bærekraftige inntektsmodeller.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28681,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre at digitalmarkedsdirektivet artikkel 3 og 4 må tolkes i samsvar med tretrinnstesten og den videre rettsutviklingen i EU. | Stortinget ber regjeringen komme tilbake til Stortinget med en særskilt vurdering av konsekvensene av EUs pågående evaluering av digitalmarkedsdirektivet for norsk opphavsrett og regulering av generativ kunstig intelligens. | Stortinget ber regjeringen fremme forslag til lovendringer som sikrer at bruk av opphavsrettsbeskyttet materiale til trening av kunstig intelligens krever samtykke fra rettighetshaver. | Stortinget ber regjeringen sørg",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28682,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre at gjennomføringen av digitalmarkedsdirektivet artikkel 14 må begrenses til å gjelde reproduksjoner av todimensjonale verk som har falt i det fri, med mindre reproduksjonen oppfyller kravet til verkshøyde.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28683,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre at rettighetshavere gis reelle og praktisk gjennomførbare muligheter til å reservere seg mot bruk av egne verk til tekst- og datautvinning. | Stortinget ber regjeringen etablere krav til dokumentasjon, sporbarhet og etterprøvbarhet som gjør det mulig for rettighetshavere å avdekke og håndheve brudd på opphavsrett knyttet til trening og bruk av generative KI-systemer. | Stortinget ber regjeringen aktivt følge og påvirke den videre utviklingen av EUs regelverk om opphavsrett og kunstig intelligens for å sikre reelle muligheter for reservasjon, lisensiering og kom",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28684,
+   "unanimous": true,
+   "forslag": "A. om endringer i åndsverkloven mv. (gjennomføring av nett- og videresendingsdirektivet og digitalmarkedsdirektivet) I I lov 15. juni 2018 nr. 40 om opphavsrett til åndsverk mv. gjøres følgende endringer: § 16 femte ledd skal lyde: Bestemmelsene i § 3 første til tredje ledd, §§ 4, 5, 8 til 10, 25, 26, 29, 30, 33 til 36, 40, 43 til 55, 56 a til 58, 62 til 70, 74 til 77 og 86 til 86 d gjelder tilsvarende. § 20 fjerde ledd skal lyde: Bestemmelsene i § 3 første til tredje ledd, §§ 4, 9, 10, 26, 29, 30, 33 til 36, 40, 43 til 55, 56 a til 58, 62 til 66 og 86 til 86 d gjelder tilsvarende. § 21 femte ",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28685,
+   "unanimous": true,
+   "forslag": "A. om endringer i åndsverkloven mv. (gjennomføring av nett- og videresendingsdirektivet og digitalmarkedsdirektivet) I I lov 15. juni 2018 nr. 40 om opphavsrett til åndsverk mv. gjøres følgende endringer: § 16 femte ledd skal lyde: Bestemmelsene i § 3 første til tredje ledd, §§ 4, 5, 8 til 10, 25, 26, 29, 30, 33 til 36, 40, 43 til 55, 56 a til 58, 62 til 70, 74 til 77 og 86 til 86 d gjelder tilsvarende. § 20 fjerde ledd skal lyde: Bestemmelsene i § 3 første til tredje ledd, §§ 4, 9, 10, 26, 29, 30, 33 til 36, 40, 43 til 55, 56 a til 58, 62 til 66 og 86 til 86 d gjelder tilsvarende. § 21 femte ",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28686,
+   "unanimous": false,
+   "forslag": "Dokument 8:249 S (2025–2026) – Representantforslag fra stortingsrepresentantene Mirell Høyer-Berntsen og Ingrid Fiskaa om et styrket vern av opphavsrett i møte med kunstig intelligens – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-24"
+  },
+  {
+   "votering_id": 28687,
+   "unanimous": true,
+   "forslag": "Utenriksministerens redegjørelse om viktige EU- og EØS-saker i 2026 (Redegjørelsen holdt i Stortingets møte 24. november 2026) - vedlegges protokollen.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28688,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen kartlegge eventuell norsk eiendom som israelske myndigheter og/eller israelske personer sanksjonert av Norge er i besittelse av, og ta beslag i denne. Verdien av slik eiendom bør brukes i gjenoppbygging av Gaza. | Stortinget ber regjeringen ta initiativ til oppretting av et internasjonalt spesialtribunal for Gaza slik at ansvarlige for drap på hjelpearbeidere og helsearbeidere etterforskes og straffeforfølges.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28689,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen ta initiativ til oppretting av en internasjonal kravkommisjon for Palestina, slik at Israel holdes økonomisk ansvarlig for krigsskader i palestinske områder og palestinske ofre får økonomisk erstatning.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28690,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen si opp frihandelsavtalen med Israel. | Stortinget ber regjeringen komme tilbake til Stortinget med forslag om et forbud mot økonomiske bidrag til bosettere i de ulovlige israelske bosettingene. | Stortinget ber regjeringen sørge for kartlegging og straffeforfølging av pengegaver fra norske personer og organisasjoner til de ulovlige israelske bosettingene.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28691,
+   "unanimous": false,
+   "forslag": "Dokument 8:293 S (2025–2026) – Representantforslag fra stortingsrepresentantene Marthe Hammer, Ingrid Fiskaa og Marian Hussein om at Norge må ta sin del av ansvaret for et fritt Palestina – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28692,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sette ned en skolepersonellkommisjon som gir faglige anbefalinger om hvilke arbeidsoppgaver som kan og bør utføres av hvilke yrkesgrupper i skolen for å avlaste lærere, etter modell fra helsepersonellkommisjonen. | Stortinget ber regjeringen gi norske grunnskoleelever en skolebokgaranti i alle relevante fag. | Stortinget ber regjeringen gi norske grunnskoleelever en verksteds-, utstyrs- og materiellgaranti i alle relevante fag. | Stortinget ber regjeringen gi norske grunnskoleelever en utfluktsgaranti.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28693,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen innføre en avbyråkratiseringspakke for lærere og skoleledere og redusere rapporteringskravene med minst 25 pst.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28694,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sørge for å innføre valgfag fra 5. trinn fra og med høsten 2027.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28695,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utvide tilskuddsordningen for entreprenørskapsfremmende aktiviteter for ungdom til å gjelde elever på ungdomstrinnet, ikke bare videregående. | Stortinget ber regjeringen satse på realfag fra første skoledag. | Stortinget ber regjeringen sørge for målrettede evalueringer og forskningsprogrammer som i større grad enn i dag gir informasjon om hvor langt og hvordan virkemidlene er tatt i bruk lokalt, og om hvilken bruk som gir best resultat.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28696,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen legge frem en plan for å styrke valgfagene i skolen for 5.–10. trinn.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28697,
+   "unanimous": false,
+   "forslag": "Dokument 8:320 S (2025–2026) – Representantforslag fra stortingsrepresentantene Guri Melby, Abid Raja og Grunde Almeland om en skole å bli nysgjerrig i – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28698,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen gi flere barn mulighet til å starte på skolen når det passer dem, ved å fjerne kravet om sakkyndig vurdering for å utsette eller fremskynde skolestart.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28699,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag til endring av opplæringslova som har til hensikt å lette adgangen til å forsere enkeltfag og hoppe over skoletrinn når det er hensiktsmessig.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28700,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag til en endring av opplæringslova som har til hensikt å lette adgangen til å hoppe over skoletrinn når det er hensiktsmessig.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28701,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen gjennomgå regelverket for og praktiseringen av utsatt skolestart, med sikte på å sikre reelle og individuelle vurderinger av barnets beste, og komme tilbake til Stortinget med en vurdering av om dagens lovverk i tilstrekkelig grad ivaretar dette.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28702,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen innen utgangen av 2027 fremme forslag om en endring av opplæringsloven med hensikt å lette adgangen til å fremskynde og utsette skolestarten med ett år.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28703,
+   "unanimous": true,
+   "forslag": "Dokument 8:306 S (2025–2026) – Representantforslag fra stortingsrepresentantene Simen Velle, Lill Harriet Sandaune, Line Marlene Haugen og Joakim Myklebost Tangen om fleksibel skolestart – vedlegges protokollen.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28704,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen tilføye ny § 1 a i forskrift 23. mars 2026 nr. 454 om finansiering av private barnehager (finansieringsforskriften), med følgende ordlyd: § 1 a. Medvirkning fra private barnehager ved fastsettelse av forskrift om satser Før kommunen fastsetter eller endrer forskrift om satser for grunntilskudd og ekstra grunntilskudd etter § 1, skal kommunen sende utkast til forskrift på høring til alle private barnehager i kommunen. Utkastet skal omfatte forslag til satser, satsgrunnlag, beregninger og en redegjørelse for de forutsetninger som er lagt til grunn, herunder hvilke utgi",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28705,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen så raskt som mulig sørge for at statsforvalteren gjeninnføres som klageinstans for private barnehager i fastsettelsen av grunntilskudd. Private barnehager skal ha rett til å klage på satser som brukes til beregning av tilskudd.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28706,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen presisere i forskrift om finansiering av private barnehager hvilken dokumentasjon barnehagene skal ha tilgang til for å forstå tilskuddsvedtaket, og sikre at klagefristen ikke løper før nødvendig beregningsgrunnlag er gjort tilgjengelig. Kommunene må synliggjøre hvilke beregninger og forutsetninger som ligger til grunn for satsgrunnlaget.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28707,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fjerne terskelen på 5 pst. i søknadsordningen for pensjonstilskudd for private barnehager, slik at private barnehager får dekket alle pensjonsutgifter opp til 16 pst. av lønnsutgifter gjennom ordningen.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28708,
+   "unanimous": true,
+   "forslag": "Dokument 8:318 S (2025–2026) – Representantforslag fra stortingsrepresentantene Simen Velle, Lill Harriet Sandaune, Line Marlene Haugen og Joakim Myklebost Tangen om å styrke private barnehagers medvirkning, klageadgang og rettssikkerhet gjennom konkrete endringer i finansieringsforskriften – vedlegges protokollen.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28709,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sørge for endrede læreplaner som er mer kunnskapsorienterte og med en sterkere lærerrolle. Læreplanene skal videreutvikles i tråd med prinsippene og kunnskapssynet som er redegjort for i Innst. 39 S (2026–2027). | Stortinget ber regjeringen gjennomgå kunnskapssynet og kompetansebegrepet i overordnet del i læreplanverket, slik at det samsvarer med de reviderte læreplanene.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28710,
+   "unanimous": false,
+   "forslag": "Dokument 8:2 S (2026–2027) – Representantforslag fra stortingsrepresentantene Joel Ystebø, Jonas Andersen Sayed og Jørgen H. Kristiansen om en mer kunnskapsorientert læreplan med en styrket lærerrolle – vert ikkje vedteke.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-11-26"
+  },
+  {
+   "votering_id": 28711,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen etablere et helhetlig, sentralisert og nasjonalt helsetilbud uten egenandel for kvinner og jenter utsatt for kjønnslemlestelse, med tverrfaglig kompetanse, etter modell av overgrepsmottak og Vulvamottagningen i Gøteborg.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "split",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28712,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utarbeide og gjennomføre en forpliktende og langsiktig strategi mot kjønnslemlestelse og æresrelatert vold, som omfatter forebygging, holdningsendrende arbeid samt systematisk og obligatorisk kompetanseheving i relevante profesjonsutdanninger og offentlige tjenester.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28713,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag om endringer i straffeloven som sidestiller arrangert ekteskap som i realiteten utøves under press, med tvangsekteskap, og at strafferammen skjerpes. | Stortinget ber regjeringen sørge for at foreldre som sender eller tar med barn til utlandet der de utsettes for eller risikerer tvangsekteskap, kjønnslemlestelse eller annen æresrelatert vold, straffeforfølges og fratas omsorgsretten for egne barn. | Stortinget ber regjeringen fremme forslag om at personer med midlertidig og permanent oppholdstillatelse som medvirker til grov negativ sosial kontroll, tv",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "split",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28714,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen etablere faste dialog- og samarbeidsarenaer for berørte miljøer, fagfolk, frivillige organisasjoner og offentlige myndigheter for å utvikle forebyggende tiltak mot kjønnslemlestelse og informasjonsarbeid på feltet. | Stortinget ber regjeringen gjennomgå adgangen etter passloven til å gjøre unntak fra kravet om samtykke fra den eller de som har foreldreansvaret, og legge frem forslag om å utvide denne adgangen for å styrke rettighetene til barn som utsettes for eller står i fare for å bli utsatt for ufrivillige utenlandsopphold. | Stortinget ber regjeringen igangsette",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28715,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre tydeligere retningslinjer og bedre opplæring om meldeplikt og avvergelsesplikt i saker som gjelder kjønnslemlestelse og æresrelatert vold, herunder for barnevern, skole og helse- og sosialtjenester.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28716,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen iverksette forebyggende tiltak før hver sommerferie, med særskilt ansvar hos skoler, barnevern, helsestasjoner og politi for å avdekke og forhindre at barn og unge tas med til utlandet mot sin vilje.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28717,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen innføre obligatorisk forebyggende samtaler mellom minoritetsrådgivere, foreldre og elever i risikogruppen før sommerferiene, der foreldre tydelig informeres om norsk lovverk, avvergingsplikt og strafferettslige konsekvenser for tvangsekteskap og kjønnslemlestelse begått i utlandet.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28718,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen gjennomføre en helhetlig gjennomgang av straffenivået for tvangsekteskap og kjønnslemlestelse, med sikte på å heve minstestraffen og utvide utvisningsadgangen for utenlandske statsborgere som dømmes for slike overgrep.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28719,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag om at æresrelatert vold skal være straffeskjerpende i alle straffesaker.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28720,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag som sikrer at det ikke utbetales barnetrygd til foreldre som sender barna på ufrivillige og lange utenlandsopphold uten norsk eller godkjent skolegang, og som nekter å samarbeide med skole, barnevern eller politi.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28721,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen innen våren 2027 fremme lovforslag om et nytt straffebud mot å sende, ta med eller etterlate barn på skadelige utenlandsopphold, i tråd med forslag i NOU 2024:13.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28722,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sørge for at det alltid opprettes sak om utvisning når en utlending dømmes for å ha begått eller medvirket til tvangsekteskap, kjønnslemlestelse eller æresmotivert vold, og at antall saker, vedtak og gjennomførte returer rapporteres årlig til Stortinget.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28723,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag om krav til effektive filtre og tekniske sikkerhetstiltak på digitale plattformer som TikTok, Instragram og andre algoritmeregulerte apper som benyttes av barn og unge, for å hindre algoritmisk spredning av grovt voldelig, selvskadende, terroristisk, torturistisk og annet alvorlig skadelig innhold.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28724,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede og innføre krav om barnerettslige konsekvensvurderinger for store digitale plattformer, i tråd med FNs barnekonvensjon, herunder vurdering av risiko for grooming, selvskading, vold og rekruttering til skadelige og ekstremistiske miljøer. | Stortinget ber regjeringen utrede forbud mot at teknologiselskaper kan generere inntekter fra innhold som fremmer vold, selvskading eller ekstremisme. | Stortinget ber regjeringen pålegge større digitale plattformer å gjennomføre, offentliggjøre og jevnlig oppdatere risikovurderinger av hvordan deres tjenester kan misbrukes ",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28725,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede og fremme forslag om krav til åpenhet om anbefalings- og spredningsalgoritmer hos større digitale plattformer, særlig med hensyn til hvordan ekstremt, voldelig eller selvskadende innhold forsterkes og spres.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28726,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sørge for at Norges internasjonale politisamarbeid med EU og andre samarbeidsland styrkes, og at felles EU-regler på politifeltet, som European Investigation Order (EIO) og European Criminal Records Information System (ECRIS) samt andre relevante EU-regelverk, innlemmes i norsk regelverk for å sikre et mer effektivt politisamarbeid med andre europeiske land.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28727,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede innføring av straffeansvar for teknologiselskaper som gjentatte ganger unnlater å gripe inn mot organisert, voldsfremmende og ekstremistisk aktivitet på sine plattformer.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28728,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen innføre krav om at større teknologiselskaper regelmessig skal rapportere offentlig om antall kontoer og nettverk fjernet som følge av voldelig eller ekstremistisk aktivitet tiltak rettet mot voldelige og ekstremistiske digitale nettverk dokumentert effekt av gjennomførte modererings- og risikoreduserende tiltak. | Stortinget ber regjeringen fremme forslag om strengere krav til beskyttelse av mindreårige på digitale plattformer, med særlig vekt på å hindre rekruttering til og eksponering for voldelige og ekstremistiske digitale nettverk.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28729,
+   "unanimous": true,
+   "forslag": "Stortinget ber regjeringen fremme forslag om lovendringer som pålegger digitale plattformer et tydelig og rettslig ansvar for rask fjerning av innhold knyttet til voldelige og ekstremistiske digitale nettverk rettet mot barn og unge, herunder faste tidsfrister og betydelige økonomiske sanksjoner ved brudd. | Stortinget ber regjeringen styrke vernet for varslere og sikre at barn og unge som utsettes for press, trusler eller overgrep i voldelige digitale nettverk, raskt får tilgang til støtte, veiledning og helsehjelp, samt sikre lav terskel for å melde fra.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28730,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen rapportere årlig til Stortinget om utviklingen når det gjelder voldelige og ekstremistiske digitale nettverk rettet mot barn og unge, samt om effekten av iverksatte tiltak.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28731,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sørge for økt eksternfinansiering av politiets grensekontroller og oppdrag på de største norske flyplassene for å sikre at politiets ressurser ikke i for stor grad bindes opp til oppgaver på flyplasser.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28732,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede mulige incentivordninger for å beholde politiutdannede og politijurister i etaten.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28733,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen innføre et ettårig utdanningsløp for personell som kan utføre vakt-, sikrings- og transportoppdrag i politiet. | Stortinget ber regjeringen etablere en nasjonal bonus- og insentivordning for å beholde politifolk og politijurister i etaten.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28734,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sørge for å umiddelbart tilføre politiet tilstrekkelige midler og ressurser for å håndtere dagens forverrede sikkerhetssituasjon og økte trusselbilde.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28735,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen umiddelbart iverksette tiltak for å hindre netto nedgang i politiårsverk i 2027, med mål om å nulle ut den anslåtte reduksjonen gjennom senioravtaler, tilbakevendingsprogram og målrettede rekrutteringstiltak",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28736,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede og fremme nødvendige lovforslag om at personer som er dømt for seksuelle overgrep mot barn ikke kan ha tilgang til digitale plattformer eller tjenester som særlig retter seg mot kontakt med barn, eller som utelukkende er ment for barn.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28737,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede en straffebestemmelse som skal treffe bedrifter og teknologiselskaper som eier og utvikler plattformer som tilrettelegger for at overgrep mot mindreårige finner sted, eller som ikke tar tilstrekkelige grep for å forebygge at overgrep skjer og fasiliteres gjennom sine plattformer. | Stortinget ber regjeringen utrede en straffebestemmelse rettet mot eiere og ledere av teknologiselskaper som tilrettelegger for og tillater overgrep mot barn på sine plattformer.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28738,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen foreslå endringer i straffeloven § 306 som sikrer at bestemmelsen også rammer tilfeller hvor gjerningspersonen har forsett om å begå et digitalt overgrep mot et barn under 16 år.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28739,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede og fremme et lovforslag hvor det gjøres straffbart for voksne å kontakte barn anonymt eller under falsk identitet.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28740,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen igangsette et lovarbeid for å heve straffenivået for overgrep mot barn.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28741,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen igangsette et lovarbeid for å sikre at straffenivået for kriminalitet begått ved hjelp av kunstig intelligens er i samsvar med alvorlighetsgraden i lovbruddene og lovbruddenes konsekvenser for ofrene.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28742,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag til endringer i offentleglova og regelverket for offentlige søkerlister som styrker offentlige virksomheters mulighet til å rekruttere de beste kandidatene ved å bedre ivareta behovet for konfidensialitet, samtidig som hensynet til tillit, innsyn og etterprøvbarhet sikres.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28743,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen vurdere alternative modeller for offentlig innsyn i ansettelsesprosesser, herunder anonymiserte eller aggregerte søkerlister og styrkede krav til dokumentasjon og kontroll av ansettelsesprosesser i offentlig sektor.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28744,
+   "unanimous": false,
+   "forslag": "Dokument 8:305 S (2025–2026) – Representantforslag fra stortingsrepresentantene Margret Hagerup, Mudassar Kapur, Nina Dons-Hansen, Amalie Gunnufsen og Anna Molberg om modernisering av regelverket for offentlige søkerlister – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28745,
+   "unanimous": true,
+   "forslag": "Dokument 3:16 (2025-2026) - Riksrevisjonen si undersøking av kommunale helse- og omsorgstenester til eldre – vedlegges protokollen.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28746,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen gjennomgå statlige rapporteringskrav, dokumentasjonskrav og tilskuddsordninger overfor kommunesektoren med sikte på å redusere kommunenes administrative ressursbruk. | Stortinget ber regjeringen etablere krav om at forventede effektiviseringsgevinster ved større digitaliseringstiltak i staten skal tallfestes og etterprøves, samt redegjøre for hvordan dokumenterte økonomiske gevinster faktisk realiseres. | Stortinget ber regjeringen gjennomgå statlige virksomheters administrative funksjoner med sikte på økt bruk av fellestjenester og reduksjon av parallelle administra",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28747,
+   "unanimous": true,
+   "forslag": "Dokument 3:15 (2025–2026) – Riksrevisjonens undersøkelse av myndighetenes arbeid med å sikre effektiv ressursbruk i offentlig sektor – vedlegges protokollen.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28748,
+   "unanimous": true,
+   "forslag": "Dokument 3:18 (2025–2026) – Riksrevisjonens undersøkelse av Program Felles IKT-tjenester for departementsfellesskapet – vert lagt ved møteboka.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28749,
+   "unanimous": true,
+   "forslag": "Dokument 2 (2025–2026) – Riksrevisjonens årsrapport for 2025 – vedlegges protokollen.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28750,
+   "unanimous": true,
+   "forslag": "Meld. St. 13 (2025–2026) – Datatilsynets og Personvernnemndas årsrapporter for 2025 – vedlegges protokollen.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28751,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen si opp trafikkavtalen med Go-Ahead Norge på Sørlandsbanen med umiddelbar virkning og videreføre driften i offentlig regi.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28752,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen legge fram en stortingsmelding om organisering, ansvars- og oppgavefordeling i jernbanesektoren. Stortingsmeldingen skal vurdere alternative modeller, herunder en felles transportetat.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28753,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen overføre eierskapet til Mantena AS til Bane NOR SF.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28754,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen avvikle aksjeselskapet Norske tog AS og overføre eierskap og ansvaret for togmateriellet til Bane NOR SF.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28755,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen legge til grunn at Jernbanedirektoratets oppgaver skal ivaretas av Samferdselsdepartementet ved en nedleggelse.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28756,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen gjennomgå Bane NORs oppgaver med mål om at selskapet skal fokusere på sin kjernevirksomhet og forbedre leveransen av infrastruktur til sine kunder.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28757,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen straks igangsette nedleggingen av Jernbanedirektoratet.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "split",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28758,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringa, i dialog med organisasjonane for veterankøyretøy og entusiastkøyretøy og Statens vegvesen, vurdere ei eiga kontrollordning for veterankøyretøy og entusiastkøyretøy med avgrensa bruk. Krava til bremser, dekk, styring og andre delar som er avgjerande for trafikktryggleiken, skal ikkje svekkjast.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28759,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sørge for å etablere en ny regel for entusiastkjøretøy med grense på 15 år som gir fritak for engangsavgift, omregistreringsavgift og trafikkforsikringsavgift. | Stortinget ber regjeringen endre forskrift om periodisk kontroll av kjøretøy slik at kjøretøy som nevnt i § 4 første ledd bokstav a, b eller d, og som er 30 år eller eldre regnet fra 1. januar i fabrikasjonsåret, skal kontrolleres og godkjennes senest fem år etter siste periodiske kontroll frem til kjøretøyet er 50 år. Kjøretøy som kontrolleres og godkjennes når de er 50 år eller eldre, gis deretter fritak f",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28760,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen inkludere bruktimport av kjøretøy som oppfyller kjøretøytekniske krav i Japan, Australia og Sør-Korea, i bilforskriften § 5-3. Endringen gjennomføres snarest og senest innen 1. mai 2027.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28761,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen gjøre nødvendige endringer i førerkortregelverket slik at personer som har førerrett i klasse T, automatisk får førerrett i klasse BE ved erverv av førerkort klasse B.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28762,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen endre førerkortregelverket slik at det blir tillatt å bruke førerkortklasse B/BE for å føre motorvogn opp til 4 250 kg senest fra 1. januar 2027. | Stortinget ber regjeringen etablere som et nasjonalt unntak at det blir tillatt å bruke førerkortklasse B/BE for å føre motorvogn opptil 4 250 kg uten særskilt krav til opplæring eller oppkjøring. | Stortinget ber regjeringen endre førerkortregelverket slik at førerkortklasse BE kan benyttes for å føre varebil med alternativt drivstoff med totalvekt opptil 4 250 kg og tilhenger opptil 3 500 kg, med samlet vogntogvekt innt",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28763,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen endre førerkortregelverket slik at det blir tillatt å bruke førerkortklasse B/BE for å føre motorvogn med alternativt drivstoff opp til 4 250 kg senest fra 1. januar 2027. | Stortinget ber regjeringen endre førerkortregelverket og gjennomføre Stortingets vedtak nr. 888 (2024–2025) om vektgrense for bobil på 4 250 kg senest fra 1. januar 2027.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28764,
+   "unanimous": false,
+   "forslag": "Dokument 8:322 S (2025–2026) – Representantforslag fra stortingsrepresentantene Oda Indgaard, Siren Julianne Jensen, Marius Langballe Dalin og Frøya Skjold Sjursæther om et nasjonalt trafikklyssystem for trygge skoleveier – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28765,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen legge frem forslag til et nasjonalt trafikklyssystem for skoleveier i hele landet.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28766,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen vurdere alternative tiltak til reduserte bompenger på E39 Mandal–Kristiansand med sikte på redusert trafikkbelastning på sidevei fv. 439 (Kristiansandsveien), inkludert hastighetsreduksjon jf. Vista Analyse-rapport 2024/19.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28767,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringa, i samarbeid med Agder fylkeskommune, greie ut eit tak på talet på betalte passeringar i månaden på E39 mellom Kristiansand og Mandal, og kome tilbake til Stortinget på eigna måte.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28768,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen komme tilbake til Stortinget, senest i forbindelse med revidert nasjonalbudsjett våren 2027, med forslag til forlenget nedbetalingstid for bompengelånet for E39 Mandal–Kristiansand og eventuelle forslag til andre tiltak som kan redusere bompengebelastningen for privatbiler og nyttetransport og som samtidig sikrer nedbetaling av bompengelånet. Agder fylkeskommune skal involveres i dette arbeidet.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28769,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen om at det gjennomføres en prøveperiode på 12 måneder med halvert bompengetakst på strekningen E39 Mandal–Kristiansand med oppstart fra senest 1. januar 2027. I prøveperioden skal endringer i kjøremønster mellom gammel og ny E39 kartlegges.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28770,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen legge til grunn at det ikke skal innføres bompenger på gammel E39 mellom Kristiansand og Mandal.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-01"
+  },
+  {
+   "votering_id": 28771,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen komme tilbake til Stortinget med en oppdatert og konkret kostnadsanalyse som synliggjør forventet gebyrnivå for ulike kommunekategorier innenfor selvkostområdet, samt en vurdering av forventet utvikling i forsikringspremier som følge av endret overvannshåndtering.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28772,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen komme tilbake til Stortinget med en helhetlig vurdering av den samlede gebyrbelastningen innenfor selvkostområdet for norske husholdninger, der det nye overvannsgebyret ses i direkte sammenheng med den varslede veksten i øvrige kommunale vann- og avløpsgebyrer frem mot 2029.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28773,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen innføre en nasjonal makspris på kommunale gebyrer innenfor selvkostområdet. | Stortinget ber regjeringen fremme forslag om å fjerne merverdiavgiften på kommunale gebyrer innenfor selvkostområdet.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28774,
+   "unanimous": false,
+   "forslag": "I I lov 6. juni 2025 nr. 26 om kommunale vass- og avløpsanlegg gjøres følgende endringer: Ny § 4 a skal lyde: § 4 a Kommunale overvassgebyr Kommunen kan gi forskrift om at det skal betalast overvassgebyr, storleiken på gebyra i kommunen og innkrevjing av gebyra. Kommunale overvassgebyr skal vere eit årleg gebyr. Når ein fast eigedom har avrenning til eit kommunalt overvassanlegg, skal eigaren betale overvassgebyr til kommunen i samsvar med forskrift gitt i medhald av første ledd. Med kommunalt overvassanlegg er meint eit anlegg for oppsamling, transport, avleiing eller behandling som er eller ",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28775,
+   "unanimous": false,
+   "forslag": "I I lov 13. mars 1981 nr. 6 om vern mot forurensninger og om avfall skal § 25 andre punktum lyde: Kommunen kan kreve full eller delvis dekning av sine kostnader ved innkreving av gebyr i samsvar med vass- og avløpsanleggslova . II I lov 6. juni 2025 nr. 26 om kommunale vass- og avløpsanlegg gjøres følgende endringer: § 6 skal lyde: § 6 Lovpant og tvangsgrunnlag for utlegg Eit forfalle krav på årsgebyr etter denne lova er sikra med lovpant i eigedomen etter pantelova § 6-1. Både årsgebyr og eingongsgebyr for tilknyting til kommunal vass- eller avløpsleidning er tvangsgrunnlag for utlegg. § 16 s",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28776,
+   "unanimous": false,
+   "forslag": "Stortinget sender Prop. 83 L (2025–2026) tilbake til regjeringen og ber om at den samlede gebyrbelastningen for de berørte av vann- og avløpsgebyrer og et overvannsgebyr utredes nærmere før saken eventuelt fremmes på nytt.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28777,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag om endringer i kommuneloven som klargjør at lojalitetsplikten ikke begrenser ansattes rett til å fremme lovlige ytringer, og som sikrer at arbeidsgiver ikke kan reagere negativt mot slike ytringer.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28778,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede og deretter fremme forslag til lovendringer som presiserer offentlig ansattes rett til å fremme lovlige ytringer, og som sikrer at arbeidsgiver ikke kan reagere negativt mot slike ytringer. | Stortinget ber regjeringen utrede og fremme forslag til lovendringer som presiserer privat ansattes rett til å fremme lovlige ytringer, og som sikrer at arbeidsgiver ikke kan reagere negativt mot slike ytringer.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28779,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag om et tydelig og effektivt vern mot gjengjeldelse for ansatte som benytter sin ytringsfrihet. | Stortinget ber regjeringen sikre nasjonale, bindende rammer som hindrer at kommuner og fylkeskommuner fastsetter retningslinjer som begrenser ansattes ytringsfrihet i strid med Grunnloven.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28780,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sende ut brev til alle norske kommuner og fylkeskommuner om at de skal gjennomgå sine retningslinjer for ytringsfrihet og sørge for at de er i tråd med bestemmelsene om ytringsfrihet i Grunnloven, samt vurdere tiltak for å styrke ansattes ytringsfrihet.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28781,
+   "unanimous": false,
+   "forslag": "Dokument 8:315 S (2025–2026) – Representantforslag fra stortingsrepresentantene Joel Ystebø, Jorunn Gleditsch Lossius, Jørgen H. Kristiansen og Hans Edvard Askjer om å styrke ytringsfriheten for lærere – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "mot",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28782,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme nødvendige forslag for å forby prisstigning ut over ordinær lønnsvekst på praktisk bistand, herunder brukerstyrt personlig assistanse. | Stortinget ber regjeringen fremme nødvendige forslag for å sikre minst ett års varsel dersom prisstigningen på praktisk bistand skal overstige ordinær lønnsvekst.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28783,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen senest innen utgangen av juni 2027 legge frem en sak for Stortinget om oppfølgingen av BPA-utvalgets rapport, der egenbetaling for praktisk bistand, herunder BPA, inngår. Saken skal vurdere modeller for nasjonal makspris og andre tiltak som kan redusere urimelige kommunale forskjeller, og regjeringen skal på bakgrunn av dette komme tilbake til Stortinget med forslag til tiltak, senest høsten 2028.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28784,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme nødvendige forslag for å innføre makspris på egenandeler knyttet til praktisk bistand, herunder brukerstyrt personlig assistanse (BPA), og sørge for at disse blir iverksatt senest 1. juli 2027. | Stortinget ber regjeringen endre forskrift om egenandel for kommunale helse- og omsorgstjenester slik at husstander med skattbar nettoinntekt før særfradrag under 3 G inkluderes i utgiftstaket på 245 kroner måneden, med virkning fra 1. januar 2027. | Stortinget ber regjeringen fremme nødvendige forslag for å sikre at det finnes grenser for kommunenes mulighet til å øk",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28785,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen iverksette en landsomfattende undersøkelse knyttet til egenbetaling for praktisk bistand, med formål å undersøke om kommunene gjennomfører sin plikt til å gjøre en individuell vurdering i hvert enkelt tilfelle, for å sikre tjenestemottakernes rett til å beholde tilstrekkelig med midler til å forsørge seg selv og andre man har forsørgeransvar for.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28786,
+   "unanimous": false,
+   "forslag": "Dokument 8:298 S (2025–2026) – Representantforslag fra stortingsrepresentantene Kathy Lie, Mirell Høyer-Berntsen og Anne Lise Gjerstad Fredlund om innføring av makspris på egenandeler knyttet til praktisk bistand – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28787,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen ikke innføre en maksgrense på nikotininnhold i snus. | Stortinget ber regjeringen tillate salg av tobakksfri snus på lik linje med andre tobakksvarer.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28788,
+   "unanimous": false,
+   "forslag": "Dokument 8:301 S (2025–2026) – Representantforslag fra stortingsrepresentantene Grunde Almeland og Guri Melby om å avvise innstramminger i regulering av snus – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28789,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen komme tilbake til Stortinget med et forslag som sikrer at det gis fri rettshjelp i familiegjenforeningssaker der barn under 18 år er referanseperson, og der søknaden vurderes avslått på bakgrunn av barnets beste-vurderinger. | Stortinget ber regjeringen utarbeide instruks hvor det klargjøres at bevisbyrden vedrørende et barns sivilstatus og at ekteskap eller samboerskap er inngått frivillig, ligger til forvaltningen. | Utlendingsloven § 43 andre ledd nytt siste punktum skal lyde: Er foreldreansvaret felles, må samtykke foreligge fra den andre av foreldrene, med mindr",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28790,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen igangsette en grundig gjennomgang av utlendingsforvaltningens praksis vedrørende barnets beste i saker etter utlendingsloven. | Stortinget ber regjeringen sikre at det utarbeides tydelige retningslinjer som gir god veiledning til forvaltningen om hvordan barnets beste-vurderingen skal gjøres i saker etter utlendingsloven og som uttrykkelig tar sikte på å utbedre de eksisterende utfordringene med å sikre at barn blir hørt i saker som angår dem. | Stortinget ber regjeringen i saker om familiegjenforening sikre at det i forskrift eller instruks fastslås at mindreårige b",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28791,
+   "unanimous": false,
+   "forslag": "om endringer i utlendingsloven (familiegjenforening med barn m.m.) I I lov 15. mai 2008 nr. 35 om utlendingers adgang til riket og deres opphold her gjøres følgende endringer: § 19 andre ledd skal lyde: Utlendinger som skifter bopel mens behandlingen av sak om oppholdstillatelse pågår, skal gi melding om dette til utlendingsmyndighetene . Når en utlending har fått avslag på en søknad om oppholdstillatelse, gjelder det samme fram til utlendingen har forlatt riket. Kongen kan gi forskrift om at melding kan gis til andre enn utlendingsmyndighetene. § 43 skal lyde: § 43 Familiegjenforening mellom ",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28792,
+   "unanimous": false,
+   "forslag": "om endringer i utlendingsloven (familiegjenforening med barn m.m.) I I lov 15. mai 2008 nr. 35 om utlendingers adgang til riket og deres opphold her gjøres følgende endringer: § 19 andre ledd skal lyde: Utlendinger som skifter bopel mens behandlingen av sak om oppholdstillatelse pågår, skal gi melding om dette til utlendingsmyndighetene . Når en utlending har fått avslag på en søknad om oppholdstillatelse, gjelder det samme fram til utlendingen har forlatt riket. Kongen kan gi forskrift om at melding kan gis til andre enn utlendingsmyndighetene. § 43 skal lyde: § 43 Familiegjenforening mellom ",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28793,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen avvise de foreslåtte vindkraftverkene i Finnmark som innebærer inngrep i områder med urørt natur, reinbeite eller andre viktige natur-, nærings- og friluftsverdier.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28794,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre at Kraft- og industriløftet for Finnmark i størst mulig grad realiseres, der fornybar kraftproduksjon i Finnmark innen 2030 øker like mye som den planlagte forbruksøkningen ved Hammerfest LNG, herunder gjøre nødvendige oppdateringer i tildelingsbrev og instrukser overfor Norges vassdrags- og energidirektorat (NVE) og gi tydelig eiersignal til Statnett om å aktivt fremme en slik realisering.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28795,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen, i tråd med vilkårene i PUD for Hammerfest LNG, snarest mulig gå i dialog med rettighetshaverne for å avklare muligheter, kostnader og påvirkning på strømpris ved avtalebaserte løsninger som muliggjør periodevis drift av det eksisterende energianlegget, eller andre løsninger som tilsvarende dekker behovet effekt og kraft, inntil regjeringens Kraftløft for Finnmark er oppfylt og kraftsituasjonen i Nord-Norge er betydelig bedret. | Stortinget ber regjeringen snarest mulig vurdere ulike alternative finansieringsløsninger for videre drift av det eksisterende energianlegg",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28796,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sørge for at en eventuell videreføring av gasskraftproduksjon i tilknytning til Hammerfest LNG utover gjeldende konsesjonsperiode forutsetter at nye investeringer legger til rette for karbonfangst og -lagring (CCS).",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28797,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen pålegge NVE å sende meldingen til Ocean-Power om et gasskraftverk med CCS i Hammerfest på offentlig høring så snart som mulig.» | Stortinget ber regjeringen gjennomføre en ny og uavhengig utredning av et gasskraftverk med CCS for å elektrifisere Melkøya.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28798,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre videre drift av det eksisterende gasskraftverket i Hammerfest i tråd med vilkårene i gjeldende godkjenning for Hammerfest LNG.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28799,
+   "unanimous": false,
+   "forslag": "Dokument 8:296 S (2025–2026) – Representantforslag fra stortingsrepresentantene Trygve Slagsvold Vedum, Bent-Joacim Bentzen og Ole Herman Sveian om å sikre videre drift av gasskraftverket i Hammerfest – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "mot",
+    "h": "split",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28800,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre at boliger med fellesmåling av strømforbruk omfattes av Norgespris som husholdningsforbruk per boenhet eller en tilsvarende fullgod ordning som kompenserer for økte strøm- og fjernvarmeutgifter.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28801,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre at kommunale boliger med fellesmåling av strømforbruk omfattes av Norgespris som husholdningsforbruk per boenhet eller en tilsvarende fullgod ordning som kompenserer for økte strøm- og fjernvarmeutgifter.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28802,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sørge for at Finanstilsynet gir tydelig veiledning om praktiseringen av reglene for inntektsdelingsavtaler, herunder kravene til individuelt fremforhandlede avtaler, dokumentasjon, grensekryssende avtaler og forholdet til distributører og uavhengige rådgivere. | Stortinget ber regjeringen etter tre år evaluere virkningene av regelendringen i verdipapirfondloven om adgang til å inngå inntektsdelingsavtaler, med særlig vekt på norske fondsforvalteres konkurranseevne, utviklingen i forvaltningskostnader, bruken av inntektsdelingsavtaler og hensynet til øvrige andelseier",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28803,
+   "unanimous": true,
+   "forslag": "A. om endringer i verdipapirfondloven (adgang til å inngå inntektsdelingsavtaler) I I lov 25. november 2011 nr. 44 om verdipapirfond gjøres følgende endringer: § 4-5 overskriften skal lyde: § 4-5. Lik rett i fondet § 4-5 fjerde ledd og nytt femte ledd skal lyde: (4) Dersom et verdipapirfond har andelsklasser, skal andelseiere i samme andelsklasse likebehandles. Andeler i samme andelsklasse gir lik rett i fondet. (5) Bestemmelsene i første og fjerde ledd er ikke til hinder for at et forvaltningsselskap kan inngå individuelt forhandlede avtaler om inntektsdeling. Departementet kan gi nærmere reg",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28804,
+   "unanimous": true,
+   "forslag": "A. om endringer i verdipapirfondloven (adgang til å inngå inntektsdelingsavtaler) I I lov 25. november 2011 nr. 44 om verdipapirfond gjøres følgende endringer: § 4-5 overskriften skal lyde: § 4-5. Lik rett i fondet § 4-5 fjerde ledd og nytt femte ledd skal lyde: (4) Dersom et verdipapirfond har andelsklasser, skal andelseiere i samme andelsklasse likebehandles. Andeler i samme andelsklasse gir lik rett i fondet. (5) Bestemmelsene i første og fjerde ledd er ikke til hinder for at et forvaltningsselskap kan inngå individuelt forhandlede avtaler om inntektsdeling. Departementet kan gi nærmere reg",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28805,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen legge til rette for at norskregistrerte fond kan konkurrere på tilsvarende vilkår som fond registrert i andre EØS-land.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28806,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede nasjonale løsninger for rapportering av bærekraftsinformasjon for selskaper som ikke lenger vil omfattes av den lovpålagte rapporteringsplikten etter at endringer i regnskapsdirektivet blir gjennomført i regnskapsloven, og komme tilbake til Stortinget på egnet måte.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28807,
+   "unanimous": true,
+   "forslag": "om endringer i regnskapsloven mv. (forenkling) I I lov 17. juli 1998 nr. 56 om årsregnskap m.v. gjøres følgende endringer: § 1-5 skal lyde: § 1-5 Kategorier av foretak og konsern (1) Som små foretak regnes regnskapspliktige som på balansedagen overskrider én eller ingen av følgende tre terskler: 1. balansesum: 84 millioner kroner 2. salgsinntekter: 168 millioner kroner 3. gjennomsnittlig antall ansatte i regnskapsåret: 50 årsverk (2) Som små konsern regnes konsern som på balansedagen oppfyller vilkårene for små foretak i første ledd, beregnet etter reglene i åttende ledd. Med mindre noe annet ",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28808,
+   "unanimous": true,
+   "forslag": "om endringer i regnskapsloven mv. (forenkling) I I lov 17. juli 1998 nr. 56 om årsregnskap m.v. gjøres følgende endringer: § 1-5 skal lyde: § 1-5 Kategorier av foretak og konsern (1) Som små foretak regnes regnskapspliktige som på balansedagen overskrider én eller ingen av følgende tre terskler: 1. balansesum: 84 millioner kroner 2. salgsinntekter: 168 millioner kroner 3. gjennomsnittlig antall ansatte i regnskapsåret: 50 årsverk (2) Som små konsern regnes konsern som på balansedagen oppfyller vilkårene for små foretak i første ledd, beregnet etter reglene i åttende ledd. Med mindre noe annet ",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28809,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen komme tilbake til Stortinget med forslag om å gjøre lov om likestilling og forbud mot diskriminering kjønnsnøytral.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28810,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen komme tilbake til Stortinget med forslag til en kjønnsnøytral formålsbestemmelse i likestillings- og diskrimineringsloven.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28811,
+   "unanimous": false,
+   "forslag": "Dokument 8:280 S (2025–2026) – Representantforslag fra stortingsrepresentantene Simen Velle, Liv Gustavsen, Morgan Langfeldt og Silje Hjemdal om en kjønnsnøytral likestillings- og diskrimineringslov – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "split",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28812,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede og fremme forslag til lovendringer som klargjør reguleringen av prediksjonsmarkeder, herunder vurdering av om og i hvilken grad slike tjenester bør omfattes av pengespilloven når de retter seg mot norske brukere, og komme tilbake til Stortinget på egnet måte. | Stortinget ber regjeringen fremme nødvendige lov- og forskriftsendringer som gir myndighetene tilstrekkelige virkemidler til tilsyn, håndheving og stans av ulovlig eller uregulert virksomhet i prediksjonsmarkeder rettet mot norske brukere, samt styrke tiltak mot hvitvasking, markedsmisbruk og brudd på r",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28813,
+   "unanimous": false,
+   "forslag": "Dokument 8:297 S (2025–2026) – Representantforslag fra stortingsrepresentantene Mirell Høyer-Berntsen, Sunniva Holmås Eidsvoll, Ingrid Fiskaa og Kathy Lie om regulering av prediksjonsmarkeder og styrket tilsyn – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-03"
+  },
+  {
+   "votering_id": 28814,
+   "unanimous": true,
+   "forslag": "",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28815,
+   "unanimous": false,
+   "forslag": "Rammevedtak Nr. Betegnelse Kroner 1 Statsforvaltning mv. 20 742 223 000 2 Familie, forbruker, kirke og trossamfunn 84 666 835 000 3 Kultur og likestilling mv. 28 721 401 000 4 Utenriks 61 787 249 000 5 Justis 54 442 820 000 6 Innvandring, regional utvikling og bolig 23 083 451 000 7 Arbeid og sosial 745 210 969 000 8 Forsvar 180 987 958 000 9 Næring 10 746 483 000 10 Fiskeri 2 414 033 000 11 Landbruk 36 589 201 000 12 Olje og energi -161 047 580 000 13 Miljø 19 760 322 000 14 Kontroll og konstitusjon 973 339 000 15 Helse 304 359 699 000 16 Utdanning og forskning 105 346 059 000 17 Samferdsel 1",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28816,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede hvordan ansvaret for BPA-ordningen kan overføres fra kommunene til staten, og fremme nødvendige forslag til lov- og bevilgningsendringer senest i forbindelse med framleggelsen av forslag til statsbudsjett for 2028.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28817,
+   "unanimous": false,
+   "forslag": "Rammevedtak Nr. Betegnelse Kroner 1 Statsforvaltning mv. 21 061 272 000 2 Familie, forbruker, kirke og trossamfunn 88 443 035 000 3 Kultur og likestilling mv. 27 352 121 000 4 Utenriks 64 109 592 000 5 Justis 55 496 820 000 6 Innvandring, regional utvikling og bolig 21 947 108 000 7 Arbeid og sosial 755 417 869 000 8 Forsvar 182 033 958 000 9 Næring 9 404 383 000 10 Fiskeri 2 754 833 000 11 Landbruk 37 573 601 000 12 Olje og energi -161 222 477 000 13 Miljø 14 523 297 000 14 Kontroll og konstitusjon 1 007 439 000 15 Helse 306 530 699 000 16 Utdanning og forskning 103 879 357 000 17 Samferdsel ",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28818,
+   "unanimous": false,
+   "forslag": "Rammevedtak Nr. Betegnelse Kroner 1 Statsforvaltning mv. 21 095 623 000 2 Familie, forbruker, kirke og trossamfunn 86 419 535 000 3 Kultur og likestilling mv. 28 948 121 000 4 Utenriks 64 593 349 000 5 Justis 54 506 108 000 6 Innvandring, regional utvikling og bolig 25 299 717 000 7 Arbeid og sosial 756 582 769 000 8 Forsvar 180 876 958 000 9 Næring 11 623 383 000 10 Fiskeri 2 442 940 000 11 Landbruk 37 534 601 000 12 Olje og energi -160 368 077 000 13 Miljø 24 318 246 000 14 Kontroll og konstitusjon 1 007 439 000 15 Helse 305 964 699 000 16 Utdanning og forskning 105 138 357 000 17 Samferdsel",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28819,
+   "unanimous": false,
+   "forslag": "Rammevedtak Nr. Betegnelse Kroner 1 Statsforvaltning mv. 16 972 853 000 2 Familie, forbruker, kirke og trossamfunn 85 049 035 000 3 Kultur og likestilling mv. 27 861 059 000 4 Utenriks 56 095 649 000 5 Justis 54 754 034 000 6 Innvandring, regional utvikling og bolig 21 196 661 000 7 Arbeid og sosial 751 964 600 000 8 Forsvar 181 838 958 000 9 Næring 9 033 883 000 10 Fiskeri 2 754 833 000 11 Landbruk 34 689 783 000 12 Olje og energi -159 917 077 000 13 Miljø 17 898 746 000 14 Kontroll og konstitusjon 957 439 000 15 Helse 305 116 689 000 16 Utdanning og forskning 99 765 766 000 17 Samferdsel 100",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28820,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen forbedre fastprisavtaler på strøm for næringslivet så snart som mulig.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28821,
+   "unanimous": false,
+   "forslag": "Rammevedtak Nr. Betegnelse Kroner 1 Statsforvaltning mv. 20 910 587 000 2 Familie, forbruker, kirke og trossamfunn 83 087 483 000 3 Kultur og likestilling mv. 21 700 323 000 4 Utenriks 46 213 612 000 5 Justis 56 348 473 000 6 Innvandring, regional utvikling og bolig 17 845 954 000 7 Arbeid og sosial 754 544 019 000 8 Forsvar 180 983 958 000 9 Næring 8 510 400 000 10 Fiskeri 2 279 840 000 11 Landbruk 33 513 927 000 12 Olje og energi -161 700 077 000 13 Miljø 13 241 782 000 14 Kontroll og konstitusjon 987 439 000 15 Helse 308 741 368 000 16 Utdanning og forskning 101 406 819 000 17 Samferdsel 10",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28822,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen oppheve nullfiskeområder i Oslofjorden fra og med 1. januar 2027. | Stortinget ber regjeringen avvikle Investinor. | Stortinget ber regjeringen legge frem en plan om å øke beredskapslagrene for korn til 12 måneder, slik det var frem til 1995. | Stortinget ber regjeringen utarbeide en incentivordning for å stimulere til etablering av desentraliserte lagre av korn hos bonden. En desentralisert lagring skal være et supplement til dagens sentrale lagre. | Stortinget ber regjeringen endre innretningen for redusert arbeidsgiveravgift slik at den virker etter sin hensikt, o",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28823,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen bruke «Progressive Title»-kontrakter og/eller stille til rette garantiordninger for verfts- og leverandørnæringen for å sikre norske leveranser i Forsvarets anskaffelsesprogrammer. | Stortinget ber regjeringen legge fram forslag om etablering av et statlig mineralfond etter finsk modell. | Stortinget ber regjeringen kreve konkrete gjenkjøpsavtaler med industri i Storbritannia før kontraktene om fregattanskaffelser sluttføres. | Stortinget ber regjeringen om at tilskudd til fylkesvei skal øremerkes vedlikehold av fylkesveinettet. | Stortinget ber regjeringen fremme nø",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28824,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen benytte opsjonen på kjøp av tre politihelikoptre av typen AW169 i kontrakten som ble inngått med Leonardo Helicopters i 2017. | Stortinget ber regjeringen legge frem en opptrappingsplan for å nå en nasjonal politidekning på tre polititjenestepersoner per 1 000 innbyggere. | Stortinget ber regjeringen fremme forslag i revidert nasjonalbudsjett 2027 om å fjerne CO 2 -avgiften på petroleumssektoren. | Stortinget ber regjeringen avstå fra å inngå samarbeid om eller gi norsk tilslutning til det foreslåtte regnskogfondet Tropical Forest Forever Facility (TFFF), herunder å ",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28825,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre at den foreslåtte regelendringen som innebærer at personer over 26 år med eksisterende utlån av aktivitetshjelpemidler ikke kan få innvilget nye aktivitetshjelpemidler, ikke innføres. | Stortinget ber regjeringen sørge for at tiltaket Arbeidsforberedende trening (AFT) gis en særskilt omtale i tildelingsbrevet til Arbeids- og velferdsdirektoratet for 2027, og at det gis tydelige styringssignaler til Nav om at disse midlene skal benyttes for å øke antall AFT-plasser og redusere aktiviteten i egenregi. | Stortinget ber regjeringen sørge for at tilskuddsordningen f",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28826,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag om å lempe på reglene for utflyttingsskatt gjennom å oppheve 12-årsregelen, redusere kravet til nedbetaling ved utbytteutdelinger til gjeldende utbytteskattesats og innføre unntak for personer med midlertidig skattemessig bosted i Norge. | Stortinget ber regjeringen sikre at Arbeidstilsynet prioriterer innsatsen mot alvorlig arbeidslivskriminalitet fremfor oppfølging av innstrammingene i innleieregelverket. | Stortinget ber regjeringen sikre at eldre på sykehjem eller som mottar hjemmetjenester, får den tannbehandlingen de har krav på, og redegjøre for",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28827,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen komme tilbake til Stortinget med et forslag til finansiering av ressurskrevende tjenester i helsevesenet som reduserer kommunenes egenandel, senest ved behandlingen av revidert nasjonalbudsjett 2027. | Stortinget ber regjeringen vurdere plattformer og teknologiske løsninger som er tilgjengelig på det private markedet, som også kan bidra til å utnytte ledig kapasitet hos fastlegene, fremfor å utvikle egne løsninger for kommunal nettlege. | Stortinget ber regjeringen videreføre Modellutvikling klinisk ernæringsfysiolog som ressurs for helse- og omsorgstjenesten som en ",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28828,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen komme tilbake til Stortinget med målrettede tiltak for å redusere strømprisbelastningen i næringslivet og utjevne prisforskjeller mellom prisområder. | Stortinget ber regjeringen gjeninnføre gaveforsterkningsordningen. | Stortinget ber regjeringen gjennomgå statlige tilskuddsordninger for frivillige organisasjoner og fremme forslag om samordnede søknads- og rapporteringskrav, forholdsmessige dokumentasjonskrav og mer forutsigbare utbetalinger. | Stortinget ber regjeringen legge til rette for utprøving av tiltak etter modell av Sosialagentene i Oslo, der skole og rele",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28829,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen komme tilbake i revidert nasjonalbudsjett for 2027 med et forslag til hvordan gratis nødvendig tannregulering for barn og unge t.o.m. 18 år kan innføres fra 2028. | Stortinget ber regjeringen utrede hvordan billettprisene på hurtigbåt kan halveres. Utredningen skal gjennomføres i tråd med utredningsinstruksen og de etablerte prinsippene for statlig styring av kommunesektoren. Utredningen skal også ses i sammenheng med eventuelle andre tiltak for å redusere billettprisene i kollektivtransporten. Regjeringen bes komme tilbake til Stortinget med resultatene av utredning",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28830,
+   "unanimous": true,
+   "forslag": "Andre fullmakter Stortinget samtykker i at Finansdepartementet i 2027 kan: ta opp nye langsiktige innenlandske statslån til et beløp inntil 200 000 mill. kroner. ha utestående kortsiktige markedslån til et beløp inntil 75 000 mill. kroner. ta imot innskudd i form av kontolån fra statsinstitusjoner og statlige fond, og fra institusjoner som kan bli pålagt å plassere likviditet som kontolån til staten. inngå rentebytteavtaler og tilsvarende derivatavtaler, samt foreta sikkerhetsplasseringer knyttet til slike avtaler. | Meld. St. 1 (2026–2027) – Nasjonalbudsjettet 2027 – vedlegges protokollen.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28831,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen i eierdialogen med de regionale helseforetakene kreve kort ventetid og at foretakene sørger for et helhetlig abortforløp, og vurdere om det bør utarbeides egne kvalitetsindikatorer.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "split"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28832,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen legge til rette for at tidlig medikamentell abort kan tilbys utenfor sykehus, herunder hos private og ideelle tilbydere samt distriktsmedisinske sentre som oppfyller nødvendige krav til kompetanse, kvalitet og pasientsikkerhet, og gjennomføre nødvendige regulatoriske endringer.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28833,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen legge til rette for flere forsøk med tidlig medikamentell abort utenfor sykehus, innenfor rammene av gjeldende abortlov og faglig forsvarlighet.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28834,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen gjennomføre en faglig vurdering, med mål om raskest mulig å oppheve utleveringsbestemmelsene for virkestoffene brukt ved medikamentell abort.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28835,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utarbeide en nasjonal faglig retningslinje for abort og et helhetlig abortforløp i Norge.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28836,
+   "unanimous": true,
+   "forslag": "Bestillingsfullmakt Stortinget samtykker i at Helse- og omsorgsdepartementet i 2026 kan foreta bestillinger utover gitte bevilgninger, men slik at samlet ramme for nye bestillinger og gammelt ansvar ikke overstiger følgende beløp: Kap. Post Betegnelse Samlet ramme 710 Vaksiner mv. 21 Spesielle driftsutgifter 399 mill. kroner",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28837,
+   "unanimous": true,
+   "forslag": "Dokument 3:19 (2025–2026) – Riksrevisjonens undersøkelse av Bane NORs eiendomsvirksomhet – vedlegges protokollen.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
+  },
+  {
+   "votering_id": 28838,
+   "unanimous": true,
+   "forslag": "Meddelelse fra stortingsrepresentant Marthe Hammer i Stortingets møte 16. mai 2026 om at hun trekker tilbake forslag fra Kirsti Bergstø og seg selv om å nedsette en forskjellskommisjon, jf. Dokument 8:279 S (2025–2026) – vedlegges protokollen.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-07"
   }
  ]
 }

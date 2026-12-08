@@ -1,16 +1,17 @@
 {
- "generated_at": "2026-11-12T07:37:11Z",
+ "generated_at": "2026-12-08T10:08:12Z",
  "source": "data.stortinget.no voteringsresultat, one row per representative",
  "codes": {
   "2": "for",
   "3": "mot",
   "1": "ikke_tilstede"
  },
- "divisions_in_party_index": 25773,
- "divisions_checked": 25773,
- "divisions_with_rows": 19669,
- "representative_rows": 3324047,
+ "divisions_in_party_index": 26005,
+ "divisions_checked": 26005,
+ "divisions_with_rows": 19866,
+ "representative_rows": 3357340,
  "party_line_mismatches": 0,
+ "tallied_max_votering_id": 28838,
  "persons": {
   "AAR": {
    "name": "Åsta Årøen",
@@ -28,11 +29,11 @@
   "AASE": {
    "name": "Maria Aasen-Svensrud",
    "party": "ap",
-   "for": 2725,
-   "mot": 4210,
-   "absent": 7514,
+   "for": 2747,
+   "mot": 4316,
+   "absent": 7557,
    "deviation": 4,
-   "divisions": 14449,
+   "divisions": 14620,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -45,7 +46,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 6935
+   "voted": 7063
   },
   "AASMHO": {
    "name": "Aase Marthe J. Horrigmo",
@@ -141,11 +142,11 @@
   "ABIR": {
    "name": "Abid Raja",
    "party": "v",
-   "for": 2320,
-   "mot": 2921,
-   "absent": 9280,
+   "for": 2370,
+   "mot": 2973,
+   "absent": 9375,
    "deviation": 14,
-   "divisions": 14521,
+   "divisions": 14718,
    "sessions": [
     "2011-2012",
     "2013-2014",
@@ -162,7 +163,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 5241
+   "voted": 5343
   },
   "ABUANJ": {
    "name": "Anja Ninasdotter Abusland",
@@ -242,18 +243,18 @@
   "AE": {
    "name": "Anette Carnarius Elseth",
    "party": "frp",
-   "for": 666,
-   "mot": 756,
-   "absent": 404,
+   "for": 738,
+   "mot": 817,
+   "absent": 468,
    "deviation": 3,
-   "divisions": 1826,
+   "divisions": 2023,
    "sessions": [
     "2013-2014",
     "2014-2015",
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1422
+   "voted": 1555
   },
   "AESO": {
    "name": "Arne Sortevik",
@@ -300,16 +301,16 @@
   "AGHA": {
    "name": "Anne Grethe Hauan",
    "party": "frp",
-   "for": 611,
-   "mot": 793,
-   "absent": 450,
+   "for": 715,
+   "mot": 882,
+   "absent": 454,
    "deviation": 2,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1404
+   "voted": 1597
   },
   "AGNHAN": {
    "name": "Agnete Masternes Hanssen",
@@ -327,11 +328,11 @@
   "AGNVIL": {
    "name": "Agnes Nærland Viljugrein",
    "party": "ap",
-   "for": 610,
-   "mot": 1840,
-   "absent": 950,
+   "for": 625,
+   "mot": 1909,
+   "absent": 1063,
    "deviation": 9,
-   "divisions": 3400,
+   "divisions": 3597,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -340,7 +341,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 2450
+   "voted": 2534
   },
   "AGOK": {
    "name": "Arnulf Goksøyr",
@@ -390,11 +391,11 @@
   "AICS": {
    "name": "Aina Stenersen",
    "party": "frp",
-   "for": 265,
-   "mot": 326,
-   "absent": 1273,
-   "deviation": 1,
-   "divisions": 1864,
+   "for": 312,
+   "mot": 360,
+   "absent": 1389,
+   "deviation": 2,
+   "divisions": 2061,
    "sessions": [
     "2013-2014",
     "2014-2015",
@@ -402,16 +403,16 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 591
+   "voted": 672
   },
   "AIM": {
    "name": "Anna Molberg",
    "party": "h",
-   "for": 2454,
-   "mot": 4368,
-   "absent": 1646,
-   "deviation": 24,
-   "divisions": 8468,
+   "for": 2525,
+   "mot": 4466,
+   "absent": 1674,
+   "deviation": 25,
+   "divisions": 8665,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -420,7 +421,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 6822
+   "voted": 6991
   },
   "AJO": {
    "name": "Allan Johansen",
@@ -509,11 +510,11 @@
   "ALES": {
    "name": "Aleksander Stokkebø",
    "party": "h",
-   "for": 3484,
-   "mot": 7330,
-   "absent": 3873,
+   "for": 3538,
+   "mot": 7394,
+   "absent": 3952,
    "deviation": 10,
-   "divisions": 14687,
+   "divisions": 14884,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -526,16 +527,16 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 10814
+   "voted": 10932
   },
   "ALFAND": {
    "name": "Alf Erik Andersen",
    "party": "frp",
-   "for": 1238,
-   "mot": 1495,
-   "absent": 1772,
+   "for": 1316,
+   "mot": 1549,
+   "absent": 1837,
    "deviation": 3,
-   "divisions": 4505,
+   "divisions": 4702,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -544,7 +545,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 2733
+   "voted": 2865
   },
   "ALFBJR": {
    "name": "Alfred Jens Bjørlo",
@@ -565,11 +566,11 @@
   "ALI": {
    "name": "Anne Kristine Linnestad",
    "party": "h",
-   "for": 2963,
-   "mot": 6015,
-   "absent": 2643,
+   "for": 3017,
+   "mot": 6081,
+   "absent": 2720,
    "deviation": 6,
-   "divisions": 11621,
+   "divisions": 11818,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -579,9 +580,10 @@
     "2022-2023",
     "2023-2024",
     "2024-2025",
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 8978
+   "voted": 9098
   },
   "ALJ": {
    "name": "Anna Ljunggren",
@@ -645,17 +647,17 @@
   "AMAGUN": {
    "name": "Amalie Gunnufsen",
    "party": "h",
-   "for": 615,
-   "mot": 1002,
-   "absent": 318,
+   "for": 684,
+   "mot": 1090,
+   "absent": 358,
    "deviation": 6,
-   "divisions": 1935,
+   "divisions": 2132,
    "sessions": [
     "2021-2022",
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1617
+   "voted": 1774
   },
   "AMAKOL": {
    "name": "Amalie Kollstrand",
@@ -727,15 +729,15 @@
   "ANDERI": {
    "name": "Andreas Bjelland Eriksen",
    "party": "ap",
-   "for": 0,
-   "mot": 0,
-   "absent": 56,
+   "for": 37,
+   "mot": 120,
+   "absent": 96,
    "deviation": 0,
-   "divisions": 56,
+   "divisions": 253,
    "sessions": [
     "2026-2027"
    ],
-   "voted": 0
+   "voted": 157
   },
   "ANDORM": {
    "name": "Andreas Breivik Ormevik",
@@ -807,6 +809,19 @@
    ],
    "voted": 937
   },
+  "ANISOL": {
+   "name": "Anita Sollie",
+   "party": "h",
+   "for": 76,
+   "mot": 98,
+   "absent": 23,
+   "deviation": 0,
+   "divisions": 197,
+   "sessions": [
+    "2026-2027"
+   ],
+   "voted": 174
+  },
   "ANKD": {
    "name": "Anette Kristine Davidsen",
    "party": "ap",
@@ -863,19 +878,32 @@
    ],
    "voted": 158
   },
+  "ANNFIK": {
+   "name": "Anne Marie Fiksdal",
+   "party": "frp",
+   "for": 7,
+   "mot": 7,
+   "absent": 0,
+   "deviation": 0,
+   "divisions": 14,
+   "sessions": [
+    "2026-2027"
+   ],
+   "voted": 14
+  },
   "ANNFRE": {
    "name": "Anne Lise Gjerstad Fredlund",
    "party": "sv",
-   "for": 529,
-   "mot": 624,
-   "absent": 657,
-   "deviation": 1,
-   "divisions": 1810,
+   "for": 593,
+   "mot": 711,
+   "absent": 677,
+   "deviation": 3,
+   "divisions": 1981,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1153
+   "voted": 1304
   },
   "ANNH": {
    "name": "Anniken Huitfeldt",
@@ -901,30 +929,30 @@
   "ANNHAG": {
    "name": "Anne Hagenborg",
    "party": "ap",
-   "for": 256,
-   "mot": 835,
-   "absent": 723,
+   "for": 291,
+   "mot": 951,
+   "absent": 769,
    "deviation": 0,
-   "divisions": 1814,
+   "divisions": 2011,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1091
+   "voted": 1242
   },
   "ANNREF": {
    "name": "Anniken Refseth",
    "party": "ap",
-   "for": 294,
-   "mot": 969,
-   "absent": 591,
+   "for": 323,
+   "mot": 1028,
+   "absent": 700,
    "deviation": 1,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1263
+   "voted": 1351
   },
   "ANNS": {
    "name": "André N. Skjelstad",
@@ -1529,30 +1557,30 @@
   "BENBEN": {
    "name": "Bent-Joacim Bentzen",
    "party": "sp",
-   "for": 424,
-   "mot": 608,
-   "absent": 685,
+   "for": 476,
+   "mot": 705,
+   "absent": 733,
    "deviation": 0,
-   "divisions": 1717,
+   "divisions": 1914,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1032
+   "voted": 1181
   },
   "BENEST": {
    "name": "Bente Estil",
    "party": "ap",
-   "for": 304,
-   "mot": 1020,
-   "absent": 530,
+   "for": 340,
+   "mot": 1159,
+   "absent": 552,
    "deviation": 0,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1324
+   "voted": 1499
   },
   "BENH": {
    "name": "Bent Høie",
@@ -1571,11 +1599,11 @@
   "BENJAK": {
    "name": "Benjamin Jakobsen",
    "party": "ap",
-   "for": 518,
-   "mot": 1720,
-   "absent": 821,
+   "for": 559,
+   "mot": 1872,
+   "absent": 825,
    "deviation": 5,
-   "divisions": 3059,
+   "divisions": 3256,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -1584,22 +1612,22 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 2238
+   "voted": 2431
   },
   "BENODD": {
    "name": "Bengt Halvard Odden",
    "party": "ap",
-   "for": 210,
-   "mot": 564,
+   "for": 219,
+   "mot": 596,
    "absent": 130,
    "deviation": 2,
-   "divisions": 904,
+   "divisions": 945,
    "sessions": [
     "2024-2025",
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 774
+   "voted": 815
   },
   "BERG": {
    "name": "Arne Bergsvåg",
@@ -1619,11 +1647,11 @@
   "BERST": {
    "name": "Bengt Rune Strifeldt",
    "party": "frp",
-   "for": 2852,
-   "mot": 4735,
-   "absent": 6835,
-   "deviation": 8,
-   "divisions": 14422,
+   "for": 2921,
+   "mot": 4786,
+   "absent": 6912,
+   "deviation": 9,
+   "divisions": 14619,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -1636,7 +1664,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 7587
+   "voted": 7707
   },
   "BERTNN": {
    "name": "Berit Tønnesen",
@@ -1658,11 +1686,11 @@
   "BFA": {
    "name": "Bengt Fasteraune",
    "party": "sp",
-   "for": 2733,
-   "mot": 4294,
-   "absent": 6609,
+   "for": 2778,
+   "mot": 4394,
+   "absent": 6661,
    "deviation": 25,
-   "divisions": 13636,
+   "divisions": 13833,
    "sessions": [
     "2018-2019",
     "2019-2020",
@@ -1674,7 +1702,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 7027
+   "voted": 7172
   },
   "BGA": {
    "name": "Britt Giske Andersen",
@@ -1734,18 +1762,18 @@
   "BJAG": {
    "name": "Bjørn Arild Gram",
    "party": "sp",
-   "for": 285,
-   "mot": 410,
-   "absent": 1143,
+   "for": 329,
+   "mot": 483,
+   "absent": 1223,
    "deviation": 1,
-   "divisions": 1838,
+   "divisions": 2035,
    "sessions": [
     "2013-2014",
     "2018-2019",
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 695
+   "voted": 812
   },
   "BJEH": {
    "name": "Bjørn Erik Hollevik",
@@ -1766,11 +1794,11 @@
   "BJMO": {
    "name": "Bjørnar Moxnes",
    "party": "rodt",
-   "for": 5590,
-   "mot": 3538,
-   "absent": 4133,
+   "for": 5639,
+   "mot": 3603,
+   "absent": 4216,
    "deviation": 9,
-   "divisions": 13261,
+   "divisions": 13458,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -1783,16 +1811,16 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 9128
+   "voted": 9242
   },
   "BJOL": {
    "name": "Bjørnar Laabak",
    "party": "frp",
-   "for": 1364,
-   "mot": 1996,
-   "absent": 1040,
+   "for": 1413,
+   "mot": 2048,
+   "absent": 1136,
    "deviation": 3,
-   "divisions": 4400,
+   "divisions": 4597,
    "sessions": [
     "2018-2019",
     "2019-2020",
@@ -1804,7 +1832,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 3360
+   "voted": 3461
   },
   "BJRSKJ": {
    "name": "Bjørnar Skjæran",
@@ -1836,16 +1864,16 @@
   "BLA": {
    "name": "Bjørn Larsen",
    "party": "frp",
-   "for": 366,
-   "mot": 502,
-   "absent": 986,
+   "for": 394,
+   "mot": 530,
+   "absent": 1127,
    "deviation": 0,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 868
+   "voted": 924
   },
   "BLH": {
    "name": "Benedichte Limmesand Hellestøl",
@@ -1973,16 +2001,16 @@
   "BSV": {
    "name": "Bjørn-Kristian Svendsrud",
    "party": "frp",
-   "for": 14,
-   "mot": 26,
-   "absent": 56,
+   "for": 115,
+   "mot": 113,
+   "absent": 65,
    "deviation": 0,
-   "divisions": 96,
+   "divisions": 293,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 40
+   "voted": 228
   },
   "BT": {
    "name": "Borghild Tenden",
@@ -2036,11 +2064,11 @@
   "BÅH": {
    "name": "Bård Hoksrud",
    "party": "frp",
-   "for": 4158,
-   "mot": 6852,
-   "absent": 7414,
+   "for": 4213,
+   "mot": 6894,
+   "absent": 7514,
    "deviation": 9,
-   "divisions": 18424,
+   "divisions": 18621,
    "sessions": [
     "2011-2012",
     "2012-2013",
@@ -2058,7 +2086,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 11010
+   "voted": 11107
   },
   "CAM": {
    "name": "Camilla Mollatt",
@@ -2146,6 +2174,19 @@
     "2025-2026"
    ],
    "voted": 1053
+  },
+  "CATLIN": {
+   "name": "Cathrine Linnes",
+   "party": "frp",
+   "for": 8,
+   "mot": 3,
+   "absent": 3,
+   "deviation": 3,
+   "divisions": 14,
+   "sessions": [
+    "2026-2027"
+   ],
+   "voted": 11
   },
   "CAW": {
    "name": "Christopher Amundsen Wand",
@@ -2468,11 +2509,11 @@
   "DHO": {
    "name": "Dagfinn Henrik Olsen",
    "party": "frp",
-   "for": 2819,
-   "mot": 4562,
+   "for": 2835,
+   "mot": 4575,
    "absent": 3709,
    "deviation": 15,
-   "divisions": 11090,
+   "divisions": 11119,
    "sessions": [
     "2013-2014",
     "2014-2015",
@@ -2489,7 +2530,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 7381
+   "voted": 7410
   },
   "DIB": {
    "name": "Didrik Beck",
@@ -2880,15 +2921,16 @@
   "EIVSTA": {
    "name": "Eivind Yrjan Stamnes",
    "party": "ap",
-   "for": 68,
-   "mot": 115,
+   "for": 81,
+   "mot": 148,
    "absent": 1,
    "deviation": 0,
-   "divisions": 184,
+   "divisions": 230,
    "sessions": [
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 183
+   "voted": 229
   },
   "EJ": {
    "name": "Espen Granberg Johnsen",
@@ -3081,11 +3123,11 @@
   "ELW": {
    "name": "Elise Waagen",
    "party": "ap",
-   "for": 2460,
-   "mot": 4537,
-   "absent": 7210,
+   "for": 2488,
+   "mot": 4635,
+   "absent": 7281,
    "deviation": 34,
-   "divisions": 14207,
+   "divisions": 14404,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -3098,7 +3140,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 6997
+   "voted": 7123
   },
   "EMI": {
    "name": "Eirik Milde",
@@ -3188,16 +3230,16 @@
   "ERIHAG": {
    "name": "Erik Hager",
    "party": "ap",
-   "for": 299,
-   "mot": 927,
+   "for": 318,
+   "mot": 954,
    "absent": 158,
    "deviation": 2,
-   "divisions": 1384,
+   "divisions": 1430,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1226
+   "voted": 1272
   },
   "ERIL": {
    "name": "Erik Lundeby",
@@ -3231,11 +3273,11 @@
   "ERLBE1": {
    "name": "Erlend Svardal Bøe",
    "party": "h",
-   "for": 1901,
-   "mot": 3474,
-   "absent": 2508,
-   "deviation": 2,
-   "divisions": 7883,
+   "for": 1960,
+   "mot": 3549,
+   "absent": 2571,
+   "deviation": 3,
+   "divisions": 8080,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -3244,16 +3286,16 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 5375
+   "voted": 5509
   },
   "ERLL": {
    "name": "Erlend Larsen",
    "party": "h",
-   "for": 3293,
-   "mot": 7077,
-   "absent": 3761,
+   "for": 3351,
+   "mot": 7151,
+   "absent": 3826,
    "deviation": 12,
-   "divisions": 14131,
+   "divisions": 14328,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -3266,7 +3308,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 10370
+   "voted": 10502
   },
   "ERLS": {
    "name": "Eirik Lae Solberg",
@@ -3286,11 +3328,11 @@
   "ES": {
    "name": "Erna Solberg",
    "party": "h",
-   "for": 417,
-   "mot": 637,
-   "absent": 9500,
+   "for": 440,
+   "mot": 667,
+   "absent": 9618,
    "deviation": 18,
-   "divisions": 10554,
+   "divisions": 10725,
    "sessions": [
     "2011-2012",
     "2012-2013",
@@ -3301,16 +3343,16 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1054
+   "voted": 1107
   },
   "ESAN": {
    "name": "Erling Sande",
    "party": "sp",
-   "for": 1568,
-   "mot": 2889,
-   "absent": 3737,
+   "for": 1593,
+   "mot": 2923,
+   "absent": 3875,
    "deviation": 2,
-   "divisions": 8194,
+   "divisions": 8391,
    "sessions": [
     "2011-2012",
     "2012-2013",
@@ -3318,9 +3360,10 @@
     "2022-2023",
     "2023-2024",
     "2024-2025",
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 4457
+   "voted": 4516
   },
   "ESKO": {
    "name": "Elizabeth Skogrand",
@@ -3355,11 +3398,11 @@
   "EVEERI": {
    "name": "Even H. Eriksen",
    "party": "ap",
-   "for": 786,
-   "mot": 2136,
-   "absent": 1295,
+   "for": 794,
+   "mot": 2151,
+   "absent": 1455,
    "deviation": 2,
-   "divisions": 4217,
+   "divisions": 4400,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -3367,7 +3410,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 2922
+   "voted": 2945
   },
   "EVESOL": {
    "name": "Even Solhaug",
@@ -3423,11 +3466,11 @@
   "EVR": {
    "name": "Even A. Røed",
    "party": "ap",
-   "for": 1400,
-   "mot": 3934,
-   "absent": 3568,
+   "for": 1426,
+   "mot": 4035,
+   "absent": 3638,
    "deviation": 6,
-   "divisions": 8902,
+   "divisions": 9099,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -3436,16 +3479,16 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 5334
+   "voted": 5461
   },
   "EW": {
    "name": "Erlend Wiborg",
    "party": "frp",
-   "for": 3450,
-   "mot": 6208,
-   "absent": 6094,
+   "for": 3495,
+   "mot": 6255,
+   "absent": 6185,
    "deviation": 28,
-   "divisions": 15752,
+   "divisions": 15935,
    "sessions": [
     "2011-2012",
     "2012-2013",
@@ -3464,21 +3507,21 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 9658
+   "voted": 9750
   },
   "FARQUR": {
    "name": "Farukh Qureshi",
    "party": "ap",
-   "for": 262,
-   "mot": 813,
-   "absent": 710,
+   "for": 280,
+   "mot": 904,
+   "absent": 798,
    "deviation": 0,
-   "divisions": 1785,
+   "divisions": 1982,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1075
+   "voted": 1184
   },
   "FAWAWA": {
    "name": "Fawzi Warsame",
@@ -3516,18 +3559,18 @@
   "FB": {
    "name": "Farahnaz Bahrami",
    "party": "ap",
-   "for": 243,
-   "mot": 768,
-   "absent": 748,
+   "for": 263,
+   "mot": 860,
+   "absent": 807,
    "deviation": 4,
-   "divisions": 1759,
+   "divisions": 1930,
    "sessions": [
     "2011-2012",
     "2012-2013",
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1011
+   "voted": 1123
   },
   "FBJ": {
    "name": "Frank Bakke-Jensen",
@@ -3566,11 +3609,11 @@
   "FES": {
    "name": "Frank Edvard Sve",
    "party": "frp",
-   "for": 2606,
-   "mot": 3392,
-   "absent": 1840,
+   "for": 2699,
+   "mot": 3474,
+   "absent": 1862,
    "deviation": 2,
-   "divisions": 7838,
+   "divisions": 8035,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -3579,7 +3622,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 5998
+   "voted": 6173
   },
   "FHB": {
    "name": "Fredric Holen Bjørdal",
@@ -3604,16 +3647,16 @@
   "FINKRO": {
    "name": "Finn Krokeide",
    "party": "frp",
-   "for": 556,
-   "mot": 669,
-   "absent": 629,
+   "for": 621,
+   "mot": 734,
+   "absent": 696,
    "deviation": 1,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1225
+   "voted": 1355
   },
   "FIR": {
    "name": "Filip Rygg",
@@ -3649,11 +3692,11 @@
   "FMS": {
    "name": "Morten Stordalen",
    "party": "frp",
-   "for": 4865,
-   "mot": 8692,
-   "absent": 4591,
+   "for": 4903,
+   "mot": 8729,
+   "absent": 4713,
    "deviation": 18,
-   "divisions": 18148,
+   "divisions": 18345,
    "sessions": [
     "2011-2012",
     "2012-2013",
@@ -3672,7 +3715,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 13557
+   "voted": 13632
   },
   "FR": {
    "name": "Freddy de Ruiter",
@@ -3769,11 +3812,11 @@
   "FROJAC": {
    "name": "Frode Jacobsen",
    "party": "ap",
-   "for": 1266,
-   "mot": 3586,
-   "absent": 3638,
+   "for": 1297,
+   "mot": 3703,
+   "absent": 3687,
    "deviation": 2,
-   "divisions": 8490,
+   "divisions": 8687,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -3782,21 +3825,21 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 4852
+   "voted": 5000
   },
   "FRYSJU": {
    "name": "Frøya Skjold Sjursæther",
    "party": "mdg",
-   "for": 535,
-   "mot": 551,
-   "absent": 743,
+   "for": 586,
+   "mot": 613,
+   "absent": 827,
    "deviation": 7,
-   "divisions": 1829,
+   "divisions": 2026,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1086
+   "voted": 1199
   },
   "FS": {
    "name": "Frøydis Sund",
@@ -3956,11 +3999,11 @@
   "GEIRAJ": {
    "name": "Geir Jørgensen",
    "party": "rodt",
-   "for": 2898,
-   "mot": 2259,
-   "absent": 3510,
+   "for": 2945,
+   "mot": 2326,
+   "absent": 3593,
    "deviation": 5,
-   "divisions": 8667,
+   "divisions": 8864,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -3969,16 +4012,16 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 5157
+   "voted": 5271
   },
   "GEL": {
    "name": "Geir Inge Lien",
    "party": "sp",
-   "for": 3251,
-   "mot": 5390,
-   "absent": 2224,
+   "for": 3312,
+   "mot": 5509,
+   "absent": 2241,
    "deviation": 14,
-   "divisions": 10865,
+   "divisions": 11062,
    "sessions": [
     "2013-2014",
     "2014-2015",
@@ -3994,20 +4037,21 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 8641
+   "voted": 8821
   },
   "GEOGUL": {
    "name": "Georg Gulli",
    "party": "krf",
-   "for": 1,
-   "mot": 1,
+   "for": 5,
+   "mot": 6,
    "absent": 0,
    "deviation": 0,
-   "divisions": 2,
+   "divisions": 11,
    "sessions": [
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 2
+   "voted": 11
   },
   "GEST": {
    "name": "Geir Sigbjørn Toskedal",
@@ -4129,11 +4173,11 @@
   "GKAL": {
    "name": "Grunde Almeland",
    "party": "v",
-   "for": 2730,
-   "mot": 3520,
-   "absent": 2997,
+   "for": 2808,
+   "mot": 3611,
+   "absent": 2999,
    "deviation": 0,
-   "divisions": 9247,
+   "divisions": 9418,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -4142,9 +4186,10 @@
     "2022-2023",
     "2023-2024",
     "2024-2025",
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 6250
+   "voted": 6419
   },
   "GKAU": {
    "name": "Gunnar Kaus",
@@ -4190,11 +4235,11 @@
   "GME": {
    "name": "Guri Melby",
    "party": "v",
-   "for": 1195,
-   "mot": 1747,
-   "absent": 8228,
+   "for": 1223,
+   "mot": 1769,
+   "absent": 8375,
    "deviation": 3,
-   "divisions": 11170,
+   "divisions": 11367,
    "sessions": [
     "2013-2014",
     "2014-2015",
@@ -4210,7 +4255,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 2942
+   "voted": 2992
   },
   "GMS": {
    "name": "Gisle Meininger Saudland",
@@ -4249,11 +4294,11 @@
   "GP": {
    "name": "Geir Pollestad",
    "party": "sp",
-   "for": 3473,
-   "mot": 4083,
-   "absent": 8520,
+   "for": 3490,
+   "mot": 4123,
+   "absent": 8660,
    "deviation": 20,
-   "divisions": 16076,
+   "divisions": 16273,
    "sessions": [
     "2011-2012",
     "2013-2014",
@@ -4270,7 +4315,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 7556
+   "voted": 7613
   },
   "GREWOL": {
    "name": "Grete Wold",
@@ -4398,6 +4443,19 @@
     "2024-2025"
    ],
    "voted": 162
+  },
+  "GURHEG": {
+   "name": "Guri Heggem",
+   "party": "sp",
+   "for": 6,
+   "mot": 10,
+   "absent": 1,
+   "deviation": 0,
+   "divisions": 17,
+   "sessions": [
+    "2026-2027"
+   ],
+   "voted": 16
   },
   "GURSKI": {
    "name": "Guro Holm Skillingstad",
@@ -4528,16 +4586,16 @@
   "HANASK": {
    "name": "Hans Edvard Askjer",
    "party": "krf",
-   "for": 562,
-   "mot": 586,
-   "absent": 706,
+   "for": 620,
+   "mot": 657,
+   "absent": 774,
    "deviation": 1,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1148
+   "voted": 1277
   },
   "HANHOL": {
    "name": "Hans Gunnar Holand",
@@ -4558,29 +4616,30 @@
   "HANLAH": {
    "name": "Hans Olav Lahlum",
    "party": "sv",
-   "for": 18,
-   "mot": 24,
-   "absent": 2,
+   "for": 21,
+   "mot": 29,
+   "absent": 20,
    "deviation": 0,
-   "divisions": 44,
-   "sessions": [
-    "2025-2026"
-   ],
-   "voted": 42
-  },
-  "HANSTE": {
-   "name": "Hanne Beate Stenvaag",
-   "party": "rodt",
-   "for": 574,
-   "mot": 641,
-   "absent": 457,
-   "deviation": 3,
-   "divisions": 1672,
+   "divisions": 70,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1215
+   "voted": 50
+  },
+  "HANSTE": {
+   "name": "Hanne Beate Stenvaag",
+   "party": "rodt",
+   "for": 601,
+   "mot": 676,
+   "absent": 592,
+   "deviation": 3,
+   "divisions": 1869,
+   "sessions": [
+    "2025-2026",
+    "2026-2027"
+   ],
+   "voted": 1277
   },
   "HANTEI": {
    "name": "Hannah Teigland",
@@ -4611,30 +4670,30 @@
   "HARVAL": {
    "name": "Harry Valderhaug",
    "party": "krf",
-   "for": 506,
-   "mot": 527,
-   "absent": 821,
+   "for": 569,
+   "mot": 574,
+   "absent": 908,
    "deviation": 0,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1033
+   "voted": 1143
   },
   "HASABD": {
    "name": "Hashim Abdi",
    "party": "ap",
-   "for": 248,
-   "mot": 876,
-   "absent": 730,
+   "for": 283,
+   "mot": 996,
+   "absent": 772,
    "deviation": 6,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1124
+   "voted": 1279
   },
   "HBO": {
    "name": "Hans-Jacob Bønå",
@@ -4682,11 +4741,11 @@
   "HEA": {
    "name": "Henrik Asheim",
    "party": "h",
-   "for": 1619,
-   "mot": 4081,
-   "absent": 9092,
+   "for": 1650,
+   "mot": 4123,
+   "absent": 9216,
    "deviation": 6,
-   "divisions": 14792,
+   "divisions": 14989,
    "sessions": [
     "2013-2014",
     "2014-2015",
@@ -4702,24 +4761,25 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 5700
+   "voted": 5773
   },
   "HEGNYH": {
    "name": "Hege Bae Nyholt",
    "party": "rodt",
-   "for": 2879,
-   "mot": 2342,
-   "absent": 3621,
+   "for": 2924,
+   "mot": 2380,
+   "absent": 3697,
    "deviation": 0,
-   "divisions": 8842,
+   "divisions": 9001,
    "sessions": [
     "2021-2022",
     "2022-2023",
     "2023-2024",
     "2024-2025",
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 5221
+   "voted": 5304
   },
   "HEH": {
    "name": "Heikki Eidsvoll Holmås",
@@ -4946,11 +5006,11 @@
   "HGU": {
    "name": "Himanshu Gulati",
    "party": "frp",
-   "for": 3705,
-   "mot": 6191,
-   "absent": 4340,
+   "for": 3747,
+   "mot": 6230,
+   "absent": 4456,
    "deviation": 26,
-   "divisions": 14236,
+   "divisions": 14433,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -4963,7 +5023,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 9896
+   "voted": 9977
   },
   "HHL": {
    "name": "Hallgeir H. Langeland",
@@ -5029,33 +5089,34 @@
   "HILDAN": {
    "name": "Hilde Marie Gaebpie Danielsen",
    "party": "sv",
-   "for": 186,
-   "mot": 182,
+   "for": 197,
+   "mot": 197,
    "absent": 5,
-   "deviation": 2,
-   "divisions": 373,
+   "deviation": 3,
+   "divisions": 399,
    "sessions": [
     "2021-2022",
     "2022-2023",
     "2023-2024",
     "2024-2025",
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 368
+   "voted": 394
   },
   "HILGRA": {
    "name": "Hilde Grande",
    "party": "frp",
-   "for": 628,
-   "mot": 675,
-   "absent": 516,
-   "deviation": 6,
-   "divisions": 1819,
+   "for": 725,
+   "mot": 758,
+   "absent": 533,
+   "deviation": 7,
+   "divisions": 2016,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1303
+   "voted": 1483
   },
   "HILH": {
    "name": "Hilmar Høl",
@@ -5112,25 +5173,25 @@
   "HKOSNO": {
    "name": "Håkon Snortheim",
    "party": "h",
-   "for": 171,
-   "mot": 245,
-   "absent": 43,
+   "for": 183,
+   "mot": 258,
+   "absent": 44,
    "deviation": 0,
-   "divisions": 459,
+   "divisions": 485,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 416
+   "voted": 441
   },
   "HLI": {
    "name": "Hans Andreas Limi",
    "party": "frp",
-   "for": 3217,
-   "mot": 5960,
-   "absent": 8719,
+   "for": 3236,
+   "mot": 5975,
+   "absent": 8882,
    "deviation": 12,
-   "divisions": 17896,
+   "divisions": 18093,
    "sessions": [
     "2013-2014",
     "2014-2015",
@@ -5147,7 +5208,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 9177
+   "voted": 9211
   },
   "HLT": {
    "name": "Hanne Thürmer",
@@ -5215,11 +5276,11 @@
   "HNJ": {
    "name": "Helge André Njåstad",
    "party": "frp",
-   "for": 3347,
-   "mot": 5917,
-   "absent": 8054,
-   "deviation": 85,
-   "divisions": 17318,
+   "for": 3414,
+   "mot": 5978,
+   "absent": 8123,
+   "deviation": 87,
+   "divisions": 17515,
    "sessions": [
     "2012-2013",
     "2013-2014",
@@ -5237,7 +5298,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 9264
+   "voted": 9392
   },
   "HOR": {
    "name": "Heidi Ørnlo",
@@ -5332,16 +5393,16 @@
   "HSP": {
    "name": "Haagen Poppe",
    "party": "h",
-   "for": 496,
-   "mot": 789,
-   "absent": 500,
-   "deviation": 0,
-   "divisions": 1785,
+   "for": 581,
+   "mot": 900,
+   "absent": 501,
+   "deviation": 1,
+   "divisions": 1982,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1285
+   "voted": 1481
   },
   "HST": {
    "name": "Helge Steinsvåg",
@@ -5538,16 +5599,16 @@
   "IDARSE": {
    "name": "Ida Lindtveit Røse",
    "party": "krf",
-   "for": 310,
-   "mot": 352,
-   "absent": 1192,
+   "for": 343,
+   "mot": 393,
+   "absent": 1315,
    "deviation": 0,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 662
+   "voted": 736
   },
   "IDH": {
    "name": "Ida Marie Holen",
@@ -5689,11 +5750,11 @@
   "IME": {
    "name": "Ine Eriksen Søreide",
    "party": "h",
-   "for": 1384,
-   "mot": 2224,
-   "absent": 6814,
+   "for": 1391,
+   "mot": 2231,
+   "absent": 6997,
    "deviation": 10,
-   "divisions": 10422,
+   "divisions": 10619,
    "sessions": [
     "2011-2012",
     "2012-2013",
@@ -5704,7 +5765,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 3608
+   "voted": 3622
   },
   "IMT": {
    "name": "Inga Marte Thorkildsen",
@@ -5738,11 +5799,11 @@
   "INF": {
    "name": "Ingrid Fiskaa",
    "party": "sv",
-   "for": 3031,
-   "mot": 3194,
-   "absent": 2610,
+   "for": 3080,
+   "mot": 3261,
+   "absent": 2691,
    "deviation": 12,
-   "divisions": 8835,
+   "divisions": 9032,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -5751,21 +5812,21 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 6225
+   "voted": 6341
   },
   "INGLIL": {
    "name": "Ingrid Liland",
    "party": "mdg",
-   "for": 376,
-   "mot": 348,
-   "absent": 1096,
+   "for": 383,
+   "mot": 354,
+   "absent": 1280,
    "deviation": 9,
-   "divisions": 1820,
+   "divisions": 2017,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 724
+   "voted": 737
   },
   "INGMYH": {
    "name": "Ingrid Tønseth Myhr",
@@ -5783,15 +5844,16 @@
   "INGSKO": {
    "name": "Ingunn Skogmo-Nordvang",
    "party": "frp",
-   "for": 4,
-   "mot": 10,
-   "absent": 21,
+   "for": 93,
+   "mot": 87,
+   "absent": 23,
    "deviation": 0,
-   "divisions": 35,
+   "divisions": 203,
    "sessions": [
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 14
+   "voted": 180
   },
   "INGTHO": {
    "name": "Ingvild Wetrhus Thorsvik",
@@ -5959,16 +6021,16 @@
   "ISABUS": {
    "name": "Isak Veierud Busch",
    "party": "ap",
-   "for": 266,
-   "mot": 753,
-   "absent": 673,
+   "for": 309,
+   "mot": 905,
+   "absent": 675,
    "deviation": 1,
-   "divisions": 1692,
+   "divisions": 1889,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1019
+   "voted": 1214
   },
   "ISC": {
    "name": "Ingjerd Schie Schou",
@@ -6191,6 +6253,19 @@
     "2020-2021"
    ],
    "voted": 6346
+  },
+  "JEASYV": {
+   "name": "Jeanette Onarheim Syversen",
+   "party": "rodt",
+   "for": 10,
+   "mot": 14,
+   "absent": 2,
+   "deviation": 0,
+   "divisions": 26,
+   "sessions": [
+    "2026-2027"
+   ],
+   "voted": 24
   },
   "JES": {
    "name": "Jens Stoltenberg",
@@ -6436,11 +6511,11 @@
   "JLO": {
    "name": "Jorunn Gleditsch Lossius",
    "party": "krf",
-   "for": 1065,
-   "mot": 1834,
-   "absent": 3623,
+   "for": 1100,
+   "mot": 1877,
+   "absent": 3742,
    "deviation": 4,
-   "divisions": 6522,
+   "divisions": 6719,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -6452,21 +6527,21 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 2899
+   "voted": 2977
   },
   "JOATAN": {
    "name": "Joakim Myklebost Tangen",
    "party": "frp",
-   "for": 594,
-   "mot": 711,
-   "absent": 549,
+   "for": 683,
+   "mot": 780,
+   "absent": 588,
    "deviation": 0,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1305
+   "voted": 1463
   },
   "JOD": {
    "name": "Jon Øyvind Odland",
@@ -6484,11 +6559,11 @@
   "JOEH": {
    "name": "Jon Engen-Helgheim",
    "party": "frp",
-   "for": 1659,
-   "mot": 3026,
-   "absent": 2966,
-   "deviation": 5,
-   "divisions": 7651,
+   "for": 1750,
+   "mot": 3104,
+   "absent": 2994,
+   "deviation": 6,
+   "divisions": 7848,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -6497,22 +6572,22 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 4685
+   "voted": 4854
   },
   "JOEYST": {
    "name": "Joel Ystebø",
    "party": "krf",
-   "for": 438,
-   "mot": 496,
-   "absent": 949,
+   "for": 462,
+   "mot": 537,
+   "absent": 1081,
    "deviation": 0,
-   "divisions": 1883,
+   "divisions": 2080,
    "sessions": [
     "2022-2023",
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 934
+   "voted": 999
   },
   "JOHDEN": {
    "name": "John-Peder Denstad",
@@ -6531,19 +6606,20 @@
   "JONBLI": {
    "name": "Jone Blikra",
    "party": "ap",
-   "for": 1763,
-   "mot": 4863,
-   "absent": 987,
+   "for": 1782,
+   "mot": 4905,
+   "absent": 1082,
    "deviation": 6,
-   "divisions": 7613,
+   "divisions": 7769,
    "sessions": [
     "2021-2022",
     "2022-2023",
     "2023-2024",
     "2024-2025",
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 6626
+   "voted": 6687
   },
   "JONG": {
    "name": "Jon Jæger Gåsvatn",
@@ -6562,29 +6638,29 @@
   "JONN": {
    "name": "Jon-Ivar Nygård",
    "party": "ap",
-   "for": 0,
-   "mot": 0,
-   "absent": 56,
+   "for": 29,
+   "mot": 119,
+   "absent": 105,
    "deviation": 0,
-   "divisions": 56,
+   "divisions": 253,
    "sessions": [
     "2026-2027"
    ],
-   "voted": 0
+   "voted": 148
   },
   "JONSAY": {
    "name": "Jonas Andersen Sayed",
    "party": "krf",
-   "for": 543,
-   "mot": 613,
-   "absent": 645,
+   "for": 623,
+   "mot": 702,
+   "absent": 673,
    "deviation": 0,
-   "divisions": 1801,
+   "divisions": 1998,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1156
+   "voted": 1325
   },
   "JOY": {
    "name": "Jon Reidar Øyan",
@@ -6603,16 +6679,16 @@
   "JRGKRI": {
    "name": "Jørgen H. Kristiansen",
    "party": "krf",
-   "for": 667,
-   "mot": 775,
-   "absent": 410,
+   "for": 747,
+   "mot": 863,
+   "absent": 430,
    "deviation": 0,
-   "divisions": 1852,
+   "divisions": 2040,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1442
+   "voted": 1610
   },
   "JRI": {
    "name": "Johannes Rindal",
@@ -6630,16 +6706,16 @@
   "JSB": {
    "name": "Julia Brännström Nordtug",
    "party": "frp",
-   "for": 712,
-   "mot": 856,
-   "absent": 286,
+   "for": 812,
+   "mot": 944,
+   "absent": 295,
    "deviation": 3,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1568
+   "voted": 1756
   },
   "JSEJ": {
    "name": "Jan Steinar Engeli Johansen",
@@ -6710,43 +6786,44 @@
   "JULEIK": {
    "name": "Julia Eikeland",
    "party": "ap",
-   "for": 326,
-   "mot": 1030,
-   "absent": 498,
+   "for": 363,
+   "mot": 1131,
+   "absent": 557,
    "deviation": 0,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1356
+   "voted": 1494
   },
   "JULSTU": {
    "name": "Julie E. Stuestøl",
    "party": "mdg",
-   "for": 644,
-   "mot": 621,
+   "for": 716,
+   "mot": 726,
    "absent": 533,
    "deviation": 0,
-   "divisions": 1798,
-   "sessions": [
-    "2025-2026"
-   ],
-   "voted": 1265
-  },
-  "JUNGRU": {
-   "name": "June Trengereid Gruer",
-   "party": "ap",
-   "for": 223,
-   "mot": 658,
-   "absent": 838,
-   "deviation": 0,
-   "divisions": 1719,
+   "divisions": 1975,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 881
+   "voted": 1442
+  },
+  "JUNGRU": {
+   "name": "June Trengereid Gruer",
+   "party": "ap",
+   "for": 257,
+   "mot": 778,
+   "absent": 881,
+   "deviation": 0,
+   "divisions": 1916,
+   "sessions": [
+    "2025-2026",
+    "2026-2027"
+   ],
+   "voted": 1035
   },
   "JUW": {
    "name": "Julia Wong",
@@ -6836,15 +6913,15 @@
   "KAHENI": {
    "name": "Kai-Helge Nilsen",
    "party": "rodt",
-   "for": 36,
-   "mot": 20,
+   "for": 49,
+   "mot": 45,
    "absent": 0,
-   "deviation": 0,
-   "divisions": 56,
+   "deviation": 1,
+   "divisions": 94,
    "sessions": [
     "2026-2027"
    ],
-   "voted": 56
+   "voted": 94
   },
   "KAMGUN": {
    "name": "Kamzy Gunaratnam",
@@ -6908,18 +6985,18 @@
   "KARBJR": {
    "name": "Kari Sofie Bjørnsen",
    "party": "h",
-   "for": 597,
-   "mot": 973,
-   "absent": 630,
+   "for": 660,
+   "mot": 1057,
+   "absent": 654,
    "deviation": 0,
-   "divisions": 2200,
+   "divisions": 2371,
    "sessions": [
     "2022-2023",
     "2024-2025",
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1570
+   "voted": 1717
   },
   "KARBRT": {
    "name": "Karianne B. Bråthen",
@@ -6998,16 +7075,29 @@
   "KARSAN": {
    "name": "Kari Baadstrand Sandnes",
    "party": "ap",
-   "for": 331,
-   "mot": 1029,
+   "for": 366,
+   "mot": 1165,
    "absent": 494,
    "deviation": 0,
-   "divisions": 1854,
+   "divisions": 2025,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1360
+   "voted": 1531
+  },
+  "KARSTE": {
+   "name": "Karsten Østeberg",
+   "party": "ap",
+   "for": 7,
+   "mot": 7,
+   "absent": 0,
+   "deviation": 0,
+   "divisions": 14,
+   "sessions": [
+    "2026-2027"
+   ],
+   "voted": 14
   },
   "KAT": {
    "name": "Karianne O. Tung",
@@ -7044,19 +7134,20 @@
   "KATLIE": {
    "name": "Kathy Lie",
    "party": "sv",
-   "for": 2871,
-   "mot": 3072,
-   "absent": 2613,
+   "for": 2907,
+   "mot": 3117,
+   "absent": 2729,
    "deviation": 4,
-   "divisions": 8556,
+   "divisions": 8753,
    "sessions": [
     "2021-2022",
     "2022-2023",
     "2023-2024",
     "2024-2025",
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 5943
+   "voted": 6024
   },
   "KBER": {
    "name": "Kjartan Berland",
@@ -7125,16 +7216,16 @@
   "KEI": {
    "name": "Kristian August Eilertsen",
    "party": "frp",
-   "for": 634,
-   "mot": 712,
-   "absent": 508,
+   "for": 670,
+   "mot": 750,
+   "absent": 631,
    "deviation": 4,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1346
+   "voted": 1420
   },
   "KEKA": {
    "name": "Kari Elisabeth Kaski",
@@ -7294,11 +7385,11 @@
   "KIB": {
    "name": "Kirsti Bergstø",
    "party": "sv",
-   "for": 1303,
-   "mot": 1065,
-   "absent": 8926,
+   "for": 1320,
+   "mot": 1083,
+   "absent": 9088,
    "deviation": 3,
-   "divisions": 11294,
+   "divisions": 11491,
    "sessions": [
     "2014-2015",
     "2015-2016",
@@ -7310,7 +7401,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 2368
+   "voted": 2403
   },
   "KIL": {
    "name": "Kjell Ivar Larsen",
@@ -7380,15 +7471,16 @@
   "KJEASP": {
    "name": "Kjell-Arve Aspaas",
    "party": "ap",
-   "for": 135,
-   "mot": 425,
-   "absent": 8,
+   "for": 153,
+   "mot": 519,
+   "absent": 9,
    "deviation": 0,
-   "divisions": 568,
+   "divisions": 681,
    "sessions": [
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 560
+   "voted": 672
   },
   "KJEBJR": {
    "name": "Kjersti Bjørnstad",
@@ -7473,11 +7565,11 @@
   "KJT": {
    "name": "Kjersti Toppe",
    "party": "sp",
-   "for": 4044,
-   "mot": 4096,
-   "absent": 6374,
+   "for": 4080,
+   "mot": 4161,
+   "absent": 6470,
    "deviation": 19,
-   "divisions": 14514,
+   "divisions": 14711,
    "sessions": [
     "2011-2012",
     "2012-2013",
@@ -7493,7 +7585,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 8140
+   "voted": 8241
   },
   "KJU": {
    "name": "Kjell-Idar Juvik",
@@ -7660,6 +7752,19 @@
    ],
    "voted": 2591
   },
+  "KNUSVE": {
+   "name": "Knut Andre Svensbråten",
+   "party": "frp",
+   "for": 5,
+   "mot": 4,
+   "absent": 0,
+   "deviation": 1,
+   "divisions": 9,
+   "sessions": [
+    "2026-2027"
+   ],
+   "voted": 9
+  },
   "KOJ": {
    "name": "Kristin Ørmen Johnsen",
    "party": "h",
@@ -7687,32 +7792,32 @@
   "KONALV": {
    "name": "Konstanse Marie Alvær",
    "party": "ap",
-   "for": 280,
-   "mot": 888,
-   "absent": 674,
+   "for": 310,
+   "mot": 963,
+   "absent": 766,
    "deviation": 3,
-   "divisions": 1842,
+   "divisions": 2039,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1168
+   "voted": 1273
   },
   "KOS": {
    "name": "Kai Steffen Østensen",
    "party": "ap",
-   "for": 409,
-   "mot": 1167,
-   "absent": 467,
+   "for": 445,
+   "mot": 1251,
+   "absent": 544,
    "deviation": 0,
-   "divisions": 2043,
+   "divisions": 2240,
    "sessions": [
     "2023-2024",
     "2024-2025",
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1576
+   "voted": 1696
   },
   "KPT": {
    "name": "Knut Petter Torgersen",
@@ -7760,15 +7865,16 @@
   "KRIGJE": {
    "name": "Kristin Løvaas Gjerde",
    "party": "frp",
-   "for": 120,
-   "mot": 159,
-   "absent": 46,
-   "deviation": 0,
-   "divisions": 325,
+   "for": 201,
+   "mot": 221,
+   "absent": 85,
+   "deviation": 1,
+   "divisions": 507,
    "sessions": [
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 279
+   "voted": 422
   },
   "KRIH": {
    "name": "Kristine Hallingstad",
@@ -7783,33 +7889,46 @@
    ],
    "voted": 76
   },
+  "KRIRAJ": {
+   "name": "Kristin Rajala",
+   "party": "ap",
+   "for": 9,
+   "mot": 17,
+   "absent": 0,
+   "deviation": 0,
+   "divisions": 26,
+   "sessions": [
+    "2026-2027"
+   ],
+   "voted": 26
+  },
   "KRISIV": {
    "name": "Kristoffer Sivertsen",
    "party": "frp",
-   "for": 402,
-   "mot": 444,
-   "absent": 1008,
+   "for": 439,
+   "mot": 473,
+   "absent": 1139,
    "deviation": 0,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 846
+   "voted": 912
   },
   "KRISOL": {
    "name": "Kristine Løfshus Solli",
    "party": "ap",
-   "for": 315,
-   "mot": 929,
-   "absent": 487,
+   "for": 333,
+   "mot": 981,
+   "absent": 614,
    "deviation": 0,
-   "divisions": 1731,
+   "divisions": 1928,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1244
+   "voted": 1314
   },
   "KRN": {
    "name": "Kristian Norheim",
@@ -8077,11 +8196,11 @@
   "LAHA": {
    "name": "Lars Haltbrekken",
    "party": "sv",
-   "for": 4811,
-   "mot": 3881,
-   "absent": 5627,
+   "for": 4844,
+   "mot": 3924,
+   "absent": 5722,
    "deviation": 40,
-   "divisions": 14319,
+   "divisions": 14490,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -8094,7 +8213,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 8692
+   "voted": 8768
   },
   "LAJ": {
    "name": "Lasse Nordmelan Juliussen",
@@ -8161,24 +8280,24 @@
   "LARHEN": {
    "name": "Lars Lønberg Henriksen",
    "party": "mdg",
-   "for": 30,
-   "mot": 26,
+   "for": 43,
+   "mot": 33,
    "absent": 0,
    "deviation": 0,
-   "divisions": 56,
+   "divisions": 76,
    "sessions": [
     "2026-2027"
    ],
-   "voted": 56
+   "voted": 76
   },
   "LARREM": {
    "name": "Lars Rem",
    "party": "frp",
-   "for": 658,
-   "mot": 813,
-   "absent": 570,
+   "for": 752,
+   "mot": 889,
+   "absent": 597,
    "deviation": 4,
-   "divisions": 2041,
+   "divisions": 2238,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -8186,7 +8305,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1471
+   "voted": 1641
   },
   "LAT": {
    "name": "Laila Thorsen",
@@ -8366,11 +8485,11 @@
   "LHS": {
    "name": "Lill Harriet Sandaune",
    "party": "frp",
-   "for": 1018,
-   "mot": 2088,
-   "absent": 931,
+   "for": 1103,
+   "mot": 2159,
+   "absent": 972,
    "deviation": 1,
-   "divisions": 4037,
+   "divisions": 4234,
    "sessions": [
     "2013-2014",
     "2014-2015",
@@ -8382,7 +8501,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 3106
+   "voted": 3262
   },
   "LIB": {
    "name": "Lisbeth Berg-Hansen",
@@ -8429,11 +8548,11 @@
   "LIE": {
    "name": "Liv Kari Eskeland",
    "party": "h",
-   "for": 2465,
-   "mot": 5324,
+   "for": 2478,
+   "mot": 5337,
    "absent": 5340,
    "deviation": 7,
-   "divisions": 13129,
+   "divisions": 13155,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -8446,16 +8565,16 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 7789
+   "voted": 7815
   },
   "LIG": {
    "name": "Liv Gustavsen",
    "party": "frp",
-   "for": 840,
-   "mot": 1084,
-   "absent": 554,
+   "for": 903,
+   "mot": 1145,
+   "absent": 627,
    "deviation": 20,
-   "divisions": 2478,
+   "divisions": 2675,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -8467,7 +8586,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1924
+   "voted": 2048
   },
   "LILH": {
    "name": "Lillian Hansen",
@@ -8486,11 +8605,11 @@
   "LIM": {
    "name": "Linda Monsen Merkesdal",
    "party": "ap",
-   "for": 1531,
-   "mot": 4359,
-   "absent": 3088,
+   "for": 1550,
+   "mot": 4435,
+   "absent": 3164,
    "deviation": 4,
-   "divisions": 8978,
+   "divisions": 9149,
    "sessions": [
     "2018-2019",
     "2019-2020",
@@ -8502,21 +8621,21 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 5890
+   "voted": 5985
   },
   "LINHAU": {
    "name": "Line Marlene Haugen",
    "party": "frp",
-   "for": 526,
-   "mot": 670,
-   "absent": 658,
+   "for": 613,
+   "mot": 737,
+   "absent": 701,
    "deviation": 3,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1196
+   "voted": 1350
   },
   "LINJON": {
    "name": "Linda Haugland Jondahl",
@@ -8564,19 +8683,20 @@
   "LISSEL": {
    "name": "Lise Selnes",
    "party": "ap",
-   "for": 1022,
-   "mot": 2711,
-   "absent": 4572,
+   "for": 1042,
+   "mot": 2756,
+   "absent": 4684,
    "deviation": 20,
-   "divisions": 8305,
+   "divisions": 8482,
    "sessions": [
     "2021-2022",
     "2022-2023",
     "2023-2024",
     "2024-2025",
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 3733
+   "voted": 3798
   },
   "LIV": {
    "name": "Linda Verdal",
@@ -8639,11 +8759,11 @@
   "LRE": {
    "name": "Laila Reiertsen",
    "party": "frp",
-   "for": 810,
-   "mot": 1084,
-   "absent": 1046,
+   "for": 908,
+   "mot": 1172,
+   "absent": 1057,
    "deviation": 5,
-   "divisions": 2940,
+   "divisions": 3137,
    "sessions": [
     "2011-2012",
     "2012-2013",
@@ -8654,7 +8774,7 @@
     "2018-2019",
     "2026-2027"
    ],
-   "voted": 1894
+   "voted": 2080
   },
   "LSN": {
    "name": "Liv Signe Navarsete",
@@ -8792,11 +8912,11 @@
   "MAAH": {
    "name": "Marian Hussein",
    "party": "sv",
-   "for": 2697,
-   "mot": 2846,
-   "absent": 3219,
+   "for": 2765,
+   "mot": 2943,
+   "absent": 3251,
    "deviation": 9,
-   "divisions": 8762,
+   "divisions": 8959,
    "sessions": [
     "2018-2019",
     "2019-2020",
@@ -8807,7 +8927,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 5543
+   "voted": 5708
   },
   "MABL": {
    "name": "May Britt Lagesen",
@@ -8863,11 +8983,11 @@
   "MAHAG": {
    "name": "Margret Hagerup",
    "party": "h",
-   "for": 2927,
-   "mot": 5966,
-   "absent": 5682,
+   "for": 2947,
+   "mot": 5992,
+   "absent": 5833,
    "deviation": 4,
-   "divisions": 14575,
+   "divisions": 14772,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -8880,16 +9000,16 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 8893
+   "voted": 8939
   },
   "MAHF": {
    "name": "Mahmoud Farahmand",
    "party": "h",
-   "for": 2084,
-   "mot": 3735,
-   "absent": 2602,
-   "deviation": 26,
-   "divisions": 8421,
+   "for": 2131,
+   "mot": 3800,
+   "absent": 2687,
+   "deviation": 27,
+   "divisions": 8618,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -8898,7 +9018,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 5819
+   "voted": 5931
   },
   "MAKO": {
    "name": "Martin Kolberg",
@@ -8938,16 +9058,16 @@
   "MALSRE": {
    "name": "Malin Bye Sørensen",
    "party": "ap",
-   "for": 148,
-   "mot": 506,
-   "absent": 234,
+   "for": 187,
+   "mot": 646,
+   "absent": 252,
    "deviation": 0,
-   "divisions": 888,
+   "divisions": 1085,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 654
+   "voted": 833
   },
   "MAM": {
    "name": "Marianne Marthinsen",
@@ -9002,38 +9122,39 @@
   "MARBYE": {
    "name": "Margit Bye",
    "party": "mdg",
-   "for": 146,
-   "mot": 165,
-   "absent": 17,
+   "for": 228,
+   "mot": 275,
+   "absent": 22,
    "deviation": 3,
-   "divisions": 328,
+   "divisions": 525,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 311
+   "voted": 503
   },
   "MARDAL": {
    "name": "Marius Langballe Dalin",
    "party": "mdg",
-   "for": 743,
-   "mot": 733,
-   "absent": 322,
-   "deviation": 4,
-   "divisions": 1798,
+   "for": 809,
+   "mot": 818,
+   "absent": 368,
+   "deviation": 6,
+   "divisions": 1995,
    "sessions": [
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 1476
+   "voted": 1627
   },
   "MARGRT": {
    "name": "Maren Grøthe",
    "party": "sp",
-   "for": 854,
-   "mot": 2038,
-   "absent": 1107,
+   "for": 863,
+   "mot": 2047,
+   "absent": 1118,
    "deviation": 8,
-   "divisions": 3999,
+   "divisions": 4028,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -9041,21 +9162,21 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 2892
+   "voted": 2910
   },
   "MARHAM": {
    "name": "Marthe Hammer",
    "party": "sv",
-   "for": 206,
-   "mot": 297,
-   "absent": 1351,
+   "for": 252,
+   "mot": 362,
+   "absent": 1437,
    "deviation": 1,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 503
+   "voted": 614
   },
   "MARHOF": {
    "name": "Marta Hofsøy",
@@ -9099,16 +9220,16 @@
   "MARJON": {
    "name": "Martin Virkesdal Jonsterhaug",
    "party": "frp",
-   "for": 528,
-   "mot": 659,
-   "absent": 667,
+   "for": 565,
+   "mot": 692,
+   "absent": 794,
    "deviation": 1,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1187
+   "voted": 1257
   },
   "MARKLO": {
    "name": "Marte Eide Klovning",
@@ -9156,11 +9277,11 @@
   "MARMAR": {
    "name": "Marie Sneve Martinussen",
    "party": "rodt",
-   "for": 1714,
-   "mot": 1326,
-   "absent": 5909,
+   "for": 1737,
+   "mot": 1356,
+   "absent": 6053,
    "deviation": 2,
-   "divisions": 8949,
+   "divisions": 9146,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -9169,16 +9290,16 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 3040
+   "voted": 3093
   },
   "MARNIL": {
    "name": "Marius Arion Nilsen",
    "party": "frp",
-   "for": 1424,
-   "mot": 2004,
-   "absent": 4947,
-   "deviation": 6,
-   "divisions": 8375,
+   "for": 1464,
+   "mot": 2043,
+   "absent": 5039,
+   "deviation": 7,
+   "divisions": 8546,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -9187,7 +9308,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 3428
+   "voted": 3507
   },
   "MARNSS": {
    "name": "Marianne Klever Næss",
@@ -9219,39 +9340,39 @@
   "MARSTE": {
    "name": "Marie Østensen",
    "party": "ap",
-   "for": 81,
-   "mot": 285,
+   "for": 90,
+   "mot": 302,
    "absent": 46,
    "deviation": 0,
-   "divisions": 412,
+   "divisions": 438,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 366
+   "voted": 392
   },
   "MARVEA": {
    "name": "Marit Vea",
    "party": "v",
-   "for": 123,
-   "mot": 126,
-   "absent": 80,
+   "for": 140,
+   "mot": 134,
+   "absent": 81,
    "deviation": 0,
-   "divisions": 329,
+   "divisions": 355,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 249
+   "voted": 274
   },
   "MASG": {
    "name": "Masud Gharahkhani",
    "party": "ap",
-   "for": 1501,
-   "mot": 2289,
-   "absent": 11050,
+   "for": 1512,
+   "mot": 2312,
+   "absent": 11213,
    "deviation": 29,
-   "divisions": 14840,
+   "divisions": 15037,
    "sessions": [
     "2012-2013",
     "2017-2018",
@@ -9265,7 +9386,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 3790
+   "voted": 3824
   },
   "MAT": {
    "name": "Martha Tærud",
@@ -9297,16 +9418,16 @@
   "MATHEN": {
    "name": "Mats Henriksen",
    "party": "frp",
-   "for": 464,
-   "mot": 486,
-   "absent": 904,
+   "for": 534,
+   "mot": 546,
+   "absent": 971,
    "deviation": 0,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 950
+   "voted": 1080
   },
   "MAWS": {
    "name": "Marvin Wiseth",
@@ -9526,11 +9647,11 @@
   "MHER": {
    "name": "May Helen Hetland Ervik",
    "party": "frp",
-   "for": 860,
-   "mot": 1096,
-   "absent": 522,
+   "for": 918,
+   "mot": 1144,
+   "absent": 613,
    "deviation": 8,
-   "divisions": 2478,
+   "divisions": 2675,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -9539,16 +9660,16 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1956
+   "voted": 2062
   },
   "MHL": {
    "name": "Mari Holm Lønseth",
    "party": "h",
-   "for": 2695,
-   "mot": 6172,
-   "absent": 3853,
+   "for": 2747,
+   "mot": 6238,
+   "absent": 3932,
    "deviation": 16,
-   "divisions": 12720,
+   "divisions": 12917,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -9561,7 +9682,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 8867
+   "voted": 8985
   },
   "MHS": {
    "name": "Monica Hauge Stiansen",
@@ -9579,11 +9700,11 @@
   "MHU": {
    "name": "Mani Hussaini",
    "party": "ap",
-   "for": 1254,
-   "mot": 3261,
-   "absent": 3682,
+   "for": 1265,
+   "mot": 3287,
+   "absent": 3816,
    "deviation": 4,
-   "divisions": 8197,
+   "divisions": 8368,
    "sessions": [
     "2013-2014",
     "2014-2015",
@@ -9598,7 +9719,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 4515
+   "voted": 4552
   },
   "MINDZA": {
    "name": "Minja Tea Dzamarija",
@@ -9616,16 +9737,16 @@
   "MIREHB": {
    "name": "Mirell Høyer-Berntsen",
    "party": "sv",
-   "for": 603,
-   "mot": 691,
-   "absent": 525,
+   "for": 672,
+   "mot": 789,
+   "absent": 555,
    "deviation": 3,
-   "divisions": 1819,
+   "divisions": 2016,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1294
+   "voted": 1461
   },
   "MIT": {
    "name": "Michael Tetzschner",
@@ -9758,11 +9879,11 @@
   "MMIKRI": {
    "name": "Mímir Kristjánsson",
    "party": "rodt",
-   "for": 2276,
-   "mot": 1816,
-   "absent": 3713,
+   "for": 2314,
+   "mot": 1865,
+   "absent": 3823,
    "deviation": 5,
-   "divisions": 7805,
+   "divisions": 8002,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -9771,7 +9892,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 4092
+   "voted": 4179
   },
   "MMJ": {
    "name": "Marius Meisfjord Jøsevold",
@@ -9805,16 +9926,16 @@
   "MMO": {
    "name": "Monica Molvær",
    "party": "h",
-   "for": 433,
-   "mot": 645,
-   "absent": 741,
+   "for": 513,
+   "mot": 751,
+   "absent": 752,
    "deviation": 1,
-   "divisions": 1819,
+   "divisions": 2016,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1078
+   "voted": 1264
   },
   "MN": {
    "name": "Marit Nybakk",
@@ -9850,15 +9971,15 @@
   "MOHMAL": {
    "name": "Mohammed Malik",
    "party": "ap",
-   "for": 9,
-   "mot": 47,
+   "for": 13,
+   "mot": 52,
    "absent": 0,
    "deviation": 0,
-   "divisions": 56,
+   "divisions": 65,
    "sessions": [
     "2026-2027"
    ],
-   "voted": 56
+   "voted": 65
   },
   "MOJ": {
    "name": "Morten Ørsal Johansen",
@@ -9885,25 +10006,25 @@
   "MONNIE": {
    "name": "Monica Nielsen",
    "party": "ap",
-   "for": 330,
-   "mot": 1033,
-   "absent": 479,
+   "for": 370,
+   "mot": 1136,
+   "absent": 533,
    "deviation": 2,
-   "divisions": 1842,
+   "divisions": 2039,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1363
+   "voted": 1506
   },
   "MONNIL": {
    "name": "Mona Nilsen",
    "party": "ap",
-   "for": 1312,
-   "mot": 3783,
-   "absent": 3195,
+   "for": 1344,
+   "mot": 3913,
+   "absent": 3230,
    "deviation": 21,
-   "divisions": 8290,
+   "divisions": 8487,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -9912,7 +10033,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 5095
+   "voted": 5257
   },
   "MORH": {
    "name": "Morten Høglund",
@@ -9931,53 +10052,53 @@
   "MORKOL": {
    "name": "Morten Kolbjørnsen",
    "party": "frp",
-   "for": 551,
-   "mot": 690,
-   "absent": 613,
+   "for": 628,
+   "mot": 762,
+   "absent": 661,
    "deviation": 1,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1241
+   "voted": 1390
   },
   "MORL": {
    "name": "Morgan Langfeldt",
    "party": "frp",
-   "for": 616,
-   "mot": 802,
-   "absent": 436,
+   "for": 713,
+   "mot": 881,
+   "absent": 457,
    "deviation": 0,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1418
+   "voted": 1594
   },
   "MORSAN": {
    "name": "Morten Sandanger",
    "party": "ap",
-   "for": 342,
-   "mot": 1100,
-   "absent": 412,
+   "for": 361,
+   "mot": 1192,
+   "absent": 498,
    "deviation": 0,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1442
+   "voted": 1553
   },
   "MOW": {
    "name": "Morten Wold",
    "party": "frp",
    "for": 3551,
    "mot": 6568,
-   "absent": 6684,
+   "absent": 6690,
    "deviation": 15,
-   "divisions": 16803,
+   "divisions": 16809,
    "sessions": [
     "2013-2014",
     "2014-2015",
@@ -10042,11 +10163,11 @@
   "MTY": {
    "name": "Mathilde Tybring-Gjedde",
    "party": "h",
-   "for": 1476,
-   "mot": 3509,
-   "absent": 4828,
+   "for": 1506,
+   "mot": 3546,
+   "absent": 4958,
    "deviation": 6,
-   "divisions": 9813,
+   "divisions": 10010,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -10059,16 +10180,16 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 4985
+   "voted": 5052
   },
   "MUK": {
    "name": "Mudassar Kapur",
    "party": "h",
-   "for": 3371,
-   "mot": 7538,
-   "absent": 5988,
+   "for": 3433,
+   "mot": 7622,
+   "absent": 6039,
    "deviation": 49,
-   "divisions": 16897,
+   "divisions": 17094,
    "sessions": [
     "2013-2014",
     "2014-2015",
@@ -10085,7 +10206,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 10909
+   "voted": 11055
   },
   "MWH": {
    "name": "Mathias Willassen Hanssen",
@@ -10103,11 +10224,11 @@
   "NA": {
    "name": "Nikolai Astrup",
    "party": "h",
-   "for": 2152,
-   "mot": 3570,
-   "absent": 8152,
+   "for": 2183,
+   "mot": 3612,
+   "absent": 8276,
    "deviation": 14,
-   "divisions": 13874,
+   "divisions": 14071,
    "sessions": [
     "2011-2012",
     "2012-2013",
@@ -10123,7 +10244,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 5722
+   "voted": 5795
   },
   "NAJ": {
    "name": "Nils Aage Jegstad",
@@ -10177,11 +10298,11 @@
   "NF": {
    "name": "Nils-Ole Foshaug",
    "party": "ap",
-   "for": 1574,
-   "mot": 4456,
-   "absent": 2870,
+   "for": 1608,
+   "mot": 4587,
+   "absent": 2902,
    "deviation": 9,
-   "divisions": 8900,
+   "divisions": 9097,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -10190,7 +10311,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 6030
+   "voted": 6195
   },
   "NIMJ": {
    "name": "Nina Mjøberg",
@@ -10406,11 +10527,11 @@
   "OBT": {
    "name": "Ove Trellevik",
    "party": "h",
-   "for": 2921,
-   "mot": 6869,
-   "absent": 6637,
-   "deviation": 114,
-   "divisions": 16427,
+   "for": 2996,
+   "mot": 6973,
+   "absent": 6655,
+   "deviation": 116,
+   "divisions": 16624,
    "sessions": [
     "2013-2014",
     "2014-2015",
@@ -10427,7 +10548,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 9790
+   "voted": 9969
   },
   "OCS": {
    "name": "Olivia Corso Salles",
@@ -10451,16 +10572,16 @@
   "ODAIND": {
    "name": "Oda Indgaard",
    "party": "mdg",
-   "for": 696,
-   "mot": 705,
-   "absent": 453,
+   "for": 705,
+   "mot": 710,
+   "absent": 636,
    "deviation": 0,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1401
+   "voted": 1415
   },
   "ODB": {
    "name": "Odin Adelsten Bohmann",
@@ -10612,15 +10733,16 @@
   "OHJ": {
    "name": "Ole Herman Sveian",
    "party": "sp",
-   "for": 443,
-   "mot": 507,
-   "absent": 398,
+   "for": 481,
+   "mot": 598,
+   "absent": 420,
    "deviation": 0,
-   "divisions": 1348,
+   "divisions": 1499,
    "sessions": [
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 950
+   "voted": 1079
   },
   "OJ": {
    "name": "Ole-Jacob Johansen",
@@ -10896,17 +11018,17 @@
   "PAMB": {
    "name": "Pål Morten Borgli",
    "party": "frp",
-   "for": 653,
-   "mot": 805,
-   "absent": 438,
+   "for": 725,
+   "mot": 873,
+   "absent": 495,
    "deviation": 3,
-   "divisions": 1896,
+   "divisions": 2093,
    "sessions": [
     "2012-2013",
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1458
+   "voted": 1598
   },
   "PB": {
    "name": "Per Roar Bredvold",
@@ -10925,11 +11047,11 @@
   "PCF": {
    "name": "Peter Frølich",
    "party": "h",
-   "for": 2534,
-   "mot": 5861,
-   "absent": 8987,
-   "deviation": 73,
-   "divisions": 17382,
+   "for": 2556,
+   "mot": 5888,
+   "absent": 9135,
+   "deviation": 74,
+   "divisions": 17579,
    "sessions": [
     "2013-2014",
     "2014-2015",
@@ -10943,9 +11065,10 @@
     "2022-2023",
     "2023-2024",
     "2024-2025",
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 8395
+   "voted": 8444
   },
   "PEEI": {
    "name": "Petter Eide",
@@ -11042,11 +11165,11 @@
   "PERKJL": {
    "name": "Per Vidar Kjølmoen",
    "party": "ap",
-   "for": 839,
-   "mot": 2466,
-   "absent": 4502,
+   "for": 851,
+   "mot": 2494,
+   "absent": 4659,
    "deviation": 14,
-   "divisions": 7807,
+   "divisions": 8004,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -11055,7 +11178,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 3305
+   "voted": 3345
   },
   "PERTYL": {
    "name": "Per Olav Tyldum",
@@ -11281,11 +11404,11 @@
   "PTA": {
    "name": "Per-Willy Amundsen",
    "party": "frp",
-   "for": 4176,
-   "mot": 6252,
-   "absent": 5753,
+   "for": 4248,
+   "mot": 6310,
+   "absent": 5820,
    "deviation": 108,
-   "divisions": 16181,
+   "divisions": 16378,
    "sessions": [
     "2011-2012",
     "2012-2013",
@@ -11300,7 +11423,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 10428
+   "voted": 10558
   },
   "PYE": {
    "name": "Pål Yasin Ezzari",
@@ -11351,16 +11474,16 @@
   "RAGBER": {
    "name": "Ragnhild Bergheim",
    "party": "ap",
-   "for": 326,
-   "mot": 1003,
-   "absent": 525,
+   "for": 359,
+   "mot": 1088,
+   "absent": 604,
    "deviation": 1,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1329
+   "voted": 1447
   },
   "RAGHAR": {
    "name": "Ragnhild Male Hartviksen",
@@ -11415,17 +11538,18 @@
   "RAMNOR": {
    "name": "Ramani Nordli",
    "party": "ap",
-   "for": 120,
-   "mot": 311,
+   "for": 129,
+   "mot": 328,
    "absent": 299,
    "deviation": 0,
-   "divisions": 730,
+   "divisions": 756,
    "sessions": [
     "2022-2023",
     "2023-2024",
-    "2024-2025"
+    "2024-2025",
+    "2026-2027"
    ],
-   "voted": 431
+   "voted": 457
   },
   "RAS": {
    "name": "Ragnhild Stolt-Nielsen",
@@ -11470,16 +11594,16 @@
   "REMSLV": {
    "name": "Remi Sølvberg",
    "party": "rodt",
-   "for": 576,
-   "mot": 543,
-   "absent": 735,
+   "for": 648,
+   "mot": 622,
+   "absent": 781,
    "deviation": 5,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1119
+   "voted": 1270
   },
   "RFN": {
    "name": "Ragnar Nordgreen",
@@ -11535,16 +11659,16 @@
   "RIKSPE": {
    "name": "Rikard Spets",
    "party": "frp",
-   "for": 550,
-   "mot": 616,
-   "absent": 688,
+   "for": 599,
+   "mot": 663,
+   "absent": 789,
    "deviation": 3,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1166
+   "voted": 1262
   },
   "RIL": {
    "name": "Rita Lekang",
@@ -11636,15 +11760,16 @@
   "RONAUK": {
    "name": "Ronny Aukrust",
    "party": "ap",
-   "for": 326,
-   "mot": 932,
+   "for": 330,
+   "mot": 937,
    "absent": 440,
    "deviation": 0,
-   "divisions": 1698,
+   "divisions": 1707,
    "sessions": [
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 1258
+   "voted": 1267
   },
   "ROYB": {
    "name": "Roy Bjurholt",
@@ -11737,16 +11862,16 @@
   "RUB": {
    "name": "Rune Bakervik",
    "party": "ap",
-   "for": 249,
-   "mot": 852,
-   "absent": 456,
+   "for": 287,
+   "mot": 992,
+   "absent": 475,
    "deviation": 1,
-   "divisions": 1557,
+   "divisions": 1754,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1101
+   "voted": 1279
   },
   "RUG": {
    "name": "Ruth Grung",
@@ -11785,25 +11910,25 @@
   "RUNMID": {
    "name": "Rune Midtun",
    "party": "frp",
-   "for": 598,
-   "mot": 649,
-   "absent": 607,
+   "for": 639,
+   "mot": 686,
+   "absent": 726,
    "deviation": 8,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1247
+   "voted": 1325
   },
   "RUNSTS": {
    "name": "Rune Støstad",
    "party": "ap",
-   "for": 973,
-   "mot": 2872,
-   "absent": 4955,
+   "for": 988,
+   "mot": 2914,
+   "absent": 5095,
    "deviation": 1,
-   "divisions": 8800,
+   "divisions": 8997,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -11812,21 +11937,21 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 3845
+   "voted": 3902
   },
   "RUTHOP": {
    "name": "Ruth Mariann Hop",
    "party": "ap",
-   "for": 303,
-   "mot": 833,
-   "absent": 655,
+   "for": 329,
+   "mot": 951,
+   "absent": 694,
    "deviation": 1,
-   "divisions": 1791,
+   "divisions": 1974,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1136
+   "voted": 1280
   },
   "RVO": {
    "name": "Rowena von Ohle",
@@ -11925,15 +12050,16 @@
   "SANHOR": {
    "name": "Sander Delp Horn",
    "party": "ap",
-   "for": 269,
-   "mot": 792,
+   "for": 278,
+   "mot": 809,
    "absent": 392,
    "deviation": 1,
-   "divisions": 1453,
+   "divisions": 1479,
    "sessions": [
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 1061
+   "voted": 1087
   },
   "SARBEL": {
    "name": "Sara Bell",
@@ -11967,11 +12093,11 @@
   "SEA": {
    "name": "Seher Aydar",
    "party": "rodt",
-   "for": 3279,
-   "mot": 2429,
-   "absent": 3751,
+   "for": 3357,
+   "mot": 2524,
+   "absent": 3775,
    "deviation": 2,
-   "divisions": 9459,
+   "divisions": 9656,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -11984,7 +12110,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 5708
+   "voted": 5881
   },
   "SEBYTR": {
    "name": "Sebastian Saltrø Ytrevik",
@@ -12002,11 +12128,11 @@
   "SEKBAK": {
    "name": "Åse Kristin Ask Bakke",
    "party": "ap",
-   "for": 1439,
-   "mot": 4343,
-   "absent": 3161,
+   "for": 1462,
+   "mot": 4431,
+   "absent": 3247,
    "deviation": 1,
-   "divisions": 8943,
+   "divisions": 9140,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -12015,7 +12141,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 5782
+   "voted": 5893
   },
   "SEKHEI": {
    "name": "Åse Kristina Heien",
@@ -12337,11 +12463,11 @@
   "SIGRAF": {
    "name": "Sigurd Kvammen Rafaelsen",
    "party": "ap",
-   "for": 810,
-   "mot": 2398,
-   "absent": 1893,
+   "for": 827,
+   "mot": 2472,
+   "absent": 1973,
    "deviation": 2,
-   "divisions": 5101,
+   "divisions": 5272,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -12350,7 +12476,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 3208
+   "voted": 3299
   },
   "SIGS": {
    "name": "Sigmund Steinnes",
@@ -12441,16 +12567,16 @@
   "SIMVEL": {
    "name": "Simen Velle",
    "party": "frp",
-   "for": 509,
-   "mot": 611,
-   "absent": 734,
+   "for": 560,
+   "mot": 664,
+   "absent": 827,
    "deviation": 4,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1120
+   "voted": 1224
   },
   "SIN": {
    "name": "Simen Nord",
@@ -12481,16 +12607,16 @@
   "SIRJEN": {
    "name": "Siren Julianne Jensen",
    "party": "mdg",
-   "for": 737,
-   "mot": 636,
-   "absent": 446,
+   "for": 798,
+   "mot": 717,
+   "absent": 501,
    "deviation": 0,
-   "divisions": 1819,
+   "divisions": 2016,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1373
+   "voted": 1515
   },
   "SIVJ": {
    "name": "Siv Jensen",
@@ -12615,11 +12741,11 @@
   "SMY": {
    "name": "Sverre Myrli",
    "party": "ap",
-   "for": 2523,
-   "mot": 4191,
-   "absent": 10297,
+   "for": 2549,
+   "mot": 4281,
+   "absent": 10378,
    "deviation": 13,
-   "divisions": 17011,
+   "divisions": 17208,
    "sessions": [
     "2011-2012",
     "2012-2013",
@@ -12635,9 +12761,10 @@
     "2022-2023",
     "2023-2024",
     "2024-2025",
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 6714
+   "voted": 6830
   },
   "SNB": {
    "name": "Sandra Borch",
@@ -12739,11 +12866,11 @@
   "SOLVES": {
    "name": "Solveig Vestenfor",
    "party": "ap",
-   "for": 422,
-   "mot": 1291,
-   "absent": 492,
+   "for": 445,
+   "mot": 1393,
+   "absent": 564,
    "deviation": 6,
-   "divisions": 2205,
+   "divisions": 2402,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -12752,29 +12879,30 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1713
+   "voted": 1838
   },
   "SOLVIK": {
    "name": "Solveig Vik",
    "party": "ap",
-   "for": 185,
-   "mot": 714,
+   "for": 192,
+   "mot": 721,
    "absent": 857,
    "deviation": 0,
-   "divisions": 1756,
+   "divisions": 1770,
    "sessions": [
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 899
+   "voted": 913
   },
   "SOLVIT": {
    "name": "Solveig Vitanza",
    "party": "ap",
-   "for": 1526,
-   "mot": 4240,
-   "absent": 2960,
+   "for": 1556,
+   "mot": 4325,
+   "absent": 3033,
    "deviation": 5,
-   "divisions": 8726,
+   "divisions": 8914,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -12783,7 +12911,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 5766
+   "voted": 5881
   },
   "SOM": {
    "name": "Sonja Mandt",
@@ -13005,24 +13133,25 @@
   "STERRV": {
    "name": "Steinar Rørvik",
    "party": "frp",
-   "for": 49,
-   "mot": 39,
-   "absent": 0,
+   "for": 63,
+   "mot": 50,
+   "absent": 1,
    "deviation": 1,
-   "divisions": 88,
+   "divisions": 114,
    "sessions": [
-    "2022-2023"
+    "2022-2023",
+    "2026-2027"
    ],
-   "voted": 88
+   "voted": 113
   },
   "STIA": {
    "name": "Stig Atle Abrahamsen",
    "party": "frp",
-   "for": 826,
-   "mot": 990,
-   "absent": 304,
-   "deviation": 0,
-   "divisions": 2120,
+   "for": 931,
+   "mot": 1078,
+   "absent": 308,
+   "deviation": 1,
+   "divisions": 2317,
    "sessions": [
     "2022-2023",
     "2023-2024",
@@ -13030,7 +13159,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1816
+   "voted": 2009
   },
   "STIBAK": {
    "name": "Stian Bakken",
@@ -13062,16 +13191,16 @@
   "STILIL": {
    "name": "Stig Even Lillestøl",
    "party": "frp",
-   "for": 639,
-   "mot": 751,
-   "absent": 464,
-   "deviation": 9,
-   "divisions": 1854,
+   "for": 720,
+   "mot": 807,
+   "absent": 524,
+   "deviation": 10,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1390
+   "voted": 1527
   },
   "STINWE": {
    "name": "Stine Westrum",
@@ -13092,16 +13221,16 @@
   "STISTO": {
    "name": "Stian Storbukås",
    "party": "frp",
-   "for": 555,
-   "mot": 672,
-   "absent": 476,
+   "for": 651,
+   "mot": 750,
+   "absent": 499,
    "deviation": 3,
-   "divisions": 1703,
+   "divisions": 1900,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1227
+   "voted": 1401
   },
   "STMH": {
    "name": "Stefan Heggelund",
@@ -13174,16 +13303,16 @@
   "SUNEID": {
    "name": "Sunniva Holmås Eidsvoll",
    "party": "sv",
-   "for": 477,
-   "mot": 536,
-   "absent": 731,
+   "for": 513,
+   "mot": 597,
+   "absent": 831,
    "deviation": 2,
-   "divisions": 1744,
+   "divisions": 1941,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1013
+   "voted": 1110
   },
   "SUR": {
    "name": "Shakeel Rehman",
@@ -13283,9 +13412,9 @@
    "party": "frp",
    "for": 558,
    "mot": 825,
-   "absent": 12710,
+   "absent": 12893,
    "deviation": 3,
-   "divisions": 14093,
+   "divisions": 14276,
    "sessions": [
     "2011-2012",
     "2012-2013",
@@ -13318,11 +13447,11 @@
   "TAGP": {
    "name": "Tage Pettersen",
    "party": "h",
-   "for": 3205,
-   "mot": 6699,
-   "absent": 4757,
+   "for": 3270,
+   "mot": 6785,
+   "absent": 4803,
    "deviation": 9,
-   "divisions": 14661,
+   "divisions": 14858,
    "sessions": [
     "2011-2012",
     "2012-2013",
@@ -13338,16 +13467,16 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 9904
+   "voted": 10055
   },
   "TAJ": {
    "name": "Tor André Johnsen",
    "party": "frp",
-   "for": 3036,
-   "mot": 5575,
-   "absent": 7209,
+   "for": 3101,
+   "mot": 5627,
+   "absent": 7289,
    "deviation": 33,
-   "divisions": 15820,
+   "divisions": 16017,
    "sessions": [
     "2013-2014",
     "2014-2015",
@@ -13364,7 +13493,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 8611
+   "voted": 8728
   },
   "TALI": {
    "name": "Tord Lien",
@@ -13587,17 +13716,17 @@
   "TERKOL": {
    "name": "Terje Kollbotn",
    "party": "rodt",
-   "for": 78,
-   "mot": 59,
-   "absent": 37,
-   "deviation": 0,
-   "divisions": 174,
+   "for": 142,
+   "mot": 125,
+   "absent": 78,
+   "deviation": 4,
+   "divisions": 345,
    "sessions": [
     "2022-2023",
     "2023-2024",
     "2026-2027"
    ],
-   "voted": 137
+   "voted": 267
   },
   "TERS": {
    "name": "Terje Sørvik",
@@ -13619,11 +13748,11 @@
   "TG": {
    "name": "Trond Giske",
    "party": "ap",
-   "for": 2732,
-   "mot": 2988,
-   "absent": 4054,
+   "for": 2747,
+   "mot": 3014,
+   "absent": 4097,
    "deviation": 59,
-   "divisions": 9774,
+   "divisions": 9858,
    "sessions": [
     "2013-2014",
     "2014-2015",
@@ -13636,7 +13765,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 5720
+   "voted": 5761
   },
   "TGI": {
    "name": "Truls Gihlemoen",
@@ -13762,11 +13891,11 @@
   "TIM": {
    "name": "Tellef Inge Mørland",
    "party": "ap",
-   "for": 4030,
-   "mot": 6878,
-   "absent": 2798,
+   "for": 4048,
+   "mot": 6935,
+   "absent": 2894,
    "deviation": 9,
-   "divisions": 13706,
+   "divisions": 13877,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -13779,7 +13908,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 10908
+   "voted": 10983
   },
   "TKA": {
    "name": "Tom Kalsås",
@@ -13942,11 +14071,11 @@
   "TMV": {
    "name": "Trygve Slagsvold Vedum",
    "party": "sp",
-   "for": 1397,
-   "mot": 1477,
-   "absent": 10345,
+   "for": 1421,
+   "mot": 1513,
+   "absent": 10482,
    "deviation": 9,
-   "divisions": 13219,
+   "divisions": 13416,
    "sessions": [
     "2011-2012",
     "2013-2014",
@@ -13961,7 +14090,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 2874
+   "voted": 2934
   },
   "TNI": {
    "name": "Tom-Christer Nilsen",
@@ -14012,19 +14141,20 @@
   "TOBLIN": {
    "name": "Tobias Hangaard Linge",
    "party": "ap",
-   "for": 1066,
-   "mot": 2940,
-   "absent": 1467,
+   "for": 1096,
+   "mot": 3059,
+   "absent": 1506,
    "deviation": 1,
-   "divisions": 5473,
+   "divisions": 5661,
    "sessions": [
     "2021-2022",
     "2022-2023",
     "2023-2024",
     "2024-2025",
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 4006
+   "voted": 4155
   },
   "TOBLUN": {
    "name": "Tobias Drevland Lund",
@@ -14162,11 +14292,11 @@
   "TOMKAR": {
    "name": "Tom Einar Karlsen",
    "party": "ap",
-   "for": 1189,
-   "mot": 3627,
-   "absent": 1122,
+   "for": 1228,
+   "mot": 3768,
+   "absent": 1139,
    "deviation": 2,
-   "divisions": 5938,
+   "divisions": 6135,
    "sessions": [
     "2022-2023",
     "2023-2024",
@@ -14174,7 +14304,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 4816
+   "voted": 4996
   },
   "TON": {
    "name": "Tore Nordtun",
@@ -14193,16 +14323,16 @@
   "TONB": {
    "name": "Tonje Brenna",
    "party": "ap",
-   "for": 45,
-   "mot": 194,
-   "absent": 1615,
+   "for": 52,
+   "mot": 201,
+   "absent": 1798,
    "deviation": 0,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 239
+   "voted": 253
   },
   "TONHAN": {
    "name": "Tone E. Berge Hansen",
@@ -14455,16 +14585,16 @@
   "TOWA": {
    "name": "Tor Mikkel Wara",
    "party": "frp",
-   "for": 353,
-   "mot": 405,
-   "absent": 868,
+   "for": 408,
+   "mot": 457,
+   "absent": 958,
    "deviation": 0,
-   "divisions": 1626,
+   "divisions": 1823,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 758
+   "voted": 865
   },
   "TR": {
    "name": "Torstein Rudihagen",
@@ -14524,11 +14654,11 @@
   "TRISUN": {
    "name": "Trine Lise Sundnes",
    "party": "ap",
-   "for": 1385,
-   "mot": 3926,
-   "absent": 2257,
+   "for": 1420,
+   "mot": 4057,
+   "absent": 2288,
    "deviation": 3,
-   "divisions": 7568,
+   "divisions": 7765,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -14537,7 +14667,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 5311
+   "voted": 5477
   },
   "TROBAL": {
    "name": "Trond Ballestad",
@@ -14556,11 +14686,11 @@
   "TROH": {
    "name": "Trond Helleland",
    "party": "h",
-   "for": 2052,
-   "mot": 3462,
-   "absent": 13446,
-   "deviation": 12,
-   "divisions": 18960,
+   "for": 2099,
+   "mot": 3523,
+   "absent": 13535,
+   "deviation": 13,
+   "divisions": 19157,
    "sessions": [
     "2011-2012",
     "2012-2013",
@@ -14579,7 +14709,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 5514
+   "voted": 5622
   },
   "TRR": {
    "name": "Trond Røed",
@@ -14629,11 +14759,11 @@
   "TRV": {
    "name": "Truls Vasvik",
    "party": "ap",
-   "for": 1233,
-   "mot": 3752,
-   "absent": 3012,
+   "for": 1265,
+   "mot": 3859,
+   "absent": 3050,
    "deviation": 0,
-   "divisions": 7997,
+   "divisions": 8174,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -14642,7 +14772,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 4985
+   "voted": 5124
   },
   "TSG": {
    "name": "Trine Skei Grande",
@@ -14695,17 +14825,17 @@
   "TSTA": {
    "name": "Tom Staahle",
    "party": "frp",
-   "for": 921,
-   "mot": 987,
-   "absent": 538,
+   "for": 978,
+   "mot": 1047,
+   "absent": 618,
    "deviation": 2,
-   "divisions": 2446,
+   "divisions": 2643,
    "sessions": [
     "2012-2013",
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1908
+   "voted": 2025
   },
   "TSU": {
    "name": "Tor Sigbjørn Utsogn",
@@ -14785,11 +14915,11 @@
   "TUMO": {
    "name": "Tuva Moflag",
    "party": "ap",
-   "for": 3134,
-   "mot": 4831,
-   "absent": 6815,
+   "for": 3141,
+   "mot": 4838,
+   "absent": 6998,
    "deviation": 6,
-   "divisions": 14780,
+   "divisions": 14977,
    "sessions": [
     "2017-2018",
     "2018-2019",
@@ -14802,7 +14932,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 7965
+   "voted": 7979
   },
   "TV": {
    "name": "Thorleif Fluer Vikre",
@@ -14837,11 +14967,11 @@
   "TVER": {
    "name": "Torbjørn Vereide",
    "party": "ap",
-   "for": 1551,
-   "mot": 4450,
-   "absent": 2056,
+   "for": 1575,
+   "mot": 4493,
+   "absent": 2186,
    "deviation": 12,
-   "divisions": 8057,
+   "divisions": 8254,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -14850,16 +14980,16 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 6001
+   "voted": 6068
   },
   "TWT": {
    "name": "Tone Wilhelmsen Trøen",
    "party": "h",
-   "for": 3002,
-   "mot": 6982,
-   "absent": 7639,
+   "for": 3047,
+   "mot": 7043,
+   "absent": 7730,
    "deviation": 3,
-   "divisions": 17623,
+   "divisions": 17820,
    "sessions": [
     "2013-2014",
     "2014-2015",
@@ -14876,16 +15006,16 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 9984
+   "voted": 10090
   },
   "UAB": {
    "name": "Une Bastholm",
    "party": "mdg",
-   "for": 3899,
-   "mot": 2613,
-   "absent": 3784,
+   "for": 3978,
+   "mot": 2722,
+   "absent": 3793,
    "deviation": 1,
-   "divisions": 10296,
+   "divisions": 10493,
    "sessions": [
     "2013-2014",
     "2014-2015",
@@ -14901,7 +15031,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 6512
+   "voted": 6700
   },
   "UEK": {
    "name": "Ulf Erik Knudsen",
@@ -14942,15 +15072,16 @@
   "ULVAKS": {
    "name": "Ulvar Akselsen",
    "party": "ap",
-   "for": 36,
-   "mot": 155,
+   "for": 45,
+   "mot": 172,
    "absent": 36,
    "deviation": 0,
-   "divisions": 227,
+   "divisions": 253,
    "sessions": [
-    "2025-2026"
+    "2025-2026",
+    "2026-2027"
    ],
-   "voted": 191
+   "voted": 217
   },
   "UNH": {
    "name": "Unni Nilsen Husøy",
@@ -14982,16 +15113,16 @@
   "VEBGOR": {
    "name": "Vebjørn Gorseth",
    "party": "ap",
-   "for": 328,
-   "mot": 1118,
-   "absent": 408,
+   "for": 365,
+   "mot": 1218,
+   "absent": 468,
    "deviation": 0,
-   "divisions": 1854,
+   "divisions": 2051,
    "sessions": [
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 1446
+   "voted": 1583
   },
   "VGW": {
    "name": "Vegard Grøslie Wennesland",
@@ -15168,11 +15299,11 @@
   "YSTMAT": {
    "name": "Øystein Mathisen",
    "party": "ap",
-   "for": 1193,
-   "mot": 3347,
-   "absent": 2187,
+   "for": 1225,
+   "mot": 3430,
+   "absent": 2269,
    "deviation": 10,
-   "divisions": 6727,
+   "divisions": 6924,
    "sessions": [
     "2021-2022",
     "2022-2023",
@@ -15181,7 +15312,7 @@
     "2025-2026",
     "2026-2027"
    ],
-   "voted": 4540
+   "voted": 4655
   },
   "ZA": {
    "name": "Zaineb Al-Samarai",

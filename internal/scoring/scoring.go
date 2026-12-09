@@ -126,13 +126,12 @@ func ComputeCell(ds *data.Dataset, statementID, partyID string) Cell {
 		}
 		cell.PositionMin, cell.PositionMax = lo, hi
 
-		// Newest dated row wins. An undated row sorts below every dated one, so a
-		// dated document always outranks a row whose date the source did not give;
-		// the id breaks a tie on date, which keeps the choice deterministic
-		// without inventing an order the data does not have.
+		// Newest dated row wins. Any row with a parseable year outranks an
+		// undated/free-form row; ties on date are broken by evidence id so the
+		// choice is deterministic without inventing an order the data lacks.
 		newest := basis[0]
 		for _, e := range basis[1:] {
-			if e.Date > newest.Date || (e.Date == newest.Date && e.ID > newest.ID) {
+			if isNewerEvidence(e, newest) {
 				newest = e
 			}
 		}
@@ -209,9 +208,11 @@ func evidensstyrkeLabel(listed int, basis []data.Evidence) string {
 		return noCodedPosition
 	}
 
-	bestTier := basis[0].SourceTier // alphabetically earliest = highest authority
-	for _, e := range basis[1:] {
-		if e.SourceTier < bestTier {
+	bestTier := ""
+	bestRank := 99
+	for _, e := range basis {
+		if r := rankForSourceTier(e.SourceTier); r < bestRank {
+			bestRank = r
 			bestTier = e.SourceTier
 		}
 	}
@@ -230,6 +231,91 @@ func evidensstyrkeLabel(listed int, basis []data.Evidence) string {
 		label = clampToCap(label, cap)
 	}
 	return label
+}
+
+// sourceTierRank assigns an explicit authority rank (lowest integer wins) so an
+// empty or malformed tier string never sorts ahead of "A" by ASCII order.
+var sourceTierRank = map[string]int{
+	"A": 1,
+	"B": 2,
+	"C": 3,
+	"D": 4,
+	"E": 5,
+}
+
+func rankForSourceTier(tier string) int {
+	if r, ok := sourceTierRank[tier]; ok {
+		return r
+	}
+	return 99
+}
+
+type parsedDateKey struct {
+	year, month, day int
+	hasDate          bool
+}
+
+func parseDateKey(raw string) parsedDateKey {
+	s := strings.TrimSpace(raw)
+	year, ok := data.YearOf(s)
+	if !ok {
+		return parsedDateKey{}
+	}
+	k := parsedDateKey{year: year, hasDate: true}
+	// Accept YYYY-MM or YYYY-MM-DD prefixes, avoiding ranges like "2025-2026".
+	if len(s) >= 7 && s[4] == '-' && (len(s) == 7 || s[7] < '0' || s[7] > '9') {
+		if m, err := strconv.Atoi(s[5:7]); err == nil && m >= 1 && m <= 12 {
+			k.month = m
+			if len(s) >= 10 && s[7] == '-' && (len(s) == 10 || s[10] < '0' || s[10] > '9') {
+				if d, err := strconv.Atoi(s[8:10]); err == nil && d >= 1 && d <= 31 {
+					k.day = d
+				}
+			}
+		}
+	}
+	return k
+}
+
+// compareEvidenceDate orders two evidence dates chronologically: returns +1 if
+// a is newer than b, -1 if older, 0 if equivalent. Any parseable date always
+// outranks an empty or unparseable date string (e.g. "ukjent").
+func compareEvidenceDate(a, b string) int {
+	ka, kb := parseDateKey(a), parseDateKey(b)
+	if ka.hasDate != kb.hasDate {
+		if ka.hasDate {
+			return 1
+		}
+		return -1
+	}
+	if !ka.hasDate {
+		return 0
+	}
+	if ka.year != kb.year {
+		if ka.year > kb.year {
+			return 1
+		}
+		return -1
+	}
+	if ka.month != kb.month {
+		if ka.month > kb.month {
+			return 1
+		}
+		return -1
+	}
+	if ka.day != kb.day {
+		if ka.day > kb.day {
+			return 1
+		}
+		return -1
+	}
+	return 0
+}
+
+func isNewerEvidence(a, b data.Evidence) bool {
+	if cmp := compareEvidenceDate(a.Date, b.Date); cmp != 0 {
+		return cmp > 0
+	}
+	return a.ID > b.ID
 }
 
 // uniformCap reports the evidensstyrke_cap shared by every item in

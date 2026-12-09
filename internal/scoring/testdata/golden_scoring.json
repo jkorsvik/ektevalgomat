@@ -1,0 +1,100 @@
+{
+  "cell_cases": [
+    { "name": "agree_strong_pos", "user_answer": 2, "party_position": 2, "expected_pct": 100 },
+    { "name": "agree_strong_neg", "user_answer": -2, "party_position": -2, "expected_pct": 100 },
+    { "name": "agree_neutral", "user_answer": 0, "party_position": 0, "expected_pct": 100 },
+    { "name": "distance_1_pos", "user_answer": 2, "party_position": 1, "expected_pct": 75 },
+    { "name": "distance_1_neg", "user_answer": -1, "party_position": 0, "expected_pct": 75 },
+    { "name": "distance_2_halfway", "user_answer": 2, "party_position": 0, "expected_pct": 50 },
+    { "name": "distance_2_cross_zero", "user_answer": 1, "party_position": -1, "expected_pct": 50 },
+    { "name": "distance_3", "user_answer": 2, "party_position": -1, "expected_pct": 25 },
+    { "name": "distance_4_max", "user_answer": 2, "party_position": -2, "expected_pct": 0 },
+    { "name": "uncoded_party", "user_answer": 1, "party_position": null, "expected_pct": null }
+  ],
+  "aggregate_cases": [
+    {
+      "name": "half_up_87_5_rounds_to_88",
+      "pairs": [
+        { "user_answer": 2, "party_position": 2 },
+        { "user_answer": 2, "party_position": 1 }
+      ],
+      "expected_avg": 88,
+      "expected_n": 2
+    },
+    {
+      "name": "half_up_12_5_rounds_to_13",
+      "pairs": [
+        { "user_answer": 2, "party_position": -1 },
+        { "user_answer": 2, "party_position": -2 }
+      ],
+      "expected_avg": 13,
+      "expected_n": 2
+    },
+    {
+      "name": "two_thirds_91_67_rounds_to_92",
+      "pairs": [
+        { "user_answer": 2, "party_position": 2 },
+        { "user_answer": 2, "party_position": 2 },
+        { "user_answer": 2, "party_position": 1 }
+      ],
+      "expected_avg": 92,
+      "expected_n": 3
+    },
+    {
+      "name": "one_third_83_33_rounds_to_83",
+      "pairs": [
+        { "user_answer": 2, "party_position": 2 },
+        { "user_answer": 2, "party_position": 2 },
+        { "user_answer": 2, "party_position": 0 }
+      ],
+      "expected_avg": 83,
+      "expected_n": 3
+    },
+    {
+      "name": "skips_null_party_positions",
+      "pairs": [
+        { "user_answer": 2, "party_position": 2 },
+        { "user_answer": 2, "party_position": null },
+        { "user_answer": 2, "party_position": 1 }
+      ],
+      "expected_avg": 88,
+      "expected_n": 2
+    },
+    {
+      "name": "all_uncoded_is_null",
+      "pairs": [
+        { "user_answer": 2, "party_position": null },
+        { "user_answer": -1, "party_position": null }
+      ],
+      "expected_avg": null,
+      "expected_n": 0
+    }
+  ],
+  "acquiescence_cases": [
+    {
+      "name": "half_up_rounding_changes_spread_from_37_to_38",
+      "answer": 2,
+      "parties": ["a", "b"],
+      "statements": [
+        { "id": "s1", "positions": { "a": 2, "b": 0 } },
+        { "id": "s2", "positions": { "a": 1, "b": 0 } }
+      ],
+      "expected_spread": 38,
+      "expected_best": "a",
+      "expected_worst": "b"
+    },
+    {
+      "name": "two_thirds_rounding_with_uncoded_cell",
+      "answer": -2,
+      "parties": ["a", "b"],
+      "statements": [
+        { "id": "s1", "positions": { "a": -2, "b": 2 } },
+        { "id": "s2", "positions": { "a": -2, "b": 1 } },
+        { "id": "s3", "positions": { "a": -1, "b": null } }
+      ],
+      "expected_spread": 79,
+      "expected_best": "a",
+      "expected_worst": "b"
+    }
+  ]
+}

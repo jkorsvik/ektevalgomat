@@ -23,10 +23,15 @@
   // check in isPosition() is exactly what keeps it out of the match.
   var SKIP = "vet-ikke";
 
-  // A reply is a position only when it is a number on the scale. SKIP is
-  // not one, and neither is an unanswered statement (undefined).
+  // A reply is a position only when it is an exact integer on the -2..+2 scale.
+  // SKIP, unanswered (undefined), NaN, Infinity, floats, and out-of-range
+  // numbers are all rejected.
   function isPosition(reply) {
-    return typeof reply === "number";
+    return typeof reply === "number" &&
+      isFinite(reply) &&
+      Math.floor(reply) === reply &&
+      reply >= -2 &&
+      reply <= 2;
   }
 
   function isSkip(reply) {
@@ -39,7 +44,7 @@
   // position. Callers must render null as "not scored", never as 0%.
   function pct(reply, partyPosition) {
     if (!isPosition(reply)) return null;
-    if (partyPosition === null || partyPosition === undefined) return null;
+    if (!isPosition(partyPosition)) return null;
     var diff = Math.abs(reply - partyPosition);
     return Math.round(100 - (diff * 100) / 4);
   }

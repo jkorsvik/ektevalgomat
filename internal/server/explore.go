@@ -2,6 +2,7 @@ package server
 
 import (
 	"fmt"
+	"sync"
 
 	"github.com/jkorsvik/ektevalgomat/internal/data"
 )
@@ -76,47 +77,72 @@ var explorePages = []exploreStep{
 	},
 }
 
-// exploreInfo returns a page's contract and the related pages in its reader
-// group. Related pages are built without recursion: they need their own contract,
-// but not another copy of their own related list.
-func exploreInfo(href string) exploreStep {
-	var found exploreStep
-	for _, candidate := range explorePages {
-		if candidate.Href == href {
-			found = candidate
-			break
+var (
+	exploreCacheOnce sync.Once
+	exploreInfoCache map[string]exploreStep
+	exploreMenuCache []exploreHubGroup
+)
+
+// initExploreCache derives every explore page's source/gap contract, related
+// pages, and menu groups once from the read-only dataset instead of rescanning
+// the dataset on every HTML page render.
+func initExploreCache() {
+	exploreCacheOnce.Do(func() {
+		base := make(map[string]exploreStep, len(explorePages))
+		for _, candidate := range explorePages {
+			candidate.Source = exploreSource(candidate.Href)
+			candidate.Missing = exploreGap(candidate.Href)
+			base[candidate.Href] = candidate
 		}
-	}
-	if found.Href == "" {
-		return exploreStep{}
-	}
-	found.Source = exploreSource(href)
-	found.Missing = exploreGap(href)
-	for _, definition := range exploreGroupDefinitions {
-		inGroup := false
-		for _, member := range definition.Hrefs {
-			if member == href {
-				inGroup = true
-				break
-			}
-		}
-		if !inGroup {
-			continue
-		}
-		for _, member := range definition.Hrefs {
-			if member == href {
-				continue
-			}
-			for _, candidate := range explorePages {
-				if candidate.Href == member {
-					candidate.Source = exploreSource(member)
-					candidate.Missing = exploreGap(member)
-					found.Related = append(found.Related, candidate)
+
+		info := make(map[string]exploreStep, len(explorePages))
+		for _, candidate := range explorePages {
+			step := base[candidate.Href]
+			for _, definition := range exploreGroupDefinitions {
+				inGroup := false
+				for _, member := range definition.Hrefs {
+					if member == candidate.Href {
+						inGroup = true
+						break
+					}
+				}
+				if !inGroup {
+					continue
+				}
+				for _, member := range definition.Hrefs {
+					if member == candidate.Href {
+						continue
+					}
+					if rel, ok := base[member]; ok {
+						step.Related = append(step.Related, rel)
+					}
 				}
 			}
+			info[candidate.Href] = step
 		}
-	}
-	return found
+
+		groups := make([]exploreHubGroup, 0, len(exploreGroupDefinitions))
+		for _, definition := range exploreGroupDefinitions {
+			group := exploreHubGroup{
+				ID: definition.ID, Title: definition.Title, Description: definition.Description,
+			}
+			for _, href := range definition.Hrefs {
+				group.Steps = append(group.Steps, info[href])
+			}
+			groups = append(groups, group)
+		}
+
+		exploreInfoCache = info
+		exploreMenuCache = groups
+	})
+}
+
+// exploreInfo returns a page's precomputed contract and the related pages in
+// its reader group. Related pages are built without recursion: they need their
+// own contract, but not another copy of their own related list.
+func exploreInfo(href string) exploreStep {
+	initExploreCache()
+	return exploreInfoCache[href]
 }
 
 // exploreSource states, in one line, what the page draws on.

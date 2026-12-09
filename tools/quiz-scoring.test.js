@@ -144,6 +144,81 @@ check("nearLeaders defaults to two points", ids(S.nearLeaders([row("a", 64), row
 check("nearLeaders honors a narrower tolerance", ids(S.nearLeaders([row("a", 64), row("b", 62)], 1)), '["a"]');
 check("nearLeaders exports the prose tolerance", S.NEAR_LEADER_TOLERANCE, 2);
 
+// --- 7. isPosition rejects non-integer, out-of-range, non-finite, and non-number inputs. ---
+[-2, -1, 0, 1, 2].forEach(function (v) {
+  check("isPosition(" + v + ")", S.isPosition(v), true);
+});
+[
+  ["NaN", NaN],
+  ["Infinity", Infinity],
+  ["-Infinity", -Infinity],
+  ["1.5", 1.5],
+  ["-0.5", -0.5],
+  ["99", 99],
+  ["-3", -3],
+  ["3", 3],
+  ["\"-1\"", "-1"],
+  ["\"0\"", "0"],
+  ["null", null],
+  ["undefined", undefined],
+  ["true", true],
+  ["false", false],
+  ["{}", {}],
+].forEach(function (pair) {
+  check("isPosition(" + pair[0] + ") rejected", S.isPosition(pair[1]), false);
+});
+check("pct(1.5, 2) rejected", S.pct(1.5, 2), null);
+check("pct(NaN, 2) rejected", S.pct(NaN, 2), null);
+check("pct(99, 2) rejected", S.pct(99, 2), null);
+
+// --- 8. Cross-language golden fixture parity with Go (internal/scoring/parity_test.go). ---
+var fs = require("fs");
+var path = require("path");
+var goldenPath = path.join(__dirname, "..", "internal", "scoring", "testdata", "golden_scoring.json");
+var golden = JSON.parse(fs.readFileSync(goldenPath, "utf8"));
+
+golden.cell_cases.forEach(function (tc) {
+  check("golden cell/" + tc.name, S.pct(tc.user_answer, tc.party_position), tc.expected_pct);
+});
+
+golden.aggregate_cases.forEach(function (tc) {
+  var sum = 0, n = 0;
+  var weightedPairs = [];
+  tc.pairs.forEach(function (p) {
+    var m = S.pct(p.user_answer, p.party_position);
+    if (m !== null) {
+      sum += m;
+      n += 1;
+      weightedPairs.push({ value: m, weight: 1 });
+    }
+  });
+  check("golden aggregate/" + tc.name + " n", n, tc.expected_n);
+  var gotAvg = n > 0 ? Math.round(sum / n) : null;
+  check("golden aggregate/" + tc.name + " avg", gotAvg, tc.expected_avg);
+  check("golden aggregate/" + tc.name + " weightedMean", S.weightedMean(weightedPairs), tc.expected_avg);
+});
+
+golden.acquiescence_cases.forEach(function (tc) {
+  var hi = -1, lo = 101, best = "", worst = "";
+  tc.parties.forEach(function (pid) {
+    var sum = 0, n = 0;
+    tc.statements.forEach(function (st) {
+      var m = S.pct(tc.answer, st.positions[pid]);
+      if (m !== null) {
+        sum += m;
+        n += 1;
+      }
+    });
+    if (n === 0) return;
+    var avg = Math.round(sum / n);
+    if (avg > hi) { hi = avg; best = pid; }
+    if (avg < lo) { lo = avg; worst = pid; }
+  });
+  check("golden acquiescence/" + tc.name + " spread", hi - lo, tc.expected_spread);
+  check("golden acquiescence/" + tc.name + " best", best, tc.expected_best);
+  check("golden acquiescence/" + tc.name + " worst", worst, tc.expected_worst);
+});
+
 if (failures > 0) {
   console.error("\n" + failures + " check(s) failed");
   process.exit(1);

@@ -2,6 +2,8 @@ package analysis
 
 import (
 	"sort"
+	"strconv"
+	"strings"
 
 	"github.com/jkorsvik/ektevalgomat/internal/data"
 )
@@ -61,13 +63,58 @@ type DimensionYears struct {
 	Parties    []PartyYears
 }
 
+type yearObs struct {
+	year, month, day int
+	id               string
+	pos              int
+}
+
+func parseYearObsDate(raw string) (year, month, day int, ok bool) {
+	s := strings.TrimSpace(raw)
+	year, ok = yearOf(s)
+	if !ok {
+		return 0, 0, 0, false
+	}
+	if len(s) >= 7 && s[4] == '-' && (len(s) == 7 || s[7] < '0' || s[7] > '9') {
+		if m, err := strconv.Atoi(s[5:7]); err == nil && m >= 1 && m <= 12 {
+			month = m
+			if len(s) >= 10 && s[7] == '-' && (len(s) == 10 || s[10] < '0' || s[10] > '9') {
+				if d, err := strconv.Atoi(s[8:10]); err == nil && d >= 1 && d <= 31 {
+					day = d
+				}
+			}
+		}
+	}
+	return year, month, day, true
+}
+
+// betterYearObs defines a strict, slice-order-independent ordering for multiple
+// coded evidence items on the same (statement, party, year): newer date wins,
+// then larger evidence id, then larger position.
+func betterYearObs(a, b yearObs) bool {
+	if a.year != b.year {
+		return a.year > b.year
+	}
+	if a.month != b.month {
+		return a.month > b.month
+	}
+	if a.day != b.day {
+		return a.day > b.day
+	}
+	if a.id != b.id {
+		return a.id > b.id
+	}
+	return a.pos > b.pos
+}
+
 // YearGrid slices the dataset by party, dimension and year.
 //
 // A statement observed in two different years counts once in each, because the
 // observation is real in both: "we know they held this in 2021" and "we know
 // they held this in 2024" are two facts. Two rows from the same year count once
-// in that year: a duplicate date is one observation, not two, and counting it
-// twice would inflate a cell and shift its mean.
+// in that year, choosing the newest dated observation deterministically so the
+// output is independent of ds.Evidence slice order. Both StatementID and
+// SecondaryStatementIDs are included.
 //
 // years is every year that holds at least one observation anywhere, ascending,
 // so a caller renders a fixed column set instead of guessing a range.
@@ -84,11 +131,10 @@ func YearGrid(ds *data.Dataset, parties []string) (rows []DimensionYears, years 
 		dimOf[s.ID] = s.Dimension
 	}
 
-	// (dimension, party) -> year -> cell, plus the undated count. Held as sets of
-	// statement ids so a repeated row in the same year cannot count twice.
+	// (dimension, party) -> year -> statement id -> winning observation, plus
+	// cell-wide min/max and the undated statement id set.
 	type key struct{ dim, party string }
-	cells := map[key]map[int]map[string]int{} // year -> statement id set
-	sums := map[key]map[int]int{}
+	chosen := map[key]map[int]map[string]yearObs{}
 	mins := map[key]map[int]int{}
 	maxs := map[key]map[int]int{}
 	undated := map[key]map[string]bool{}
@@ -99,46 +145,51 @@ func YearGrid(ds *data.Dataset, parties []string) (rows []DimensionYears, years 
 		wanted[p] = true
 	}
 
-	for _, e := range ds.Evidence {
-		if e.Position == nil {
-			continue // a source without a coded position is not an observation
-		}
-		dim, ok := dimOf[e.StatementID]
-		if !ok || !wanted[e.PartyID] {
-			continue
+	record := func(e data.Evidence, stmtID string) {
+		dim, ok := dimOf[stmtID]
+		if !ok {
+			return
 		}
 		k := key{dim, e.PartyID}
-		y, ok := yearOf(e.Date)
+		y, m, d, ok := parseYearObsDate(e.Date)
 		if !ok {
 			if undated[k] == nil {
 				undated[k] = map[string]bool{}
 			}
-			undated[k][e.StatementID] = true
-			continue
+			undated[k][stmtID] = true
+			return
 		}
-		if cells[k] == nil {
-			cells[k] = map[int]map[string]int{}
-			sums[k] = map[int]int{}
-		}
-		if cells[k][y] == nil {
-			cells[k][y] = map[string]int{}
-		}
-		if _, seen := cells[k][y][e.StatementID]; seen {
-			continue // same statement, same year: one observation
-		}
-		cells[k][y][e.StatementID] = 1
-		sums[k][y] += *e.Position
-		if mins[k] == nil {
+		if chosen[k] == nil {
+			chosen[k] = map[int]map[string]yearObs{}
 			mins[k] = map[int]int{}
 			maxs[k] = map[int]int{}
 		}
-		if v, ok := mins[k][y]; !ok || *e.Position < v {
+		if chosen[k][y] == nil {
+			chosen[k][y] = map[string]yearObs{}
+		}
+		obs := yearObs{year: y, month: m, day: d, id: e.ID, pos: *e.Position}
+		if prev, seen := chosen[k][y][stmtID]; !seen || betterYearObs(obs, prev) {
+			chosen[k][y][stmtID] = obs
+		}
+		if v, seen := mins[k][y]; !seen || *e.Position < v {
 			mins[k][y] = *e.Position
 		}
-		if v, ok := maxs[k][y]; !ok || *e.Position > v {
+		if v, seen := maxs[k][y]; !seen || *e.Position > v {
 			maxs[k][y] = *e.Position
 		}
 		yearSet[y] = true
+	}
+
+	for _, e := range ds.Evidence {
+		if e.Position == nil || !wanted[e.PartyID] {
+			continue // a source without a coded position is not an observation
+		}
+		record(e, e.StatementID)
+		for _, secID := range e.SecondaryStatementIDs {
+			if secID != "" && secID != e.StatementID {
+				record(e, secID)
+			}
+		}
 	}
 
 	for y := range yearSet {
@@ -151,10 +202,14 @@ func YearGrid(ds *data.Dataset, parties []string) (rows []DimensionYears, years 
 		for _, p := range parties {
 			k := key{dim, p}
 			py := PartyYears{Party: p, Years: map[int]YearCell{}, Undated: len(undated[k])}
-			for y, set := range cells[k] {
+			for y, stmts := range chosen[k] {
+				sum := 0
+				for _, obs := range stmts {
+					sum += obs.pos
+				}
 				py.Years[y] = YearCell{
-					Positions: len(set),
-					Sum:       sums[k][y],
+					Positions: len(stmts),
+					Sum:       sum,
 					Min:       mins[k][y],
 					Max:       maxs[k][y],
 				}

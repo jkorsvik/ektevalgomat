@@ -80,7 +80,10 @@ type stemmerView struct {
 }
 
 func buildStemmerView(ds *data.Dataset, snapshotDate string) stemmerView {
-	votes := data.Votes()
+	return buildStemmerViewFromVotes(ds, data.Votes(), snapshotDate)
+}
+
+func buildStemmerViewFromVotes(ds *data.Dataset, votes []data.Vote, snapshotDate string) stemmerView {
 
 	ids := make([]string, 0, len(ds.Parties))
 	byID := make(map[string]data.Party, len(ds.Parties))
@@ -188,14 +191,24 @@ func buildStemmerView(ds *data.Dataset, snapshotDate string) stemmerView {
 		TopPairs:        topPairs,
 		BottomPairs:     bottomPairs,
 	}
-	// One definition of the headline pair, in analysis.MostAligned, so the page and
-	// any independent recomputation cannot name different pairs. The previous sort
-	// here broke ties on the comparison count while MostAligned kept the first seen,
-	// and the two disagreed on the real data.
-	if most, least, ok := analysis.MostAligned(pairs); ok {
+	// One definition of the headline pair, in analysis.MostAligned, restricted to
+	// pairs that meet minComparedForRanking so a tiny-sample pair (e.g. 1 of 1)
+	// cannot outrank real party pairs. Fall back gracefully to all pairs only
+	// when no pair meets the threshold (HasRanking remains false).
+	var eligiblePairs []analysis.Pair
+	for _, p := range pairs {
+		if p.Compared >= minComparedForRanking {
+			eligiblePairs = append(eligiblePairs, p)
+		}
+	}
+	mostSource := eligiblePairs
+	if len(mostSource) == 0 {
+		mostSource = pairs
+	}
+	if most, least, ok := analysis.MostAligned(mostSource); ok {
 		view.Most = lookup[most.A+"/"+most.B]
 		view.Least = lookup[least.A+"/"+least.B]
-		view.HasRanking = len(ranked) > 0
+		view.HasRanking = len(eligiblePairs) > 0
 	}
 
 	for _, v := range votes {

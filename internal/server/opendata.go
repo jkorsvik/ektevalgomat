@@ -1,8 +1,12 @@
 package server
 
 import (
+	"bytes"
+	"crypto/sha256"
 	"encoding/csv"
 	"encoding/json"
+	"fmt"
+	"io"
 	"net/http"
 	"strconv"
 	"strings"
@@ -18,7 +22,7 @@ import (
 // spreadsheet or a script can take, so a reader can check the whole set
 // instead of one card at a time.
 //
-// Generated from data.Store on every request, never written out at build
+// Generated from data.Store once at server startup, never written out at build
 // time: a checked-in export is a second copy of the dataset that can be
 // stale while still looking authoritative, which is the exact failure this
 // project exists to avoid.
@@ -37,6 +41,11 @@ const openDataSchemaVersion = 1
 // licenceNote is what the site says elsewhere about the licence, in the
 // place a data consumer looks for it.
 const licenceNote = "AGPL-3.0"
+
+// openDataCacheControl is shared by every /data/* export endpoint. The dataset
+// changes only on deploy, so a short shared cache plus ETag revalidation keeps
+// scripts and browsers fast without serving stale bytes.
+const openDataCacheControl = "public, max-age=600"
 
 // envelope is the shape of both JSON exports. Items, not a bare array, so
 // there is somewhere to say which snapshot the file came from; a consumer
@@ -189,27 +198,81 @@ var evidenceColumns = []evidenceColumn{
 	{"retrieved_at", "Datoen kilden ble hentet og lest (ISO 8601).", func(e evidenceExport) string { return e.RetrievedAt }},
 }
 
-// writeJSON writes v as an indented JSON body. Indented rather than compact
-// because the first reader of this file is a person who opened the URL.
-func writeJSON(w http.ResponseWriter, v any) {
-	b, err := json.MarshalIndent(v, "", "  ")
-	if err != nil {
-		http.Error(w, "internal error", http.StatusInternalServerError)
-		return
-	}
-	w.Header().Set("Content-Type", "application/json; charset=utf-8")
-	// The dataset changes only on deploy, so a short shared cache is safe
-	// and keeps a script from pulling it on every run.
-	w.Header().Set("Cache-Control", "public, max-age=600")
-	_, _ = w.Write(append(b, '\n'))
+// openDataAsset holds one precomputed /data/* response body and its strong
+// SHA-256 ETag. Immutable once constructed, so concurrent handlers read safely.
+type openDataAsset struct {
+	body               []byte
+	etag               string
+	contentType        string
+	contentDisposition string
 }
 
-func serveStatementsJSON(w http.ResponseWriter, ds *data.Dataset) {
+type openDataBundle struct {
+	utsagnJSON     openDataAsset
+	cellerJSON     openDataAsset
+	evidensJSON    openDataAsset
+	evidensCSV     openDataAsset
+	kildetekstJSON openDataAsset
+}
+
+func newOpenDataAsset(body []byte, contentType, contentDisposition string) openDataAsset {
+	sum := sha256.Sum256(body)
+	return openDataAsset{
+		body:               body,
+		etag:               fmt.Sprintf(`"%x"`, sum),
+		contentType:        contentType,
+		contentDisposition: contentDisposition,
+	}
+}
+
+// etagMatches checks RFC 9110 If-None-Match weak comparison, supporting "*" ,
+// weak "W/" tags, and comma-separated ETag lists.
+func etagMatches(ifNoneMatch, etag string) bool {
+	if strings.TrimSpace(ifNoneMatch) == "" {
+		return false
+	}
+	target := strings.TrimPrefix(strings.TrimSpace(etag), "W/")
+	for _, part := range strings.Split(ifNoneMatch, ",") {
+		tok := strings.TrimSpace(part)
+		if tok == "*" {
+			return true
+		}
+		if strings.TrimPrefix(tok, "W/") == target {
+			return true
+		}
+	}
+	return false
+}
+
+func (a openDataAsset) serve(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+	w.Header().Set("ETag", a.etag)
+	w.Header().Set("Cache-Control", openDataCacheControl)
+	if r != nil && etagMatches(r.Header.Get("If-None-Match"), a.etag) {
+		w.WriteHeader(http.StatusNotModified)
+		return
+	}
+	w.Header().Set("Content-Type", a.contentType)
+	if a.contentDisposition != "" {
+		w.Header().Set("Content-Disposition", a.contentDisposition)
+	}
+	_, _ = w.Write(a.body)
+}
+
+func marshalIndentedJSON(v any) ([]byte, error) {
+	b, err := json.MarshalIndent(v, "", "  ")
+	if err != nil {
+		return nil, err
+	}
+	return append(b, '\n'), nil
+}
+
+func buildStatementsAsset(ds *data.Dataset) (openDataAsset, error) {
 	items := make([]statementExport, 0, len(ds.Statements))
 	for _, s := range ds.Statements {
 		items = append(items, statementExportOf(s))
 	}
-	writeJSON(w, envelope[statementExport]{
+	body, err := marshalIndentedJSON(envelope[statementExport]{
 		SchemaVersion: openDataSchemaVersion,
 		SnapshotDate:  SnapshotDate,
 		Dataset:       "utsagn",
@@ -217,14 +280,18 @@ func serveStatementsJSON(w http.ResponseWriter, ds *data.Dataset) {
 		Count:         len(items),
 		Items:         items,
 	})
+	if err != nil {
+		return openDataAsset{}, err
+	}
+	return newOpenDataAsset(body, "application/json; charset=utf-8", ""), nil
 }
 
-func serveEvidenceJSON(w http.ResponseWriter, ds *data.Dataset) {
+func buildEvidenceJSONAsset(ds *data.Dataset) (openDataAsset, error) {
 	items := make([]evidenceExport, 0, len(ds.Evidence))
 	for _, e := range ds.Evidence {
 		items = append(items, evidenceExportOf(e))
 	}
-	writeJSON(w, envelope[evidenceExport]{
+	body, err := marshalIndentedJSON(envelope[evidenceExport]{
 		SchemaVersion: openDataSchemaVersion,
 		SnapshotDate:  SnapshotDate,
 		Dataset:       "evidens",
@@ -232,27 +299,28 @@ func serveEvidenceJSON(w http.ResponseWriter, ds *data.Dataset) {
 		Count:         len(items),
 		Items:         items,
 	})
+	if err != nil {
+		return openDataAsset{}, err
+	}
+	return newOpenDataAsset(body, "application/json; charset=utf-8", ""), nil
 }
 
-// serveEvidenceCSV writes the same rows as serveEvidenceJSON, flat.
+// writeEvidenceCSV writes the same rows as evidens.json, flat, flushing and
+// returning any underlying csv.Writer error explicitly.
 //
 // No byte-order mark. A BOM makes Excel show æøå correctly on a double
 // click, but it also turns the first header into "\ufeffevidence_id", which
 // breaks a reader's join in Python or R with no error worth the name. A
 // machine-correct file plus one line of instructions on /data is the better
 // trade: the instructions can be read, a silent parse failure cannot.
-func serveEvidenceCSV(w http.ResponseWriter, ds *data.Dataset) {
-	w.Header().Set("Content-Type", "text/csv; charset=utf-8")
-	w.Header().Set("Content-Disposition", `attachment; filename="ektevalgomat-evidens.csv"`)
-	w.Header().Set("Cache-Control", "public, max-age=600")
-
+func writeEvidenceCSV(w io.Writer, ds *data.Dataset) error {
 	cw := csv.NewWriter(w)
 	header := make([]string, len(evidenceColumns))
 	for i, c := range evidenceColumns {
 		header[i] = c.Name
 	}
 	if err := cw.Write(header); err != nil {
-		return
+		return err
 	}
 	for _, e := range ds.Evidence {
 		row := evidenceExportOf(e)
@@ -261,10 +329,23 @@ func serveEvidenceCSV(w http.ResponseWriter, ds *data.Dataset) {
 			cells[i] = c.Value(row)
 		}
 		if err := cw.Write(cells); err != nil {
-			return
+			return err
 		}
 	}
 	cw.Flush()
+	return cw.Error()
+}
+
+func buildEvidenceCSVAsset(ds *data.Dataset) (openDataAsset, error) {
+	var buf bytes.Buffer
+	if err := writeEvidenceCSV(&buf, ds); err != nil {
+		return openDataAsset{}, err
+	}
+	return newOpenDataAsset(
+		buf.Bytes(),
+		"text/csv; charset=utf-8",
+		`attachment; filename="ektevalgomat-evidens.csv"`,
+	), nil
 }
 
 // windowLicenceNote is deliberately not licenceNote. The statements, parties
@@ -289,7 +370,7 @@ type sourceWindowExport struct {
 	Text           string `json:"text"`
 }
 
-func serveWindowsJSON(w http.ResponseWriter) {
+func buildWindowsJSONAsset() (openDataAsset, error) {
 	windows := data.SourceWindows()
 	items := make([]sourceWindowExport, 0, len(windows))
 	for _, sw := range windows {
@@ -306,7 +387,7 @@ func serveWindowsJSON(w http.ResponseWriter) {
 			Text:           sw.Text,
 		})
 	}
-	writeJSON(w, envelope[sourceWindowExport]{
+	body, err := marshalIndentedJSON(envelope[sourceWindowExport]{
 		SchemaVersion: openDataSchemaVersion,
 		SnapshotDate:  SnapshotDate,
 		Dataset:       "kildetekst",
@@ -314,6 +395,10 @@ func serveWindowsJSON(w http.ResponseWriter) {
 		Count:         len(items),
 		Items:         items,
 	})
+	if err != nil {
+		return openDataAsset{}, err
+	}
+	return newOpenDataAsset(body, "application/json; charset=utf-8", ""), nil
 }
 
 // cellExport is one derived (statement, party) cell as the quiz and statement
@@ -337,7 +422,7 @@ type cellExport struct {
 	EvidenceIDs        []string `json:"evidence_ids"`
 }
 
-func serveCellsJSON(w http.ResponseWriter, ds *data.Dataset) {
+func buildCellsJSONAsset(ds *data.Dataset) (openDataAsset, error) {
 	items := make([]cellExport, 0, len(ds.Statements)*len(ds.Parties))
 	for _, s := range ds.Statements {
 		for _, p := range ds.Parties {
@@ -369,7 +454,7 @@ func serveCellsJSON(w http.ResponseWriter, ds *data.Dataset) {
 			})
 		}
 	}
-	writeJSON(w, envelope[cellExport]{
+	body, err := marshalIndentedJSON(envelope[cellExport]{
 		SchemaVersion: openDataSchemaVersion,
 		SnapshotDate:  SnapshotDate,
 		Dataset:       "celler",
@@ -377,4 +462,38 @@ func serveCellsJSON(w http.ResponseWriter, ds *data.Dataset) {
 		Count:         len(items),
 		Items:         items,
 	})
+	if err != nil {
+		return openDataAsset{}, err
+	}
+	return newOpenDataAsset(body, "application/json; charset=utf-8", ""), nil
+}
+
+func buildOpenDataBundle(ds *data.Dataset) openDataBundle {
+	utsagn, err := buildStatementsAsset(ds)
+	if err != nil {
+		panic("server: building /data/utsagn.json: " + err.Error())
+	}
+	celler, err := buildCellsJSONAsset(ds)
+	if err != nil {
+		panic("server: building /data/celler.json: " + err.Error())
+	}
+	evidensJSON, err := buildEvidenceJSONAsset(ds)
+	if err != nil {
+		panic("server: building /data/evidens.json: " + err.Error())
+	}
+	evidensCSV, err := buildEvidenceCSVAsset(ds)
+	if err != nil {
+		panic("server: building /data/evidens.csv: " + err.Error())
+	}
+	kildetekst, err := buildWindowsJSONAsset()
+	if err != nil {
+		panic("server: building /data/kildetekst.json: " + err.Error())
+	}
+	return openDataBundle{
+		utsagnJSON:     utsagn,
+		cellerJSON:     celler,
+		evidensJSON:    evidensJSON,
+		evidensCSV:     evidensCSV,
+		kildetekstJSON: kildetekst,
+	}
 }

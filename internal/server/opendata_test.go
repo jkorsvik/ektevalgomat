@@ -2,8 +2,11 @@ package server
 
 import (
 	"bytes"
+	"crypto/sha256"
 	"encoding/csv"
 	"encoding/json"
+	"errors"
+	"fmt"
 	"html"
 	"io"
 	"log/slog"
@@ -310,5 +313,90 @@ func TestCellsJSONMatchesScoring(t *testing.T) {
 	}
 	if coded == 0 {
 		t.Fatal("no coded cells in celler.json")
+	}
+}
+
+func TestOpenDataETagCORSAndNotModified(t *testing.T) {
+	h := New(slog.New(slog.NewTextHandler(os.Stderr, nil)))
+	paths := []string{
+		"/data/utsagn.json",
+		"/data/celler.json",
+		"/data/evidens.json",
+		"/data/evidens.csv",
+		"/data/kildetekst.json",
+	}
+	for _, path := range paths {
+		t.Run(path, func(t *testing.T) {
+			w := httptest.NewRecorder()
+			h.ServeHTTP(w, httptest.NewRequest("GET", path, nil))
+			if w.Code != http.StatusOK {
+				t.Fatalf("status %d, want 200", w.Code)
+			}
+			if got := w.Header().Get("Access-Control-Allow-Origin"); got != "*" {
+				t.Errorf("Access-Control-Allow-Origin = %q, want *", got)
+			}
+			if got := w.Header().Get("Cache-Control"); got != "public, max-age=600" {
+				t.Errorf("Cache-Control = %q, want %q", got, "public, max-age=600")
+			}
+			etag := w.Header().Get("ETag")
+			wantETag := fmt.Sprintf(`"%x"`, sha256.Sum256(w.Body.Bytes()))
+			if etag != wantETag {
+				t.Fatalf("ETag = %q, want SHA-256 %q", etag, wantETag)
+			}
+			if w.Body.Len() == 0 {
+				t.Fatal("empty 200 body")
+			}
+
+			// Exact ETag -> 304 Not Modified with empty body.
+			for _, inm := range []string{
+				etag,
+				"W/" + etag,
+				`"other-etag", ` + etag + `, "third"`,
+				"*",
+			} {
+				req := httptest.NewRequest("GET", path, nil)
+				req.Header.Set("If-None-Match", inm)
+				w304 := httptest.NewRecorder()
+				h.ServeHTTP(w304, req)
+				if w304.Code != http.StatusNotModified {
+					t.Errorf("If-None-Match=%s: status %d, want 304", inm, w304.Code)
+				}
+				if w304.Body.Len() != 0 {
+					t.Errorf("If-None-Match=%s: 304 body has %d bytes, want 0", inm, w304.Body.Len())
+				}
+				if got := w304.Header().Get("ETag"); got != etag {
+					t.Errorf("If-None-Match=%s: 304 ETag = %q, want %q", inm, got, etag)
+				}
+				if got := w304.Header().Get("Access-Control-Allow-Origin"); got != "*" {
+					t.Errorf("If-None-Match=%s: 304 CORS = %q, want *", inm, got)
+				}
+			}
+
+			// Non-matching ETag -> 200 OK with full body.
+			reqMiss := httptest.NewRequest("GET", path, nil)
+			reqMiss.Header.Set("If-None-Match", `"0000000000000000"`)
+			wMiss := httptest.NewRecorder()
+			h.ServeHTTP(wMiss, reqMiss)
+			if wMiss.Code != http.StatusOK {
+				t.Errorf("non-matching If-None-Match: status %d, want 200", wMiss.Code)
+			}
+			if !bytes.Equal(wMiss.Body.Bytes(), w.Body.Bytes()) {
+				t.Errorf("non-matching If-None-Match returned different body")
+			}
+		})
+	}
+}
+
+type failingWriter struct{ err error }
+
+func (f failingWriter) Write([]byte) (int, error) { return 0, f.err }
+
+func TestWriteEvidenceCSVChecksFlushError(t *testing.T) {
+	wantErr := errors.New("disk full")
+	err := writeEvidenceCSV(failingWriter{err: wantErr}, &data.Dataset{
+		Evidence: []data.Evidence{{ID: "ev-1", StatementID: "utsagn-01"}},
+	})
+	if !errors.Is(err, wantErr) {
+		t.Fatalf("writeEvidenceCSV error = %v, want %v", err, wantErr)
 	}
 }

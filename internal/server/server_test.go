@@ -44,12 +44,15 @@ func TestStaticCacheHeaders(t *testing.T) {
 		path, want string
 		code       int
 	}{
-		{"/static/css/style.css?v=abc", immutable, 200},
+		{"/static/css/style.css?v=" + assetVersion, immutable, 200},
+		{"/static/css/style.css?v=stale", "", 200},
+		{"/static/css/style.css?v=abc", "", 200},
+		{"/static/css/style.css?v=", "", 200},
 		{"/static/fonts/IBMPlexSerif-SemiBold-Latin1.woff2", immutable, 200},
 		{"/static/css/style.css", "", 200},
 		{"/static/fonts/", "", 200},
 		{"/static/fonts/missing.woff2", "", 404},
-		{"/static/missing.css?v=abc", "", 404},
+		{"/static/missing.css?v=" + assetVersion, "", 404},
 	} {
 		w := httptest.NewRecorder()
 		h.ServeHTTP(w, httptest.NewRequest("GET", tc.path, nil))

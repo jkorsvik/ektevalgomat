@@ -1,7 +1,9 @@
 package server
 
 import (
+	"net/http/httptest"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/jkorsvik/ektevalgomat/internal/data"
@@ -110,4 +112,52 @@ func TestContractQuoteNumbersMatchTheData(t *testing.T) {
 	if !strings.Contains(gap, thousands(total-withQuote)+" påstander har ingen lagret sitat") {
 		t.Errorf("gap line does not state %d without a quote: %s", total-withQuote, gap)
 	}
+}
+
+func TestExploreCacheAndPrecomputedRoutesAreConcurrencySafe(t *testing.T) {
+	srv := newTestServer()
+	routes := []string{
+		"/stemmer",
+		"/kart",
+		"/makt",
+		"/penger",
+		"/eierskap",
+		"/tidslinje",
+		"/data/utsagn.json",
+		"/data/evidens.csv",
+	}
+
+	baseline := make(map[string]string, len(routes))
+	for _, route := range routes {
+		baseline[route] = bodyOf(t, srv, route)
+	}
+
+	var wg sync.WaitGroup
+	for g := 0; g < 6; g++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for _, s := range explorePages {
+				info := exploreInfo(s.Href)
+				if info.Href != s.Href || len(info.Related) != 2 {
+					t.Errorf("exploreInfo(%s) returned invalid step: %+v", s.Href, info)
+				}
+			}
+			if groups := exploreMenuGroups(); len(groups) != 3 {
+				t.Errorf("exploreMenuGroups() len = %d, want 3", len(groups))
+			}
+			for _, route := range routes {
+				w := httptest.NewRecorder()
+				srv.ServeHTTP(w, httptest.NewRequest("GET", route, nil))
+				if w.Code != 200 {
+					t.Errorf("%s: status %d", route, w.Code)
+					continue
+				}
+				if w.Body.String() != baseline[route] {
+					t.Errorf("%s: concurrent response diverged from baseline", route)
+				}
+			}
+		}()
+	}
+	wg.Wait()
 }

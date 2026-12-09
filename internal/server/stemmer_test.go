@@ -225,3 +225,56 @@ func TestStemmerListsOnlyCitedVotesAndSaysSo(t *testing.T) {
 	}
 	t.Logf("%d cited listed, %d unlisted, page %d bytes", cited, uncited, len(body))
 }
+
+func TestStemmerExcludesTinySamplePairsFromMostAndLeast(t *testing.T) {
+	ds := &data.Dataset{
+		Parties: []data.Party{
+			{ID: "a", Short: "A", Name: "Parti A"},
+			{ID: "b", Short: "B", Name: "Parti B"},
+			{ID: "c", Short: "C", Name: "Parti C"},
+		},
+	}
+
+	var votes []data.Vote
+	// 50 votes comparing A and B: 40 agree (80%), 10 disagree; C absent.
+	for i := 0; i < 40; i++ {
+		votes = append(votes, data.Vote{
+			VoteringID: i + 1,
+			Parties:    map[string]string{"a": "for", "b": "for", "c": "absent"},
+		})
+	}
+	for i := 0; i < 10; i++ {
+		votes = append(votes, data.Vote{
+			VoteringID: 41 + i,
+			Parties:    map[string]string{"a": "for", "b": "mot", "c": "absent"},
+		})
+	}
+	// Tiny-sample 1-vote pairs: A/C 100% agree on 1 vote, B/C 0% agree on 1 vote.
+	votes = append(votes,
+		data.Vote{VoteringID: 100, Parties: map[string]string{"a": "for", "b": "absent", "c": "for"}},
+		data.Vote{VoteringID: 101, Parties: map[string]string{"a": "absent", "b": "for", "c": "mot"}},
+	)
+
+	view := buildStemmerViewFromVotes(ds, votes, "2026-01-01")
+	if !view.HasRanking {
+		t.Fatal("HasRanking = false, want true (a/b has 50 votes >= 10)")
+	}
+	if view.Most.A != "a" || view.Most.B != "b" || view.Most.Compared != 50 || view.Most.Pct != 80 {
+		t.Errorf("Most = %+v, want a/b (80%% of 50), NOT tiny 1-vote 100%% pair", view.Most)
+	}
+	if view.Least.A != "a" || view.Least.B != "b" || view.Least.Compared != 50 || view.Least.Pct != 80 {
+		t.Errorf("Least = %+v, want a/b (80%% of 50), NOT tiny 1-vote 0%% pair", view.Least)
+	}
+
+	// Graceful fallback when NO pair has >= minComparedForRanking votes.
+	fewVotes := []data.Vote{
+		{VoteringID: 200, Parties: map[string]string{"a": "for", "b": "absent", "c": "for"}},
+	}
+	fallback := buildStemmerViewFromVotes(ds, fewVotes, "2026-01-01")
+	if fallback.HasRanking {
+		t.Error("fallback HasRanking = true, want false when no pair has >= 10 votes")
+	}
+	if fallback.Most.Compared != 1 || fallback.Most.Pct != 100 {
+		t.Errorf("fallback Most = %+v, want graceful fallback to 1-vote pair", fallback.Most)
+	}
+}

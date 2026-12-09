@@ -1,6 +1,10 @@
 package scoring
 
-import "github.com/jkorsvik/ektevalgomat/internal/data"
+import (
+	"math"
+
+	"github.com/jkorsvik/ektevalgomat/internal/data"
+)
 
 // AcquiescenceSpread is the gap in average saksmatch between the best and
 // worst matching party for a user who gives the same answer to every
@@ -21,7 +25,7 @@ func AcquiescenceSpread(ds *data.Dataset, answer int) (spread int, best, worst s
 		if n == 0 {
 			continue
 		}
-		avg := sum / n
+		avg := int(math.Round(float64(sum) / float64(n)))
 		if avg > hi {
 			hi, best = avg, p.Short
 		}

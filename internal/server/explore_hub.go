@@ -80,20 +80,11 @@ var exploreGroupDefinitions = []struct {
 	},
 }
 
-// buildExploreGroups keeps the nine analysis pages, but groups them by reader
-// intent instead of asking everyone to walk through all nine in one order.
+// buildExploreGroups returns the precomputed reader-intent groups for the nine
+// analysis pages (read-only, initialized once via initExploreCache).
 func buildExploreGroups() []exploreHubGroup {
-	groups := make([]exploreHubGroup, 0, len(exploreGroupDefinitions))
-	for _, definition := range exploreGroupDefinitions {
-		group := exploreHubGroup{
-			ID: definition.ID, Title: definition.Title, Description: definition.Description,
-		}
-		for _, href := range definition.Hrefs {
-			group.Steps = append(group.Steps, exploreInfo(href))
-		}
-		groups = append(groups, group)
-	}
-	return groups
+	initExploreCache()
+	return exploreMenuCache
 }
 
 // exploreMenuGroups is the template-facing form used by the global menu.

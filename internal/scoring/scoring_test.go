@@ -618,3 +618,86 @@ func TestKonsistensSummaryMultiFlagSeverityResolution(t *testing.T) {
 		})
 	}
 }
+
+func TestEvidensstyrkeRankIgnoresEmptyAndUnknownTiers(t *testing.T) {
+	// Empty or unknown source_tier must NEVER sort below "A" in ASCII order
+	// ("" < "A" used to make an untiered item beat a tier-A primary source).
+	cases := []struct {
+		name  string
+		tiers []string
+		want  string
+	}{
+		{name: "empty_before_A", tiers: []string{"", "A"}, want: "Sterk"},
+		{name: "A_before_empty", tiers: []string{"A", ""}, want: "Sterk"},
+		{name: "empty_before_B", tiers: []string{"", "B"}, want: "Moderat"},
+		{name: "unknown_before_B", tiers: []string{"0", "B"}, want: "Moderat"},
+		{name: "lowercase_before_C", tiers: []string{"z", "C"}, want: "Svak"},
+		{name: "only_empty", tiers: []string{""}, want: "Svak"},
+		{name: "E_and_A", tiers: []string{"E", "A"}, want: "Sterk"},
+		{name: "D_and_B", tiers: []string{"D", "B"}, want: "Moderat"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			items := make([]data.Evidence, 0, len(tc.tiers))
+			for _, tier := range tc.tiers {
+				items = append(items, data.Evidence{SourceTier: tier, Position: ptr(1)})
+			}
+			if got := evidensstyrkeLabel(len(items), items); got != tc.want {
+				t.Errorf("evidensstyrkeLabel(%v) = %q, want %q", tc.tiers, got, tc.want)
+			}
+		})
+	}
+}
+
+func TestComputeCellDateComparisonHandlesUndatedAndWhitespace(t *testing.T) {
+	cases := []struct {
+		name    string
+		items   []data.Evidence
+		wantPos int
+	}{
+		{
+			name: "iso_date_beats_freeform_undated",
+			items: []data.Evidence{
+				{ID: "e1", StatementID: "s1", PartyID: "ap", Date: "ukjent", Position: ptr(-2)},
+				{ID: "e2", StatementID: "s1", PartyID: "ap", Date: "2025-06-01", Position: ptr(2)},
+			},
+			wantPos: 2,
+		},
+		{
+			name: "trimmed_newer_iso_beats_older_iso",
+			items: []data.Evidence{
+				{ID: "e1", StatementID: "s1", PartyID: "ap", Date: "2024-12-31", Position: ptr(-1)},
+				{ID: "e2", StatementID: "s1", PartyID: "ap", Date: " 2025-06-01 ", Position: ptr(2)},
+			},
+			wantPos: 2,
+		},
+		{
+			name: "iso_date_beats_empty_date",
+			items: []data.Evidence{
+				{ID: "e1", StatementID: "s1", PartyID: "ap", Date: "", Position: ptr(-2)},
+				{ID: "e2", StatementID: "s1", PartyID: "ap", Date: "2022-01-01", Position: ptr(1)},
+			},
+			wantPos: 1,
+		},
+		{
+			name: "full_date_beats_year_only_in_same_year",
+			items: []data.Evidence{
+				{ID: "e1", StatementID: "s1", PartyID: "ap", Date: "2025 (landsmøtevedtatt partiprogram)", Position: ptr(-1)},
+				{ID: "e2", StatementID: "s1", PartyID: "ap", Date: "2025-11-30", Position: ptr(2)},
+			},
+			wantPos: 2,
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			ds := &data.Dataset{
+				Statements: []data.Statement{{ID: "s1", Dimension: "D"}},
+				Evidence:   tc.items,
+			}
+			cell := ComputeCell(ds, "s1", "ap")
+			if cell.PartyPosition == nil || *cell.PartyPosition != tc.wantPos {
+				t.Errorf("PartyPosition = %v, want %d", cell.PartyPosition, tc.wantPos)
+			}
+		})
+	}
+}

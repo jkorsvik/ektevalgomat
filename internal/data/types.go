@@ -1,16 +1,14 @@
 // Package data holds the evidence model behind ektevalgomat: statements,
 // parties, and the evidence objects that link them to primary sources.
 //
-// Deliberately NOT the full 42×9 schema from the source research memo
-// (docs/research-memo.md). Phase 1 covers one dimension (Demokratisk
-// åpenhet, statements 1-5) and the three cases that memo already had seed
-// evidence for. Fields that memo's evidence table describes but phase 1
-// has no real data for yet (beneficiaries, cost_bearers, amount_nok,
-// foreign_dependency, time_horizon, reviewer_1/reviewer_2, review_status)
-// are left out on purpose — an empty struct field is indistinguishable
-// from "not collected yet" in a Go zero value, and that ambiguity is
-// exactly what this project exists to refuse. Add a field only when a
-// real evidence item needs it.
+// Deliberately NOT the full schema from the source research memo
+// (docs/research-memo.md). Fields that memo's evidence table describes but
+// the dataset has no real data for yet (beneficiaries, cost_bearers,
+// amount_nok, foreign_dependency, time_horizon, reviewer_1/reviewer_2,
+// review_status) are left out on purpose — an empty struct field is
+// indistinguishable from "not collected yet" in a Go zero value, and that
+// ambiguity is exactly what this project exists to refuse. Add a field only
+// when a real evidence item needs it.
 package data
 
 import (
@@ -18,9 +16,8 @@ import (
 	"strings"
 )
 
-// Statement is one of the value statements the valgomat quiz asks about.
-// Phase 1 only populates statements 1-5 (dimension: Demokratisk åpenhet);
-// the other 37 from the source memo's 9-dimension model do not exist yet.
+// Statement is one of the value statements the valgomat quiz asks about,
+// grouped by dimension across the embedded dataset.
 type Statement struct {
 	ID              string `yaml:"id"`
 	Number          int    `yaml:"number"`
@@ -54,12 +51,12 @@ type Statement struct {
 	// but the raw statement to go on (2026-09-25, review feedback: "hva
 	// sterkt uenig / sterkt enig ville sagt for deg som enkelt
 	// menneske... satt på spissen, så det er skikkelig lett å forstå").
-	// Present on all 55 statements since 2026-09-27 (see
-	// statement_form_test.go, which asserts both fields are non-empty for
-	// every statement). Still a pointer/omitempty in the schema rather
-	// than a required field, so a future statement added without stakes
-	// fails the gate loudly instead of loading with two silently blank
-	// strings.
+	// Present on every statement (originally rolled out across all 55
+	// statements on 2026-09-27; see statement_form_test.go, which asserts
+	// both fields are non-empty for every statement). Still a
+	// pointer/omitempty in the schema rather than a required field, so a
+	// future statement added without stakes fails the gate loudly instead
+	// of loading with two silently blank strings.
 	PracticalStakes *PracticalStakes `yaml:"practical_stakes,omitempty"`
 }
 
@@ -293,11 +290,12 @@ type BudgetObservation struct {
 // a mistake this project made, in the project's own words, so a reader can
 // check the claim without leaving the site.
 //
-// This repository is published with a single initial commit, so its git
-// history is not a record anyone can consult. The record is these entries
-// plus the build log in docs/roadmap.md (see the note on contentFS in
-// loader.go). The facts here are taken from that build log's own
-// day-by-day entries — hand-written, never invented.
+// The published git history begins at the initial public release rather
+// than where the project began, and commit messages are not the record a
+// reader is pointed to. The public record is these entries plus the build
+// log in docs/roadmap.md (see the note on contentFS in loader.go). The
+// facts here are taken from that build log's own day-by-day entries —
+// hand-written, never invented.
 //
 // Kind separates the two honest cases. "rettelse" (correction) means
 // something a reader could SEE on the site was wrong and changed.

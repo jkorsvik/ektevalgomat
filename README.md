@@ -5,16 +5,16 @@ value statement against a *documented* party position (a motion, a vote,
 a law) instead of the party's own program wording, and always shows the
 source. Built from the research memo in `docs/research-memo.md`
 (2026-09-23) — see `docs/roadmap.md` for the full build history and
-exactly what's deliberately not built yet (a `rettelseslogg` UI,
-`konsistens`/`beneficiaries` fields the memo describes but no evidence
-yet needs). Current state (2026-11-11): 60 statements, 730 evidence
+exactly what's deliberately not built yet (an ownership graph,
+double-coding reviewer workflow, and `beneficiaries`/`cost_bearers`
+fields the memo describes but no evidence yet needs). Current state (2026-11-11): 60 statements, 730 evidence
 files. That is the memo's 42 (utsagn 1-42), 2 "Tillegg" extras (44, 45),
 two owner-approved dimensions added after user feedback,
 "Tilgang, integrering og rettsstat" (46-51) and "Finansiering av
 fellesskapet" (52-58), utsagn-59 in "Norsk handlefrihet", and the two
 statsbudsjett 2027 statements (60, 61) added 2026-10-12. There is
 no utsagn 43, see roadmap "Phase 2r".
-54 of 60 statements have a coded position for all 9 parties. The seven
+54 of 60 statements have a coded position for all 9 parties. The six
 that do not are utsagn-06 (7 of 9), utsagn-52 (8 of 9), utsagn-55 (8 of 9)
 and utsagn-57 (8 of 9), each one searched and left honestly empty, plus
 utsagn-60 and 61, which carry institutional evidence only. roadmap.md's
@@ -40,11 +40,13 @@ metodeendringer" (correction log, version history, method changes) and
 recommends PostgreSQL for the full 42×9 project. This project uses
 neither: every statement, party, and evidence object is version-controlled
 YAML under `internal/data/content/`, embedded into the binary at build time
-(see `internal/data/loader.go`). Git commit history **is** the correction
-log — diff-able, tamper-evident, and every change already goes through
-review before merge. Editing evidence means: change the YAML, commit,
-push through review, and the existing 5-minute poll-deploy cron rebuilds
-and redeploys automatically.
+(see `internal/data/loader.go`). Every change goes through review before
+merge, while the public correction log lives in
+`internal/data/content/corrections/` (rendered at `/om`) alongside
+`docs/roadmap.md` (see "Corrections and the record of change" below).
+Editing evidence means: change the YAML, commit, push through review,
+and the existing 3-minute poll-deploy cron rebuilds and redeploys
+automatically.
 
 ## The three scores, never merged
 
@@ -67,17 +69,28 @@ number is exactly what the memo says a real valgomat must not do.
 
 ## Local development
 
-```
-go run ./cmd/server        # listens on :8080
+```sh
+go run ./cmd/server                                                     # listens on :8080
 PORT=3000 go run ./cmd/server
-go test ./...              # loads the real embedded dataset, checks known invariants
+gofmt -l .                                                              # must be empty
 go vet ./...
+go test -race -count=1 ./...                                            # loads the real embedded dataset, checks known invariants
+tools/verify/check_head.sh                                              # builds and tests committed HEAD from a git archive
+for f in web/static/js/*.js; do node --check "$f"; done
+for t in tools/*.test.js; do node "$t"; done                            # client-side scoring, store, and robustness checks
+python3 -m pytest --rootdir=. -v $(find tools -name 'test_*.py' | sort) # offline Python suites under tools/
+python3 tools/autopilot/lobby/gate_people.py internal/data/content/people --no-fetch
+python3 tools/archive/check_archive.py --archive internal/data/archive
+docker build .                                                          # verifies the production Dockerfile
 ```
 
-The same gofmt, vet and test run on every PR that touches this stack
-(`.github/workflows/ci.yml`). The source verifiers in
-`tools/verify/` fetch live pages, so run them locally before a PR that
-changes evidence.
+All of the offline checks above (`gofmt`, `go vet`, `go test`, `go test -race`,
+the Python suites and archive/people gates under `tools/`, the Node syntax and
+test suites under `tools/*.test.js`, and `docker build`) run on every PR in
+`.github/workflows/ci.yml`. `tools/verify/check_head.sh` runs via the
+`.githooks/pre-push` hook to catch uncommitted files before push. The source
+verifiers in `tools/verify/` (`verify_excerpts.py`, `verify_votes.py`) fetch
+live pages, so run them locally before a PR that changes evidence.
 
 `/healthz` returns 200 once the server is up. `/utforsk` is the question-led
 index: a server-rendered search and topic filter over all statements, plus the
@@ -87,9 +100,10 @@ filters, plain-language position groups and direct evidence links. It also works
 without JavaScript. `/utsagn/{number}` renders the evidence-chain page for each statement. `/om` explains why this
 exists, `/metode` explains the methodology (source tiers, attribution),
 `/personvern` is the privacy page. `/data` lists the whole dataset and
-links it as files: `/data/utsagn.json`, `/data/evidens.json` and
-`/data/evidens.csv`, whose columns are documented on the page, because a
-reader who wants to check the project should not have to scrape HTML.
+links it as files: `/data/utsagn.json`, `/data/celler.json`,
+`/data/evidens.json`, `/data/evidens.csv`, and `/data/kildetekst.json`, whose
+columns are documented on the page, because a reader who wants to check the
+project should not have to scrape HTML.
 `/bidra` lists what is missing right
 now — which parties have no coded position on which statements, and which
 sources are weak — generated from the dataset at build time and gated by a
@@ -109,9 +123,10 @@ reaches the server. `/` is the quiz itself — answers are stored in
    unknown `statement_id` fails the build, not just a lint warning.
 3. Commit, push, open a PR. The existing tests in
    `internal/data/loader_test.go` lock in specific known facts (e.g.
-   Venstre's, Rødt's, and MDG's coded positions on utsagn-01, or the
-   addendum statements 44-45 having zero party positions) — update them
-   deliberately if a fact genuinely changes, never silently.
+   Venstre's, Rødt's, and MDG's coded positions on utsagn-01, utsagn-06
+   leaving SV and KrF uncoded, or utsagn-45's tier-A context items
+   carrying `position: nil`) — update them deliberately if a fact
+   genuinely changes, never silently.
 
 ## Building the image
 

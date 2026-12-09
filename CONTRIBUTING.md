@@ -31,7 +31,10 @@ statements/    ett utsagn per fil: teksten, dimensjonen, og hva som står på sp
 parties/       de ni stortingspartiene
 evidence/      én påstand om én partiposisjon, med kilde
 programs/      partiprogrammene, med lenke
-budget/        de alternative budsjettene
+budget/        statsbudsjettet (nøkkeltall og funn)
+government/    regjeringsperioder og statsråder
+people/        stortingsrepresentanter og koblinger til /personer
+verv/          registrerte økonomiske interesser og verv
 corrections/   rettelsesloggen, som vises på /om
 ```
 
@@ -137,15 +140,18 @@ Ett unntak finnes, og det skal stå i loggen: `EKV_SKIP_HEAD_CHECK=1 git push`.
 ## Gatene, før du åpner en PR
 
 ```sh
-gofmt -l .                                  # skal være tom
+gofmt -l .                                                              # skal være tom
 go vet ./...
-go test ./...                               # data, scoring, server, web
-tools/verify/check_head.sh                 # samme tester, på HEAD fra et arkiv
+go test ./...                                                           # analysis, data, scoring, server, web
+go test -race -count=1 ./...                                            # race-detektor (kjøres også i CI)
+tools/verify/check_head.sh                                              # samme tester, på HEAD fra et arkiv
 for f in web/static/js/*.js; do node --check "$f"; done
 for t in tools/*.test.js; do node "$t"; done
-python3 tools/autopilot/test_gate.py
+python3 -m pytest --rootdir=. -v $(find tools -name 'test_*.py' | sort) # alle Python-suiter (bl.a. tools/autopilot/test_gate.py og test_promote.py)
+python3 tools/autopilot/lobby/gate_people.py internal/data/content/people --no-fetch
 python3 tools/archive/check_archive.py --archive internal/data/archive
-uv run tools/verify/verify_excerpts.py      # henter kilder, krever nett
+docker build .                                                          # verifiserer produksjons-Dockerfile (kjøres i CI)
+uv run tools/verify/verify_excerpts.py                                  # henter kilder, krever nett (se også tools/verify/verify_votes.py)
 ```
 
 Den siste er den viktigste og den tregeste: den er den eneste som oppdager at

@@ -22,8 +22,7 @@ import (
 var voteIndexJSON []byte
 
 // Vote is one votering as the official record states it, plus the evidence rows
-// that cite it. It carries no date on purpose: the export has no
-// votering-to-sak path, so a date here would be missing for most votes.
+// that cite it, its Storting session, and the date the vote was taken.
 //
 // Parties holds for | mot | split | absent per party id. A split is kept as its
 // own value rather than collapsed into a majority: 3 for and 3 against is a
@@ -43,14 +42,14 @@ type Vote struct {
 	CodedParties []string `json:"coded_parties"`
 	// Session is the storting session the vote was taken in. The generator takes it
 	// from the session walk when the walk named the vote, and otherwise from the
-	// vote's own date, since a session runs October to September. Every vote carries
-	// one (measured 2026-10-29: 25773 of 25773); a vote with neither a walk claim nor
-	// a date is the only case that would leave it empty.
+	// vote's own date, since a session runs October to September. Every vote in the
+	// index carries one (26 005 of 26 005); a vote with neither a walk claim nor a
+	// date is the only case that would leave it empty.
 	Session string `json:"session"`
 	// Date is the day the vote was taken, YYYY-MM-DD, from the vote's own
-	// votering_tid. Every vote in the index carries it (25773 of 25773): a vote met
-	// through a citation before any walk ran still had its date once the session was
-	// walked. It is a measured timestamp, not the
+	// votering_tid. Every vote in the index carries it (26 005 of 26 005): a vote
+	// met through a citation before any walk ran still had its date once the session
+	// was walked. It is a measured timestamp, not the
 	// siste_oppdatert_dato maintenance stamp on the case, which moves whenever a
 	// case is edited and would date every vote to the last bulk update.
 	Date string `json:"date"`
@@ -62,8 +61,8 @@ type Vote struct {
 	// It exists because dropping them made the artefact state a tally the
 	// division did not have: votering 18486 fell 21 for, the nine account for 20,
 	// and the 21st is Pasientfokus. An unknown party id and a party that did not
-	// vote both produced no entry, so nothing could tell the two apart. 10 567 of
-	// the 14 946 votes carry at least one, almost all of them Pasientfokus or an
+	// vote both produced no entry, so nothing could tell the two apart. 11 249 of
+	// the 26 005 votes carry at least one, almost all of them Pasientfokus or an
 	// independent, which is why this is not a rounding detail.
 	UnmappedParties map[string]string `json:"unmapped_parties,omitempty"`
 }
@@ -112,8 +111,9 @@ type VoteSession struct {
 // VoteSessions reports which sessions the index was built from, oldest first.
 //
 // It exists so a page can say what it covers instead of implying it covers
-// everything: the index holds three sessions out of the eighteen the API serves, and
-// a reader looking at an alignment matrix has no other way to know that.
+// everything: the index currently holds sixteen sessions (2011-2012 through
+// 2026-2027), and a reader looking at an alignment matrix has no other way to
+// know the exact coverage.
 func VoteSessions() []VoteSession {
 	counts := map[string]int{}
 	for _, v := range voteIndexDoc.Votes {

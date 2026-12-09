@@ -24,8 +24,9 @@ written, not today.
 - **60 statements, 730 evidence files.** Memo statements 1-42, two
   "Tillegg" extras (44, 45), two dimensions the owner approved after
   user feedback: "Tilgang, integrering og rettsstat" (46-51) and
-  "Finansiering av fellesskapet" (52-58), and utsagn-59 in "Norsk
-  handlefrihet". There is no utsagn 43 (see "Phase 2r").
+  "Finansiering av fellesskapet" (52-58), utsagn-59 in "Norsk
+  handlefrihet", and the two statsbudsjett 2027 statements (60, 61). There is
+  no utsagn 43 (see "Phase 2r").
 - **54 of 60 statements have a coded position for all 9 parties.** The
   six that do not, each searched and left honestly empty (see "Phase 4b"):
   utsagn-06 7/9 (deliberate, see "Gap-fill pass"), utsagn-52 8/9 (Ap:
@@ -57,8 +58,8 @@ written, not today.
   praksis?" box (`practical_stakes`). Enforced by
   `internal/data/statement_form_test.go`.
 - **Direction balance.** 14 statements are phrased in the opposite
-  direction (`FLIPPED_2026_09_27` in `quiz.js`, which also migrates
-  returning users' stored answers). A user who answers the same on
+  direction (`FLIPPED_2026_09_27` and `FLIPPED_2026_11_01` in `store.js`,
+  which also migrates returning users' stored answers). A user who answers the same on
   everything now sees a 12-point gap between best and worst party (was
   41). `internal/scoring/acquiescence_test.go` is a ratchet on that
   number. `/metode` shows both numbers, and
@@ -71,8 +72,8 @@ written, not today.
 - **Statement page headline** counts coded positions ("Kodet posisjon
   for N av 9 partier"), not parties with any source.
 - **Corrections are published on the site.** `/om` carries a dated
-  corrections log (`internal/data/content/corrections/`), eight entries
-  taken from this build log: six `rettelse` (something a reader could
+  corrections log (`internal/data/content/corrections/`), nine entries
+  taken from this build log: seven `rettelse` (something a reader could
   see was wrong and changed) and two `nesten` (caught before it reached
   the site). This log plus this file are the readable public record, and
   the gate below holds the count. The repository's git history starts at

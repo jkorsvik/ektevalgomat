@@ -12,7 +12,7 @@
 
 {{template "header" .}}
 
-<main>
+<main id="main-content">
   <span class="snapshot-badge">Øyeblikksbilde: hendelser til og med {{.SnapshotDate}}</span>
 
   {{/* Derived, never hand-written: every cell is computed from the dataset at
@@ -93,7 +93,6 @@
 
 </main>
 
-
-{{template "footerlinks"}}
+{{template "sitefooter"}}
 </body>
 </html>

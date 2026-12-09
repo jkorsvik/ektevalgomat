@@ -50,7 +50,7 @@ func bodyOf(t *testing.T, h http.Handler, path string) string {
 // TestEveryPageHasExactlyOneHeadingOfItsOwn: one h1, and it is not the site name.
 func TestEveryPageHasExactlyOneHeadingOfItsOwn(t *testing.T) {
 	h := newTestServer()
-	pages := append(readerPages(), "/personvern")
+	pages := append(readerPages(), "/personvern", "/utsagn/1", "/parti/ap")
 	checked := 0
 	for _, path := range pages {
 		body := bodyOf(t, h, path)
@@ -72,10 +72,79 @@ func TestEveryPageHasExactlyOneHeadingOfItsOwn(t *testing.T) {
 			t.Errorf("%s: the h1 is empty", path)
 		}
 	}
-	if checked < 15 {
+	if checked < 19 {
 		t.Fatalf("only %d pages checked: this guard walked nothing", checked)
 	}
 	t.Logf("%d pages, each with one h1 of its own", checked)
+}
+
+// TestEveryPageHasUnifiedSiteFooterAndSkipLink enforces cross-site a11y landmarks,
+// dark-mode theme-color metadata, and single aria-current="page" semantics.
+func TestEveryPageHasUnifiedSiteFooterAndSkipLink(t *testing.T) {
+	h := newTestServer()
+	navSet := map[string]bool{}
+	for _, p := range readerPages() {
+		navSet[p] = true
+	}
+	pages := append(readerPages(), "/personvern", "/utsagn/1", "/parti/ap")
+	mainIDRe := regexp.MustCompile(`<main\b[^>]*\bid="main-content"`)
+	for _, path := range pages {
+		body := bodyOf(t, h, path)
+		if !strings.Contains(body, `<footer class="site">`) || !strings.Contains(body, `</footer>`) {
+			t.Errorf("%s: missing unified <footer class=\"site\"> landmark", path)
+		}
+		if !strings.Contains(body, `class="footer-links"`) {
+			t.Errorf("%s: footer missing footer-links navigation", path)
+		}
+		if !strings.Contains(body, `<a class="skip-link" href="#main-content">`) {
+			t.Errorf("%s: missing skip-to-main link", path)
+		}
+		if !mainIDRe.MatchString(body) {
+			t.Errorf("%s: <main> is missing id=\"main-content\"", path)
+		}
+		if !strings.Contains(body, `<meta name="theme-color" media="(prefers-color-scheme: light)"`) {
+			t.Errorf("%s: missing light-mode theme-color meta tag", path)
+		}
+		if !strings.Contains(body, `<meta name="theme-color" media="(prefers-color-scheme: dark)"`) {
+			t.Errorf("%s: missing dark-mode theme-color meta tag", path)
+		}
+		if strings.Contains(body, `<summary aria-current="page">`) {
+			t.Errorf("%s: <summary> must not carry aria-current=\"page\" (use class=\"is-current\")", path)
+		}
+		cur := strings.Count(body, `aria-current="page"`)
+		if navSet[path] {
+			if cur != 1 {
+				t.Errorf("%s: has %d aria-current=\"page\" attributes, want exactly 1", path, cur)
+			}
+		} else if cur > 1 {
+			t.Errorf("%s: has %d aria-current=\"page\" attributes, want at most 1", path, cur)
+		}
+	}
+}
+
+// TestPartierTemaHighlightsOnlySelectedPill guards against highlighting both
+// "Alle temaer" and the selected theme pill on /partier?tema=...
+func TestPartierTemaHighlightsOnlySelectedPill(t *testing.T) {
+	h := newTestServer()
+	activeRe := regexp.MustCompile(`<a class="program-nav-link is-active" href="([^"]+)"`)
+
+	focused := bodyOf(t, h, "/partier?tema=barns-muligheter")
+	matches := activeRe.FindAllStringSubmatch(focused, -1)
+	if len(matches) != 1 {
+		t.Fatalf("/partier?tema=barns-muligheter: got %d active pills (%v), want exactly 1", len(matches), matches)
+	}
+	if matches[0][1] != "/partier?tema=barns-muligheter" {
+		t.Errorf("/partier?tema=barns-muligheter: active pill href = %q, want %q", matches[0][1], "/partier?tema=barns-muligheter")
+	}
+
+	unfocused := bodyOf(t, h, "/partier")
+	allMatches := activeRe.FindAllStringSubmatch(unfocused, -1)
+	if len(allMatches) != 1 {
+		t.Fatalf("/partier: got %d active pills (%v), want exactly 1", len(allMatches), allMatches)
+	}
+	if allMatches[0][1] != "/partier" {
+		t.Errorf("/partier: active pill href = %q, want %q", allMatches[0][1], "/partier")
+	}
 }
 
 // TestTheNavReachesEveryReaderPage: a page that exists but is not in the navigation is

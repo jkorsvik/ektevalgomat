@@ -8,7 +8,7 @@ import (
 func TestRommetPutsTheTaskBeforeTheResultsInLinearDocumentFlow(t *testing.T) {
 	body := getRommet(t)
 	for _, want := range []string{
-		`<main class="rom-comparison">`,
+		`<main id="main-content" class="rom-comparison">`,
 		`<section class="rom-finder"`,
 		`<div class="rom-positions"`,
 	} {

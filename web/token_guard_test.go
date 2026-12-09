@@ -170,3 +170,115 @@ func TestDarkThemeDefinesEveryToken(t *testing.T) {
 	}
 	t.Logf("light %d colour tokens, dark %d tokens", colourTokens, len(dark))
 }
+
+// TestNoNegativeVarSyntax rejects invalid CSS like `-var(--sp-2)`, which
+// browsers silently discard; negated custom properties must use
+// `calc(-1 * var(--...))`.
+func TestNoNegativeVarSyntax(t *testing.T) {
+	negVar := regexp.MustCompile(`-var\(`)
+	files := 0
+	err := fs.WalkDir(Static, "static", func(path string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || !strings.HasSuffix(path, ".css") {
+			return err
+		}
+		b, err := fs.ReadFile(Static, path)
+		if err != nil {
+			return err
+		}
+		files++
+		for i, line := range strings.Split(string(b), "\n") {
+			if negVar.MatchString(line) {
+				t.Errorf("%s:%d: invalid -var(...) syntax (use calc(-1 * var(...))): %s", path, i+1, strings.TrimSpace(line))
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if files == 0 {
+		t.Fatal("no stylesheets were read, so the check proved nothing")
+	}
+}
+
+// TestEveryVarReferencesADefinedToken prevents undefined custom properties
+// (such as --rule in .explore-next) from silently falling back to light-only
+// colours in dark mode.
+func TestEveryVarReferencesADefinedToken(t *testing.T) {
+	defRe := regexp.MustCompile(`(--[a-z0-9-]+)\s*:`)
+	useRe := regexp.MustCompile(`var\((--[a-z0-9-]+)`)
+	defined := map[string]bool{}
+	cssFiles := map[string]string{}
+
+	err := fs.WalkDir(Static, "static", func(path string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || !strings.HasSuffix(path, ".css") {
+			return err
+		}
+		b, err := fs.ReadFile(Static, path)
+		if err != nil {
+			return err
+		}
+		body := string(b)
+		cssFiles[path] = body
+		for _, m := range defRe.FindAllStringSubmatch(body, -1) {
+			defined[m[1]] = true
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(cssFiles) == 0 {
+		t.Fatal("no stylesheets were read")
+	}
+	for path, body := range cssFiles {
+		for i, line := range strings.Split(body, "\n") {
+			for _, m := range useRe.FindAllStringSubmatch(line, -1) {
+				if !defined[m[1]] {
+					t.Errorf("%s:%d: undefined CSS custom property %s", path, i+1, m[1])
+				}
+			}
+		}
+	}
+}
+
+// TestAccessibleCSSRules guards WCAG 2.1 AA contrast, VoiceOver table
+// semantics, and dropdown viewport anchoring in CSS.
+func TestAccessibleCSSRules(t *testing.T) {
+	styleBytes, err := fs.ReadFile(Static, "static/css/style.css")
+	if err != nil {
+		t.Fatalf("read style.css: %v", err)
+	}
+	style := string(styleBytes)
+
+	// Hairline token --line has ~1.3:1 contrast and must never be used as text colour.
+	if regexp.MustCompile(`\.party-absent\s*\{[^}]*color:\s*var\(--line\)`).MatchString(style) {
+		t.Error("style.css: .party-absent uses var(--line) as text colour (fails WCAG 2.1 AA contrast)")
+	}
+	if regexp.MustCompile(`\.party-budget\s+td\.missing\s*\{[^}]*color:\s*var\(--line\)`).MatchString(style) {
+		t.Error("style.css: .party-budget td.missing uses var(--line) as text colour (fails WCAG 2.1 AA contrast)")
+	}
+
+	// .nav-explore-list must anchor to header .wrap (right: 0), never center on
+	// the right-aligned trigger with left: 50% + translateX(-50%) (overflows at 521-1050px).
+	exploreListRe := regexp.MustCompile(`(?s)\.nav-explore-list\s*\{([^}]*)\}`)
+	if m := exploreListRe.FindStringSubmatch(style); m == nil {
+		t.Fatal("style.css: .nav-explore-list rule not found")
+	} else {
+		if strings.Contains(m[1], "translateX(-50%)") {
+			t.Error("style.css: .nav-explore-list centers with translateX(-50%), overflowing the right viewport edge at 521-1050px")
+		}
+		if !strings.Contains(m[1], "right: 0") {
+			t.Error("style.css: .nav-explore-list must anchor to right: 0 inside header.site .wrap")
+		}
+	}
+
+	// .data-table must not use display: block, which strips table semantics in VoiceOver.
+	vizBytes, err := fs.ReadFile(Static, "static/css/viz.css")
+	if err != nil {
+		t.Fatalf("read viz.css: %v", err)
+	}
+	if regexp.MustCompile(`(?s)\.data-table\s*\{[^}]*display:\s*block`).MatchString(string(vizBytes)) {
+		t.Error("viz.css: .data-table uses display: block, breaking screen-reader table semantics")
+	}
+}

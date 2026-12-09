@@ -543,12 +543,6 @@
 }
 
 @media (max-width: 720px) {
-  .data-table {
-    display: block;
-    overflow-x: auto;
-    width: 100%;
-    max-width: 100%;
-  }
   .viz-panel {
     padding: var(--sp-4);
     overflow-x: hidden;

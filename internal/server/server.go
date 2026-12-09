@@ -839,7 +839,9 @@ func New(logger *slog.Logger) http.Handler {
 	// Public-office records: who holds which post, when, on what source. Read
 	// from content/people/, which the privacy gate and a verifier have passed.
 	mux.HandleFunc("GET /personer", func(w http.ResponseWriter, r *http.Request) {
-		renderHTML(w, logger, "personer", personerTmpl, buildPersonerView(ds, SnapshotDate))
+		q := r.URL.Query()
+		view := filterPersonerView(buildPersonerView(ds, SnapshotDate), q.Get("q"), q.Get("parti"))
+		renderHTML(w, logger, "personer", personerTmpl, view)
 	})
 
 	mux.HandleFunc("GET /stemmer", func(w http.ResponseWriter, r *http.Request) {

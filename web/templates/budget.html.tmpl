@@ -185,7 +185,7 @@
         <tbody>
           {{range .PartyBudget.Rows}}
           <tr{{if eq .Area $.PartyBudget.SelectedArea}} class="party-budget-open"{{end}}>
-            <td><a href="?omrade={{.Area}}{{if $.PartyBudget.Sort}}&sort={{$.PartyBudget.Sort}}{{end}}#partibudsjett-poster">{{.Area}}</a> <span class="party-budget-posts">{{.Posts}} poster</span></td>
+            <td><a href="?omrade={{.Area}}{{if $.PartyBudget.Sort}}&sort={{$.PartyBudget.Sort}}{{end}}#partibudsjett-poster"><strong>{{.Area}}</strong>{{if .Name}} {{.Name}}{{end}}</a> <span class="party-budget-posts">{{.Posts}} poster</span></td>
             {{range .Cells}}<td class="num change {{.Class}}{{if eq .Kind "fig"}} fig{{end}}">{{if eq .Kind "fig"}}<span class="party-bar b{{.Bucket}} {{.Class}}" aria-hidden="true"></span><span class="party-num">{{.Change}}</span>{{else if eq .Kind "blank"}}<span class="party-blank" title="Partiet har en kolonne her, men dokumentet oppgir ingen sum">?</span>{{else}}<span class="party-absent" title="Partiet er ikke med i denne komiteen og la ikke fram noe alternativ her">–</span>{{end}}</td>{{end}}
             <td class="num">{{.Spread}}</td>
           </tr>
@@ -210,15 +210,12 @@
         </div>
         {{end}}
       </div>
-      <ul class="party-budget-common-list">
-        {{range .PartyBudget.Common.Cols}}<li><span class="party-budget-common-name">{{.Label}}</span> <span class="num {{.Class}}">{{.Total}}</span></li>{{end}}
-      </ul>
       <p class="party-budget-common-areas">Rammeområdene i summen:
         {{range $i, $a := .PartyBudget.Common.Areas}}{{if $i}}, {{end}}<a href="/budsjett?omrade={{$a}}{{if $.PartyBudget.Sort}}&sort={{$.PartyBudget.Sort}}{{end}}#partibudsjett-poster">{{$a}}</a>{{end}}.</p>
     </div>
     {{if ge .PartyBudget.SelectedArea 0}}
     <div id="partibudsjett-poster" class="party-posts">
-      <h3>Bevilgningene i rammeområde {{.PartyBudget.SelectedArea}}</h3>
+      <h3>Bevilgningene i rammeområde {{.PartyBudget.SelectedArea}}{{if .PartyBudget.SelectedAreaName}} · {{.PartyBudget.SelectedAreaName}}{{end}}</h3>
       <p class="budget-lede">{{.PartyBudget.SelectedDoc}}. Hver kolonne viser avviket fra regjeringens forslag for posten, i milliarder kroner. {{len .PartyBudget.PostRows}} poster.</p>
       <div class="table-scroll">
         <table class="budget-table party-budget party-posts-table">

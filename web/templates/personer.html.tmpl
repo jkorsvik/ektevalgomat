@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{template "head" .Meta}}
 <link rel="stylesheet" href="{{asset "/static/css/prose.css"}}">
+<link rel="stylesheet" href="{{asset "/static/css/rommet.css"}}">
 <link rel="stylesheet" href="{{asset "/static/css/viz.css"}}">
 </head>
 <body>
@@ -53,7 +54,7 @@
       <tbody>
         {{range .Parties}}
         <tr>
-          <td><span class="party-tag {{.Bar}}">{{.Short}}</span> {{.Party}}</td>
+          <td><span class="party-tag"><span class="rom-dot rom-dot-{{.ID}}" aria-hidden="true"></span>{{.Short}}</span> {{.Party}}</td>
           <td>{{.Count}}</td>
         </tr>
         {{end}}
@@ -80,7 +81,7 @@
         {{range .History}}
         <tr>
           <td>{{.Name}}</td>
-          <td><span class="party-tag {{.Bar}}">{{.PartyShort}}</span></td>
+          <td><span class="party-tag">{{if .PartyID}}<span class="rom-dot rom-dot-{{.PartyID}}" aria-hidden="true"></span>{{end}}{{.PartyShort}}</span></td>
           <td>{{.Text}}</td>
           <td class="date-cell">{{.Seen}}</td>
         </tr>
@@ -90,8 +91,28 @@
   </div>
   {{end}}
 
-  <h2>Alle representanter</h2>
+  <h2 id="representanter">Alle representanter</h2>
   {{if .VoteCoverage}}<p class="vote-note">{{.VoteCoverage}}</p>{{end}}
+  <form class="personer-filter" action="/personer#representanter" method="get" role="search" aria-label="Filtrer representanter">
+    <label class="personer-filter-field personer-filter-search">
+      <span>Søk (navn, komité, rolle eller organisasjon)</span>
+      <input type="search" name="q" value="{{.Query}}" placeholder="F.eks. Finanskomiteen, styreleder eller navn">
+    </label>
+    <label class="personer-filter-field">
+      <span>Parti</span>
+      <select name="parti">
+        <option value="">Alle partier</option>
+        {{range .Parties}}
+        <option value="{{.ID}}"{{if eq $.SelectedParty .ID}} selected{{end}}>{{.Party}} ({{.Count}})</option>
+        {{end}}
+      </select>
+    </label>
+    <button class="personer-filter-submit" type="submit">Filtrer</button>
+  </form>
+  <p class="personer-filter-status" role="status">
+    Viser {{.ShownCount}} av {{.Total}} representanter{{if .Filtered}} · <a href="/personer#representanter">Nullstill filter</a>{{end}}
+  </p>
+  {{if .People}}
   <div class="table-scroll">
     <table class="data-table">
       <thead>
@@ -115,7 +136,7 @@
             {{if $p.CommitteeText}}<br><span class="vote-note">{{$p.CommitteeText}}</span>{{end}}
             {{if $p.VoteText}}<br><span class="vote-note">{{$p.VoteText}}</span>{{end}}
           </td>
-          <td rowspan="{{len $p.Roles}}"><span class="party-tag {{$p.PartyBarClass}}">{{$p.PartyShort}}</span></td>
+          <td rowspan="{{len $p.Roles}}"><span class="party-tag"><span class="rom-dot rom-dot-{{$p.PartyID}}" aria-hidden="true"></span>{{$p.PartyShort}}</span></td>
           {{end}}
           <td>
             {{$r.Label}}{{if $r.Post}} · {{$r.Post}}{{end}}
@@ -130,6 +151,12 @@
       </tbody>
     </table>
   </div>
+  {{else}}
+  <div class="empty-state">
+    <p>Ingen representanter treffer filteret.</p>
+    <p><a href="/personer#representanter">Nullstill filter</a> for å se alle {{.Total}} representantene.</p>
+  </div>
+  {{end}}
   {{template "explore-next" (explore "/personer")}}
 
 </main>

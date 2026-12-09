@@ -534,3 +534,60 @@ func TestPartyBudgetLinksPreserveQueryParamsAndFragments(t *testing.T) {
 		}
 	}
 }
+
+func TestPartyBudgetRowsCarryOfficialRammeAreaNames(t *testing.T) {
+	s := buildPartyBudgetSection(data.Store)
+	for _, r := range s.Rows {
+		if strings.TrimSpace(r.Name) == "" {
+			t.Errorf("rammeområde %d has empty Name", r.Area)
+		}
+		if r.Area >= 1 && r.Area <= 22 {
+			if want := data.RammeAreaName(r.Area); r.Name != want {
+				t.Errorf("rammeområde %d Name = %q, want %q", r.Area, r.Name, want)
+			}
+		}
+		if r.Area == 0 && r.Name != "Lånetransaksjoner" {
+			t.Errorf("rammeområde 0 Name = %q, want %q", r.Name, "Lånetransaksjoner")
+		}
+		if r.Area == 23 && r.Name != "Statens pensjonsfond utland" {
+			t.Errorf("rammeområde 23 Name = %q, want %q", r.Name, "Statens pensjonsfond utland")
+		}
+	}
+
+	body := bodyOf(t, newTestServer(), "/budsjett?omrade=0")
+	start := strings.Index(body, `id="partibudsjett"`)
+	if start < 0 {
+		t.Fatal("/budsjett missing id=\"partibudsjett\"")
+	}
+	section := body[start:]
+	for _, want := range []string{
+		"Lånetransaksjoner",
+		"Statens pensjonsfond utland",
+		"Forsvar",
+		"Helse",
+		"Bevilgningene i rammeområde 0 · Lånetransaksjoner",
+	} {
+		if !strings.Contains(section, want) {
+			t.Errorf("/budsjett #partibudsjett missing %q", want)
+		}
+	}
+}
+
+func TestPartyBudgetCommonSumHasNoDuplicateList(t *testing.T) {
+	body := bodyOf(t, newTestServer(), "/budsjett")
+	start := strings.Index(body, `id="partibudsjett"`)
+	if start < 0 {
+		t.Fatal("/budsjett missing id=\"partibudsjett\"")
+	}
+	end := strings.Index(body[start:], "</details>")
+	if end < 0 {
+		t.Fatal("/budsjett #partibudsjett missing closing </details>")
+	}
+	section := body[start : start+end]
+	if !strings.Contains(section, `class="viz-bars"`) {
+		t.Error("/budsjett #partibudsjett missing .viz-bars for Sammenlignbar sum")
+	}
+	if strings.Contains(section, `class="party-budget-common-list"`) {
+		t.Error("/budsjett #partibudsjett still renders redundant duplicate <ul class=\"party-budget-common-list\"> below .viz-bars")
+	}
+}

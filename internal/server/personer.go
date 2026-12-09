@@ -36,8 +36,8 @@ type personRow struct {
 	ID            string
 	Name          string
 	Party         string
+	PartyID       string
 	PartyShort    string
-	PartyBarClass string
 	Roles         []personRoleView
 	VervCount     int
 	HasGovernment bool
@@ -52,16 +52,16 @@ type personRow struct {
 }
 
 type partyCount struct {
+	ID    string
 	Party string
 	Short string
-	Bar   string
 	Count int
 }
 
 type endedRole struct {
 	Party      string
+	PartyID    string
 	PartyShort string
-	Bar        string
 	Name       string
 	Text       string
 	Seen       string
@@ -74,6 +74,10 @@ type personerView struct {
 	People         []personRow
 	Parties        []partyCount
 	Total          int
+	ShownCount     int
+	Query          string
+	SelectedParty  string
+	Filtered       bool
 	WithVerv       int
 	WithGovernment int
 	RoleTotal      int
@@ -133,8 +137,8 @@ func buildPersonerView(ds *data.Dataset, snapshotDate string) personerView {
 			ID:            p.ID,
 			Name:          p.Name,
 			Party:         party.Name,
+			PartyID:       p.PartyID,
 			PartyShort:    party.Short,
-			PartyBarClass: "bar-" + p.PartyID,
 		}
 		for _, r := range p.Roles {
 			openLabel := "ikke avsluttet i registeret"
@@ -184,9 +188,9 @@ func buildPersonerView(ds *data.Dataset, snapshotDate string) personerView {
 	var parties []partyCount
 	for id, n := range partyTally {
 		parties = append(parties, partyCount{
+			ID:    id,
 			Party: byID[id].Name,
 			Short: byID[id].Short,
-			Bar:   "bar-" + id,
 			Count: n,
 		})
 	}
@@ -207,8 +211,8 @@ func buildPersonerView(ds *data.Dataset, snapshotDate string) personerView {
 		id := apiToID[c.Party]
 		ended = append(ended, endedRole{
 			Party:      byID[id].Name,
+			PartyID:    id,
 			PartyShort: byID[id].Short,
-			Bar:        "bar-" + id,
 			Name:       c.Name,
 			Text:       c.Text,
 			Seen:       c.Seen,
@@ -228,6 +232,7 @@ func buildPersonerView(ds *data.Dataset, snapshotDate string) personerView {
 		People:            rows,
 		Parties:           parties,
 		Total:             len(rows),
+		ShownCount:        len(rows),
 		WithVerv:          withVerv,
 		WithGovernment:    withGov,
 		RoleTotal:         roleTotal,
@@ -241,6 +246,53 @@ func buildPersonerView(ds *data.Dataset, snapshotDate string) personerView {
 		VoteCoverage:      voteCoverage(),
 		CommitteeCoverage: committeeCoverage(),
 	}
+}
+
+// filterPersonerView narrows view.People by an optional free-text query (matched
+// case-insensitively against name, party, committee, role label/post, and
+// organisation) and an optional party ID, leaving Total and Parties untouched.
+func filterPersonerView(view personerView, rawQuery, rawParty string) personerView {
+	q := strings.TrimSpace(rawQuery)
+	parti := strings.ToLower(strings.TrimSpace(rawParty))
+	view.Query = q
+	view.SelectedParty = parti
+	view.Filtered = q != "" || parti != ""
+	if !view.Filtered {
+		view.ShownCount = len(view.People)
+		return view
+	}
+
+	qLower := strings.ToLower(q)
+	matched := make([]personRow, 0, len(view.People))
+	for _, p := range view.People {
+		if parti != "" && p.PartyID != parti {
+			continue
+		}
+		if qLower != "" && !personMatchesQuery(p, qLower) {
+			continue
+		}
+		matched = append(matched, p)
+	}
+	view.People = matched
+	view.ShownCount = len(matched)
+	return view
+}
+
+func personMatchesQuery(p personRow, qLower string) bool {
+	if strings.Contains(strings.ToLower(p.Name), qLower) ||
+		strings.Contains(strings.ToLower(p.Party), qLower) ||
+		strings.Contains(strings.ToLower(p.PartyShort), qLower) ||
+		strings.Contains(strings.ToLower(p.CommitteeText), qLower) {
+		return true
+	}
+	for _, r := range p.Roles {
+		if strings.Contains(strings.ToLower(r.Label), qLower) ||
+			strings.Contains(strings.ToLower(r.Post), qLower) ||
+			strings.Contains(strings.ToLower(r.Organisation), qLower) {
+			return true
+		}
+	}
+	return false
 }
 
 // voteSentence states what a reader can actually conclude: how often the person

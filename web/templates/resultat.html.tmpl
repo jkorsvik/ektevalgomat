@@ -37,8 +37,9 @@
   </noscript>
 
   <div id="storage-note" class="js-only" role="status"></div>
-  <div id="result-insights-root" class="js-only"></div>
   <div id="quiz-root" class="js-only"></div>
+  <div id="result-insights-root" class="js-only"></div>
+  <div id="result-tradeoff-root" class="js-only"></div>
 
   {{/* "Hvorfor dette resultatet?" robustness panel (2026-10-12). Its own
        container, mounted by analyse.js, NOT injected into #quiz-root —
@@ -47,6 +48,7 @@
        first-time visitor still meets a clean result first. Hidden without
        JS, where there is nothing to compute (see the <noscript> above). */}}
   <section id="analyse-root" class="js-only" aria-label="Analyse av resultatet"></section>
+  <div id="result-breakdown-root" class="js-only"></div>
 </main>
 
 <footer class="site">

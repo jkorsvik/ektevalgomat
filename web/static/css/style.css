@@ -1093,6 +1093,29 @@ a.dim-name:hover { color: var(--accent-strong); text-decoration: underline; }
 .evidens-legend li { font-size: var(--fs-md); color: var(--muted); margin-bottom: var(--sp-3); }
 .evidens-legend li strong { color: var(--ink); }
 
+/* Collapsible statement-by-statement breakdown on /resultat (below insights,
+   trade-offs, and robustness analysis) so the page leads with the ranking
+   rather than ~29 000 px of expanded tables. */
+.result-breakdown-details {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  padding: var(--sp-1) var(--sp-6);
+  margin: var(--sp-6) 0;
+}
+.result-breakdown-details > summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: var(--fs-xl);
+  padding: var(--sp-6) 0;
+  display: inline-block;
+}
+.result-breakdown-details > summary:hover { text-decoration: underline; }
+.result-breakdown-details[open] > summary { margin-bottom: var(--sp-2); }
+.result-breakdown-body { padding-bottom: var(--sp-6); }
+
 /* Jump index for the ~29 000 px results page (2026-10-23 review): 60
    statement tables with no way to reach one without scrolling. */
 .result-toc {

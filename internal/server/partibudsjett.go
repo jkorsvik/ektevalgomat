@@ -29,10 +29,11 @@ type partyBudgetSection struct {
 	Posts    int
 	Areas    int
 	// The drill-down: the area the reader asked for, with its bevilgninger.
-	SelectedArea int
-	SelectedDoc  string
-	SelectedURL  string
-	PostRows     []partyBudgetPostRow
+	SelectedArea     int
+	SelectedAreaName string
+	SelectedDoc      string
+	SelectedURL      string
+	PostRows         []partyBudgetPostRow
 	// Common is the comparable total, and Sort names the ordering in force.
 	Common partyBudgetCommon
 	Sort   string
@@ -46,6 +47,7 @@ type partyBudgetCol struct {
 
 type partyBudgetRow struct {
 	Area     int
+	Name     string
 	Document string
 	URL      string
 	Posts    int
@@ -217,7 +219,7 @@ func buildPartyBudgetSection(ds *data.Dataset) partyBudgetSection {
 	for _, tb := range tables {
 		netto := tb.Netto()
 		row := partyBudgetRow{
-			Area: tb.Area, Document: tb.Document, URL: tb.URL, Posts: tb.PostCount(),
+			Area: tb.Area, Name: partyBudgetAreaName(tb.Area), Document: tb.Document, URL: tb.URL, Posts: tb.PostCount(),
 		}
 		s.Posts += row.Posts
 
@@ -401,6 +403,7 @@ func selectArea(s partyBudgetSection, area int) partyBudgetSection {
 		return s
 	}
 	s.SelectedArea = area
+	s.SelectedAreaName = partyBudgetAreaName(area)
 	s.SelectedDoc = tb.Document
 	s.SelectedURL = tb.URL
 
@@ -483,4 +486,23 @@ func sortRows(s partyBudgetSection, mode string) partyBudgetSection {
 	}
 	s.Sort = mode
 	return s
+}
+
+// partyBudgetAreaName returns the official Norwegian name of rammeområde 0..23
+// for the 2025–2026 party-budget tables. Areas 1..22 come directly from
+// data.RammeAreaName (Innst. 2 S Table 3.2); areas 0 and 23 are Finanskomiteen's
+// two extra tables in Innst. 5 S (2025–2026): 90–99 loan/capital posts (kap.
+// 5999 etc.) and transfers to/from Statens pensjonsfond utland (kap. 2800/5800).
+func partyBudgetAreaName(area int) string {
+	if name := data.RammeAreaName(area); name != "" {
+		return name
+	}
+	switch area {
+	case 0:
+		return "Lånetransaksjoner"
+	case 23:
+		return "Statens pensjonsfond utland"
+	default:
+		return ""
+	}
 }

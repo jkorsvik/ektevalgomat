@@ -633,13 +633,28 @@
     var answeredCount = countAnswered();
     var skippedCount = countSkipped();
     var total = comparableTotal();
+    var tradeoffRoot = document.getElementById("result-tradeoff-root");
+    var breakdownRoot = document.getElementById("result-breakdown-root");
+    var wasBreakdownOpen = false;
+    if (breakdownRoot) {
+      var prevDetails = breakdownRoot.querySelector(".result-breakdown-details");
+      wasBreakdownOpen = !!(prevDetails && prevDetails.open);
+      breakdownRoot.innerHTML = "";
+    }
+    if (tradeoffRoot) tradeoffRoot.innerHTML = "";
     // A skip is a real reply: show the results page as soon as there is
     // anything to show, including a run of "vet ikke" answers (which are
     // then reported as skipped, not silently dropped).
     root.appendChild(
-      answeredCount + skippedCount > 0 ? renderResults(answeredCount, total) : renderResultsEmptyState()
+      answeredCount + skippedCount > 0
+        ? renderResults(answeredCount, total, {
+            tradeoffMount: tradeoffRoot,
+            breakdownMount: breakdownRoot,
+            breakdownOpen: wasBreakdownOpen,
+          })
+        : renderResultsEmptyState()
     );
-    root.appendChild(buildDeleteControl());
+    (breakdownRoot || root).appendChild(buildDeleteControl());
   }
 
   // ---- Quiz page (the / route) ----
@@ -1288,13 +1303,11 @@
   // visitor's own weights.
   function computeAggregate(statementList, useWeights) {
     var W = useWeights || weights;
-    var sums = {}, counts = {};
+    var pairsByParty = {}, den = {};
     DATA.parties.forEach(function (party) {
-      sums[party.id] = 0;
-      counts[party.id] = 0;
+      pairsByParty[party.id] = [];
+      den[party.id] = 0;
     });
-    var den = {};
-    DATA.parties.forEach(function (party) { den[party.id] = 0; });
     statementList.forEach(function (st) {
       var cells = DATA.cells[st.id] || {};
       var userAnswer = answers[st.id];
@@ -1308,17 +1321,16 @@
         var cell = cells[party.id] || {};
         var m = pct(userAnswer, cell.party_position);
         if (m === null) return;
-        sums[party.id] += m * w;
+        pairsByParty[party.id].push({ value: m, weight: w });
         den[party.id] += w;
-        counts[party.id] += 1;
       });
     });
     var rows = DATA.parties.map(function (party) {
-      var n = counts[party.id];
+      var pairs = pairsByParty[party.id];
       return {
         party: party,
-        avg: den[party.id] > 0 ? Math.round(sums[party.id] / den[party.id]) : null,
-        n: n,
+        avg: EkteScoring.weightedMean(pairs),
+        n: pairs.length,
         totalWeight: den[party.id],
       };
     });
@@ -1729,7 +1741,7 @@
     return box;
   }
 
-  function renderSummary() {
+  function renderSummary(tradeoffMount) {
     var documented = DATA.statements.filter(function (st) {
       // Only a position on the scale enters the match. A skipped
       // ("vet ikke") statement is NOT counted here, even when the party
@@ -1822,7 +1834,7 @@
     }
 
     wrap.appendChild(renderBarChart(overall));
-    wrap.appendChild(buildAvveining(documented));
+    (tradeoffMount || wrap).appendChild(buildAvveining(documented));
 
     var dims = [];
     var seenDim = {};
@@ -1949,35 +1961,19 @@
     return wrap;
   }
 
-  function renderResults(answeredCount, total) {
-    var wrap = el("div", "card results");
-    var complete = total > 0 && answeredCount >= total;
-    wrap.appendChild(
-      el(
-        "h2",
-        null,
-        complete
-          ? "Resultat"
-          : "Resultat så langt (" + answeredCount + " av " + total + " utsagn besvart)"
-      )
-    );
-    wrap.appendChild(
-      el(
-        "p",
-        "lede",
-        (complete
-          ? ""
-          : "Dette oppdateres etter hvert svar du gir. Du trenger ikke svare på alle for å se hvor du står. ") +
-          "Samsvar vises bare der partiet har en posisjon med kilde. " +
-          "«Ikke vurdert» betyr at ingen av kildene vi har hentet inn, viser partiets standpunkt på dette utsagnet. Det betyr ikke at partiet er nøytralt."
-      )
-    );
+  function renderStatementBreakdown(answeredCount, initiallyOpen) {
+    var details = document.createElement("details");
+    details.className = "result-breakdown-details";
+    if (initiallyOpen) details.open = true;
+    var summary = document.createElement("summary");
+    summary.textContent = "Se alle utsagn og kilder (" + answeredCount + " besvart)";
+    details.appendChild(summary);
+    var body = el("div", "result-breakdown-body");
+    details.appendChild(body);
 
-    // The evidence-strength label appears in a table column below but
-    // used to have no explanation anywhere on this page. It is defined on
-    // the statement pages and in /metode, but this is where people read
-    // it 119 times. A legend directly above the first table closes that
-    // gap without sending anyone to another page (2026-10-23 review).
+    // The evidence-strength label appears in the statement tables below. A
+    // legend directly above the tables closes the gap without sending anyone
+    // to another page (2026-10-23 review).
     var legend = document.createElement("details");
     legend.className = "disclosure evidens-legend";
     var legendSum = document.createElement("summary");
@@ -2007,31 +2003,10 @@
     ml.textContent = "Les mer om kildene og evidensstyrken";
     metodeLink.appendChild(ml);
     legend.appendChild(metodeLink);
-    wrap.appendChild(legend);
+    body.appendChild(legend);
 
-    // Say the skip count out loud. A "vet ikke" is a real reply but not a
-    // position, so it is held out of the match entirely — and a
-    // percentage must never read as more complete than the answers
-    // behind it (2026-10-12: "vet ikke" used to sit on the scale as 0 and
-    // silently score as agreement with a neutral party).
-    var skipped = countSkipped();
-    if (skipped > 0) {
-      wrap.appendChild(
-        el(
-          "p",
-          "lede",
-          "Du har svart «" + SKIP_LABEL + "» på " + skipped + " utsagn. " +
-            "De teller verken som enighet eller uenighet og er holdt helt utenfor samsvaret."
-        )
-      );
-    }
-
-    wrap.appendChild(renderSummary());
-
-    // The page is ~29 000 px tall with 60 statement tables. A compact
-    // jump index at the top is the cheapest way to make the detail
-    // reachable without a scroll marathon (2026-10-23 review). It is a
-    // <details> so it stays out of the way until asked for.
+    // A compact jump index inside the breakdown makes any of the 60 statement
+    // tables reachable without scrolling through all of them.
     var toc = document.createElement("details");
     toc.className = "disclosure result-toc";
     var tocSum = document.createElement("summary");
@@ -2046,7 +2021,7 @@
       tocGrid.appendChild(a);
     });
     toc.appendChild(tocGrid);
-    wrap.appendChild(toc);
+    body.appendChild(toc);
 
     DATA.statements.forEach(function (st) {
 
@@ -2088,7 +2063,7 @@
         appendArrow(link);
         empty.appendChild(link);
         section.appendChild(empty);
-        wrap.appendChild(section);
+        body.appendChild(section);
         return;
       }
 
@@ -2134,11 +2109,11 @@
       section.appendChild(table);
 
       if (undocumented.length > 0) {
-        var details = document.createElement("details");
-        details.className = "disclosure undocumented-toggle";
-        var summary = document.createElement("summary");
-        summary.textContent = undocumented.length + (undocumented.length === 1 ? " parti" : " partier") + " uten posisjon med kilde";
-        details.appendChild(summary);
+        var uDetails = document.createElement("details");
+        uDetails.className = "disclosure undocumented-toggle";
+        var uSummary = document.createElement("summary");
+        uSummary.textContent = undocumented.length + (undocumented.length === 1 ? " parti" : " partier") + " uten posisjon med kilde";
+        uDetails.appendChild(uSummary);
         var uTable = document.createElement("table");
         uTable.className = "party-overview party-overview-empty";
         var uHead = document.createElement("thead");
@@ -2159,8 +2134,8 @@
           uBody.appendChild(row);
         });
         uTable.appendChild(uBody);
-        details.appendChild(uTable);
-        section.appendChild(details);
+        uDetails.appendChild(uTable);
+        section.appendChild(uDetails);
       }
 
       var seeMore = el("p", "lede");
@@ -2171,8 +2146,62 @@
       seeMore.appendChild(a2);
       section.appendChild(seeMore);
 
-      wrap.appendChild(section);
+      body.appendChild(section);
     });
+
+    return details;
+  }
+
+  function renderResults(answeredCount, total, opts) {
+    var o = opts || {};
+    var wrap = el("div", "card results");
+    var complete = total > 0 && answeredCount >= total;
+    wrap.appendChild(
+      el(
+        "h2",
+        null,
+        complete
+          ? "Resultat"
+          : "Resultat så langt (" + answeredCount + " av " + total + " utsagn besvart)"
+      )
+    );
+    wrap.appendChild(
+      el(
+        "p",
+        "lede",
+        (complete
+          ? ""
+          : "Dette oppdateres etter hvert svar du gir. Du trenger ikke svare på alle for å se hvor du står. ") +
+          "Samsvar vises bare der partiet har en posisjon med kilde. " +
+          "«Ikke vurdert» betyr at ingen av kildene vi har hentet inn, viser partiets standpunkt på dette utsagnet. Det betyr ikke at partiet er nøytralt."
+      )
+    );
+
+    // Say the skip count out loud. A "vet ikke" is a real reply but not a
+    // position, so it is held out of the match entirely — and a
+    // percentage must never read as more complete than the answers
+    // behind it (2026-10-12: "vet ikke" used to sit on the scale as 0 and
+    // silently score as agreement with a neutral party).
+    var skipped = countSkipped();
+    if (skipped > 0) {
+      wrap.appendChild(
+        el(
+          "p",
+          "lede",
+          "Du har svart «" + SKIP_LABEL + "» på " + skipped + " utsagn. " +
+            "De teller verken som enighet eller uenighet og er holdt helt utenfor samsvaret."
+        )
+      );
+    }
+
+    wrap.appendChild(renderSummary(o.tradeoffMount || null));
+
+    var breakdown = renderStatementBreakdown(answeredCount, !!o.breakdownOpen);
+    if (o.breakdownMount) {
+      o.breakdownMount.appendChild(breakdown);
+    } else {
+      wrap.appendChild(breakdown);
+    }
 
     return wrap;
   }

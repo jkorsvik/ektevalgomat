@@ -573,3 +573,80 @@
 
 /* A date in a table must not break at the hyphens. */
 .date-cell { white-space: nowrap; }
+
+/* /personer: organisation subtitle inside role cell and GET filter bar */
+.role-org {
+  display: inline-block;
+  margin-top: var(--sp-1);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+.personer-filter {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
+  gap: var(--sp-4);
+  align-items: end;
+  margin: var(--sp-5) 0 var(--sp-3);
+  padding: var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.personer-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.personer-filter-field input,
+.personer-filter-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.personer-filter-submit {
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-5);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.personer-filter-submit:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+}
+
+.personer-filter-status {
+  margin: 0 0 var(--sp-4);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+@media (max-width: 720px) {
+  .personer-filter {
+    grid-template-columns: 1fr;
+  }
+  .personer-filter-submit {
+    width: 100%;
+  }
+}
+

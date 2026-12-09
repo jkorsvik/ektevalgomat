@@ -1,13 +1,17 @@
 package server
 
 import (
+	"io/fs"
 	"log/slog"
 	"net/http/httptest"
+	"net/url"
 	"os"
+	"strconv"
 	"strings"
 	"testing"
 
 	"github.com/jkorsvik/ektevalgomat/internal/data"
+	"github.com/jkorsvik/ektevalgomat/web"
 )
 
 func TestPersonerPageRenders(t *testing.T) {
@@ -241,5 +245,138 @@ func TestISODatePrefixAndShortGeneratedAtDoNotPanic(t *testing.T) {
 	})
 	if !strings.Contains(gotVote, "bygget 2026.") {
 		t.Errorf("formatVoteCoverage with short GeneratedAt = %q", gotVote)
+	}
+}
+
+func TestPersonerFilterByQuery(t *testing.T) {
+	srv := newTestServer()
+	full := buildPersonerView(data.Store, SnapshotDate)
+	if len(full.People) < 2 {
+		t.Fatal("need at least 2 people to test filtering")
+	}
+	target := full.People[0]
+
+	body := bodyOf(t, srv, "/personer?q="+strings.ReplaceAll(strings.ToLower(target.Name), " ", "+"))
+	if !strings.Contains(body, target.Name) {
+		t.Errorf("/personer?q= did not include matching person %q", target.Name)
+	}
+	if !strings.Contains(body, "Nullstill filter") {
+		t.Error("/personer?q= is missing 'Nullstill filter' reset link")
+	}
+	if !strings.Contains(body, "Viser ") {
+		t.Error("/personer?q= is missing result count ('Viser X av Y representanter')")
+	}
+
+	// Filtering by committee name (case-insensitive) must match committee members.
+	bodyComm := bodyOf(t, srv, "/personer?q=finanskomiteen")
+	if !strings.Contains(bodyComm, "Finanskomiteen") {
+		t.Error("/personer?q=finanskomiteen did not return Finanskomiteen members")
+	}
+	if strings.Contains(bodyComm, "Viser 0 av ") {
+		t.Error("/personer?q=finanskomiteen matched 0 people")
+	}
+
+	// Filtering by an organisation from a role must match that representative.
+	var orgQuery, orgOwner string
+	for _, p := range full.People {
+		for _, r := range p.Roles {
+			if len(r.Organisation) >= 6 && !strings.ContainsAny(r.Organisation, "&?=# ") {
+				orgQuery = strings.ToLower(r.Organisation)
+				orgOwner = p.Name
+				break
+			}
+		}
+		if orgQuery != "" {
+			break
+		}
+	}
+	if orgQuery != "" {
+		bodyOrg := bodyOf(t, srv, "/personer?q="+orgQuery)
+		if !strings.Contains(bodyOrg, orgOwner) {
+			t.Errorf("/personer?q=%s did not include organisation holder %q", orgQuery, orgOwner)
+		}
+	}
+}
+
+func TestPersonerFilterByPartyAndCombined(t *testing.T) {
+	srv := newTestServer()
+	full := buildPersonerView(data.Store, SnapshotDate)
+
+	// Pick the first party count.
+	var wantParty partyCount
+	for _, pc := range full.Parties {
+		if pc.Count > 0 {
+			wantParty = pc
+			break
+		}
+	}
+	if wantParty.ID == "" {
+		t.Fatal("partyCount.ID is empty; party filter cannot select by party ID")
+	}
+
+	body := bodyOf(t, srv, "/personer?parti="+wantParty.ID)
+	wantCount := strings.TrimSpace(strings.Join([]string{"Viser", strconv.Itoa(wantParty.Count), "av", strconv.Itoa(full.Total), "representanter"}, " "))
+	if !strings.Contains(body, wantCount) {
+		t.Errorf("/personer?parti=%s missing %q", wantParty.ID, wantCount)
+	}
+	if !strings.Contains(body, "Nullstill filter") {
+		t.Error("/personer?parti= missing 'Nullstill filter'")
+	}
+
+	// Combined ?q=&parti= narrows further.
+	var personInParty personRow
+	for _, p := range full.People {
+		if p.PartyID == wantParty.ID {
+			personInParty = p
+			break
+		}
+	}
+	combined := bodyOf(t, srv, "/personer?parti="+wantParty.ID+"&q="+url.QueryEscape(personInParty.Name))
+	if !strings.Contains(combined, personInParty.Name) {
+		t.Errorf("combined filter did not contain %q", personInParty.Name)
+	}
+	if !strings.Contains(combined, "Viser 1 av ") {
+		t.Errorf("combined exact-name filter did not narrow to 1 representative")
+	}
+}
+
+func TestPersonerFilterEmptyMatchAndXSS(t *testing.T) {
+	srv := newTestServer()
+
+	empty := bodyOf(t, srv, "/personer?q=ingen-treffer-denne-strengen-9999")
+	if !strings.Contains(empty, "Viser 0 av ") {
+		t.Error("empty match state did not report 'Viser 0 av ...'")
+	}
+	if !strings.Contains(empty, "Nullstill filter") {
+		t.Error("empty match state missing 'Nullstill filter'")
+	}
+
+	xssPayload := `"><script>alert(1)</script><img src=x onerror=alert(1)>`
+	xssBody := bodyOf(t, srv, "/personer?q="+url.QueryEscape(xssPayload))
+	if strings.Contains(xssBody, `<script>alert(1)</script>`) {
+		t.Error("/personer reflected unescaped <script> tag from ?q=")
+	}
+	if strings.Contains(xssBody, `<img src=x onerror=alert(1)>`) {
+		t.Error("/personer reflected unescaped <img> tag from ?q=")
+	}
+}
+
+func TestPersonerStylingUsesRomDotAndStyledRoleOrg(t *testing.T) {
+	body := bodyOf(t, newTestServer(), "/personer")
+	if strings.Contains(body, `class="party-tag bar-`) {
+		t.Error("/personer still renders undefined .bar-* classes on .party-tag")
+	}
+	if !strings.Contains(body, `class="rom-dot rom-dot-`) {
+		t.Error("/personer does not render .rom-dot .rom-dot-<party> identity dots")
+	}
+	if !strings.Contains(body, `/static/css/rommet.css`) {
+		t.Error("/personer does not link /static/css/rommet.css for .rom-dot tokens")
+	}
+	vizCSS, err := fs.ReadFile(web.Static, "static/css/viz.css")
+	if err != nil {
+		t.Fatalf("read viz.css: %v", err)
+	}
+	if !strings.Contains(string(vizCSS), ".role-org") {
+		t.Error("viz.css does not define styling for .role-org")
 	}
 }

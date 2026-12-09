@@ -377,8 +377,241 @@ check("loadAnswers leaves v3 blob untouched when setItem throws",
   { "utsagn-01": 1, "utsagn-04": 2, "utsagn-09": 2 });
 global.localStorage = savedLS;
 
+// --- 13. Regression tests for B-16 / B-20 bugs in analyse.js. ---------
+// 13a. "Mest uenighet" must show highest disagreement (lowest match%) FIRST.
+(function testMestUenighetOrder() {
+  var sixData = {
+    snapshot_date: "2026-10-12",
+    parties: [{ id: "a", name: "Parti A", short: "A" }],
+    statements: [
+      { id: "q1", number: 1, dimension: "D1", short_name: "En" },
+      { id: "q2", number: 2, dimension: "D1", short_name: "To" },
+      { id: "q3", number: 3, dimension: "D1", short_name: "Tre" },
+      { id: "q4", number: 4, dimension: "D1", short_name: "Fire" },
+      { id: "q5", number: 5, dimension: "D1", short_name: "Fem" },
+      { id: "q6", number: 6, dimension: "D1", short_name: "Seks" },
+    ],
+    cells: {
+      q1: { a: { party_position: 2 } },  // 100%
+      q2: { a: { party_position: 2 } },  // 100%
+      q3: { a: { party_position: 1 } },  // 75%
+      q4: { a: { party_position: 0 } },  // 50%
+      q5: { a: { party_position: -1 } }, // 25%
+      q6: { a: { party_position: -2 } }, // 0%
+    },
+  };
+  var sixAnswers = { q1: 2, q2: 2, q3: 2, q4: 2, q5: 2, q6: 2 };
+  var rows = A.contribution(sixData, sixAnswers);
+  var top = rows.slice(0, 3);
+  var bottom = typeof A.mostDisagreed === "function" ? A.mostDisagreed(rows, top, 3) : null;
+  check(
+    "mostDisagreed orders lowest match (highest disagreement) first",
+    bottom ? bottom.map(function (r) { return r.statement.id; }) : null,
+    ["q6", "q5", "q4"]
+  );
+  // Also verify tie-breaking in mostDisagreed keeps statement numbers ascending.
+  var tieBottom = typeof A.mostDisagreed === "function"
+    ? A.mostDisagreed(
+        [
+          { statement: { id: "t1", number: 1 }, avg: 100 },
+          { statement: { id: "t2", number: 2 }, avg: 100 },
+          { statement: { id: "t3", number: 3 }, avg: 75 },
+          { statement: { id: "t4", number: 4 }, avg: 25 },
+          { statement: { id: "t5", number: 5 }, avg: 0 },
+          { statement: { id: "t6", number: 6 }, avg: 0 },
+        ],
+        [],
+        3
+      )
+    : null;
+  check(
+    "mostDisagreed breaks equal-disagreement ties by statement number",
+    tieBottom ? tieBottom.map(function (r) { return r.statement.id; }) : null,
+    ["t5", "t6", "t4"]
+  );
+
+  // Also test the actual rendered DOM of sectionContribution via A.render().
+  function fakeEl(tag) {
+    return {
+      tagName: tag.toUpperCase(),
+      className: "",
+      children: [],
+      attrs: {},
+      _text: "",
+      set textContent(v) { this._text = String(v); this.children = []; },
+      get textContent() {
+        return this._text + this.children.map(function (c) { return c.textContent; }).join("");
+      },
+      set innerHTML(v) { this._text = ""; this.children = []; },
+      appendChild: function (c) { this.children.push(c); return c; },
+      setAttribute: function (k, v) { this.attrs[k] = String(v); },
+    };
+  }
+  var prevDoc = global.document;
+  global.document = { createElement: fakeEl };
+  try {
+    var mount = fakeEl("div");
+    A.render(sixData, sixAnswers, mount, {});
+    var txt = mount.textContent;
+    var uenighetIdx = txt.indexOf("Mest uenighet");
+    var q6Idx = txt.indexOf("Utsagn 6: Seks", uenighetIdx);
+    var q4Idx = txt.indexOf("Utsagn 4: Fire", uenighetIdx);
+    check(
+      "render() 'Mest uenighet' places 0%-match Utsagn 6 before 50%-match Utsagn 4",
+      uenighetIdx !== -1 && q6Idx !== -1 && q4Idx !== -1 && q6Idx < q4Idx,
+      true
+    );
+  } finally {
+    global.document = prevDoc;
+  }
+})();
+
+// 13b. Deterministic tie-breaking by canonical party ID (independent of payload order).
+(function testDeterministicTieBreaking() {
+  var order1 = A.ranked([
+    { partyId: "v", avg: 75 },
+    { partyId: "ap", avg: 75 },
+    { partyId: "h", avg: 75 },
+    { partyId: "sv", avg: null },
+    { partyId: "frp", avg: null },
+  ]).map(function (r) { return r.partyId; });
+  var order2 = A.ranked([
+    { partyId: "h", avg: 75 },
+    { partyId: "v", avg: 75 },
+    { partyId: "ap", avg: 75 },
+    { partyId: "frp", avg: null },
+    { partyId: "sv", avg: null },
+  ]).map(function (r) { return r.partyId; });
+  check("ranked breaks ties deterministically by partyId (order1)", order1, ["ap", "h", "v", "frp", "sv"]);
+  check("ranked breaks ties deterministically regardless of input order", order2, order1);
+  check("topPartyId is independent of payload party order on ties",
+    A.topPartyId([{ partyId: "v", avg: 75 }, { partyId: "ap", avg: 75 }]),
+    "ap");
+})();
+
+// 13c. Stability denominator must exclude skipped checks (r.top === null).
+(function testSkippedDenominator() {
+  var names = {
+    a: { id: "a", name: "Parti A", short: "A" },
+    b: { id: "b", name: "Parti B", short: "B" },
+  };
+  var partial = A.summarizeStability("b", [
+    { removed: "s1", top: "b" },
+    { removed: "s2", top: "b" },
+    { removed: "s3", top: null },
+  ]);
+  check("summarizeStability tracks evaluated = total - skipped", partial.evaluated, 2);
+
+  // Minimal DOM stub to test stabilityLine, render, and renderInsights text output.
+  function fakeEl(tag) {
+    return {
+      tagName: tag.toUpperCase(),
+      className: "",
+      children: [],
+      attrs: {},
+      _text: "",
+      set textContent(v) { this._text = String(v); this.children = []; },
+      get textContent() {
+        return this._text + this.children.map(function (c) { return c.textContent; }).join("");
+      },
+      set innerHTML(v) { this._text = ""; this.children = []; },
+      appendChild: function (c) { this.children.push(c); return c; },
+      setAttribute: function (k, v) { this.attrs[k] = String(v); },
+    };
+  }
+  var prevDoc = global.document;
+  global.document = { createElement: fakeEl };
+  try {
+    var linePartial = typeof A.stabilityLine === "function"
+      ? A.stabilityLine("utsagn", partial, names).textContent
+      : "";
+    check(
+      "stabilityLine uses evaluated denominator (2 av 2, never 2 av 3 when 1 skipped)",
+      linePartial.indexOf("2 av 2 tilfeller") !== -1,
+      true
+    );
+
+    var allSkipped = A.summarizeStability("b", [{ removed: "D1", top: null }]);
+    var lineAllSkipped = typeof A.stabilityLine === "function"
+      ? A.stabilityLine("tema", allSkipped, names).textContent
+      : "";
+    check(
+      "stabilityLine does not print '0 av 1 tilfeller' when every check was skipped",
+      lineAllSkipped.indexOf("0 av 1") === -1 && lineAllSkipped.indexOf("ikke nok") !== -1,
+      true
+    );
+
+    // insightStabilityLine when theme check is skipped (1 dimension only)
+    var insLine = A.insightStabilityLine(
+      ["Parti B"],
+      [],
+      { total: 10, unchanged: 10, skipped: 0 },
+      { total: 1, unchanged: 0, skipped: 1 },
+      "b"
+    );
+    check(
+      "insightStabilityLine omits skipped 0-of-1 theme check",
+      insLine,
+      "Parti B blir øverst i 10 av 10 enkeltutsagn og ved lik vekt per tema."
+    );
+
+    // renderInsights denominator for alternativeDetails must exclude skipped theme checks.
+    // 10 statements all in ONE dimension D1: removing D1 leaves 0 statements (skipped=1).
+    // Party A wins overall (9 at 100%, 1 at 0% = 90%), Party B has 10 at 75% = 75%...
+    // Actually make a close flip: A and B both near top so removing 1 statement flips to B.
+    var oneDimStmts = [];
+    var oneDimCells = {};
+    var oneDimAns = {};
+    for (var i = 1; i <= 10; i++) {
+      var sid = "d" + i;
+      oneDimStmts.push({ id: sid, number: i, dimension: "D1", short_name: "S" + i });
+      oneDimAns[sid] = 2;
+      // Statements 1..5: A=2 (100), B=1 (75); statements 6..10: A=0 (50), B=1 (75) except d10: A=1 (75), B=0 (50)
+      // Wait: compute cleanly:
+      // d1..d5: A=2(100), B=0(50) -> sum A=500, B=250
+      // d6..d9: A=0(50),  B=2(100) -> sum A=700, B=650
+      // d10:    A=0(50),  B=1(75) -> sum A=750(75%), B=725(73%) -> baseTop = a
+      // Removing d1..d5 (5 checks): A=650/9=72, B=675/9=75 -> flips to b (5 flips!)
+      // Theme stability: 1 theme D1 -> removing D1 yields null -> skipped=1, evaluated=0!
+      // equalTop: same as baseTop ("a") -> 1 evaluated check.
+      // Total evaluated checks = 10 (statements) + 0 (theme, skipped!) + 1 (equalTop) = 11 (NOT 12!).
+      if (i <= 5) oneDimCells[sid] = { a: { party_position: 2 }, b: { party_position: 0 } };
+      else if (i <= 9) oneDimCells[sid] = { a: { party_position: 0 }, b: { party_position: 2 } };
+      else oneDimCells[sid] = { a: { party_position: 0 }, b: { party_position: 1 } };
+    }
+    var oneDimData = {
+      snapshot_date: "2026-10-12",
+      parties: [
+        { id: "a", name: "Parti A", short: "A" },
+        { id: "b", name: "Parti B", short: "B" },
+      ],
+      statements: oneDimStmts,
+      cells: oneDimCells,
+    };
+    var mount = fakeEl("div");
+    A.renderInsights(oneDimData, oneDimAns, mount, {});
+    check(
+      "renderInsights alternativeDetails denominator excludes skipped theme check (5 av 11, not 5 av 12)",
+      mount.textContent.indexOf("Parti B (5 av 11)") !== -1,
+      true
+    );
+  } finally {
+    global.document = prevDoc;
+  }
+})();
+
+// 13d. Dead wsum variable removed and aggregate() reuses scoring.js weightedMean().
+(function testNoDeadWsumAndReusesScoring() {
+  var fs = require("fs");
+  var path = require("path");
+  var src = fs.readFileSync(path.join(__dirname, "..", "web", "static", "js", "analyse.js"), "utf8");
+  check("analyse.js has no dead wsum variable", /\bwsum\b/.test(src), false);
+  check("analyse.js aggregate reuses S.weightedMean", src.indexOf("S.weightedMean(") !== -1, true);
+})();
+
 if (failures > 0) {
   console.error("\n" + failures + " check(s) failed");
   process.exit(1);
 }
 console.log("\nall checks passed");
+

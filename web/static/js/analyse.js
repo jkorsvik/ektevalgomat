@@ -122,28 +122,26 @@
   // aggregate can never be mistaken for a different answer. Omitted, every
   // weight is 1 and the result is the plain mean, exactly as before.
   function aggregate(data, answers, statementIds, weights) {
-    var num = {}, den = {}, counts = {}, wsum = {};
-    data.parties.forEach(function (p) { num[p.id] = 0; den[p.id] = 0; counts[p.id] = 0; wsum[p.id] = 0; });
+    var pairsByParty = {}, den = {};
+    data.parties.forEach(function (p) { pairsByParty[p.id] = []; den[p.id] = 0; });
     statementIds.forEach(function (id) {
       var reply = answers[id];
       if (!S.isPosition(reply)) return;
       var cells = data.cells[id] || {};
       var w = S.weightOf(weights, id);
-      if (w > 1) wsum[id] = w;
       data.parties.forEach(function (p) {
         var m = S.pct(reply, positionOf(cells[p.id]));
         if (m === null) return;
-        num[p.id] += m * w;
+        pairsByParty[p.id].push({ value: m, weight: w });
         den[p.id] += w;
-        counts[p.id] += 1;
       });
     });
     return data.parties.map(function (p) {
-      var n = counts[p.id];
+      var pairs = pairsByParty[p.id];
       return {
         partyId: p.id, party: p,
-        avg: den[p.id] > 0 ? Math.round(num[p.id] / den[p.id]) : null,
-        n: n,
+        avg: S.weightedMean(pairs),
+        n: pairs.length,
         // totalWeight lets the result page say whether an answer was
         // weighted at all, rather than assuming the visitor used it.
         totalWeight: den[p.id],
@@ -160,17 +158,29 @@
       .map(function (st) { return st; });
   }
 
+  function partyTieKey(r) {
+    if (r && r.partyId !== undefined && r.partyId !== null) return String(r.partyId);
+    if (r && r.party && r.party.id !== undefined && r.party.id !== null) return String(r.party.id);
+    if (r && r.party && r.party.short !== undefined && r.party.short !== null) return String(r.party.short);
+    return "";
+  }
+
   // ranked sorts aggregate rows best first, parties with no score last,
-  // with a stable tie-break on the payload's own party order.
+  // breaking ties deterministically by canonical party ID rather than
+  // arbitrary payload order.
   function ranked(rows) {
     return rows
       .map(function (r, i) { return { r: r, i: i }; })
       .sort(function (a, b) {
-        if (a.r.avg === null && b.r.avg === null) return a.i - b.i;
+        if (a.r.avg === null && b.r.avg === null) {
+          var ka = partyTieKey(a.r), kb = partyTieKey(b.r);
+          return ka < kb ? -1 : ka > kb ? 1 : a.i - b.i;
+        }
         if (a.r.avg === null) return 1;
         if (b.r.avg === null) return -1;
         if (b.r.avg !== a.r.avg) return b.r.avg - a.r.avg;
-        return a.i - b.i;
+        var ta = partyTieKey(a.r), tb = partyTieKey(b.r);
+        return ta < tb ? -1 : ta > tb ? 1 : a.i - b.i;
       })
       .map(function (x) { return x.r; });
   }
@@ -227,6 +237,20 @@
     return rows.filter(function (r) { return r.avg < 100; });
   }
 
+  // mostDisagreed picks up to limit rows not in exclude, ordered with the
+  // highest disagreement (lowest match%) first and ties broken by statement
+  // number.
+  function mostDisagreed(rows, exclude, limit) {
+    var skip = exclude || [];
+    var n = typeof limit === "number" ? limit : 3;
+    return rows
+      .filter(function (r) { return skip.indexOf(r) === -1; })
+      .sort(function (a, b) {
+        return a.avg - b.avg || a.statement.number - b.statement.number;
+      })
+      .slice(0, n);
+  }
+
   // documentationGaps lists answered statements whose documentation is
   // missing (some or all parties have no coded position) or flagged
   // (a documented cell whose own evidence reports a contradiction, a
@@ -277,16 +301,19 @@
   // documented pair is left out of that party's own mean, never padded.
   function themeEqualWeight(data, answers) {
     var dims = dimensionIds(data, contributingIds(data, answers));
+    var byDim = dims.map(function (d) {
+      var rows = aggregate(data, answers, d.ids);
+      var m = {};
+      rows.forEach(function (r) { m[r.partyId] = r; });
+      return m;
+    });
     return data.parties.map(function (p) {
       var perTheme = [];
-      dims.forEach(function (d) {
-        var row = aggregate(data, answers, d.ids).filter(function (r) { return r.partyId === p.id; })[0];
-        if (row && row.avg !== null) perTheme.push(row.avg);
+      byDim.forEach(function (m) {
+        var row = m[p.id];
+        if (row && row.avg !== null) perTheme.push({ value: row.avg, weight: 1 });
       });
-      var avg = perTheme.length
-        ? Math.round(perTheme.reduce(function (a, b) { return a + b; }, 0) / perTheme.length)
-        : null;
-      return { partyId: p.id, party: p, avg: avg, themes: perTheme.length };
+      return { partyId: p.id, party: p, avg: S.weightedMean(perTheme), themes: perTheme.length };
     });
   }
 
@@ -299,7 +326,14 @@
       if (r.top === baseTop) unchanged++;
       else flips[r.top] = (flips[r.top] || 0) + 1;
     });
-    return { baseTop: baseTop, total: results.length, unchanged: unchanged, skipped: skipped, flips: flips };
+    return {
+      baseTop: baseTop,
+      total: results.length,
+      evaluated: results.length - skipped,
+      unchanged: unchanged,
+      skipped: skipped,
+      flips: flips,
+    };
   }
 
   // stability removes one statement at a time and reports how often the top
@@ -432,14 +466,10 @@
     head.appendChild(subhead("Mest enighet"));
     top.forEach(function (r) { head.appendChild(rowEl(r)); });
 
-    if (rows.length > 3) {
+    var bottom = mostDisagreed(rows, top, 3);
+    if (bottom.length > 0) {
       head.appendChild(subhead("Mest uenighet"));
-      rows
-        .slice(-3)
-        .forEach(function (r) {
-          if (top.indexOf(r) !== -1) return;
-          head.appendChild(rowEl(r));
-        });
+      bottom.forEach(function (r) { head.appendChild(rowEl(r)); });
     }
     return head;
   }
@@ -533,14 +563,17 @@
 
   function stabilityLine(word, st, names) {
     var p = el("p", "lede");
-    if (st.baseTop === null) {
+    var evaluated = st.total - (st.skipped || 0);
+    if (st.baseTop === null || evaluated <= 0) {
       p.textContent = "Det er ikke nok dokumenterte posisjoner til å vurdere stabiliteten på " + word + ".";
       return p;
     }
     var text =
       "Ett " + word + " om gangen: partiet på topp (" + names[st.baseTop].name + ") holder seg i " +
-      st.unchanged + " av " + st.total + " tilfeller.";
-    var flipIds = Object.keys(st.flips);
+      st.unchanged + " av " + evaluated + " tilfeller.";
+    var flipIds = Object.keys(st.flips).sort(function (a, b) {
+      return st.flips[b] - st.flips[a] || (a < b ? -1 : a > b ? 1 : 0);
+    });
     if (flipIds.length > 0) {
       text += " Ellers går toppen til " +
         flipIds.map(function (id) { return names[id].name + " (" + st.flips[id] + ")"; }).join(", ") + ".";
@@ -586,16 +619,21 @@
     if (leaderNames.length > 1) {
       return "Resultatet har ingen entydig leder. Se den fullstendige stabilitetsanalysen under.";
     }
-    var line = leaderNames[0] + " blir øverst i " + statementSt.unchanged + " av " +
-      statementSt.total + " enkeltutsagn og i " + themeSt.unchanged + " av " +
-      themeSt.total + " temasjekker";
-    if (equalTop !== null) line += " og ved lik vekt per tema";
-    return line + ".";
+    var stmtEval = statementSt.total - (statementSt.skipped || 0);
+    var themeEval = themeSt.total - (themeSt.skipped || 0);
+    var parts = [];
+    if (stmtEval > 0) parts.push("i " + statementSt.unchanged + " av " + stmtEval + " enkeltutsagn");
+    if (themeEval > 0) parts.push("i " + themeSt.unchanged + " av " + themeEval + " temasjekker");
+    if (equalTop !== null) parts.push("ved lik vekt per tema");
+    if (parts.length === 0) {
+      return "Det er for få vurderbare kontroller til å si hvor stødig toppen er.";
+    }
+    return leaderNames[0] + " blir øverst " + parts.join(" og ") + ".";
   }
 
-  // renderInsights puts the decision-relevant analysis before the ranking:
-  // who else can reach the top under a small change, which statements explain
-  // the leaders, and where the visitor still disagrees with those parties.
+  // renderInsights puts the decision-relevant analysis directly below the
+  // ranking: who else can reach the top under a small change, which statements
+  // explain the leaders, and where the visitor still disagrees with those parties.
   function renderInsights(data, answers, mountEl, weights) {
     if (!mountEl) return null;
     mountEl.innerHTML = "";
@@ -624,9 +662,12 @@
     var alternativeIds = Object.keys(alternatives).sort(function (a, b) {
       return alternatives[b] - alternatives[a] || names[a].name.localeCompare(names[b].name, "nb");
     });
+    var totalChecks =
+      (statementStability.total - (statementStability.skipped || 0)) +
+      (themeSt.total - (themeSt.skipped || 0)) +
+      (equalTop !== null ? 1 : 0);
     var alternativeDetails = alternativeIds.map(function (id) {
-      return names[id].name + " (" + alternatives[id] + " av " +
-        (statementStability.total + themeSt.total + 1) + ")";
+      return names[id].name + " (" + alternatives[id] + " av " + totalChecks + ")";
     });
 
     var card = el("section", "insights");
@@ -732,12 +773,14 @@
     contribution: contribution,
     partyContribution: partyContribution,
     actualDisagreements: actualDisagreements,
+    mostDisagreed: mostDisagreed,
     documentationGaps: documentationGaps,
     dimensionIds: dimensionIds,
     themeEqualWeight: themeEqualWeight,
     summarizeStability: summarizeStability,
     stability: stability,
     themeStability: themeStability,
+    stabilityLine: stabilityLine,
     pctStepClass: pctStepClass,
     insightStabilityLine: insightStabilityLine,
     renderInsights: renderInsights,

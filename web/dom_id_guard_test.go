@@ -88,6 +88,26 @@ func TestStatementCardIdHasOneSource(t *testing.T) {
 		lookups, len(found), strings.Count(src, `"utsagn-"`), strings.Count(src, "statementCardId("), selfBuilt)
 }
 
+// TestQuizShortcutsScopedToQuizFrame enforces WCAG 2.1.4 (Character Key
+// Shortcuts): single-character keys (1-5, s/S) in quiz.js must only trigger
+// when focus is inside #quiz-frame, never when focus is on header navigation,
+// search inputs, or buttons elsewhere on the page.
+func TestQuizShortcutsScopedToQuizFrame(t *testing.T) {
+	b, err := fs.ReadFile(Static, "static/js/quiz.js")
+	if err != nil {
+		t.Fatalf("read quiz.js: %v", err)
+	}
+	src := stripJSComments(string(b))
+	idx := strings.Index(src, `addEventListener("keydown"`)
+	if idx < 0 {
+		t.Fatal("quiz.js: keydown listener not found")
+	}
+	handler := src[idx:]
+	if !strings.Contains(handler, `"quiz-frame"`) || !strings.Contains(handler, `.contains(`) {
+		t.Error("quiz.js: keydown single-key shortcuts are not scoped to #quiz-frame via .contains(target)")
+	}
+}
+
 // stripJSComments removes block and line comments so a test that asserts on
 // source text cannot be satisfied or broken by prose.
 func stripJSComments(s string) string {

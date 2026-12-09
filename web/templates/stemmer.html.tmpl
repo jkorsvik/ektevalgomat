@@ -12,7 +12,7 @@
 
 {{template "header" .}}
 
-<main>
+<main id="main-content">
   <span class="snapshot-badge">Øyeblikksbilde: hendelser til og med {{.SnapshotDate}}</span>
 
   {{/* Generated, never hand-written: every cell below is computed from the votes
@@ -111,12 +111,14 @@
   </div>
 
   <h3>Hvor mange voteringer hvert parti faktisk tok stilling i</h3>
-  <table class="data-table">
-    <thead><tr><th>Parti</th><th>Voteringer med stemme</th><th>Dekning</th></tr></thead>
-    <tbody>
-      {{range .Parties}}<tr><th><span class="rom-dot rom-dot-{{.ID}}"></span>{{.Short}}</th><td>{{.Votes}}</td><td><span class="kart-bar" aria-hidden="true"><span class="kart-bar-fill {{.BarClass}}"></span></span></td></tr>{{end}}
-    </tbody>
-  </table>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead><tr><th>Parti</th><th>Voteringer med stemme</th><th>Dekning</th></tr></thead>
+      <tbody>
+        {{range .Parties}}<tr><th><span class="rom-dot rom-dot-{{.ID}}"></span>{{.Short}}</th><td>{{.Votes}}</td><td><span class="kart-bar" aria-hidden="true"><span class="kart-bar-fill {{.BarClass}}"></span></span></td></tr>{{end}}
+      </tbody>
+    </table>
+  </div>
 
   <h3>Voteringene bak tallene</h3>
   <p class="prose-lede">
@@ -124,18 +126,20 @@
     side hvert parti tok. {{.Unanimous}} av dem ble vedtatt enstemmig og teller
     derfor ikke i en sammenligning.
   </p>
-  <table class="data-table">
-    <thead><tr><th>Votering</th><th>Forslag</th><th>Stemmer</th></tr></thead>
-    <tbody>
-      {{range .Votes}}
-      <tr>
-        <td class="mono">{{.ID}}</td>
-        <td>{{if .Forslag}}{{.Forslag}}{{else}}<span class="muted">forslagsteksten er ikke publisert i eksporten</span>{{end}}</td>
-        <td>{{range .Sides}}<span class="vote-side vote-pill">{{.Party}}: {{.Side}}</span> {{end}}</td>
-      </tr>
-      {{end}}
-    </tbody>
-  </table>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead><tr><th>Votering</th><th>Forslag</th><th>Stemmer</th></tr></thead>
+      <tbody>
+        {{range .Votes}}
+        <tr>
+          <td class="mono">{{.ID}}</td>
+          <td>{{if .Forslag}}{{.Forslag}}{{else}}<span class="muted">forslagsteksten er ikke publisert i eksporten</span>{{end}}</td>
+          <td>{{range .Sides}}<span class="vote-side vote-pill">{{.Party}}: {{.Side}}</span> {{end}}</td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
   <p class="prose-lede">
     Listen viser de {{len .Votes}} voteringene som en kilde viser til, fordi det er
     dem et tall kan etterprøves mot. {{.VotesUnlisted}} av
@@ -147,7 +151,6 @@
 
 </main>
 
-
-{{template "footerlinks"}}
+{{template "sitefooter"}}
 </body>
 </html>

@@ -14,7 +14,7 @@
      vil gjøre" in one place; the utsagn pages answer "hva gjorde de". A
      party the autopilot has not read yet says so, rather than showing an
      empty section that reads like "the party promises nothing". */}}
-<main>
+<main id="main-content">
   <h1>Partiprogrammene</h1>
   <section class="hero">
     <div class="hero-meta">
@@ -41,7 +41,7 @@
     </div>
     <div class="program-nav-row">
       <span class="program-nav-label">Tema</span>
-      {{if .Focused}}<a class="program-nav-link is-active" href="/partier">Alle temaer</a>{{end}}
+      <a class="program-nav-link{{if not .Focused}} is-active{{end}}" href="/partier">Alle temaer</a>
       {{range .Dimensions}}<a class="program-nav-link{{if eq .Slug $.Tema}} is-active{{end}}" href="/partier?tema={{.Slug}}">{{.Name}} <span class="program-nav-count">{{.Count}}</span></a>{{end}}
     </div>
     {{if .Focused}}
@@ -98,7 +98,6 @@
   {{end}}
 </main>
 
-<footer class="wrap"><p>Ekte valgomat viser hva partiene sier og hva de gjorde, hver for seg, med kilder. Se <a href="/metode">metoden</a>. Datasettet kan lastes ned under <a href="/data">åpne data</a>.</p>  {{template "footerlinks"}}
-</footer>
+{{template "sitefooter"}}
 </body>
 </html>

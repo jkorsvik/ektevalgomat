@@ -12,7 +12,7 @@
 
 {{template "header" .}}
 
-<main>
+<main id="main-content">
   <span class="snapshot-badge">Kilde: SSB tabell {{.Table}}, hentet {{.RetrievedAt}}</span>
 
   {{/* Derived, never hand-written: every figure is computed from the finance
@@ -130,26 +130,30 @@
     ikke partienes regnskap. Samme krone, to definisjoner: tallene her legges
     aldri sammen med regnskapstallene over, og de er ikke et delsett av dem.
   </p>
-  <table class="data-table">
-    <thead>
-      <tr><th>År</th><th>Registrerte bidrag i alt</th><th>Omfang</th></tr>
-    </thead>
-    <tbody>
-      {{range .RegisterTotals}}
-      <tr><th>{{.Year}}</th><td>{{.Millions}}</td><td><span class="kart-bar" aria-hidden="true"><span class="kart-bar-fill {{.BarClass}}"></span></span></td></tr>
-      {{end}}
-    </tbody>
-  </table>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr><th>År</th><th>Registrerte bidrag i alt</th><th>Omfang</th></tr>
+      </thead>
+      <tbody>
+        {{range .RegisterTotals}}
+        <tr><th>{{.Year}}</th><td>{{.Millions}}</td><td><span class="kart-bar" aria-hidden="true"><span class="kart-bar-fill {{.BarClass}}"></span></span></td></tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
 
   <p class="prose-lede">Per parti, {{.RegisterYear}}, millioner kroner:</p>
-  <table class="data-table">
-    <thead><tr><th>Parti</th><th>Registrerte bidrag</th><th>Andel mot største</th></tr></thead>
-    <tbody>
-      {{range .RegisterLatest}}
-      <tr><th title="{{.Name}}">{{.Short}}</th><td>{{.Millions}}</td><td><span class="kart-bar" aria-hidden="true"><span class="kart-bar-fill {{.BarClass}}"></span></span></td></tr>
-      {{end}}
-    </tbody>
-  </table>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead><tr><th>Parti</th><th>Registrerte bidrag</th><th>Andel mot største</th></tr></thead>
+      <tbody>
+        {{range .RegisterLatest}}
+        <tr><th title="{{.Name}}">{{.Short}}</th><td>{{.Millions}}</td><td><span class="kart-bar" aria-hidden="true"><span class="kart-bar-fill {{.BarClass}}"></span></span></td></tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
 
   <p class="prose-lede">
     Giverlisten per bidrag er ikke med. Registerets paginerte endepunkt svarer
@@ -178,7 +182,6 @@
 
 </main>
 
-
-{{template "footerlinks"}}
+{{template "sitefooter"}}
 </body>
 </html>

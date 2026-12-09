@@ -2197,13 +2197,13 @@
   }
 
   // Number-key shortcuts (2026-10-23 review): 1-5 pick a point on the
-  // scale, S picks «vet ikke». Restricted to the one-question view —
-  // in utforskermodus every card is on screen at once, so "the current
-  // statement" would be whichever one happened to be in view. A modifier
-  // key or a text field turns the shortcut off, so it can never eat a
-  // normal keystroke. The action is a real .click() on the same button a
-  // pointer would use, so focus, aria-pressed and the announce() call all
-  // follow the existing path instead of a second implementation.
+  // scale, S picks «vet ikke». Restricted to the one-question view and
+  // scoped to #quiz-frame (WCAG 2.1.4: character key shortcuts are only
+  // active when the quiz component has focus). A modifier key or a text
+  // field also turns the shortcut off, so it can never eat a normal
+  // keystroke. The action is a real .click() on the same button a pointer
+  // would use, so focus, aria-pressed and the announce() call all follow
+  // the existing path instead of a second implementation.
   document.addEventListener("keydown", function (e) {
     if (PAGE === "resultat") return;
     if (viewMode !== "enkel") return;
@@ -2211,6 +2211,8 @@
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+    var quizFrame = document.getElementById("quiz-frame");
+    if (!quizFrame || !t || !quizFrame.contains(t)) return;
     var stList = activeStatements();
     var st = stList[currentIndex];
     if (!st) return;

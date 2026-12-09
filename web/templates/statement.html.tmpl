@@ -22,7 +22,7 @@
   <span>{{.Statement.Dimension}} · utsagn {{.Statement.Number}}</span>
 </nav>
 
-<main>
+<main id="main-content">
   {{/* HERO: the statement text is the page's one unambiguous subject.
        Everything else (dimension, number, snapshot date) is wayfinding
        metadata and must visually recede behind it, not compete with it. */}}
@@ -31,7 +31,7 @@
       <span class="hero-dimension">{{.Statement.Dimension}}</span>
       <span class="hero-number">Utsagn {{.Statement.Number}}</span>
     </div>
-    <p class="statement-text">{{.Statement.Text}}</p>
+    <h1 class="statement-text">{{.Statement.Text}}</h1>
     {{if .Statement.PrimaryQuestion}}
     <p class="hero-question"><strong>Hva handler dette om?</strong> {{.Statement.PrimaryQuestion}}</p>
     {{end}}

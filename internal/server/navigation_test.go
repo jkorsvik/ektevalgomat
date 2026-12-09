@@ -25,7 +25,16 @@ func TestNavigationGroupsAreExplicitAndMarkExploreCurrent(t *testing.T) {
 		}
 	}
 	body := bodyOf(t, newTestServer(), "/rommet")
-	if !strings.Contains(body, `<summary aria-current="page">Utforsk</summary>`) {
-		t.Error("the collapsed Utforsk menu does not mark its own section as current")
+	if !strings.Contains(body, `<summary class="is-current">Utforsk</summary>`) {
+		t.Error("the collapsed Utforsk menu does not mark its own section with class=\"is-current\"")
+	}
+	if strings.Contains(body, `<summary aria-current="page">`) {
+		t.Error("the Utforsk <summary> must not duplicate aria-current=\"page\"")
+	}
+	if !strings.Contains(body, `<a href="/rommet" aria-current="page">`) {
+		t.Error("the active explore link /rommet does not carry aria-current=\"page\"")
+	}
+	if got := strings.Count(body, `aria-current="page"`); got != 1 {
+		t.Errorf("/rommet has %d aria-current=\"page\" attributes, want exactly 1", got)
 	}
 }

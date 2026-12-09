@@ -11,7 +11,7 @@
 
 {{template "header" .}}
 
-<main>
+<main id="main-content">
   <span class="snapshot-badge">Kilde: {{.SourceName}}, hentet {{.RetrievedAt}}</span>
 
   {{/* Derived, never hand-written: every figure is computed from the ownership
@@ -139,7 +139,6 @@
 
 </main>
 
-
-{{template "footerlinks"}}
+{{template "sitefooter"}}
 </body>
 </html>

@@ -12,7 +12,7 @@
 
 {{template "header" .}}
 
-<main>
+<main id="main-content">
   <span class="snapshot-badge">Øyeblikksbilde: hendelser til og med {{.SnapshotDate}}</span>
 
   {{/* Derived, never hand-written: every cell is computed from the dataset at
@@ -94,22 +94,24 @@
     {{.TotalCoded}} kodede posisjoner har det. Resten er enkeltobservasjoner, og
     det er derfor denne siden ikke tegner noen utviklingskurve.
   </p>
-  <table class="data-table">
-    <thead>
-      <tr><th>Parti</th><th>Kodede posisjoner</th><th>Med to datoer</th><th>Eldste år</th><th>Nyeste år</th></tr>
-    </thead>
-    <tbody>
-      {{range .Parties}}
-      <tr>
-        <th><span class="rom-dot rom-dot-{{.ID}}"></span>{{.Short}}</th>
-        <td>{{.Coded}}</td>
-        <td>{{.MultiDate}}</td>
-        <td>{{if .Oldest}}{{.Oldest}}{{else}}<span class="muted">–</span>{{end}}</td>
-        <td>{{if .Newest}}{{.Newest}}{{else}}<span class="muted">–</span>{{end}}</td>
-      </tr>
-      {{end}}
-    </tbody>
-  </table>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr><th>Parti</th><th>Kodede posisjoner</th><th>Med to datoer</th><th>Eldste år</th><th>Nyeste år</th></tr>
+      </thead>
+      <tbody>
+        {{range .Parties}}
+        <tr>
+          <th><span class="rom-dot rom-dot-{{.ID}}"></span>{{.Short}}</th>
+          <td>{{.Coded}}</td>
+          <td>{{.MultiDate}}</td>
+          <td>{{if .Oldest}}{{.Oldest}}{{else}}<span class="muted">–</span>{{end}}</td>
+          <td>{{if .Newest}}{{.Newest}}{{else}}<span class="muted">–</span>{{end}}</td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
 
   <p class="prose-lede">
     Se også <a href="/stemmer">stemmemønsteret</a>: hvem som stemmer med hvem,
@@ -119,7 +121,6 @@
 
 </main>
 
-
-{{template "footerlinks"}}
+{{template "sitefooter"}}
 </body>
 </html>

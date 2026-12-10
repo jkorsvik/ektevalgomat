@@ -65,9 +65,20 @@ type bidraPage struct {
 	WeakTiers      []bidraTier
 	WeakCount      int
 	Contributing   string
+	TipURL         string
+	TipMailURL     string
 }
 
 func buildBidraPage(ds *data.Dataset, snapshotDate string) bidraPage {
+	tipMailBody := "Tips om offentlig utsagn til ordrett arkivering (kun offentlige uttalelser fra partier og politikere i offentlig verv — aldri privatliv):\n\n" +
+		"- Parti (ap/frp/h/krf/mdg/rodt/sp/sv/v): \n" +
+		"- Politisk aktør og offentlig verv: \n" +
+		"- Kildetype (pressemelding / sosiale_medier / plenumsinnlegg / uttalelse): \n" +
+		"- Publiseringsdato (YYYY-MM-DD): \n" +
+		"- Permanent HTTPS-lenke: \n" +
+		"- Relatert utsagn (f.eks. utsagn-01) eller tema: \n" +
+		"- Ordrett sitat: \n" +
+		"- Kontekst (valgfritt): \n"
 	page := bidraPage{
 		Meta: meta("Bidra · Ekte valgomat",
 			"Hva som mangler i datasettet akkurat nå, og hvordan du melder fra om én kilde: hvilke partier som mangler kilde på hvilke utsagn, og hvilke kilder som er svake.",
@@ -77,6 +88,8 @@ func buildBidraPage(ds *data.Dataset, snapshotDate string) bidraPage {
 		PartyCount:     len(ds.Parties),
 		EvidenceCount:  len(ds.Evidence),
 		Contributing:   repoURL + "/blob/main/CONTRIBUTING.md",
+		TipURL:         issueURL("tips-utsagn.yml", "Tips om utsagn: ", ""),
+		TipMailURL:     mailtoURL("Ekte valgomat - Tips om offentlig utsagn", tipMailBody),
 	}
 
 	tierCount := map[string]int{}

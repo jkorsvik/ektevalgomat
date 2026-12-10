@@ -56,6 +56,23 @@
     </p>
   </section>
 
+  {{if .Statement.Perspectives}}
+  <section class="card perspectives-card" aria-labelledby="perspectives-heading">
+    <h2 id="perspectives-heading">Hovedargumenter fra stortingsbehandlingen</h2>
+    <div class="perspectives-grid">
+      <div class="perspective-col perspective-for">
+        <h3>Argumenter for påstanden</h3>
+        <p>{{.Statement.Perspectives.For}}</p>
+      </div>
+      <div class="perspective-col perspective-mot">
+        <h3>Argumenter mot påstanden</h3>
+        <p>{{.Statement.Perspectives.Mot}}</p>
+      </div>
+    </div>
+    <p class="perspectives-source">Grunnlag: {{.Statement.Perspectives.SourceNote}}</p>
+  </section>
+  {{end}}
+
   <section class="card">
     <h2>Partienes dokumenterte posisjoner</h2>
     {{if .AnyPartyDocumented}}

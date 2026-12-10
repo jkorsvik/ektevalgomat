@@ -262,6 +262,9 @@ func load() (*Dataset, error) {
 		evidenceByStmt: make(map[string][]Evidence),
 	}
 	for _, s := range statements {
+		if err := validateStatementPerspectives(s); err != nil {
+			return nil, err
+		}
 		ds.statementByID[s.ID] = s
 	}
 	for _, p := range parties {
@@ -349,6 +352,26 @@ func load() (*Dataset, error) {
 		ds.budgetByID[b.ID] = b
 	}
 	return ds, nil
+}
+
+// validateStatementPerspectives enforces structural symmetry on
+// Statement.Perspectives: a statement may omit Perspectives altogether (nil),
+// or supply both sides and a source note — never a one-sided summary or an
+// unsourced argument block.
+func validateStatementPerspectives(s Statement) error {
+	if s.Perspectives == nil {
+		return nil
+	}
+	if strings.TrimSpace(s.Perspectives.For) == "" {
+		return fmt.Errorf("statement %s: perspectives missing for", s.ID)
+	}
+	if strings.TrimSpace(s.Perspectives.Mot) == "" {
+		return fmt.Errorf("statement %s: perspectives missing mot", s.ID)
+	}
+	if strings.TrimSpace(s.Perspectives.SourceNote) == "" {
+		return fmt.Errorf("statement %s: perspectives missing source_note", s.ID)
+	}
+	return nil
 }
 
 func (d *Dataset) indexEvidence(e Evidence) error {

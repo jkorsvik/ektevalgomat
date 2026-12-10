@@ -58,6 +58,13 @@ type Statement struct {
 	// future statement added without stakes fails the gate loudly instead
 	// of loading with two silently blank strings.
 	PracticalStakes *PracticalStakes `yaml:"practical_stakes,omitempty"`
+	// Perspectives summarises the main parliamentary arguments raised for
+	// and against this statement during Stortinget treatment, grounded in
+	// named primary sources. Optional (nil when not yet written), but
+	// loader.go enforces structural symmetry whenever present: For, Mot,
+	// and SourceNote must all be non-empty so a statement can never
+	// publish a one-sided summary.
+	Perspectives *StatementPerspectives `yaml:"perspectives,omitempty" json:"perspectives,omitempty"`
 }
 
 // PracticalStakes is the plain-language pair of "if this extreme answer
@@ -65,6 +72,15 @@ type Statement struct {
 type PracticalStakes struct {
 	Enig  string `yaml:"enig"`
 	Uenig string `yaml:"uenig"`
+}
+
+// StatementPerspectives holds steel-manned, primary-source grounded
+// arguments for and against a statement from Stortinget proceedings,
+// together with the exact parliamentary documents backing both sides.
+type StatementPerspectives struct {
+	For        string `yaml:"for" json:"for"`
+	Mot        string `yaml:"mot" json:"mot"`
+	SourceNote string `yaml:"source_note" json:"source_note"`
 }
 
 // Party is one of the nine Storting party groups for the 2025-2029 period.

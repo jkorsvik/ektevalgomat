@@ -1,6 +1,11 @@
 package data
 
-import "testing"
+import (
+	"strings"
+	"testing"
+
+	"gopkg.in/yaml.v3"
+)
 
 func TestStoreLoadsExpectedCounts(t *testing.T) {
 	// Phase 1 is dimension 1 (Demokratisk åpenhet, 5 statements). Three
@@ -966,6 +971,124 @@ func TestEvidenceForStatementParityWithFallbackNoDuplicates(t *testing.T) {
 		if gotIndexed[0].ID != gotFallback[0].ID {
 			t.Errorf("indexed EvidenceForStatement(%q)[0].ID = %q, want %q",
 				stmtID, gotIndexed[0].ID, gotFallback[0].ID)
+		}
+	}
+}
+
+func TestValidateStatementPerspectivesEnforcesSymmetry(t *testing.T) {
+	cases := []struct {
+		name    string
+		stmt    Statement
+		wantErr bool
+	}{
+		{
+			name:    "nil perspectives allowed",
+			stmt:    Statement{ID: "utsagn-99", Perspectives: nil},
+			wantErr: false,
+		},
+		{
+			name: "balanced perspectives accepted",
+			stmt: Statement{
+				ID: "utsagn-99",
+				Perspectives: &StatementPerspectives{
+					For:        "Argumenter for påstanden.",
+					Mot:        "Argumenter mot påstanden.",
+					SourceNote: "Innst. 135 S (2025–2026).",
+				},
+			},
+			wantErr: false,
+		},
+		{
+			name: "missing for rejected",
+			stmt: Statement{
+				ID: "utsagn-99",
+				Perspectives: &StatementPerspectives{
+					For:        "   ",
+					Mot:        "Argumenter mot påstanden.",
+					SourceNote: "Innst. 135 S (2025–2026).",
+				},
+			},
+			wantErr: true,
+		},
+		{
+			name: "missing mot rejected",
+			stmt: Statement{
+				ID: "utsagn-99",
+				Perspectives: &StatementPerspectives{
+					For:        "Argumenter for påstanden.",
+					Mot:        "",
+					SourceNote: "Innst. 135 S (2025–2026).",
+				},
+			},
+			wantErr: true,
+		},
+		{
+			name: "missing source_note rejected",
+			stmt: Statement{
+				ID: "utsagn-99",
+				Perspectives: &StatementPerspectives{
+					For:        "Argumenter for påstanden.",
+					Mot:        "Argumenter mot påstanden.",
+					SourceNote: "\t\n ",
+				},
+			},
+			wantErr: true,
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			err := validateStatementPerspectives(tc.stmt)
+			if tc.wantErr && err == nil {
+				t.Fatalf("validateStatementPerspectives(%s) = nil, want error", tc.name)
+			}
+			if !tc.wantErr && err != nil {
+				t.Fatalf("validateStatementPerspectives(%s) = %v, want nil", tc.name, err)
+			}
+		})
+	}
+
+	// Verify YAML unmarshaling of one-sided perspectives is caught by validation.
+	oneSidedYAML := `
+id: utsagn-98
+perspectives:
+  for: "Bare én side."
+  source_note: "Innst. 135 S (2025–2026)."
+`
+	var parsed Statement
+	if err := yaml.Unmarshal([]byte(oneSidedYAML), &parsed); err != nil {
+		t.Fatalf("yaml.Unmarshal: %v", err)
+	}
+	if err := validateStatementPerspectives(parsed); err == nil {
+		t.Fatal("one-sided YAML perspectives passed validation, want error")
+	}
+}
+
+func TestTransparencyStatementsHaveBalancedPerspectives(t *testing.T) {
+	// Every statement with perspectives must satisfy structural symmetry.
+	for _, s := range Store.Statements {
+		if err := validateStatementPerspectives(s); err != nil {
+			t.Errorf("%s failed symmetry validation: %v", s.ID, err)
+		}
+	}
+	// All 5 democratic-transparency statements (utsagn-01..05) must publish
+	// balanced, primary-source grounded perspectives.
+	for _, id := range []string{"utsagn-01", "utsagn-02", "utsagn-03", "utsagn-04", "utsagn-05"} {
+		s, ok := Store.Statement(id)
+		if !ok {
+			t.Fatalf("statement %s not found in Store", id)
+		}
+		if s.Perspectives == nil {
+			t.Errorf("%s: Perspectives is nil, want balanced for/mot/source_note", id)
+			continue
+		}
+		if strings.TrimSpace(s.Perspectives.For) == "" {
+			t.Errorf("%s: Perspectives.For is empty", id)
+		}
+		if strings.TrimSpace(s.Perspectives.Mot) == "" {
+			t.Errorf("%s: Perspectives.Mot is empty", id)
+		}
+		if strings.TrimSpace(s.Perspectives.SourceNote) == "" {
+			t.Errorf("%s: Perspectives.SourceNote is empty", id)
 		}
 	}
 }

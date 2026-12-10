@@ -31,6 +31,11 @@ type exploreStep struct {
 // explorePages is the set of analysis pages, in menu order.
 var explorePages = []exploreStep{
 	{
+		Href:     "/sagt-og-stemt",
+		Label:    "Sagt mot stemt",
+		Question: "Hvordan står partienes egne ord fra program og sal opp mot det de faktisk stemte i Stortinget?",
+	},
+	{
 		Href:     "/kart",
 		Label:    "Kartet",
 		Question: "Hvor enige er partiene, utsagn for utsagn?",
@@ -156,6 +161,10 @@ func exploreSource(href string) string {
 	pv := data.PersonVoteSummary()
 	ci := data.CommitteeSummary()
 	switch href {
+	case "/sagt-og-stemt":
+		vm := buildSagtStemtView(data.Store, SnapshotDate)
+		return fmt.Sprintf("%s dokumenterte sammenligninger på tvers av alle %d partier: ordrette programsitater og innlegg side om side med kildegrad A-handlinger i Stortinget.",
+			thousands(vm.TotalRows), vm.PartyCount)
 	case "/kart", "/rommet":
 		return fmt.Sprintf("%s påstander om %s partier, hver med en kilde. %s av dem har et ordrett sitat lagret.",
 			thousands(total), thousands(len(data.Store.Parties)), thousands(withQuote))
@@ -193,6 +202,8 @@ func exploreGap(href string) string {
 	pv := data.PersonVoteSummary()
 	ci := data.CommitteeSummary()
 	switch href {
+	case "/sagt-og-stemt":
+		return "Et programpunkt er ikke en numerisk stemme, og bare utsagn med både dokumentert ord og stortingshandling (kildegrad A) vises her."
 	case "/kart", "/rommet":
 		return fmt.Sprintf("%s påstander har ingen lagret sitat, og en posisjon uten sitat kan ikke etterprøves uten å åpne kilden selv.",
 			thousands(without))

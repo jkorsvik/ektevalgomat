@@ -117,6 +117,7 @@ func TestContractQuoteNumbersMatchTheData(t *testing.T) {
 func TestExploreCacheAndPrecomputedRoutesAreConcurrencySafe(t *testing.T) {
 	srv := newTestServer()
 	routes := []string{
+		"/sagt-og-stemt",
 		"/folg-pengene",
 		"/stemmer",
 		"/kart",

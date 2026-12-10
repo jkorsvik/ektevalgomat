@@ -694,6 +694,7 @@ func New(logger *slog.Logger) http.Handler {
 	budgetTmpl := page("budget.html.tmpl")
 	bidraTmpl := page("bidra.html.tmpl")
 	folgPengeneTmpl := page("folg_pengene.html.tmpl")
+	sagtStemtTmpl := page("sagt_og_stemt.html.tmpl")
 
 	state := initStartupState(ds)
 
@@ -868,6 +869,14 @@ func New(logger *slog.Logger) http.Handler {
 	// 2027 budget frames across all 9 parties; precomputed once at startup.
 	mux.HandleFunc("GET /folg-pengene", func(w http.ResponseWriter, r *http.Request) {
 		renderHTML(w, logger, "folg pengene", folgPengeneTmpl, state.folgPengeneVM)
+	})
+
+	// Calm word-vs-action comparison page holding all 9 parties symmetrically
+	// against their own verbatim words and Tier-A parliamentary actions.
+	mux.HandleFunc("GET /sagt-og-stemt", func(w http.ResponseWriter, r *http.Request) {
+		q := r.URL.Query()
+		view := filterSagtStemtView(state.sagtStemtVM, q.Get("parti"), q.Get("status"))
+		renderHTML(w, logger, "sagt og stemt", sagtStemtTmpl, view)
 	})
 
 	// Derived from the state-ownership index once at startup; the index is
@@ -1072,6 +1081,7 @@ type startupState struct {
 	maktVM        maktView
 	yearVM        yearView
 	folgPengeneVM folgPengeneView
+	sagtStemtVM   sagtStemtView
 	openData      openDataBundle
 }
 
@@ -1102,6 +1112,7 @@ func initStartupState(ds *data.Dataset) *startupState {
 			maktVM:        buildMaktView(SnapshotDate),
 			yearVM:        buildYearView(SnapshotDate),
 			folgPengeneVM: buildFolgPengeneView(ds, SnapshotDate),
+			sagtStemtVM:   buildSagtStemtView(ds, SnapshotDate),
 			openData:      buildOpenDataBundle(ds),
 		}
 	})

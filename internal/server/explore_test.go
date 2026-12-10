@@ -48,13 +48,13 @@ func TestEveryStepStatesQuestionSourceAndGap(t *testing.T) {
 	}
 }
 
-// Every page offers two related questions in its own reader group. There is no
-// prescribed next chapter and no last page that becomes a dead end.
+// Every page offers at least two related questions in its own reader group.
+// There is no prescribed next chapter and no last page that becomes a dead end.
 func TestEveryExplorePageHasRelatedQuestions(t *testing.T) {
 	for _, s := range explorePages {
 		info := exploreInfo(s.Href)
-		if len(info.Related) != 2 {
-			t.Errorf("%s has %d related pages, want 2", s.Href, len(info.Related))
+		if len(info.Related) < 2 {
+			t.Errorf("%s has %d related pages, want at least 2", s.Href, len(info.Related))
 		}
 		for _, related := range info.Related {
 			if related.Href == s.Href {
@@ -117,6 +117,7 @@ func TestContractQuoteNumbersMatchTheData(t *testing.T) {
 func TestExploreCacheAndPrecomputedRoutesAreConcurrencySafe(t *testing.T) {
 	srv := newTestServer()
 	routes := []string{
+		"/folg-pengene",
 		"/stemmer",
 		"/kart",
 		"/makt",
@@ -139,7 +140,7 @@ func TestExploreCacheAndPrecomputedRoutesAreConcurrencySafe(t *testing.T) {
 			defer wg.Done()
 			for _, s := range explorePages {
 				info := exploreInfo(s.Href)
-				if info.Href != s.Href || len(info.Related) != 2 {
+				if info.Href != s.Href || len(info.Related) < 2 {
 					t.Errorf("exploreInfo(%s) returned invalid step: %+v", s.Href, info)
 				}
 			}

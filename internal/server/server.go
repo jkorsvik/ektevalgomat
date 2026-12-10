@@ -693,6 +693,7 @@ func New(logger *slog.Logger) http.Handler {
 	programsTmpl := page("programs.html.tmpl")
 	budgetTmpl := page("budget.html.tmpl")
 	bidraTmpl := page("bidra.html.tmpl")
+	folgPengeneTmpl := page("folg_pengene.html.tmpl")
 
 	state := initStartupState(ds)
 
@@ -859,6 +860,12 @@ func New(logger *slog.Logger) http.Handler {
 	// by tools/analytics/build_finance_index.py and carries its own provenance.
 	mux.HandleFunc("GET /penger", func(w http.ResponseWriter, r *http.Request) {
 		renderHTML(w, logger, "penger", pengerTmpl, state.pengerVM)
+	})
+
+	// Flagship 4-step guide following money, influence, cross-block voting, and
+	// 2027 budget frames across all 9 parties; precomputed once at startup.
+	mux.HandleFunc("GET /folg-pengene", func(w http.ResponseWriter, r *http.Request) {
+		renderHTML(w, logger, "folg pengene", folgPengeneTmpl, state.folgPengeneVM)
 	})
 
 	// Derived from the state-ownership index once at startup; the index is
@@ -1054,14 +1061,15 @@ func New(logger *slog.Logger) http.Handler {
 }
 
 type startupState struct {
-	payloadJSON []byte
-	stemmerVM   stemmerView
-	kartVM      kartView
-	pengerVM    pengerView
-	eierskapVM  eierskapView
-	maktVM      maktView
-	yearVM      yearView
-	openData    openDataBundle
+	payloadJSON   []byte
+	stemmerVM     stemmerView
+	kartVM        kartView
+	pengerVM      pengerView
+	eierskapVM    eierskapView
+	maktVM        maktView
+	yearVM        yearView
+	folgPengeneVM folgPengeneView
+	openData      openDataBundle
 }
 
 var (
@@ -1082,14 +1090,15 @@ func initStartupState(ds *data.Dataset) *startupState {
 			panic("server: marshaling quiz payload: " + err.Error())
 		}
 		cachedLaunch = &startupState{
-			payloadJSON: payloadJSON,
-			stemmerVM:   buildStemmerView(ds, SnapshotDate),
-			kartVM:      buildKartView(ds, SnapshotDate),
-			pengerVM:    buildPengerView(ds, SnapshotDate),
-			eierskapVM:  buildEierskapView(SnapshotDate),
-			maktVM:      buildMaktView(SnapshotDate),
-			yearVM:      buildYearView(SnapshotDate),
-			openData:    buildOpenDataBundle(ds),
+			payloadJSON:   payloadJSON,
+			stemmerVM:     buildStemmerView(ds, SnapshotDate),
+			kartVM:        buildKartView(ds, SnapshotDate),
+			pengerVM:      buildPengerView(ds, SnapshotDate),
+			eierskapVM:    buildEierskapView(SnapshotDate),
+			maktVM:        buildMaktView(SnapshotDate),
+			yearVM:        buildYearView(SnapshotDate),
+			folgPengeneVM: buildFolgPengeneView(ds, SnapshotDate),
+			openData:      buildOpenDataBundle(ds),
 		}
 	})
 	return cachedLaunch

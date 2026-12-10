@@ -75,12 +75,12 @@ var exploreGroupDefinitions = []struct {
 	{
 		ID:          "ressurser",
 		Title:       "Hva koster det, og hvem eier?",
-		Description: "Følg budsjettene, partienes finansiering og statens eierposter. Tallene sier ikke det samme, og sidene forklarer forskjellen.",
-		Hrefs:       []string{"/budsjett", "/penger", "/eierskap"},
+		Description: "Følg pengene, budsjettene, partienes finansiering og statens eierposter. Tallene sier ikke det samme, og sidene forklarer forskjellen.",
+		Hrefs:       []string{"/folg-pengene", "/budsjett", "/penger", "/eierskap"},
 	},
 }
 
-// buildExploreGroups returns the precomputed reader-intent groups for the nine
+// buildExploreGroups returns the precomputed reader-intent groups for the
 // analysis pages (read-only, initialized once via initExploreCache).
 func buildExploreGroups() []exploreHubGroup {
 	initExploreCache()

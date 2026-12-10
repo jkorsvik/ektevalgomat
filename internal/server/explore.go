@@ -61,6 +61,11 @@ var explorePages = []exploreStep{
 		Question: "Hvem har makt til å bestemme, og hvor mange er de?",
 	},
 	{
+		Href:     "/folg-pengene",
+		Label:    "Følg pengene",
+		Question: "Hvordan henger partifinansiering, verv, voteringer og statsbudsjettet sammen på tvers av ni partier?",
+	},
+	{
 		Href:     "/budsjett",
 		Label:    "Budsjettet",
 		Question: "Hva vil partiene bruke penger på?",
@@ -167,6 +172,9 @@ func exploreSource(href string) string {
 	case "/makt":
 		return fmt.Sprintf("Stortingssalen og regjeringsapparatet: %s representanter, %s statsråd, %s partier.",
 			thousands(len(data.People())), thousands(countPost("statsrad")), thousands(len(data.Store.Parties)))
+	case "/folg-pengene":
+		return fmt.Sprintf("SSB tabell 11233, %s representanter, %s voteringer, Innst. 2 S (%d) og statens eieroversikt (%d selskaper).",
+			thousands(len(data.People())), thousands(len(data.Votes())), data.BudgetFrames2027Data().Year, data.SummariseOwnership().Companies)
 	case "/budsjett":
 		return "Partienes egne budsjettforslag og regjeringens forslag, per departement."
 	case "/penger":
@@ -201,6 +209,8 @@ func exploreGap(href string) string {
 		return "Komitéplass er et øyeblikksbilde uten start- eller sluttdato."
 	case "/makt":
 		return "Antall seter sier ingenting om hva makten faktisk brukes til."
+	case "/folg-pengene":
+		return "Norge har ingen offentlig logg over lobbyvirksomhet — hvem som betaler for å påvirke statsråder og stortingskomiteer er ikke synlig i åpne registre."
 	case "/budsjett":
 		return "Budsjettall er partienes egne forslag, ikke vedtatte bevilgninger."
 	case "/penger":

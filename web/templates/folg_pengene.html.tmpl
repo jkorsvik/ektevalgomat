@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{template "head" .Meta}}
+<link rel="stylesheet" href="{{asset "/static/css/prose.css"}}">
+<link rel="stylesheet" href="{{asset "/static/css/rommet.css"}}">
+<link rel="stylesheet" href="{{asset "/static/css/viz.css"}}">
+</head>
+<body>
+
+{{template "header" .}}
+
+<main id="main-content">
+  <span class="snapshot-badge">Kvitteringer fra offentlige kilder · per {{.SnapshotDate}}</span>
+
+  <h1>Følg pengene</h1>
+
+  {{template "explore-contract" (explore "/folg-pengene")}}
+
+  <p class="prose-lede">
+    Norsk politikk omtales ofte som to blokker: venstre mot høyre. Men Stortinget har
+    <strong>{{.PartyCount}} partier</strong> og <strong>{{.SeatTotal}} representanter</strong>,
+    og når du følger de faktiske kvitteringene — partiregnskap, verv, {{.VoteTotal}}
+    voteringer og statsbudsjettet for {{.BudgetYear}} — deler partiene seg forskjellig
+    avhengig av hva saken gjelder.
+  </p>
+  <p class="prose-lede">
+    Her er fire offentlige spor du kan etterprøve selv, og én rad som foreløpig står tom
+    i Norge.
+  </p>
+
+  <nav class="fp-steps" aria-label="Fire trinn i Følg pengene">
+    <a class="fp-step-link" href="#trinn-1">
+      <span class="fp-step-num">01</span>
+      <strong>Penger inn</strong>
+      <span>Partiregnskap for alle {{.PartyCount}} partier</span>
+    </a>
+    <a class="fp-step-link" href="#trinn-2">
+      <span class="fp-step-num">02</span>
+      <strong>Påvirkning &amp; blindsone</strong>
+      <span>Verv, kvitteringer og lobbyregister</span>
+    </a>
+    <a class="fp-step-link" href="#trinn-3">
+      <span class="fp-step-num">03</span>
+      <strong>Ni partier i salen</strong>
+      <span>Stemmemønster på tvers av blokker</span>
+    </a>
+    <a class="fp-step-link" href="#trinn-4">
+      <span class="fp-step-num">04</span>
+      <strong>Penger ut</strong>
+      <span>{{.BudgetYear}}-budsjettet og statens eierskap</span>
+    </a>
+  </nav>
+
+  <section class="fp-section" id="trinn-1" aria-labelledby="trinn-1-title">
+    <p class="viz-kicker">Trinn 01 · Penger inn</p>
+    <h2 id="trinn-1-title">Hvem betaler for de {{.PartyCount}} partiene?</h2>
+    <p class="prose-lede">
+      I {{.FinanceYear}} hadde de {{.PartyCount}} stortingspartiene samlede inntekter på
+      <strong>{{.FinanceTotalMill}} mill. kr</strong>, hvorav
+      <strong>{{.FinanceStateMill}} mill. kr</strong> kom fra statlig partistøtte.
+      Norsk partifinansiering er symmetrisk i struktur: alle ni partier kombinerer
+      statlig støtte med bidrag — som i ulik grad kommer fra medlemmer, fagforbund og
+      organisasjoner, samt privatpersoner og næringsliv.
+    </p>
+
+    <div class="viz-panel" aria-label="Inntekt og finansieringsandel per parti i {{.FinanceYear}}">
+      <div class="viz-head">
+        <p class="viz-kicker">Partiregnskap · SSB tabell {{.FinanceTable}} · {{.FinanceYear}}</p>
+        <h3 class="viz-title">Statlig støtte mot bidrag for alle {{.PartyCount}} partier</h3>
+        <p class="viz-subtitle">Øverste bånd viser 100 %-fordelingen av partiets inntekt i {{.FinanceYear}}. Nederste stolpe viser samlet inntekt i millioner kroner.</p>
+      </div>
+      <ul class="viz-legend">
+        <li class="viz-legend-item"><span class="viz-swatch viz-swatch-primary"></span>Statlig støtte</li>
+        <li class="viz-legend-item"><span class="viz-swatch viz-swatch-secondary"></span>Bidrag (medlemmer, organisasjoner, personer, foretak)</li>
+        <li class="viz-legend-item"><span class="viz-swatch viz-swatch-tertiary"></span>Egeninnsamling og øvrige inntekter</li>
+      </ul>
+      <div class="viz-paired-list">
+        {{range .FinanceParties}}
+        <div class="viz-paired-row">
+          <div class="party-tag"><span class="rom-dot rom-dot-{{.ID}}"></span>{{.Short}}</div>
+          <div class="viz-paired-tracks">
+            <div class="viz-paired-line">
+              <div class="viz-stack-track" role="img" aria-label="{{.Name}}: {{.StateShare}} % statlig støtte, {{.ContribShare}} % bidrag">
+                <span class="viz-stack-seg-state {{.StateStackClass}}" title="Statlig støtte: {{.StateShare}} %"></span>
+                <span class="viz-stack-seg-contrib {{.ContribStackClass}}" title="Bidrag: {{.ContribShare}} %"></span>
+                <span class="viz-stack-seg-own {{.OwnStackClass}}" title="Øvrig: {{.OwnShare}} %"></span>
+              </div>
+              <span class="viz-paired-num">{{.StateShare}} % stat</span>
+            </div>
+            <div class="viz-paired-line">
+              <div class="viz-paired-track"><span class="viz-bar-fill-ink {{.IncomeBarClass}}" aria-hidden="true"></span></div>
+              <span class="viz-paired-num">{{.ContribShare}} % bidrag</span>
+            </div>
+          </div>
+          <div class="viz-paired-ratio"><strong>{{.Income}}</strong> mill. kr</div>
+        </div>
+        {{end}}
+      </div>
+      <p class="viz-caption">Kilde: SSB tabell {{.FinanceTable}} ({{.FinanceYear}}, hentet {{.FinanceRetrieved}}).{{if .AnyUncategorised}} Enkelte partier har også poster under «ukategoriserte givere» i SSB-regnskapet.{{end}} <a href="/penger">Se hele tidsserien ({{.FinanceFirstYear}}–{{.FinanceYear}}) og Partiregisteret på /penger <span aria-hidden="true">→</span></a></p>
+    </div>
+
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Parti</th>
+            <th>Inntekt ({{.FinanceYear}})</th>
+            <th>Statlig støtte</th>
+            <th>Andel stat</th>
+            <th>Bidrag i alt</th>
+            <th>Andel bidrag</th>
+            {{if .AnyUncategorised}}<th>Ukategoriserte givere</th>{{end}}
+          </tr>
+        </thead>
+        <tbody>
+          {{range .FinanceParties}}
+          <tr>
+            <th title="{{.Name}}"><span class="party-tag"><span class="rom-dot rom-dot-{{.ID}}"></span>{{.Short}}</span></th>
+            <td>{{.Income}} mill.</td>
+            <td>{{.StateSupport}} mill.</td>
+            <td>{{.StateShare}} %</td>
+            <td>{{.Contrib}} mill.</td>
+            <td>{{.ContribShare}} %</td>
+            {{if $.AnyUncategorised}}<td>{{if .HasUncategorised}}{{.Uncategorised}} mill.{{else}}<span class="muted">–</span>{{end}}</td>{{end}}
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="fp-section" id="trinn-2" aria-labelledby="trinn-2-title">
+    <p class="viz-kicker">Trinn 02 · Påvirkning og blindsonen</p>
+    <h2 id="trinn-2-title">Hva er offentlig — og hva er usynlig i Norge i dag?</h2>
+    <p class="prose-lede">
+      På <a href="/personer">/personer</a> kan du slå opp alle <strong>{{.PeopleCount}} representantene</strong>,
+      <strong>{{.RoleCount}} daterte verv og roller</strong>, <strong>{{.CommitteeMemberships}} komitéplasser</strong>
+      og <strong>{{.NamedVoteRows}} navngitte stemmer</strong> fra <strong>{{.VoteTotal}} voteringer</strong>.
+      Likevel har det norske åpenhetssystemet én tydelig blindsone.
+    </p>
+
+    <div class="table-scroll">
+      <table class="data-table fp-receipt-table">
+        <thead>
+          <tr>
+            <th>Hva du vil kontrollere</th>
+            <th>Status i Norge i dag</th>
+            <th>Kilde / dekning</th>
+            <th>Kvittering</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .ReceiptRows}}
+          <tr class="fp-receipt-row{{if .BlindSpot}} fp-receipt-blindspot{{end}}">
+            <th>{{.Item}}</th>
+            <td><span class="fp-status-badge{{if .BlindSpot}} is-blindspot{{end}}">{{.Status}}</span></td>
+            <td>{{.Source}}</td>
+            <td><a href="{{.Href}}">{{.LinkLabel}} <span aria-hidden="true">→</span></a></td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="viz-panel" aria-label="Partifordeling på utsagn {{.LobbyStatementNumber}} om offentlig lobbyregister">
+      <div class="viz-head">
+        <p class="viz-kicker">Utsagn {{.LobbyStatementNumber}} · Offentlig lobbyregister</p>
+        <h3 class="viz-title">«{{.LobbyStatementText}}»</h3>
+        <p class="viz-subtitle">
+          Hvordan partiene faktisk har stilt seg i Stortinget — hentet direkte fra kildedatabasen.
+          Legg merke til at Venstre stemte sammen med Rødt, SV og MDG, mens Arbeiderpartiet,
+          Høyre, Senterpartiet, FrP og KrF stemte sammen på motsatt side — rett på tvers av
+          høyre/venstre-aksen.
+        </p>
+      </div>
+      <div class="fp-split-grid">
+        <div class="fp-split-col">
+          <p class="fp-split-label">For offentlig lobbyregister ({{len .LobbyFor}} partier)</p>
+          <div class="fp-chip-row">
+            {{range .LobbyFor}}
+            <a class="fp-party-chip" href="/parti/{{.ID}}"><span class="rom-dot rom-dot-{{.ID}}"></span>{{.Name}}</a>
+            {{end}}
+          </div>
+        </div>
+        <div class="fp-split-col">
+          <p class="fp-split-label">Mot offentlig lobbyregister ({{len .LobbyMot}} partier)</p>
+          <div class="fp-chip-row">
+            {{range .LobbyMot}}
+            <a class="fp-party-chip" href="/parti/{{.ID}}"><span class="rom-dot rom-dot-{{.ID}}"></span>{{.Name}}</a>
+            {{end}}
+          </div>
+        </div>
+      </div>
+      <p class="viz-caption">Avledet fra kodede stortingsvoteringer og primærkilder i datasettet. <a href="/utsagn/{{.LobbyStatementNumber}}">Åpne alle kildene på utsagn {{.LobbyStatementNumber}} <span aria-hidden="true">→</span></a> · <a href="/personer">Se representanter og verv på /personer <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="fp-section" id="trinn-3" aria-labelledby="trinn-3-title">
+    <p class="viz-kicker">Trinn 03 · Ni partier, ikke to leire</p>
+    <h2 id="trinn-3-title">Hvor ofte stemmer partier på tvers av blokkene likt?</h2>
+    <p class="prose-lede">
+      I offentlig debatt fremstilles ofte to faste leire som alltid står mot hverandre.
+      Men på tvers av <strong>{{.VoteTotal}} voteringer</strong> i stortingssalen ({{.SeatTotal}} seter,
+      sesjon {{.StortingSession}}) stemmer partier fra ulike «blokker» ofte helt likt —
+      og splittes i andre saker enn partifargen skulle tilsi.
+    </p>
+
+    <div class="viz-panel" aria-label="Enighet i stortingsvoteringer på tvers av blokkene">
+      <div class="viz-head">
+        <p class="viz-kicker">Stortingsvoteringer · Faktisk stemmeenighet</p>
+        <h3 class="viz-title">Fem partipar på tvers av høyre/venstre-skillet</h3>
+        <p class="viz-subtitle">Andel voteringer der begge partier deltok og stemte på samme side. Tallene regnes direkte fra {{.VoteTotal}} registrerte voteringer.</p>
+      </div>
+      <div class="viz-bars">
+        {{range .CrossBlockPairs}}
+        <div class="viz-bar-row fp-pair-row">
+          <div class="viz-bar-label">
+            <span class="party-tag"><span class="rom-dot rom-dot-{{.AID}}"></span>{{.AShort}}</span>
+            <span class="fp-pair-sep">+</span>
+            <span class="party-tag"><span class="rom-dot rom-dot-{{.BID}}"></span>{{.BShort}}</span>
+          </div>
+          <div class="viz-bar-track" role="img" aria-label="{{.AName}} og {{.BName}}: {{.Pct}} % enighet over {{.ComparedText}} voteringer">
+            <span class="viz-bar-fill {{.BarClass}}"></span>
+          </div>
+          <div class="viz-bar-val"><strong>{{.Pct}} %</strong> <span class="viz-bar-sub">({{.AgreeText}} av {{.ComparedText}})</span></div>
+        </div>
+        {{end}}
+      </div>
+      <p class="viz-caption">Kun par sammenlignet i minst 100 voteringer. <a href="/stemmer">Utforsk hele 9×9-matrisen på /stemmer <span aria-hidden="true">→</span></a> · <a href="/makt">Se mandatfordelingen ({{.SeatTotal}} seter) på /makt <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="fp-section" id="trinn-4" aria-labelledby="trinn-4-title">
+    <p class="viz-kicker">Trinn 04 · Penger ut</p>
+    <h2 id="trinn-4-title">Statsbudsjettet for {{.BudgetYear}} og statens eierskap</h2>
+    <p class="prose-lede">
+      Også når fellesskapets penger skal fordeles, viser kildene et flerpartibilde — ikke to
+      ensartede blokker. Regjeringens forslag (Prop. 1 S) hadde en samlet utgiftsramme på
+      <strong>{{.BudgetProp1sMrd}} mrd. kr</strong> over {{.BudgetAreaCount}} rammeområder.
+      Den {{.BudgetVoteDate}} vedtok Stortinget budsjettrammen med
+      <strong>{{.BudgetVoteFor}} for og {{.BudgetVoteMot}} mot</strong>
+      ({{.BudgetVedtattChange}} mrd. kr sammenlignet med Prop. 1 S, totalt {{.BudgetVedtattMrd}} mrd. kr).
+    </p>
+
+    <div class="viz-panel" aria-label="Seks ulike partibudsjetter for {{.BudgetYear}}">
+      <div class="viz-head">
+        <p class="viz-kicker">{{.BudgetInnstDoc}} ({{.BudgetSession}}) · {{.BudgetAreaCount}} rammeområder</p>
+        <h3 class="viz-title">Seks enkeltpartier — seks ulike budsjettprofiler</h3>
+        <p class="viz-subtitle">
+          Samlet avvik i milliarder kroner fra Prop. 1 S for hvert partis alternative {{.BudgetYear}}-budsjett.
+          Vedtatt ramme ({{.BudgetVedtattChange}} mrd. kr) fikk støtte fra {{.BudgetPartiesForText}},
+          mens {{.BudgetPartiesMotText}} stemte mot.
+        </p>
+      </div>
+      <div class="fp-budget-grid">
+        {{range .BudgetAlternatives}}
+        <div class="fp-budget-card">
+          <div class="party-tag"><span class="rom-dot rom-dot-{{.ID}}"></span>{{.Name}}</div>
+          <p class="fp-budget-delta is-{{.Class}}">{{.Change}} mrd. kr</p>
+          <p class="fp-budget-meta">Samlet ramme: {{.AmountMrd}} mrd. kr</p>
+        </div>
+        {{end}}
+      </div>
+      <p class="viz-caption">Kilde: {{.BudgetInnstDoc}} tabell 3.2 og stortingsvotering {{.BudgetVoteDate}}. <a href="/budsjett">Sammenlign alle {{.BudgetAreaCount}} rammeområdene på /budsjett <span aria-hidden="true">→</span></a></p>
+    </div>
+
+    <div class="fp-ownership-strip">
+      <p class="viz-kicker">Statens eierskap</p>
+      <h3>{{.OwnershipCompanies}} selskaper der staten er eier</h3>
+      <p>
+        I tillegg til statsbudsjettet eier staten direkte andeler i <strong>{{.OwnershipCompanies}} selskaper</strong>
+        ({{.OwnershipWhollyOwned}} heleide, med minst {{.OwnershipEmployees}} ansatte registrert i Brønnøysundregistrene).
+        <a href="/eierskap">Se hele oversikten med organisasjonsnummer på /eierskap <span aria-hidden="true">→</span></a>
+      </p>
+    </div>
+  </section>
+
+  <aside class="fp-cta" aria-label="Neste steg">
+    <h2>Vil du se hvor du selv havner blant de {{.PartyCount}} partiene?</h2>
+    <p>
+      Svarene dine lagres kun lokalt i din egen nettleser, og hvert partistandpunkt lenker
+      tilbake til dokumentet det bygger på.
+    </p>
+    <div class="fp-cta-actions">
+      <a class="fp-cta-primary" href="/">Ta valgomaten <span aria-hidden="true">→</span></a>
+      <a class="fp-cta-secondary" href="/utforsk">Utforsk alle utsagn og kilder <span aria-hidden="true">→</span></a>
+    </div>
+  </aside>
+
+  {{template "explore-next" (explore "/folg-pengene")}}
+</main>
+
+{{template "sitefooter"}}
+
+</body>
+</html>

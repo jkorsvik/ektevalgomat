@@ -98,6 +98,7 @@ var navLinks = []navLink{
 	{"/tidslinje", "År for år", "explore"},
 	{"/personer", "Personer", "explore"},
 	{"/makt", "Makt", "explore"},
+	{"/folg-pengene", "Følg pengene", "explore"},
 	{"/budsjett", "Budsjettet", "explore"},
 	{"/penger", "Penger", "explore"},
 	{"/eierskap", "Eierskap", "explore"},

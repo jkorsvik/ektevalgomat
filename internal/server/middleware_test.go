@@ -79,6 +79,7 @@ func TestNoRenderedHTMLRouteEmitsInlineExecutableScript(t *testing.T) {
 		"/tidslinje",
 		"/rommet",
 		"/makt",
+		"/folg-pengene",
 		"/budsjett",
 		"/metode",
 		"/data",

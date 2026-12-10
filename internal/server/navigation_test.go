@@ -9,10 +9,11 @@ func TestNavigationGroupsAreExplicitAndMarkExploreCurrent(t *testing.T) {
 	if got := len(coreNavLinks()); got != 3 {
 		t.Errorf("core navigation has %d links, want 3", got)
 	}
-	// The hub plus nine analysis pages. The hub is the reader-facing entry;
-	// the nine existing pages stay directly reachable from the grouped menu.
-	if got := len(exploreNavLinks()); got != 10 {
-		t.Errorf("explore navigation has %d links, want 10", got)
+	// The hub plus ten explore/guide pages (including /folg-pengene). The hub is
+	// the reader-facing entry; all explore pages stay directly reachable from the
+	// grouped menu.
+	if got := len(exploreNavLinks()); got != 11 {
+		t.Errorf("explore navigation has %d links, want 11", got)
 	}
 	if got := len(metaNavLinks()); got != 4 {
 		t.Errorf("meta navigation has %d links, want 4", got)

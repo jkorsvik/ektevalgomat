@@ -1685,3 +1685,130 @@ tr.party-budget-open { background: var(--accent-soft); }
 .explore-related > p { margin-bottom: var(--sp-2); color: var(--muted); }
 .explore-related ul { margin: 0; padding-left: var(--sp-6); }
 .explore-related li { margin-bottom: var(--sp-2); }
+
+/* /resultat personal money & transparency receipts card (PR-18) */
+.result-money-card {
+  margin: var(--sp-6) 0;
+  border-top: 3px solid var(--accent);
+}
+.result-money-card h2 {
+  margin-top: 0;
+}
+.result-money-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--sp-5);
+  margin: var(--sp-5) 0;
+}
+.result-money-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: var(--sp-5);
+}
+.result-money-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--line);
+}
+.result-money-party {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  font-size: var(--fs-xl);
+}
+.result-money-match {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.result-money-list {
+  margin: 0;
+}
+.result-money-list dt {
+  font-size: var(--fs-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-top: var(--sp-3);
+}
+.result-money-list dt:first-child {
+  margin-top: 0;
+}
+.result-money-list dd {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-md);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.result-money-source {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  margin-left: var(--sp-1);
+  white-space: nowrap;
+}
+.result-money-foot {
+  margin: var(--sp-4) 0 0;
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+.result-thin-cta {
+  margin-top: var(--sp-4);
+}
+
+/* Quiz track selector ("Alle" / "Hurtig" / "Åpenhet og penger") */
+.quiz-track-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: var(--sp-2) 0 var(--sp-4);
+}
+.quiz-track-btn {
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  padding: var(--sp-2) var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+.quiz-track-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.quiz-track-btn.selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.track-summary-box {
+  margin-top: var(--sp-6);
+  padding: var(--sp-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.track-summary-text {
+  margin: 0 0 var(--sp-4);
+  font-size: var(--fs-md);
+  color: var(--ink);
+}
+.track-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.track-summary-link {
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+

@@ -2,6 +2,8 @@ package server
 
 import (
 	"encoding/json"
+	"fmt"
+	"math"
 	"net/url"
 	"sort"
 	"strconv"
@@ -54,10 +56,86 @@ type quizStatement struct {
 	PracticalStakesUenig string `json:"practical_stakes_uenig,omitempty"`
 }
 
+// partyReceipts carries verifiable money, transparency, and 2027 budget
+// receipts for one party, derived live from the embedded datasets so /resultat
+// can show each user's top matched parties against real figures.
+type partyReceipts struct {
+	FinanceYear      int    `json:"finance_year"`
+	IncomeMill       string `json:"income_mill"`
+	StateSharePct    int    `json:"state_share_pct"`
+	ContribSharePct  int    `json:"contrib_share_pct"`
+	LobbyVote        string `json:"lobby_vote"`
+	Budget2027Label  string `json:"budget_2027_label"`
+	Budget2027Change string `json:"budget_2027_change"`
+}
+
 type quizParty struct {
-	ID    string `json:"id"`
-	Name  string `json:"name"`
-	Short string `json:"short"`
+	ID       string         `json:"id"`
+	Name     string         `json:"name"`
+	Short    string         `json:"short"`
+	Receipts *partyReceipts `json:"receipts,omitempty"`
+}
+
+func buildPartyReceipts(
+	ds *data.Dataset,
+	partyID string,
+	latestYear string,
+	latestYearInt int,
+	budgetFrames data.BudgetFrames2027,
+	votedForRamme map[string]bool,
+	partyCols map[string]bool,
+	vedtattChange string,
+) *partyReceipts {
+	rec := &partyReceipts{}
+	hasAny := false
+
+	if latestYear != "" {
+		if f, ok := data.FinanceFor(partyID, latestYear); ok && f.Income != nil {
+			rec.FinanceYear = latestYearInt
+			rec.IncomeMill = kronerMill(f.Income)
+			if s := f.StateShare(); s >= 0 {
+				rec.StateSharePct = int(math.Round(s))
+			}
+			if c := f.ContributionShare(); c >= 0 {
+				rec.ContribSharePct = int(math.Round(c))
+			}
+			hasAny = true
+		}
+	}
+
+	lobbyCell := scoring.ComputeCell(ds, "utsagn-01", partyID)
+	if lobbyCell.PartyPosition != nil {
+		switch {
+		case *lobbyCell.PartyPosition > 0:
+			rec.LobbyVote = "for"
+			hasAny = true
+		case *lobbyCell.PartyPosition < 0:
+			rec.LobbyVote = "mot"
+			hasAny = true
+		}
+	}
+
+	if partyCols[partyID] {
+		if val, ok := budgetFrames.Totals.Values[partyID]; ok {
+			chg := formatMrdRounded(val.ChangeKr)
+			rec.Budget2027Change = chg + " mrd. kr"
+			if votedForRamme[partyID] {
+				rec.Budget2027Label = fmt.Sprintf("Eget alternativ (%s mrd. kr) · stemte for rammevedtaket", chg)
+			} else {
+				rec.Budget2027Label = fmt.Sprintf("Eget alternativ (%s mrd. kr)", chg)
+			}
+			hasAny = true
+		}
+	} else if votedForRamme[partyID] && vedtattChange != "" {
+		rec.Budget2027Change = vedtattChange
+		rec.Budget2027Label = fmt.Sprintf("Stemte for rammevedtaket (%s)", vedtattChange)
+		hasAny = true
+	}
+
+	if !hasAny {
+		return nil
+	}
+	return rec
 }
 
 func buildQuizPayload(ds *data.Dataset) quizPayload {
@@ -88,8 +166,39 @@ func buildQuizPayload(ds *data.Dataset) quizPayload {
 		}
 		p.Cells[s.ID] = cells
 	}
+
+	years := data.FinanceYears()
+	latestYear := ""
+	latestYearInt := 0
+	if len(years) > 0 {
+		latestYear = years[len(years)-1]
+		latestYearInt, _ = strconv.Atoi(latestYear)
+	}
+	budgetFrames := data.BudgetFrames2027Data()
+	votedForRamme := make(map[string]bool, len(budgetFrames.Vote.Parties))
+	for _, vp := range budgetFrames.Vote.Parties {
+		if vp.For > 0 {
+			votedForRamme[vp.Party] = true
+		}
+	}
+	partyCols := make(map[string]bool, len(budgetFrames.Columns))
+	for _, col := range budgetFrames.Columns {
+		if col.Kind == "party" && col.Party != "" {
+			partyCols[col.Party] = true
+		}
+	}
+	vedtattChange := ""
+	if v, ok := budgetFrames.Totals.Values["vedtatt"]; ok {
+		vedtattChange = formatMrdRounded(v.ChangeKr) + " mrd. kr"
+	}
+
 	for _, party := range ds.Parties {
-		p.Parties = append(p.Parties, quizParty{ID: party.ID, Name: party.Name, Short: party.Short})
+		p.Parties = append(p.Parties, quizParty{
+			ID:       party.ID,
+			Name:     party.Name,
+			Short:    party.Short,
+			Receipts: buildPartyReceipts(ds, party.ID, latestYear, latestYearInt, budgetFrames, votedForRamme, partyCols, vedtattChange),
+		})
 	}
 	return p
 }

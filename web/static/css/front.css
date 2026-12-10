@@ -6,24 +6,73 @@
 /* Intro: the page's one task, answered in a few lines. */
 .front-intro h2 { margin-top: 0; }
 .front-lede { margin-top: var(--sp-2); }
-.front-hook {
+/* Anti-bilateral 3-card receipt strip: three verifiable public records
+   showing Norway's nine parties do not collapse into two camps. */
+.front-receipts-wrap {
   margin: var(--sp-5) 0;
+}
+.front-receipts-head {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--ink);
+}
+.front-receipts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+.front-receipt-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
   padding: var(--sp-4) var(--sp-5);
   background: var(--surface);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
+  border-top: 3px solid var(--accent);
   border-radius: 6px;
-  font-size: var(--fs-md);
+  font-size: var(--fs-sm);
 }
-.front-hook p { margin: 0; }
-.front-hook-body { margin-top: var(--sp-1) !important; color: var(--muted); }
-.front-hook-body strong { color: var(--ink); }
+.front-receipt-card p { margin: 0; }
+.front-receipt-kicker {
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-strong);
+}
+.front-receipt-figure {
+  font-size: var(--fs-md);
+  color: var(--ink);
+  line-height: 1.35;
+}
+.front-receipt-figure strong { color: var(--ink); }
+.front-receipt-sub {
+  display: block;
+  margin-top: var(--sp-1);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.front-receipt-body {
+  color: var(--muted);
+  line-height: 1.5;
+  flex: 1;
+}
+.front-receipt-body strong { color: var(--ink); }
+.front-receipt-cta {
+  margin-top: var(--sp-1);
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
 .front-start { margin: 0; }
 .front-facts { margin: var(--sp-3) 0 0; color: var(--muted); font-size: var(--fs-sm); }
 .front-actions {
   display: flex;
-  align-items: center;
-  gap: var(--sp-6);
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--sp-5) var(--sp-6);
   margin: var(--sp-6) 0 var(--sp-3);
 }
 .front-explore { display: flex; flex-direction: column; gap: var(--sp-1); margin: 0; }
@@ -31,9 +80,9 @@
 .explore-link { font-weight: 600; font-size: var(--fs-lg); }
 .front-all { margin: 0 0 var(--sp-5); color: var(--muted); font-size: var(--fs-sm); }
 
-/* Two clear next steps: start the quiz, or inspect the statements without a
-   match score. The primary anchor targets #quiz-frame (the storage note and
-   #quiz-root together); the secondary one goes to /utforsk. */
+/* Clear next steps: start the quiz, inspect statements without a match score,
+   or take the 60-second /folg-pengene tour. The primary anchor targets
+   #quiz-frame (the storage note and #quiz-root together). */
 .start-link {
   display: inline-block;
   background: var(--accent);
@@ -56,6 +105,10 @@
 /* No JS: the quiz cannot start, so the start action is removed and the
    noscript statement list becomes the visible next step instead. */
 .no-js .front-start { display: none; }
+
+@media (max-width: 720px) {
+  .front-receipts { grid-template-columns: 1fr; }
+}
 
 @media (max-width: 620px) {
   .front-actions { align-items: flex-start; flex-direction: column; }

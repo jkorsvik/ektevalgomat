@@ -16,10 +16,11 @@
   <h1>Ekte valgomat</h1>
   <span class="snapshot-badge">Øyeblikksbilde: hendelser til og med {{.SnapshotDate}}</span>
 
-  {{/* Front page: the quiz is the primary task, with an explicit alternative
-       for readers who want to inspect sources without a match score. The
-       worked example shows the evidence model in one concrete case. Why this
-       exists and how it is built stay on /om and /metode. */}}
+  {{/* Front page: the quiz is the primary task, paired with three live
+       receipt cards proving Norway has nine distinct parties across funding,
+       cross-block votes, and the 2027 state budget, plus direct entries into
+       /utforsk and /folg-pengene. Why this exists and how it is built stay
+       on /om and /metode. */}}
   <section class="card front-intro">
     <h2>Svar på utsagn. Kontroller partienes kilder.</h2>
     <p class="lede front-lede">
@@ -28,14 +29,53 @@
       kontrollere hver dokumenterte posisjon mot kilden.
     </p>
     <p class="front-facts">Ingen registrering · Svarene blir i nettleseren din</p>
-    <div class="front-hook" aria-label="Eksempel på kildesjekket sak">
-      <p class="front-hook-title"><strong>Eksempel:</strong> <a href="/utsagn/1">Utsagn 1 · Offentlig lobbyregister</a></p>
-      <p class="front-hook-body">
-        Stortinget stemte 21.04.2026 over forslag om å innføre et offentlig lobbyregister (Innst. 250 S).
-        <strong>For:</strong> Rødt, SV, Venstre og MDG.
-        <strong>Mot:</strong> Ap, Høyre, Sp, FrP og KrF.
-        <a href="/utsagn/1">Åpne kildene og voteringen <span aria-hidden="true">→</span></a>
-      </p>
+    <div class="front-receipts-wrap">
+      <p class="front-receipts-head">Norge har ni partier, ikke to leire — tre kvitteringer du kan sjekke selv.</p>
+      <div class="front-receipts" aria-label="Tre kildesjekkede kvitteringer på tvers av partiene">
+        <article class="front-receipt-card">
+          <p class="front-receipt-kicker">Penger inn · SSB {{.Receipts.FinanceYear}}</p>
+          <p class="front-receipt-figure">
+            <strong>{{.Receipts.FinanceTotalMill}} mill. kr</strong> samlet inntekt
+            <span class="front-receipt-sub">{{.Receipts.FinanceStateMill}} mill. kr statlig støtte</span>
+          </p>
+          <p class="front-receipt-body">
+            Partienes regnskap hos SSB: statlig støtte og bidrag fra både fagbevegelse,
+            organisasjoner, privatpersoner og næringsliv — for alle ni partier.
+          </p>
+          <p class="front-receipt-cta">
+            <a href="/penger">Åpne partifinansieringen <span aria-hidden="true">→</span></a>
+          </p>
+        </article>
+        <article class="front-receipt-card">
+          <p class="front-receipt-kicker">På tvers av blokkene · Utsagn {{.Receipts.LobbyStatementNumber}}</p>
+          <p class="front-receipt-figure">
+            <strong>Lobbyregister</strong>
+            <span class="front-receipt-sub">{{.Receipts.LobbyDoc}}, {{.Receipts.LobbyVoteDate}}</span>
+          </p>
+          <p class="front-receipt-body">
+            <strong>For:</strong> {{.Receipts.LobbyForText}}.
+            <strong>Mot:</strong> {{.Receipts.LobbyMotText}}.
+            I stortingssalen stemmer {{.Receipts.CrossPairLabel}} likt i <strong>{{.Receipts.CrossPairPct}} %</strong> av {{.Receipts.CrossPairCompared}} voteringer.
+          </p>
+          <p class="front-receipt-cta">
+            <a href="/utsagn/{{.Receipts.LobbyStatementNumber}}">Åpne kildene og voteringen <span aria-hidden="true">→</span></a>
+          </p>
+        </article>
+        <article class="front-receipt-card">
+          <p class="front-receipt-kicker">Penger ut · Statsbudsjettet {{.Receipts.BudgetYear}}</p>
+          <p class="front-receipt-figure">
+            <strong>{{.Receipts.BudgetVoteFor}} for – {{.Receipts.BudgetVoteMot}} mot</strong>
+            <span class="front-receipt-sub">{{.Receipts.BudgetVedtattDelta}} mrd. kr mot Prop. 1 S</span>
+          </p>
+          <p class="front-receipt-body">
+            Stortingets rammevedtak {{.Receipts.BudgetVoteDate}} ved siden av {{.Receipts.BudgetAltCount}}
+            ulike alternative partibudsjetter ({{.Receipts.BudgetAltText}}).
+          </p>
+          <p class="front-receipt-cta">
+            <a href="/budsjett#rammevedtak-2027">Sammenlign alle budsjettene <span aria-hidden="true">→</span></a>
+          </p>
+        </article>
+      </div>
     </div>
     <div class="front-actions">
       <p class="front-start">
@@ -44,6 +84,10 @@
       <p class="front-explore">
         <a class="explore-link" href="/utforsk">Utforsk sakene og kildene <span aria-hidden="true">→</span></a>
         <span>Ingen matchscore. Velg et utsagn og se hva partiene har gjort.</span>
+      </p>
+      <p class="front-explore front-follow">
+        <a class="explore-link" href="/folg-pengene">Følg pengene på 60 sekunder <span aria-hidden="true">→</span></a>
+        <span>Se sammenhengen mellom partipenger, lobby-blindsonen, voteringer og statsbudsjettet.</span>
       </p>
     </div>
     <p class="front-all">Velg hurtigmodus med 12 nøkkelutsagn eller alle {{.Statements}} utsagn inne i valgomaten.</p>

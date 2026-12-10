@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{template "head" .Meta}}
+<link rel="stylesheet" href="{{asset "/static/css/prose.css"}}">
+<link rel="stylesheet" href="{{asset "/static/css/rommet.css"}}">
+<link rel="stylesheet" href="{{asset "/static/css/viz.css"}}">
+</head>
+<body>
+
+{{template "header" .}}
+
+<main id="main-content">
+  <span class="snapshot-badge">Kvitteringer fra primærkilder · per {{.SnapshotDate}}</span>
+
+  <h1>Sagt mot stemt</h1>
+
+  {{template "explore-contract" (explore "/sagt-og-stemt")}}
+
+  <p class="prose-lede">
+    Alle <strong>{{.PartyCount}} stortingspartier</strong> måles etter samme målestokk:
+    partienes egne ord fra stortingsvalgprogram 2025–2029 og stortingssalen satt rett ved
+    siden av hva partiet faktisk har stemt, foreslått eller merknadsført i Stortinget.
+    Her brukes ingen merkelapper og ingen dom — bare ordrett kilde, stortingshandling og
+    nøktern kontekst.
+  </p>
+
+  <div class="viz-stat-cards" aria-label="Fordeling av dokumenterte sammenligninger">
+    <div class="viz-stat-card">
+      <p class="viz-stat-num">{{.UlikTotal}}</p>
+      <p class="viz-stat-label">Endret posisjon / ulike kilder</p>
+      <p class="viz-stat-desc">Kodede kilder i cellen peker i ulik retning over tid eller viser dokumentert skifte.</p>
+    </div>
+    <div class="viz-stat-card">
+      <p class="viz-stat-num">{{.SammeTotal}}</p>
+      <p class="viz-stat-label">Samme retning</p>
+      <p class="viz-stat-desc">Både det dokumenterte utsagnet og stortingshandlingen er kodet i samme retning.</p>
+    </div>
+    <div class="viz-stat-card">
+      <p class="viz-stat-num">{{.KobletTotal}}</p>
+      <p class="viz-stat-label">Programpunkt koblet til vedtak</p>
+      <p class="viz-stat-desc">Ordrett programsitat vises ved siden av et kildedokumentert vedtak uten egen tallkoding av sitatet.</p>
+    </div>
+  </div>
+
+  <section class="ss-section" id="oversikt" aria-labelledby="oversikt-title">
+    <h2 id="oversikt-title">Alle {{.PartyCount}} partier — symmetrisk oversikt</h2>
+    <p class="prose-lede">
+      Tabellen viser hvor mange utsagn der vi i dag har både et dokumentert ord fra partiet
+      og en offisiell stortingshandling (kildegrad A) for hvert av de {{.PartyCount}} partiene.
+      At et parti har flere rader betyr flere dokumenterte koblinger i datasettet — ikke at
+      partiet er mer eller mindre etterrettelig.
+    </p>
+    <div class="table-scroll">
+      <table class="data-table ss-summary-table">
+        <thead>
+          <tr>
+            <th>Parti</th>
+            <th>Sammenligninger</th>
+            <th>Endret / ulike kilder</th>
+            <th>Samme retning</th>
+            <th>Program mot handling</th>
+            <th>Filtrer</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .PartySummaries}}
+          <tr>
+            <th><span class="party-tag"><span class="rom-dot rom-dot-{{.ID}}" aria-hidden="true"></span>{{.Short}}</span> {{.Name}}</th>
+            <td>{{.Total}}</td>
+            <td>{{.Ulik}}</td>
+            <td>{{.Samme}}</td>
+            <td>{{.Koblet}}</td>
+            <td><a href="/sagt-og-stemt?parti={{.ID}}#sammenligninger">Vis {{.Short}} <span aria-hidden="true">→</span></a></td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ss-section" id="sammenligninger" aria-labelledby="sammenligninger-title">
+    <h2 id="sammenligninger-title">Ord mot stortingshandling</h2>
+    <p class="prose-lede">
+      Hver rad har tre kolonner: <strong>Hva partiet sa</strong>,
+      <strong>Hva partiet stemte i Stortinget</strong> og <strong>Kontekst</strong>.
+      Når et programpunkt bare er koblet til et vedtak uten egen tallkoding, oppgir vi det
+      åpent slik at du selv kan lese sitatet opp mot voteringen.
+    </p>
+
+    <form class="ss-filter" action="/sagt-og-stemt#sammenligninger" method="get" role="search" aria-label="Filtrer sammenligninger">
+      <label class="personer-filter-field">
+        <span>Parti</span>
+        <select name="parti">
+          <option value="">Alle partier ({{.TotalRows}})</option>
+          {{range .PartySummaries}}
+          <option value="{{.ID}}"{{if eq $.SelectedParty .ID}} selected{{end}}>{{.Name}} ({{.Total}})</option>
+          {{end}}
+        </select>
+      </label>
+      <label class="personer-filter-field">
+        <span>Status</span>
+        <select name="status">
+          <option value="">Alle</option>
+          <option value="ulik"{{if eq .SelectedStatus "ulik"}} selected{{end}}>Ulik retning / sprik ({{.UlikTotal}})</option>
+          <option value="samme"{{if eq .SelectedStatus "samme"}} selected{{end}}>Samme retning ({{.SammeTotal}})</option>
+          <option value="koblet"{{if eq .SelectedStatus "koblet"}} selected{{end}}>Program mot handling ({{.KobletTotal}})</option>
+        </select>
+      </label>
+      <button class="personer-filter-submit" type="submit">Vis</button>
+    </form>
+
+    <p class="personer-filter-status" role="status">
+      Viser {{.ShownCount}} av {{.TotalRows}} sammenligninger{{if .Filtered}} · <a href="/sagt-og-stemt#sammenligninger">Nullstill filter</a>{{end}}
+    </p>
+
+    {{if .Rows}}
+    <div class="ss-list">
+      {{range .Rows}}
+      <article class="ss-card ss-card-{{.Status}}">
+        <header class="ss-card-head">
+          <div class="ss-card-id">
+            <span class="party-tag"><span class="rom-dot rom-dot-{{.PartyID}}" aria-hidden="true"></span>{{.PartyName}}</span>
+            <span class="ss-stmt-ref">Utsagn {{.StatementNumber}}: <a href="{{.StatementHref}}">{{.StatementShort}}</a></span>
+          </div>
+          <span class="ss-status-badge ss-status-{{.Status}}">{{.StatusLabel}}</span>
+        </header>
+
+        <div class="ss-columns">
+          <div class="ss-col">
+            <h3 class="ss-col-title">Hva partiet sa</h3>
+            <p class="ss-col-meta">
+              <span>{{.WordSourceKind}}</span>{{if .WordTopic}} · <span>{{.WordTopic}}</span>{{end}}{{if .WordWhere}} · <span>{{.WordWhere}}</span>{{end}}
+            </p>
+            {{if .WordIsVerbatim}}
+            <blockquote class="ss-quote">«{{.WordQuote}}»</blockquote>
+            {{else}}
+            <p class="ss-body">{{.WordQuote}}</p>
+            {{end}}
+            {{if .HasCodedWord}}
+            <p class="ss-pos-line">Kodet posisjon i utsagnet: <strong>{{.WordPositionWord}}</strong> ({{.WordPositionLabel}})</p>
+            {{end}}
+            <p class="ss-source-line">
+              Kilde: {{if .WordSourceURL}}<a href="{{.WordSourceURL}}" target="_blank" rel="noopener">{{.WordSourceName}} <span aria-hidden="true">↗</span></a>{{else}}{{.WordSourceName}}{{end}}
+            </p>
+          </div>
+
+          <div class="ss-col">
+            <h3 class="ss-col-title">Hva partiet stemte i Stortinget</h3>
+            <p class="ss-col-meta">
+              <span>{{.ActionType}}</span> · <span class="date-cell">{{.ActionDate}}</span> · <strong>{{.ActionPositionWord}}</strong> ({{.ActionPositionLabel}})
+            </p>
+            <p class="ss-body">{{.ActionSummary}}</p>
+            {{if .ActionExcerpt}}
+            <blockquote class="ss-quote ss-quote-action">«{{.ActionExcerpt}}»</blockquote>
+            {{end}}
+            <p class="ss-source-line">
+              Kilde: {{if .ActionSourceURL}}<a href="{{.ActionSourceURL}}" target="_blank" rel="noopener">{{.ActionSourceName}} <span aria-hidden="true">↗</span></a>{{else}}{{.ActionSourceName}}{{end}}
+            </p>
+            <p class="ss-detail-link">
+              <a href="{{.StatementHref}}">Åpne alle kildene på utsagn {{.StatementNumber}} <span aria-hidden="true">→</span></a>
+            </p>
+          </div>
+
+          <div class="ss-col ss-col-context">
+            <h3 class="ss-col-title">Kontekst</h3>
+            <p class="ss-body">{{.ContextNote}}</p>
+            <dl class="ss-facts">
+              <div>
+                <dt>Samlet vurdering</dt>
+                <dd>{{.CellPositionText}}</dd>
+              </div>
+              <div>
+                <dt>Evidensstyrke</dt>
+                <dd>{{.CellEvidensstyrke}}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </article>
+      {{end}}
+    </div>
+    {{else}}
+    <p class="prose-lede">
+      Ingen sammenligninger passer til valgt filter. <a href="/sagt-og-stemt#sammenligninger">Vis alle {{.TotalRows}} sammenligninger</a>.
+    </p>
+    {{end}}
+  </section>
+
+  <aside class="fp-cta" aria-label="Tips om flere utsagn">
+    <h2>Har du sett et offentlig utsagn som bør dokumenteres?</h2>
+    <p>
+      Har du sett et offentlig utsagn fra presse eller sosiale medier som bør dokumenteres
+      mot en stortingsvotering? Alle bidrag gjennomgås mot primærkilder etter samme krav for
+      alle {{.PartyCount}} partier.
+    </p>
+    <div class="fp-cta-actions">
+      <a class="fp-cta-primary" href="/bidra">Send inn tips via Bidra <span aria-hidden="true">→</span></a>
+      <a class="fp-cta-secondary" href="/folg-pengene">Følg pengene på tvers av ni partier <span aria-hidden="true">→</span></a>
+    </div>
+  </aside>
+
+  {{template "explore-next" (explore "/sagt-og-stemt")}}
+</main>
+
+{{template "sitefooter"}}
+
+</body>
+</html>

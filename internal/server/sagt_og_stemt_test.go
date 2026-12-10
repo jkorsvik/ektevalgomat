@@ -1,0 +1,280 @@
+package server
+
+import (
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"regexp"
+	"strings"
+	"testing"
+
+	"github.com/jkorsvik/ektevalgomat/internal/data"
+)
+
+func TestBuildSagtStemtViewCoversAllNinePartiesCalmly(t *testing.T) {
+	ds := data.Store
+	vm := buildSagtStemtView(ds, SnapshotDate)
+
+	if vm.Meta.Path != "/sagt-og-stemt" {
+		t.Errorf("Meta.Path = %q, want /sagt-og-stemt", vm.Meta.Path)
+	}
+	if vm.Meta.Title == "" || vm.Meta.Description == "" || vm.Meta.Canonical == "" {
+		t.Errorf("Meta incomplete: %+v", vm.Meta)
+	}
+	if vm.PartyCount != len(ds.Parties) || vm.PartyCount != 9 {
+		t.Errorf("PartyCount = %d, want 9", vm.PartyCount)
+	}
+	if vm.StatementCount != len(ds.Statements) || vm.StatementCount == 0 {
+		t.Errorf("StatementCount = %d, want %d", vm.StatementCount, len(ds.Statements))
+	}
+	if vm.TotalRows == 0 || vm.ShownCount != vm.TotalRows || len(vm.Rows) != vm.TotalRows {
+		t.Fatalf("TotalRows=%d ShownCount=%d len(Rows)=%d; want non-zero equal counts",
+			vm.TotalRows, vm.ShownCount, len(vm.Rows))
+	}
+	if vm.UlikTotal == 0 {
+		t.Errorf("UlikTotal = 0, want at least 1 documented shift/split (e.g. utsagn-12 frp, utsagn-59 sv)")
+	}
+	if vm.SammeTotal == 0 {
+		t.Errorf("SammeTotal = 0, want at least 1 coded alignment")
+	}
+	if vm.KobletTotal == 0 {
+		t.Errorf("KobletTotal = 0, want at least 1 programme-to-action row")
+	}
+	if vm.UlikTotal+vm.SammeTotal+vm.KobletTotal != vm.TotalRows {
+		t.Errorf("status totals %d + %d + %d != TotalRows %d",
+			vm.UlikTotal, vm.SammeTotal, vm.KobletTotal, vm.TotalRows)
+	}
+
+	// Symmetry check: all 9 parties appear in canonical ds.Parties order with live counts.
+	if len(vm.PartySummaries) != len(ds.Parties) {
+		t.Fatalf("PartySummaries len = %d, want %d", len(vm.PartySummaries), len(ds.Parties))
+	}
+	sumTotal, sumUlik, sumSamme, sumKoblet := 0, 0, 0, 0
+	for i, ps := range vm.PartySummaries {
+		wantParty := ds.Parties[i]
+		if ps.ID != wantParty.ID || ps.Short != wantParty.Short || ps.Name != wantParty.Name {
+			t.Errorf("PartySummaries[%d] = %+v, want party %+v", i, ps, wantParty)
+		}
+		if ps.Total == 0 {
+			t.Errorf("party %s has 0 comparisons, want > 0 across all 9 parties", ps.ID)
+		}
+		if ps.Ulik+ps.Samme+ps.Koblet != ps.Total {
+			t.Errorf("party %s breakdown %d+%d+%d != Total %d", ps.ID, ps.Ulik, ps.Samme, ps.Koblet, ps.Total)
+		}
+		sumTotal += ps.Total
+		sumUlik += ps.Ulik
+		sumSamme += ps.Samme
+		sumKoblet += ps.Koblet
+	}
+	if sumTotal != vm.TotalRows || sumUlik != vm.UlikTotal || sumSamme != vm.SammeTotal || sumKoblet != vm.KobletTotal {
+		t.Errorf("party summary sums (%d/%d/%d/%d) != totals (%d/%d/%d/%d)",
+			sumTotal, sumUlik, sumSamme, sumKoblet, vm.TotalRows, vm.UlikTotal, vm.SammeTotal, vm.KobletTotal)
+	}
+
+	banned := regexp.MustCompile(`(?i)løgner|løftebrudd|hykler`)
+	seenPair := map[string]bool{}
+	for _, row := range vm.Rows {
+		key := fmt.Sprintf("%s:%s", row.StatementID, row.PartyID)
+		if seenPair[key] {
+			t.Errorf("duplicate comparison row for %s", key)
+		}
+		seenPair[key] = true
+
+		if row.StatementNumber <= 0 || strings.TrimSpace(row.StatementShort) == "" {
+			t.Errorf("%s: missing statement metadata", key)
+		}
+		wantHref := fmt.Sprintf("/utsagn/%d#party-%s", row.StatementNumber, row.PartyID)
+		if row.StatementHref != wantHref {
+			t.Errorf("%s: StatementHref = %q, want %q", key, row.StatementHref, wantHref)
+		}
+		if strings.TrimSpace(row.WordQuote) == "" || strings.TrimSpace(row.WordSourceName) == "" || strings.TrimSpace(row.WordSourceKind) == "" {
+			t.Errorf("%s: incomplete Word column: quote=%q source=%q kind=%q",
+				key, row.WordQuote, row.WordSourceName, row.WordSourceKind)
+		}
+		if strings.TrimSpace(row.ActionSummary) == "" || strings.TrimSpace(row.ActionPositionWord) == "" ||
+			strings.TrimSpace(row.ActionPositionLabel) == "" || strings.TrimSpace(row.ActionSourceName) == "" ||
+			strings.TrimSpace(row.ActionDate) == "" {
+			t.Errorf("%s: incomplete Action column: %+v", key, row)
+		}
+		switch row.Status {
+		case sagtStemtStatusUlik, sagtStemtStatusSamme, sagtStemtStatusKoblet:
+		default:
+			t.Errorf("%s: unexpected status %q", key, row.Status)
+		}
+		if strings.TrimSpace(row.StatusLabel) == "" || strings.TrimSpace(row.ContextNote) == "" {
+			t.Errorf("%s: missing StatusLabel or ContextNote", key)
+		}
+		for _, field := range []string{row.StatusLabel, row.ContextNote, row.WordSourceKind, row.ActionType, row.ActionSummary} {
+			if banned.MatchString(field) {
+				t.Errorf("%s: contains banned outrage terminology in %q", key, field)
+			}
+		}
+	}
+
+	// Self-comparison guard: a floor speech (plenumsinnlegg) with no other Tier-A
+	// action must never be compared against itself.
+	for _, forbidden := range []string{"utsagn-02:rodt", "utsagn-57:sp"} {
+		if seenPair[forbidden] {
+			t.Errorf("%s should not appear when plenumsinnlegg is the only Tier-A record", forbidden)
+		}
+	}
+
+	t.Logf("live /sagt-og-stemt counts: total=%d (ulik=%d, samme=%d, koblet=%d), parties=%+v",
+		vm.TotalRows, vm.UlikTotal, vm.SammeTotal, vm.KobletTotal, vm.PartySummaries)
+}
+
+func TestFilterSagtStemtViewDoesNotMutateBaseAndHandlesEdgeCases(t *testing.T) {
+	base := buildSagtStemtView(data.Store, SnapshotDate)
+	origLen := len(base.Rows)
+	origFirstID := base.Rows[0].StatementID + ":" + base.Rows[0].PartyID
+
+	// Filter by party (with whitespace and mixed case).
+	byParty := filterSagtStemtView(base, " AP ", "")
+	if !byParty.Filtered || byParty.SelectedParty != "ap" || byParty.SelectedStatus != "" {
+		t.Errorf("byParty flags: Filtered=%v SelectedParty=%q SelectedStatus=%q",
+			byParty.Filtered, byParty.SelectedParty, byParty.SelectedStatus)
+	}
+	if byParty.ShownCount == 0 || byParty.ShownCount >= origLen || byParty.TotalRows != origLen {
+		t.Errorf("byParty counts: Shown=%d Total=%d orig=%d", byParty.ShownCount, byParty.TotalRows, origLen)
+	}
+	for _, r := range byParty.Rows {
+		if r.PartyID != "ap" {
+			t.Errorf("byParty returned non-ap row: %s", r.PartyID)
+		}
+	}
+
+	// Mutating filtered result must not mutate base.
+	byParty.Rows[0].PartyID = "mutated"
+	if base.Rows[0].StatementID+":"+base.Rows[0].PartyID != origFirstID {
+		t.Errorf("filterSagtStemtView mutated base.Rows[0]")
+	}
+	if len(base.Rows) != origLen {
+		t.Errorf("base.Rows len changed from %d to %d", origLen, len(base.Rows))
+	}
+
+	// Filter by status.
+	byStatus := filterSagtStemtView(base, "", " ULIK ")
+	if !byStatus.Filtered || byStatus.SelectedStatus != "ulik" || byStatus.ShownCount != base.UlikTotal {
+		t.Errorf("byStatus: Filtered=%v SelectedStatus=%q Shown=%d want %d",
+			byStatus.Filtered, byStatus.SelectedStatus, byStatus.ShownCount, base.UlikTotal)
+	}
+	for _, r := range byStatus.Rows {
+		if r.Status != sagtStemtStatusUlik {
+			t.Errorf("byStatus returned status %q, want ulik", r.Status)
+		}
+	}
+
+	// Combined filter.
+	both := filterSagtStemtView(base, "frp", "ulik")
+	if !both.Filtered || both.ShownCount == 0 {
+		t.Errorf("combined frp+ulik: Filtered=%v Shown=%d, want > 0", both.Filtered, both.ShownCount)
+	}
+	for _, r := range both.Rows {
+		if r.PartyID != "frp" || r.Status != sagtStemtStatusUlik {
+			t.Errorf("combined filter leaked row %s/%s", r.PartyID, r.Status)
+		}
+	}
+
+	// Unknown / invalid query params are ignored cleanly.
+	unknown := filterSagtStemtView(base, "ikke-et-parti", "ugyldig-status")
+	if unknown.Filtered || unknown.SelectedParty != "" || unknown.SelectedStatus != "" {
+		t.Errorf("unknown params should be ignored: Filtered=%v Party=%q Status=%q",
+			unknown.Filtered, unknown.SelectedParty, unknown.SelectedStatus)
+	}
+	if unknown.ShownCount != origLen || len(unknown.Rows) != origLen {
+		t.Errorf("unknown params changed row count: got %d, want %d", unknown.ShownCount, origLen)
+	}
+}
+
+func TestSagtStemtRouteMeetsSiteInvariantsAndFiltersSafely(t *testing.T) {
+	srv := newTestServer()
+
+	// Unfiltered page
+	w := httptest.NewRecorder()
+	srv.ServeHTTP(w, httptest.NewRequest("GET", "/sagt-og-stemt", nil))
+	if w.Code != http.StatusOK {
+		t.Fatalf("GET /sagt-og-stemt status = %d, want 200", w.Code)
+	}
+	body := w.Body.String()
+
+	if got := strings.Count(body, "<h1"); got != 1 {
+		t.Errorf("/sagt-og-stemt has %d <h1> elements, want 1", got)
+	}
+	for _, want := range []string{
+		`<main id="main-content"`,
+		`<a class="skip-link" href="#main-content">`,
+		`<footer class="site">`,
+		`<h1>Sagt mot stemt</h1>`,
+		`Spørsmålet:`,
+		`Kilden:`,
+		`Det som mangler:`,
+		`Relaterte spørsmål:`,
+		`href="/utforsk"`,
+		`href="/bidra"`,
+		`href="/folg-pengene"`,
+		`action="/sagt-og-stemt#sammenligninger"`,
+		`method="get"`,
+		`Hva partiet sa`,
+		`Hva partiet stemte i Stortinget`,
+		`Kontekst`,
+		`class="table-scroll"`,
+		`class="data-table ss-summary-table"`,
+		`Viser `,
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/sagt-og-stemt missing %q", want)
+		}
+	}
+
+	// All 9 party dots appear symmetrically.
+	for _, p := range data.Store.Parties {
+		dot := fmt.Sprintf(`rom-dot-%s`, p.ID)
+		if !strings.Contains(body, dot) {
+			t.Errorf("/sagt-og-stemt missing party dot %s", dot)
+		}
+	}
+
+	// Zero outrage copy.
+	if regexp.MustCompile(`(?i)løgner|løftebrudd`).MatchString(body) {
+		t.Error("/sagt-og-stemt must never contain outrage labels like løgner or løftebrudd")
+	}
+
+	// Zero inline scripts, inline styles, on*= handlers, or dot-decimals.
+	if strings.Contains(strings.ToLower(body), "<script") {
+		t.Error("/sagt-og-stemt must not emit any <script> tags")
+	}
+	if regexp.MustCompile(`(?i)\bstyle\s*=`).MatchString(body) {
+		t.Error("/sagt-og-stemt must not contain inline style= attributes")
+	}
+	if regexp.MustCompile(`(?i)\bon[a-z]+\s*=`).MatchString(body) {
+		t.Error("/sagt-og-stemt must not contain inline on*= event attributes")
+	}
+	if found := regexp.MustCompile(`>[-−]?[0-9]+\.[0-9]+<`).FindAllString(body, -1); len(found) > 0 {
+		t.Errorf("/sagt-og-stemt prints dot-decimal cells: %v", found)
+	}
+
+	// Filtered route works and exposes reset link.
+	wf := httptest.NewRecorder()
+	srv.ServeHTTP(wf, httptest.NewRequest("GET", "/sagt-og-stemt?parti=frp&status=ulik", nil))
+	if wf.Code != http.StatusOK {
+		t.Fatalf("filtered GET status = %d, want 200", wf.Code)
+	}
+	fbody := wf.Body.String()
+	if !strings.Contains(fbody, "Nullstill filter") {
+		t.Error("filtered /sagt-og-stemt missing Nullstill filter link")
+	}
+	if !strings.Contains(fbody, `href="/utsagn/12#party-frp"`) {
+		t.Error("filtered /sagt-og-stemt?parti=frp&status=ulik missing /utsagn/12#party-frp")
+	}
+
+	// XSS query params are ignored and never reflected unescaped.
+	wx := httptest.NewRecorder()
+	srv.ServeHTTP(wx, httptest.NewRequest("GET", `/sagt-og-stemt?parti=%3Cscript%3Ealert(1)%3C/script%3E&status=%22%3E%3Cimg%20src=x%20onerror=1%3E`, nil))
+	if wx.Code != http.StatusOK {
+		t.Fatalf("XSS GET status = %d, want 200", wx.Code)
+	}
+	xbody := wx.Body.String()
+	if strings.Contains(strings.ToLower(xbody), "<script") || strings.Contains(xbody, "onerror=1") {
+		t.Error("/sagt-og-stemt reflected XSS payload in HTML")
+	}
+}

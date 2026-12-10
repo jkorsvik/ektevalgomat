@@ -51,6 +51,8 @@
   // a write for it is skipped while ephemeral mode is on.
   var VIEW_KEY = "ektevalgomat-visning-v1";
   var QUICK_KEY = "ektevalgomat-hurtig-v1";
+  var TRACK_KEY = "ektevalgomat-spor-v1";
+  var TRANSPARENCY_TRACK = "apenhet";
   var QUICK_STATEMENT_IDS = [
     "utsagn-01", "utsagn-07", "utsagn-12", "utsagn-19",
     "utsagn-21", "utsagn-27", "utsagn-32", "utsagn-37",
@@ -58,6 +60,11 @@
   ];
   var QUICK_SET = {};
   QUICK_STATEMENT_IDS.forEach(function (id) { QUICK_SET[id] = true; });
+  var TRANSPARENCY_STATEMENT_IDS = [
+    "utsagn-01", "utsagn-02", "utsagn-03", "utsagn-04", "utsagn-05",
+  ];
+  var TRANSPARENCY_SET = {};
+  TRANSPARENCY_STATEMENT_IDS.forEach(function (id) { TRANSPARENCY_SET[id] = true; });
   function loadViewMode() {
     try {
       return localStorage.getItem(VIEW_KEY) === "utforsker" ? "utforsker" : "enkel";
@@ -88,8 +95,29 @@
       else localStorage.removeItem(QUICK_KEY);
     } catch (e) {}
   }
+  function loadFocusTrack() {
+    try {
+      return localStorage.getItem(TRACK_KEY) === TRANSPARENCY_TRACK ? TRANSPARENCY_TRACK : "";
+    } catch (e) {
+      return "";
+    }
+  }
+  function persistFocusTrack(track) {
+    if (ephemeral) return;
+    try {
+      if (track === TRANSPARENCY_TRACK) localStorage.setItem(TRACK_KEY, TRANSPARENCY_TRACK);
+      else localStorage.removeItem(TRACK_KEY);
+    } catch (e) {}
+  }
   var viewMode = loadViewMode();
-  var quickMode = loadQuickMode();
+  var focusTrack = loadFocusTrack();
+  var quickMode = focusTrack ? false : loadQuickMode();
+
+  function trackLabelSuffix() {
+    if (focusTrack === TRANSPARENCY_TRACK) return " (åpenhet og penger)";
+    if (quickMode) return " (hurtigmodus)";
+    return "";
+  }
 
   function hasAnyPartyPosition(stId) {
     var row = DATA.cells && DATA.cells[stId];
@@ -102,6 +130,9 @@
   }
 
   function activeStatements() {
+    if (focusTrack === TRANSPARENCY_TRACK) {
+      return DATA.statements.filter(function (st) { return !!TRANSPARENCY_SET[st.id]; });
+    }
     if (!quickMode) {
       return DATA.statements.filter(function (st) {
         return hasAnyPartyPosition(st.id) || answers[st.id] !== undefined;
@@ -114,6 +145,14 @@
     return DATA.statements.filter(function (st) {
       return hasAnyPartyPosition(st.id);
     }).length;
+  }
+
+  function documentedAnsweredCount() {
+    var n = 0;
+    DATA.statements.forEach(function (st) {
+      if (isPosition(answers[st.id]) && hasAnyPartyPosition(st.id)) n++;
+    });
+    return n;
   }
 
   // Importance weighting (2026-10-13). A weight says how much a statement
@@ -511,12 +550,12 @@
     if (viewMode === "utforsker") {
       var answered = 0;
       stList.forEach(function (st) { if (isPosition(answers[st.id])) answered++; });
-      if (text) text.textContent = "Besvart " + answered + " av " + totalN + " utsagn" + (quickMode ? " (hurtigmodus)" : "");
+      if (text) text.textContent = "Besvart " + answered + " av " + totalN + " utsagn" + trackLabelSuffix();
       if (fill) fill.className = "quiz-progress-fill " + progressStepClass(totalN ? answered / totalN : 0);
       return;
     }
     var pos = currentIndex + 1;
-    if (text) text.textContent = "Spørsmål " + pos + " av " + totalN + (quickMode ? " (hurtigmodus)" : "");
+    if (text) text.textContent = "Spørsmål " + pos + " av " + totalN + trackLabelSuffix();
     if (fill) {
       var cls = progressStepClass(totalN ? pos / totalN : 0);
       // A sliver at the first question, so the line is never invisible while
@@ -633,9 +672,11 @@
     var answeredCount = countAnswered();
     var skippedCount = countSkipped();
     var total = comparableTotal();
+    var moneyRoot = document.getElementById("result-money-root");
     var tradeoffRoot = document.getElementById("result-tradeoff-root");
     var breakdownRoot = document.getElementById("result-breakdown-root");
     var wasBreakdownOpen = false;
+    if (moneyRoot) moneyRoot.innerHTML = "";
     if (breakdownRoot) {
       var prevDetails = breakdownRoot.querySelector(".result-breakdown-details");
       wasBreakdownOpen = !!(prevDetails && prevDetails.open);
@@ -648,6 +689,7 @@
     root.appendChild(
       answeredCount + skippedCount > 0
         ? renderResults(answeredCount, total, {
+            moneyMount: moneyRoot,
             tradeoffMount: tradeoffRoot,
             breakdownMount: breakdownRoot,
             breakdownOpen: wasBreakdownOpen,
@@ -814,9 +856,9 @@
     return wrap;
   }
 
-  // buildSettingsRow: two plain, visible choices. "Midlertidig økt" stores
-  // nothing on the device; "Utforskermodus" restores the full list. The help
-  // line explains each the first time, in plain language.
+  // buildSettingsRow: track selector (all / quick 12 / transparency 5) plus
+  // "Midlertidig økt" and "Utforskermodus". All tracks share the same answer
+  // store so switching never loses an answer.
   function buildSettingsRow() {
     var wrap = el("div", "quiz-settings");
     var fs = document.createElement("fieldset");
@@ -825,6 +867,58 @@
     legend.className = "quiz-settings-legend";
     legend.textContent = "Innstillinger";
     fs.appendChild(legend);
+
+    var trackRow = el("div", "quiz-track-row");
+    trackRow.setAttribute("role", "group");
+    trackRow.setAttribute("aria-label", "Velg utvalg av utsagn");
+
+    function setTrack(nextQuick, nextTrack, announcement) {
+      noteState.resume = null;
+      paintNote();
+      quickMode = nextQuick;
+      focusTrack = nextTrack;
+      persistQuickMode(quickMode);
+      persistFocusTrack(focusTrack);
+      currentIndex = 0;
+      renderQuiz();
+      announce(announcement);
+    }
+
+    var allTotal = comparableTotal();
+    var allBtn = el("button", "quiz-track-btn", "Alle (" + allTotal + " utsagn)");
+    allBtn.type = "button";
+    allBtn.id = "quiz-track-all";
+    var isAll = !quickMode && !focusTrack;
+    if (isAll) allBtn.classList.add("selected");
+    allBtn.setAttribute("aria-pressed", isAll ? "true" : "false");
+    allBtn.addEventListener("click", function () {
+      setTrack(false, "", "Alle " + allTotal + " utsagn er valgt.");
+    });
+    trackRow.appendChild(allBtn);
+
+    var qkBtn = el("button", "quiz-track-btn", "Hurtig (12 utsagn)");
+    qkBtn.type = "button";
+    qkBtn.id = "quiz-quick";
+    var isQuick = quickMode && !focusTrack;
+    if (isQuick) qkBtn.classList.add("selected");
+    qkBtn.setAttribute("aria-pressed", isQuick ? "true" : "false");
+    qkBtn.addEventListener("click", function () {
+      setTrack(true, "", "Hurtigmodus er valgt. Du ser 12 nøkkelutsagn, ett fra hvert tema.");
+    });
+    trackRow.appendChild(qkBtn);
+
+    var trBtn = el("button", "quiz-track-btn", "Åpenhet og penger (5 utsagn)");
+    trBtn.type = "button";
+    trBtn.id = "quiz-transparency";
+    var isTransp = focusTrack === TRANSPARENCY_TRACK;
+    if (isTransp) trBtn.classList.add("selected");
+    trBtn.setAttribute("aria-pressed", isTransp ? "true" : "false");
+    trBtn.addEventListener("click", function () {
+      setTrack(false, TRANSPARENCY_TRACK, "Sporet Åpenhet og penger er valgt. Du ser 5 utsagn om demokratisk åpenhet, lobbyregister og partifinansiering.");
+    });
+    trackRow.appendChild(trBtn);
+
+    fs.appendChild(trackRow);
 
     var ephWrap = el("label", "quiz-settings-item");
     var eph = document.createElement("input");
@@ -851,29 +945,8 @@
         saveRecords();
         persistViewMode(viewMode);
         persistQuickMode(quickMode);
+        persistFocusTrack(focusTrack);
       }
-    });
-
-    var qkWrap = el("label", "quiz-settings-item");
-    var qk = document.createElement("input");
-    qk.type = "checkbox";
-    qk.id = "quiz-quick";
-    qk.checked = quickMode;
-    qkWrap.appendChild(qk);
-    qkWrap.appendChild(el("span", "quiz-settings-label", "Hurtigmodus (12 nøkkelutsagn)"));
-    fs.appendChild(qkWrap);
-    qk.addEventListener("change", function () {
-      noteState.resume = null;
-      paintNote();
-      quickMode = qk.checked;
-      persistQuickMode(quickMode);
-      currentIndex = 0;
-      renderQuiz();
-      announce(
-        quickMode
-          ? "Hurtigmodus er slått på. Du ser 12 nøkkelutsagn, ett fra hvert tema."
-          : "Hurtigmodus er slått av. Du ser alle " + DATA.statements.length + " utsagn."
-      );
     });
 
     var expWrap = el("label", "quiz-settings-item");
@@ -902,7 +975,7 @@
       el(
         "p",
         "quiz-settings-help",
-        "Hurtigmodus velger 12 nøkkelutsagn (ett per tema) så du får et gyldig resultat på to minutter. Midlertidig økt lagrer ingenting på enheten. Utforskermodus viser utsagnene i én liste."
+        "Velg alle utsagn, hurtigmodus (12 nøkkelutsagn) eller Åpenhet og penger (5 utsagn) — alle deler samme svarlager. Midlertidig økt lagrer ingenting på enheten. Utforskermodus viser utsagnene i én liste."
       )
     );
     return wrap;
@@ -1086,10 +1159,14 @@
     var list = el("ul", "review-list");
     stList.forEach(function (st, i) {
       var li = el("li", "review-item");
-      li.appendChild(el("span", "review-stmt", "Utsagn " + st.number));
-      var answer = el("span", "review-answer", answerLabel(answers[st.id]));
-      if (answers[st.id] === undefined) answer.classList.add("review-answer-empty");
-      li.appendChild(answer);
+      var stmtLabel = "Utsagn " + st.number;
+      li.appendChild(el("span", "review-stmt", stmtLabel));
+      var answerWrap = el("span", "review-answer", answerLabel(answers[st.id]));
+      if (answers[st.id] === undefined) answerWrap.classList.add("review-answer-empty");
+      if (focusTrack === TRANSPARENCY_TRACK && st.short_name) {
+        answerWrap.textContent = st.short_name + " — " + answerLabel(answers[st.id]);
+      }
+      li.appendChild(answerWrap);
       var edit = el("button", "review-edit", "Endre");
       edit.type = "button";
       edit.addEventListener("click", function () {
@@ -1099,7 +1176,66 @@
       list.appendChild(li);
     });
     wrap.appendChild(list);
-    if (quickMode) {
+    if (focusTrack === TRANSPARENCY_TRACK) {
+      var inTrackAnswered = stList.filter(function (st) { return isPosition(answers[st.id]); }).length;
+      var totalDoc = documentedAnsweredCount();
+      var summaryBox = el("div", "track-summary-box");
+      if (totalDoc < 10) {
+        var remaining = 10 - totalDoc;
+        summaryBox.appendChild(
+          el(
+            "p",
+            "track-summary-text",
+            "Du har svart på " + inTrackAnswered + " av " + stList.length + " utsagn om åpenhet og penger. " +
+              "Svar på " + remaining + " utsagn til for full partirangering, eller åpne Følg pengene for å se partifinansiering, lobbyregister og 2027-budsjett for alle ni partier."
+          )
+        );
+      } else {
+        summaryBox.appendChild(
+          el(
+            "p",
+            "track-summary-text",
+            "Du har svart på " + inTrackAnswered + " av " + stList.length + " utsagn om åpenhet og penger og har nok svar til en full partirangering."
+          )
+        );
+      }
+      var actions = el("div", "track-summary-actions");
+      var toQuick = el("button", "quiz-btn quiz-back", "Fortsett med hurtigmodus (12 utsagn)");
+      toQuick.type = "button";
+      toQuick.addEventListener("click", function () {
+        focusTrack = "";
+        quickMode = true;
+        persistFocusTrack("");
+        persistQuickMode(true);
+        var r = resumePoint();
+        currentIndex = r ? r.index : 0;
+        renderQuiz();
+      });
+      actions.appendChild(toQuick);
+
+      var toAll = el("button", "quiz-btn quiz-back", "Fortsett med alle utsagn");
+      toAll.type = "button";
+      toAll.addEventListener("click", function () {
+        focusTrack = "";
+        quickMode = false;
+        persistFocusTrack("");
+        persistQuickMode(false);
+        var r = resumePoint();
+        currentIndex = r ? r.index : 0;
+        renderQuiz();
+      });
+      actions.appendChild(toAll);
+
+      var moneyLink = document.createElement("a");
+      moneyLink.className = "track-summary-link";
+      moneyLink.href = "/folg-pengene";
+      moneyLink.textContent = "Åpne Følg pengene\u00a0";
+      appendArrow(moneyLink);
+      actions.appendChild(moneyLink);
+
+      summaryBox.appendChild(actions);
+      wrap.appendChild(summaryBox);
+    } else if (quickMode) {
       var expandBtn = el("button", "quiz-btn quiz-back", "Fortsett med alle kodede utsagn");
       expandBtn.type = "button";
       expandBtn.addEventListener("click", function () {
@@ -1244,16 +1380,28 @@
     if (hash.indexOf("#utsagn-") === 0) {
       var n = parseInt(hash.slice("#utsagn-".length), 10);
       var idx = statementIndexByNumber(n);
-      if (idx < 0 && quickMode) {
+      if (idx < 0 && (quickMode || focusTrack)) {
         quickMode = false;
+        focusTrack = "";
         persistQuickMode(false);
+        persistFocusTrack("");
         renderQuiz();
         idx = statementIndexByNumber(n);
       }
       return idx;
     }
     if (hash.indexOf("#dim-") === 0) {
-      return firstIndexOfDimension(hash.slice("#dim-".length));
+      var dimSlug = hash.slice("#dim-".length);
+      var dimIdx = firstIndexOfDimension(dimSlug);
+      if (dimIdx < 0 && (quickMode || focusTrack)) {
+        quickMode = false;
+        focusTrack = "";
+        persistQuickMode(false);
+        persistFocusTrack("");
+        renderQuiz();
+        dimIdx = firstIndexOfDimension(dimSlug);
+      }
+      return dimIdx;
     }
     return -1;
   }
@@ -1741,7 +1889,114 @@
     return box;
   }
 
-  function renderSummary(tradeoffMount) {
+  // renderResultMoney builds the personal money & transparency receipt card
+  // for the user's top 2 matched parties (or top 3 if tied for 2nd place),
+  // mounted in #result-money-root right after the ranking.
+  function renderResultMoney(overall) {
+    var ranked = overall.filter(function (r) {
+      return r.avg !== null && r.party && r.party.receipts;
+    });
+    if (ranked.length === 0) return null;
+    var topCount = ranked.length >= 2 ? 2 : ranked.length;
+    if (ranked.length >= 3 && ranked[2].avg === ranked[1].avg) {
+      topCount = 3;
+    }
+    var topParties = ranked.slice(0, topCount);
+
+    var card = el("div", "card result-money-card");
+    card.appendChild(el("h2", null, "Sjekk dine topp-partier mot pengene"));
+    card.appendChild(
+      el(
+        "p",
+        "lede",
+        "Partiprogrammer sier hva partiene ønsker. Her er kvitteringene for dine topp-partier — penger inn, stemme om lobbyregister og 2027-budsjett."
+      )
+    );
+
+    var grid = el("div", "result-money-grid");
+    topParties.forEach(function (r) {
+      var party = r.party;
+      var rec = party.receipts;
+      var item = el("article", "result-money-item");
+
+      var head = el("div", "result-money-head");
+      var title = el("h3", "result-money-party");
+      var dot = el("span", "rom-dot rom-dot-" + party.id);
+      dot.setAttribute("aria-hidden", "true");
+      title.appendChild(dot);
+      title.appendChild(document.createTextNode(party.name));
+      head.appendChild(title);
+      head.appendChild(el("span", "result-money-match", r.avg + "% samsvar"));
+      item.appendChild(head);
+
+      var list = el("dl", "result-money-list");
+
+      if (rec.income_mill) {
+        var dtFin = el("dt", null, "Partifinansiering (" + rec.finance_year + ")");
+        var ddFin = el("dd", null);
+        ddFin.appendChild(
+          document.createTextNode(
+            rec.income_mill + " mill. kr (" + rec.state_share_pct + "% stat · " + rec.contrib_share_pct + "% bidrag) "
+          )
+        );
+        var aFin = document.createElement("a");
+        aFin.className = "result-money-source";
+        aFin.href = "/penger";
+        aFin.textContent = "Se /penger\u00a0";
+        appendArrow(aFin);
+        ddFin.appendChild(aFin);
+        list.appendChild(dtFin);
+        list.appendChild(ddFin);
+      }
+
+      var dtLobby = el("dt", null, "Lobbyregister (Utsagn 1)");
+      var ddLobby = el("dd", null);
+      var lobbyText = rec.lobby_vote === "for"
+        ? "Stemte for"
+        : rec.lobby_vote === "mot"
+          ? "Stemte mot"
+          : "Ikke vurdert";
+      ddLobby.appendChild(document.createTextNode(lobbyText + " "));
+      var aLobby = document.createElement("a");
+      aLobby.className = "result-money-source";
+      aLobby.href = "/utsagn/1";
+      aLobby.textContent = "Se kilde\u00a0";
+      appendArrow(aLobby);
+      ddLobby.appendChild(aLobby);
+      list.appendChild(dtLobby);
+      list.appendChild(ddLobby);
+
+      if (rec.budget_2027_label) {
+        var dtBud = el("dt", null, "Statsbudsjettet 2027");
+        var ddBud = el("dd", null);
+        ddBud.appendChild(document.createTextNode(rec.budget_2027_label + " "));
+        var aBud = document.createElement("a");
+        aBud.className = "result-money-source";
+        aBud.href = "/budsjett#rammevedtak-2027";
+        aBud.textContent = "Se budsjett\u00a0";
+        appendArrow(aBud);
+        ddBud.appendChild(aBud);
+        list.appendChild(dtBud);
+        list.appendChild(ddBud);
+      }
+
+      item.appendChild(list);
+      grid.appendChild(item);
+    });
+    card.appendChild(grid);
+
+    var foot = el("p", "result-money-foot");
+    var allLink = document.createElement("a");
+    allLink.href = "/folg-pengene";
+    allLink.textContent = "Følg pengene på tvers av alle ni partier\u00a0";
+    appendArrow(allLink);
+    foot.appendChild(allLink);
+    card.appendChild(foot);
+
+    return card;
+  }
+
+  function renderSummary(tradeoffMount, moneyMount) {
     var documented = DATA.statements.filter(function (st) {
       // Only a position on the scale enters the match. A skipped
       // ("vet ikke") statement is NOT counted here, even when the party
@@ -1775,6 +2030,7 @@
     // per-question match, which is honest at any N.
     var MIN_RANKING_N = 10;
     if (documented.length < MIN_RANKING_N) {
+      var remaining = MIN_RANKING_N - documented.length;
       wrap.appendChild(el("h2", null, "Resultatet ditt så langt"));
       wrap.appendChild(
         el(
@@ -1786,6 +2042,24 @@
             "Utsagnene under viser likevel samsvaret ditt per utsagn."
         )
       );
+      var cta = el("p", "lede result-thin-cta");
+      cta.appendChild(
+        document.createTextNode(
+          "Svar på " + remaining + " utsagn til for full partirangering, eller "
+        )
+      );
+      var fpLink = document.createElement("a");
+      fpLink.href = "/folg-pengene";
+      fpLink.textContent = "åpne Følg pengene\u00a0";
+      appendArrow(fpLink);
+      cta.appendChild(fpLink);
+      cta.appendChild(document.createTextNode(" · "));
+      var backLink = document.createElement("a");
+      backLink.href = "/";
+      backLink.textContent = "Tilbake til valgomaten\u00a0";
+      appendArrow(backLink);
+      cta.appendChild(backLink);
+      wrap.appendChild(cta);
       return wrap;
     }
     wrap.appendChild(el("h2", null, "Hvem er du mest på linje med?"));
@@ -1834,6 +2108,10 @@
     }
 
     wrap.appendChild(renderBarChart(overall));
+    if (moneyMount) {
+      var moneyCard = renderResultMoney(overall);
+      if (moneyCard) moneyMount.appendChild(moneyCard);
+    }
     (tradeoffMount || wrap).appendChild(buildAvveining(documented));
 
     var dims = [];
@@ -2194,7 +2472,7 @@
       );
     }
 
-    wrap.appendChild(renderSummary(o.tradeoffMount || null));
+    wrap.appendChild(renderSummary(o.tradeoffMount || null, o.moneyMount || null));
 
     var breakdown = renderStatementBreakdown(answeredCount, !!o.breakdownOpen);
     if (o.breakdownMount) {

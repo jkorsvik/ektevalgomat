@@ -181,3 +181,49 @@ func TestBidraIsReachable(t *testing.T) {
 		t.Error("sitemap.xml omits /bidra")
 	}
 }
+
+// /bidra#tips-utsagn connects citizens and journalists from /sagt-og-stemt to
+// the verbatim press/social tip workflow, with both a structured GitHub Issue
+// Form and a mailto: fallback plus an explicit public-officeholder privacy line.
+func TestBidraTipsUtsagnSectionAndSagtStemtLink(t *testing.T) {
+	h := New(slog.New(slog.NewTextHandler(os.Stderr, nil)))
+
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, httptest.NewRequest("GET", "/bidra", nil))
+	if w.Code != 200 {
+		t.Fatalf("/bidra: status %d", w.Code)
+	}
+	body := w.Body.String()
+	plain := html.UnescapeString(body)
+
+	for _, want := range []string{
+		`id="tips-utsagn"`,
+		`Tips om offentlig utsagn fra presse eller sosiale medier`,
+		`SHA-256`,
+		`href="/sagt-og-stemt"`,
+		`template=tips-utsagn.yml`,
+		`Kun offentlige uttalelser fra partier og politikere i offentlig verv`,
+		`aldri privatliv`,
+	} {
+		if !strings.Contains(plain, want) {
+			t.Errorf("/bidra missing %q", want)
+		}
+	}
+
+	if !regexp.MustCompile(`issues/new\?[^"]*template=tips-utsagn\.yml`).MatchString(plain) {
+		t.Error("/bidra does not link to GitHub issue form template=tips-utsagn.yml")
+	}
+	if !regexp.MustCompile(`mailto:jkorsvik@outlook\.com\?[^"]*subject=[^"]*Tips`).MatchString(plain) {
+		t.Error("/bidra does not include a mailto: fallback for tips-utsagn")
+	}
+
+	// /sagt-og-stemt must point directly to /bidra#tips-utsagn.
+	ws := httptest.NewRecorder()
+	h.ServeHTTP(ws, httptest.NewRequest("GET", "/sagt-og-stemt", nil))
+	if ws.Code != 200 {
+		t.Fatalf("/sagt-og-stemt: status %d", ws.Code)
+	}
+	if !strings.Contains(ws.Body.String(), `href="/bidra#tips-utsagn"`) {
+		t.Error("/sagt-og-stemt does not link to /bidra#tips-utsagn")
+	}
+}

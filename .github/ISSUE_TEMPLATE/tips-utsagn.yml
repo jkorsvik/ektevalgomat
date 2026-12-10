@@ -1,0 +1,109 @@
+name: "Tips om offentlig utsagn (presse / sosiale medier)"
+description: "Send inn en pressemelding, et plenumsinnlegg eller et offentlig innlegg fra en politiker i offentlig verv som bør arkiveres ordrett mot en stortingsvotering."
+title: "Tips om utsagn: "
+labels: ["tips-utsagn"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bruk dette skjemaet til å tipse om en offentlig uttalelse fra et parti eller en politiker i offentlig verv (pressemelding, plenumsinnlegg eller verifisert innlegg i sosiale medier) som bør arkiveres ordrett med SHA-256 før kilden kan slettes eller endres.
+
+        **Personverngrense:** Kun offentlige uttalelser fra partier og politikere i offentlig verv — aldri privatliv, privatadresse, familie, helse, fødselsnummer, private e-poster eller telefonnumre.
+
+  - type: dropdown
+    id: party_id
+    attributes:
+      label: Parti (kanonisk parti-ID)
+      description: "Velg partiet uttalelsen gjelder (ap = Arbeiderpartiet, frp = Fremskrittspartiet, h = Høyre, krf = KrF, mdg = MDG, rodt = Rødt, sp = Senterpartiet, sv = SV, v = Venstre)."
+      options:
+        - ap
+        - frp
+        - h
+        - krf
+        - mdg
+        - rodt
+        - sp
+        - sv
+        - v
+    validations:
+      required: true
+
+  - type: input
+    id: actor
+    attributes:
+      label: Politisk aktør og offentlig verv
+      description: "Navn på politiker eller parti samt offentlig verv/rolle (f.eks. stortingsrepresentant, statsråd eller partileder)."
+      placeholder: "F.eks. Navn Navnesen (stortingsrepresentant, Ap)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: evidence_type
+    attributes:
+      label: Type kilde
+      description: "Velg hvilken offentlig kildetype uttalelsen kommer fra."
+      options:
+        - pressemelding
+        - sosiale_medier
+        - plenumsinnlegg
+        - uttalelse
+    validations:
+      required: true
+
+  - type: input
+    id: date
+    attributes:
+      label: Publiseringsdato (YYYY-MM-DD)
+      description: "Datoen uttalelsen ble publisert offentlig, i ISO-format ÅÅÅÅ-MM-DD."
+      placeholder: "2026-04-15"
+    validations:
+      required: true
+
+  - type: input
+    id: source_url
+    attributes:
+      label: Permanent HTTPS-lenke til kilden
+      description: "Direkte https://-lenke til pressemeldingen, plenumsreferatet eller det offentlige innlegget i sosiale medier."
+      placeholder: "https://..."
+    validations:
+      required: true
+
+  - type: input
+    id: statement_id
+    attributes:
+      label: Relatert utsagn eller tema (valgfritt)
+      description: "Skriv utsagn-ID hvis du kjenner den (f.eks. utsagn-01), eller en kort beskrivelse av temaet / stortingsvoteringen."
+      placeholder: "utsagn-01 eller kort tema"
+    validations:
+      required: false
+
+  - type: textarea
+    id: verbatim_excerpt
+    attributes:
+      label: Ordrett sitat
+      description: "Lim inn ordrett, uredigert sitat direkte fra kilden (minst én fullstendig setning). Bruk […] kun der tekst i midten er utelatt."
+      placeholder: "Lim inn nøyaktig sitat slik det står i kilden..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: context_note
+    attributes:
+      label: Kontekst (valgfritt)
+      description: "Nøktern kontekst rundt uttalelsen: hvilken sak, votering eller debatt den ble gitt i, og eventuelle forbehold."
+      placeholder: "Valgfri nøktern kontekst uten personopplysninger..."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: public_office_confirm
+    attributes:
+      label: Bekreftelse på offentlig verv, personvern og ordrett gjengivelse
+      description: "Alle tre punktene må bekreftes før tipset kan arkiveres og vurderes."
+      options:
+        - label: "Uttalelsen er gitt offentlig av et parti eller en politiker i offentlig verv."
+          required: true
+        - label: "Tipset inneholder ingen opplysninger om privatliv (ikke privatadresse, telefonnummer, familie, helse, fødselsnummer eller privat økonomi)."
+          required: true
+        - label: "Sitatet er gjengitt ordrett og uredigert direkte fra kilden."
+          required: true

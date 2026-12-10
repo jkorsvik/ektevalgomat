@@ -1,0 +1,113 @@
+# Symmetrical 9-party press-room, government & Stortinget floor-speech registry
+# for tools/harvester/harvest_press.py.
+#
+# Symmetry invariant:
+#   ALL 9 parliamentary parties MUST be represented here using strictly
+#   canonical ektevalgomat party IDs:
+#     ap, frp, h, krf, mdg, rodt, sp, sv, v
+#   NEVER use "r" for Rødt. Institutional sources (regjeringen, Stortinget)
+#   use party_id: "". harvest_press.py enforces this symmetry on every run
+#   (including --dry-run) so no party can quietly drop out.
+#
+# Staging-only discipline:
+#   Items fetched from these sources are archived as immutable pre-vote
+#   verbatim SHA-256 snapshots and staged as TODO leads under
+#   tools/harvester/reports/<date>/. Nothing is ever written directly into
+#   internal/data/content/.
+#
+# Why social media (X, Facebook, Instagram, TikTok) is NOT listed here:
+#   Fragile, login-gated social media scrapers break asymmetrically across
+#   parties and risk terms-of-service / availability drift. Verified public
+#   social-media posts enter exclusively through the structured /bidra tip
+#   and verbatim-archive workflow (PR-21), never automated scraping.
+
+sources:
+  # --- All 9 Norwegian parliamentary parties (canonical IDs, alphabetical) ---
+  - id: ap_presserom
+    party_id: ap
+    name: "Arbeiderpartiet — Aktuelt"
+    kind: html
+    url: "https://www.arbeiderpartiet.no/aktuelt/"
+    evidence_type: pressemelding
+    source_tier: C
+
+  - id: frp_presserom
+    party_id: frp
+    name: "Fremskrittspartiet — Nyheter"
+    kind: html
+    url: "https://www.frp.no/nyheter"
+    evidence_type: pressemelding
+    source_tier: C
+
+  - id: h_presserom
+    party_id: h
+    name: "Høyre — Aktuelt"
+    kind: html
+    url: "https://hoyre.no/aktuelt/"
+    evidence_type: pressemelding
+    source_tier: C
+
+  - id: krf_presserom
+    party_id: krf
+    name: "Kristelig Folkeparti — Nyheter"
+    kind: html
+    url: "https://krf.no/nyheter/"
+    evidence_type: pressemelding
+    source_tier: C
+
+  - id: mdg_presserom
+    party_id: mdg
+    name: "Miljøpartiet De Grønne — Nyheter"
+    kind: html
+    url: "https://www.mdg.no/nyheter"
+    evidence_type: pressemelding
+    source_tier: C
+
+  - id: rodt_presserom
+    party_id: rodt
+    name: "Rødt — Nyheter"
+    kind: html
+    url: "https://roedt.no/nyheter"
+    evidence_type: pressemelding
+    source_tier: C
+
+  - id: sp_presserom
+    party_id: sp
+    name: "Senterpartiet — Aktuelt"
+    kind: html
+    url: "https://www.senterpartiet.no/aktuelt"
+    evidence_type: pressemelding
+    source_tier: C
+
+  - id: sv_presserom
+    party_id: sv
+    name: "Sosialistisk Venstreparti — Aktuelt"
+    kind: html
+    url: "https://www.sv.no/aktuelt/"
+    evidence_type: pressemelding
+    source_tier: C
+
+  - id: v_presserom
+    party_id: v
+    name: "Venstre — Artikler og nyheter"
+    kind: html
+    url: "https://www.venstre.no/artikler/"
+    evidence_type: pressemelding
+    source_tier: C
+
+  # --- Institutional sources (party_id: "") ---
+  - id: regjeringen
+    party_id: ""
+    name: "Regjeringen — Aktuelt og pressemeldinger"
+    kind: html
+    url: "https://www.regjeringen.no/no/aktuelt/nyheter/id2006120/"
+    evidence_type: pressemelding
+    source_tier: C
+
+  - id: stortinget_referater
+    party_id: ""
+    name: "Stortinget — Referater fra møter i Stortinget"
+    kind: stortinget_json
+    url: "https://data.stortinget.no/eksport/publikasjoner?publikasjontype=referat&sesjonid=2026-2027&format=json"
+    evidence_type: plenumsinnlegg
+    source_tier: C

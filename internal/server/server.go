@@ -722,6 +722,7 @@ func New(logger *slog.Logger) http.Handler {
 			AllDimensionRows []dimensionCoverage
 			AddendumCount    int
 			NoPosition       []data.Statement
+			Receipts         frontReceipts
 		}{
 			Meta: meta("Ekte valgomat · hvert svar har en kilde",
 				"En valgomat der hvert partistandpunkt har en kilde. Hva partiene har lovet, foreslått og stemt, med lenke til dokumentet det står i.",
@@ -735,6 +736,7 @@ func New(logger *slog.Logger) http.Handler {
 			AllDimensionRows: allDimensionsSummary(ds),
 			AddendumCount:    addendumCount(ds),
 			NoPosition:       uncomparableStatements(ds),
+			Receipts:         state.frontReceipts,
 		}
 		renderHTML(w, logger, "index", indexTmpl, data)
 	})
@@ -1062,6 +1064,7 @@ func New(logger *slog.Logger) http.Handler {
 
 type startupState struct {
 	payloadJSON   []byte
+	frontReceipts frontReceipts
 	stemmerVM     stemmerView
 	kartVM        kartView
 	pengerVM      pengerView
@@ -1091,6 +1094,7 @@ func initStartupState(ds *data.Dataset) *startupState {
 		}
 		cachedLaunch = &startupState{
 			payloadJSON:   payloadJSON,
+			frontReceipts: buildFrontReceipts(ds),
 			stemmerVM:     buildStemmerView(ds, SnapshotDate),
 			kartVM:        buildKartView(ds, SnapshotDate),
 			pengerVM:      buildPengerView(ds, SnapshotDate),

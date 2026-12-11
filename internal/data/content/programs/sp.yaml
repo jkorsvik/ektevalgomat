@@ -41,6 +41,10 @@ points:
     topic: Melde Norge ut av ACER
     quote: "Starte arbeidet med å melde Norge ut av EUs energibyrå ACER."
     where: "s. 41, kapitlet «Energi: Nasjonal kontroll over krafta vår», underkapittel «Nei til EU sin fjerde energimarkedspakke»"
+    statements: ["utsagn-07"]
+    word_positions: {utsagn-07: -2}
+    word_position_note: "Programmet krever uttrykkelig å starte arbeidet med å melde Norge ut av EUs energibyrå ACER."
+    # begrunnelse: vil starte arbeidet med å melde Norge ut av ACER
 
   # Dimensjon 3: Forvaltning av fellesskapets ressurser / energi
   - dimension: Forvaltning av fellesskapets ressurser / energi
@@ -102,6 +106,8 @@ points:
     quote: "Senterpartiet vil opprettholde desentraliserte strukturer innenfor helse, og beholde og videreutvikle sykehus som grunnmuren i helseberedskapen."
     where: "s. 13, kapitlet «Beredskap: Styrket nasjonalt totalforsvar», underkapittel «Nødetatene»"
     statements: ["utsagn-28"]
+    word_positions: {utsagn-28: 1}
+    word_position_note: "Programmet vil opprettholde desentraliserte helsestrukturer og videreutvikle sykehus som grunnmur i helseberedskapen."
     # begrunnelse: vil beholde og videreutvikle sykehus som grunnmuren i helseberedskapen
 
   # Dimensjon 7: Barns muligheter
@@ -118,6 +124,8 @@ points:
     quote: "Innføre gratis heldagsplass på SFO for lavinntektsfamilier og barn på 1.- 4. trinn i kommuner i sentralitetsklasse 5 og 6."
     where: "s. 33, kapitlet «Barn, familie og mangfold: Ulike liv - like muligheter», underkapittel «Skolefritidsordning»"
     statements: ["utsagn-32"]
+    word_positions: {utsagn-32: 1}
+    word_position_note: "Programmet vil utvide gratis SFO-tilbud for lavinntektsfamilier og distriktskommuner, i samme retning som å lovfeste gratis kjernetid."
     # begrunnelse: vil innføre gratis heldagsplass på SFO
 
   # Dimensjon 8: Robusthet / adaptabilitet
@@ -130,6 +138,8 @@ points:
     quote: "Styrke og beskytt norsk matproduksjon og foredling i hele landet for å sikre vår kapasitet til å produsere og beredskapslagre mat."
     where: "s. 12, kapitlet «Beredskap: Styrket nasjonalt totalforsvar»"
     statements: ["utsagn-38", "utsagn-39"]
+    word_positions: {utsagn-38: 1}
+    word_position_note: "Programmet vil sikre kapasitet til å produsere og beredskapslagre mat i hele landet; i Stortinget stemte Sp mot forslaget om desentralisert gårdsmodell uten egen dokumentert merknad."
     # begrunnelse: vil beredskapslagre mat og sikre matproduksjon i hele landet
   - dimension: Robusthet / adaptabilitet
     topic: Bosetting og spredt infrastruktur som beredskap

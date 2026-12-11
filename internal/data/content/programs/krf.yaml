@@ -20,6 +20,8 @@ points:
     quote: "Beholde dagens tilknytningsform til EU, og gjennom EØS-avtalen sikre et tett samarbeid"
     where: "Norge i verden: Samarbeid i Europa og våre nærområder, s. 75"
     statements: ["utsagn-07"]
+    word_positions: {utsagn-07: 1}
+    word_position_note: "Programmet går inn for å beholde dagens tilknytningsform til EU gjennom EØS-avtalen."
     # begrunnelse: vil beholde dagens tilknytningsform til EU gjennom EØS
   - dimension: "Norsk handlefrihet"
     topic: "Forsvar og politisk handlefrihet"
@@ -34,6 +36,8 @@ points:
     quote: "Være positiv til at private aktører etablerer kjernekraft, men sikre at nasjonalt eierskap"
     where: "Forvalteransvaret tatt på alvor: Energi, s. 46"
     statements: ["utsagn-06", "utsagn-13"]
+    word_positions: {utsagn-13: 1}
+    word_position_note: "Programmet stiller seg positivt til at private aktører etablerer kjernekraft, samtidig som nasjonalt eierskap ivaretas."
     # begrunnelse: vil sikre nasjonalt eierskap til kjernekraft
   - dimension: "Forvaltning av fellesskapets ressurser / energi"
     topic: "Norsk eierskap til kritisk infrastruktur"
@@ -100,6 +104,8 @@ points:
     quote: "Øke barnetrygden til 2500 kr i måneden."
     where: "En god barndom varer hele livet: Familie og oppvekst, s. 5"
     statements: ["utsagn-31"]
+    word_positions: {utsagn-31: 1}
+    word_position_note: "Programmet angir et fast kronebeløp for barnetrygden (2 500 kr i måneden) gjennom politiske vedtak, uten å ta til orde for lovfestet automatisk prisjustering."
     # begrunnelse: vil øke barnetrygden til 2500 kr i måneden
   - dimension: "Barns muligheter"
     topic: "Rett til barnehageplass"

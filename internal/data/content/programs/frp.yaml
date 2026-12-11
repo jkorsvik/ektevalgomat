@@ -27,6 +27,10 @@ points:
     topic: "Nei til EUs energimarkedspakke"
     quote: "Norge skal si nei til avtaler som eksempelvis EUs fjerde energimarkedspakke som flytter kontroll over energiressursene ut av landet."
     where: "Energi / Kraftutveksling, s. 90"
+    statements: ["utsagn-07"]
+    word_positions: {utsagn-07: -1}
+    word_position_note: "Programmet sier uttrykkelig nei til EUs fjerde energimarkedspakke for å hindre overføring av kontroll over energiressursene."
+    # begrunnelse: sier nei til EUs fjerde energimarkedspakke av hensyn til norsk energikontroll
   - dimension: "Norsk handlefrihet"
     topic: "Bruk av reservasjonsretten"
     quote: "benytte reservasjonsretten for å hindre implementering av direktiver som svekker Norges interesser"
@@ -44,6 +48,8 @@ points:
     quote: "Det bør innføres en makspris på strøm, og modellen for prissetting av strøm bør gjennomgås."
     where: "Energi, s. 84"
     statements: ["utsagn-12"]
+    word_positions: {utsagn-12: -2}
+    word_position_note: "Programmet går direkte inn for å innføre en makspris på strøm, mens FrP i Stortinget i 2025 stemte mot lovbestemt makspris og foreslo en kompensasjonsordning med volumtak."
     # begrunnelse: vil innføre en makspris på strøm
   - dimension: "Forvaltning av fellesskapets ressurser / energi"
     topic: "Ikke Europas grønne batteri"

@@ -4,11 +4,13 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
 	"regexp"
 	"strings"
 	"testing"
 
 	"github.com/jkorsvik/ektevalgomat/internal/data"
+	"github.com/jkorsvik/ektevalgomat/internal/scoring"
 )
 
 func TestBuildSagtStemtViewCoversAllNinePartiesCalmly(t *testing.T) {
@@ -435,5 +437,235 @@ func TestSagtStemtUnfilteredCollapsesKobletAndFilteredExpands(t *testing.T) {
 	pbody := wp.Body.String()
 	if strings.Contains(pbody, `ss-koblet-details`) {
 		t.Error("filtered /sagt-og-stemt?parti=ap must show matching rows expanded directly without .ss-koblet-details")
+	}
+}
+
+func TestScoringComputeCellUnaffectedByProgramWordPositions(t *testing.T) {
+	orig := data.Store
+
+	// Build a shallow copy of Dataset with aggressively mutated ProgramPoint.WordPositions
+	// across every programme point and every statement.
+	mutated := *orig
+	mutated.Programs = make([]data.Program, len(orig.Programs))
+	for i, prog := range orig.Programs {
+		pCopy := prog
+		pCopy.Points = make([]data.ProgramPoint, len(prog.Points))
+		for j, pt := range prog.Points {
+			ptCopy := pt
+			wp := make(map[string]int, len(pt.Statements)+1)
+			for k, sid := range pt.Statements {
+				if k%2 == 0 {
+					wp[sid] = -2
+				} else {
+					wp[sid] = 2
+				}
+			}
+			if len(orig.Statements) > 0 {
+				wp[orig.Statements[0].ID] = -1
+			}
+			ptCopy.WordPositions = wp
+			ptCopy.WordPositionNote = "Mutert testnotat"
+			pCopy.Points[j] = ptCopy
+		}
+		mutated.Programs[i] = pCopy
+	}
+
+	checked := 0
+	for _, stmt := range orig.Statements {
+		for _, party := range orig.Parties {
+			want := scoring.ComputeCell(orig, stmt.ID, party.ID)
+			got := scoring.ComputeCell(&mutated, stmt.ID, party.ID)
+			if !reflect.DeepEqual(got, want) {
+				t.Fatalf("scoring.ComputeCell(%s, %s) changed after mutating ProgramPoint.WordPositions:\ngot:  %+v\nwant: %+v",
+					stmt.ID, party.ID, got, want)
+			}
+			checked++
+		}
+	}
+	if checked != len(orig.Statements)*len(orig.Parties) || checked < 500 {
+		t.Fatalf("checked %d cells, want all %d*%d cells", checked, len(orig.Statements), len(orig.Parties))
+	}
+}
+
+func TestSagtStemtProgramWordPositionsClassification(t *testing.T) {
+	intPtr := func(v int) *int { return &v }
+	banned := regexp.MustCompile(`(?i)løftebrudd|hykler|løgn`)
+
+	ds := &data.Dataset{
+		Parties: []data.Party{{ID: "ap", Short: "Ap", Name: "Arbeiderpartiet"}},
+		Statements: []data.Statement{
+			{ID: "utsagn-101", Number: 101, ShortName: "Motsatt", Text: "Motsatt", Dimension: "Test"},
+			{ID: "utsagn-102", Number: 102, ShortName: "Samme", Text: "Samme", Dimension: "Test"},
+			{ID: "utsagn-103", Number: 103, ShortName: "Nøytral", Text: "Nøytral", Dimension: "Test"},
+			{ID: "utsagn-104", Number: 104, ShortName: "Ukodet", Text: "Ukodet", Dimension: "Test"},
+			{ID: "utsagn-105", Number: 105, ShortName: "Prioritet", Text: "Prioritet", Dimension: "Test"},
+		},
+		Programs: []data.Program{{
+			ID:         "ap",
+			SourceName: "Testprogram 2025–2029",
+			SourceURL:  "https://example.org/program",
+			Points: []data.ProgramPoint{
+				{
+					Dimension:        "Test",
+					Topic:            "Motsatt retning",
+					Quote:            "Vi vil innføre tiltaket nå.",
+					Where:            "s. 10",
+					Statements:       []string{"utsagn-101"},
+					WordPositions:    map[string]int{"utsagn-101": 2},
+					WordPositionNote: "Programmet går tydelig inn for tiltaket.",
+				},
+				{
+					Dimension:        "Test",
+					Topic:            "Samme retning",
+					Quote:            "Vi støtter ordningen fullt ut.",
+					Where:            "s. 11",
+					Statements:       []string{"utsagn-102"},
+					WordPositions:    map[string]int{"utsagn-102": 2},
+					WordPositionNote: "Programmet støtter ordningen direkte.",
+				},
+				{
+					Dimension:        "Test",
+					Topic:            "Nøytralt programpunkt",
+					Quote:            "Vi vil vurdere ulike modeller nærmere.",
+					Where:            "s. 12",
+					Statements:       []string{"utsagn-103"},
+					WordPositions:    map[string]int{"utsagn-103": 0},
+					WordPositionNote: "Programmet er åpent for flere modeller.",
+				},
+				{
+					Dimension:  "Test",
+					Topic:      "Ukodet programpunkt",
+					Quote:      "Generelt utsagn uten tydelig retning.",
+					Where:      "s. 13",
+					Statements: []string{"utsagn-104"},
+				},
+				// Uncoded entry BEFORE coded entry for utsagn-105: coded must win deterministically.
+				{
+					Dimension:  "Test",
+					Topic:      "Ukodet først",
+					Quote:      "Generell formulering uten koding.",
+					Where:      "s. 14",
+					Statements: []string{"utsagn-105"},
+				},
+				{
+					Dimension:        "Test",
+					Topic:            "Kodet deretter",
+					Quote:            "Presist løfte i programmet.",
+					Where:            "s. 15",
+					Statements:       []string{"utsagn-105"},
+					WordPositions:    map[string]int{"utsagn-105": -2},
+					WordPositionNote: "Presist kodet mot forslaget.",
+				},
+			},
+		}},
+		Evidence: []data.Evidence{
+			{
+				ID: "ev-a-101", StatementID: "utsagn-101", PartyID: "ap", Date: "2026-05-01",
+				EvidenceType: "voteringsspor", SourceTier: "A", Position: intPtr(-1),
+				ScanSummary: "Stemte mot tiltaket.", SourceName: "Stortinget",
+			},
+			{
+				ID: "ev-a-102", StatementID: "utsagn-102", PartyID: "ap", Date: "2026-05-01",
+				EvidenceType: "voteringsspor", SourceTier: "A", Position: intPtr(1),
+				ScanSummary: "Stemte for ordningen.", SourceName: "Stortinget",
+			},
+			{
+				ID: "ev-a-103", StatementID: "utsagn-103", PartyID: "ap", Date: "2026-05-01",
+				EvidenceType: "voteringsspor", SourceTier: "A", Position: intPtr(1),
+				ScanSummary: "Stemte for modellen.", SourceName: "Stortinget",
+			},
+			{
+				ID: "ev-a-104", StatementID: "utsagn-104", PartyID: "ap", Date: "2026-05-01",
+				EvidenceType: "voteringsspor", SourceTier: "A", Position: intPtr(1),
+				ScanSummary: "Stemte for forslaget.", SourceName: "Stortinget",
+			},
+			{
+				ID: "ev-a-105", StatementID: "utsagn-105", PartyID: "ap", Date: "2026-05-01",
+				EvidenceType: "voteringsspor", SourceTier: "A", Position: intPtr(-1),
+				ScanSummary: "Stemte mot forslaget.", SourceName: "Stortinget",
+			},
+		},
+	}
+
+	vm := buildSagtStemtView(ds, SnapshotDate)
+	byStmt := map[string]sagtStemtRow{}
+	for _, r := range vm.Rows {
+		byStmt[r.StatementID] = r
+	}
+
+	// 1. Opposite direction (+2 vs -1) -> ulik with calm WordPositionNote
+	r101 := byStmt["utsagn-101"]
+	if r101.Status != sagtStemtStatusUlik || !r101.HasCodedWord {
+		t.Errorf("utsagn-101: Status=%q HasCodedWord=%v, want ulik / true", r101.Status, r101.HasCodedWord)
+	}
+	if !strings.Contains(r101.ContextNote, "Programmet går tydelig inn for tiltaket.") {
+		t.Errorf("utsagn-101: ContextNote missing WordPositionNote: %q", r101.ContextNote)
+	}
+	if banned.MatchString(r101.ContextNote) || banned.MatchString(r101.StatusLabel) {
+		t.Errorf("utsagn-101: accusatory jargon found in %q / %q", r101.StatusLabel, r101.ContextNote)
+	}
+
+	// 2. Same direction (+2 vs +1) -> samme
+	r102 := byStmt["utsagn-102"]
+	if r102.Status != sagtStemtStatusSamme || !r102.HasCodedWord {
+		t.Errorf("utsagn-102: Status=%q HasCodedWord=%v, want samme / true", r102.Status, r102.HasCodedWord)
+	}
+
+	// 3. Neutral 0 vs +1 -> ulik (never samme)
+	r103 := byStmt["utsagn-103"]
+	if r103.Status == sagtStemtStatusSamme || !r103.HasCodedWord {
+		t.Errorf("utsagn-103: Status=%q HasCodedWord=%v, want non-samme (ulik) / true", r103.Status, r103.HasCodedWord)
+	}
+	if r103.Status != sagtStemtStatusUlik {
+		t.Errorf("utsagn-103: Status=%q, want ulik for neutral 0 vs +1", r103.Status)
+	}
+
+	// 4. Uncoded -> koblet
+	r104 := byStmt["utsagn-104"]
+	if r104.Status != sagtStemtStatusKoblet || r104.HasCodedWord {
+		t.Errorf("utsagn-104: Status=%q HasCodedWord=%v, want koblet / false", r104.Status, r104.HasCodedWord)
+	}
+
+	// 5. Coded progEntry preferred over earlier uncoded progEntry
+	r105 := byStmt["utsagn-105"]
+	if r105.Status != sagtStemtStatusSamme || !r105.HasCodedWord || r105.WordTopic != "Kodet deretter" {
+		t.Errorf("utsagn-105: Status=%q HasCodedWord=%v WordTopic=%q, want samme / true / Kodet deretter",
+			r105.Status, r105.HasCodedWord, r105.WordTopic)
+	}
+}
+
+func TestSagtStemtSymmetricalCodedCoverageAcrossAllNineParties(t *testing.T) {
+	vm := buildSagtStemtView(data.Store, SnapshotDate)
+
+	codedTotal := vm.UlikTotal + vm.SammeTotal
+	if codedTotal < 35 {
+		t.Errorf("total coded comparisons = %d (ulik=%d, samme=%d), want >= 35",
+			codedTotal, vm.UlikTotal, vm.SammeTotal)
+	}
+	for _, ps := range vm.PartySummaries {
+		partyCoded := ps.Ulik + ps.Samme
+		if partyCoded < 3 {
+			t.Errorf("party %s (%s) has only %d coded comparisons (ulik=%d, samme=%d, koblet=%d), want >= 3",
+				ps.ID, ps.Name, partyCoded, ps.Ulik, ps.Samme, ps.Koblet)
+		}
+	}
+
+	srv := newTestServer()
+	w := httptest.NewRecorder()
+	srv.ServeHTTP(w, httptest.NewRequest("GET", "/sagt-og-stemt", nil))
+	if w.Code != http.StatusOK {
+		t.Fatalf("GET /sagt-og-stemt status = %d, want 200", w.Code)
+	}
+	body := w.Body.String()
+	if m := regexp.MustCompile(`\bev-\d{4}-`).FindString(body); m != "" {
+		t.Errorf("/sagt-og-stemt leaked raw evidence ID prefix %q", m)
+	}
+	for _, bad := range []string{`«"`, `"»`, `«&#34;`, `&#34;»`, `««`, `»»`} {
+		if strings.Contains(body, bad) {
+			t.Errorf("/sagt-og-stemt contains double-quoted guillemet sequence %q", bad)
+		}
+	}
+	if m := regexp.MustCompile(`(?i)løftebrudd|hykler|løgn`).FindString(body); m != "" {
+		t.Errorf("/sagt-og-stemt contains accusatory jargon %q", m)
 	}
 }

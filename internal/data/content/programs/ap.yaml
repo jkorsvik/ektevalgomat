@@ -12,12 +12,16 @@ points:
     quote: "endre lovverket for å sikre større åpenhet om hvem som finansierer ulike partier"
     where: "Et sterkt demokrati (s. 11)"
     statements: ["utsagn-03"]
+    word_positions: {utsagn-03: 1}
+    word_position_note: "Programmet vil endre lovverket for større åpenhet om hvem som finansierer politiske partier."
     # begrunnelse: vil ha åpenhet om hvem som finansierer partiene
   - dimension: Demokratisk åpenhet
     topic: Kartlegge valgpåvirkning og digitale angrep
     quote: "styrke evnen både nasjonalt og lokalt til å oppdage forsøk på valgpåvirkning og forebygge digitale angrep før, under og etter valg"
     where: "Et sterkt demokrati (s. 11)"
     statements: ["utsagn-04"]
+    word_positions: {utsagn-04: -1}
+    word_position_note: "I partiprogrammet 2025–2029 vil Ap styrke evnen til å oppdage valgpåvirkning, mens partiet i 2023 stemte mot et særskilt kartleggingsoppdrag med begrunnelsen at arbeidet allerede var ivaretatt."
     # begrunnelse: vil oppdage og forebygge valgpåvirkning og digitale angrep
   - dimension: Demokratisk åpenhet
     topic: Makt- og demokratiutredning
@@ -60,6 +64,8 @@ points:
     quote: "innføre ordningen med Norgespris for å gi strømkunder forutsigbar strømpris"
     where: "Et norsk kraftsystem (s. 114)"
     statements: ["utsagn-12"]
+    word_positions: {utsagn-12: 2}
+    word_position_note: "Programmet går uttrykkelig inn for Norgespris som referanseprisordning for forutsigbar strømpris."
     # begrunnelse: vil innføre Norgespris på strøm
   - dimension: Forvaltning av fellesskapets ressurser / energi
     topic: Statens inntekter tilbake til husholdningene
@@ -78,6 +84,8 @@ points:
     quote: "utrede fremtidig produksjon av kjernekraft i Norge"
     where: "Et norsk kraftsystem: Mer kraft (s. 117)"
     statements: ["utsagn-13"]
+    word_positions: {utsagn-13: -1}
+    word_position_note: "Programmet legger opp til å utrede fremtidig kjernekraftproduksjon fremfor å vedta lovendringer for kommersiell utbygging nå."
     # begrunnelse: vil utrede fremtidig kjernekraftproduksjon
   - dimension: Teknologisk kapasitet
     topic: Sikker digital infrastruktur i hele landet
@@ -160,6 +168,8 @@ points:
     quote: "satse på gratis kjernetid i områder med integrerings-, språk- og levekårsutfordringer"
     where: "En skole der alle kan lykkes og lik rett til utdanning (s. 51)"
     statements: ["utsagn-32"]
+    word_positions: {utsagn-32: 1}
+    word_position_note: "Programmet støtter satsing på gratis kjernetid i SFO, med særskilt vekt på områder med levekårsutfordringer."
     # begrunnelse: vil satse på gratis kjernetid i SFO
   - dimension: Barns muligheter
     topic: Barnevern med barnets beste som prinsipp
@@ -180,6 +190,8 @@ points:
     quote: "sikre nødvendige lagre av matkorn og andre kritiske innsatsfaktorer til matproduksjon"
     where: "Justis og beredskap: Samfunnssikkerhet og beredskap (s. 109)"
     statements: ["utsagn-38"]
+    word_positions: {utsagn-38: 1}
+    word_position_note: "Programmet vil sikre nødvendige lagre av matkorn uten å låse lagringsmodellen; i Stortinget stemte Ap mot gårdsmodell-forslaget og viste til jordbruksforhandlingene."
     # begrunnelse: vil sikre lagre av matkorn og kritiske innsatsfaktorer
   - dimension: Robusthet / adaptabilitet
     topic: Følge opp Totalberedskapsmeldingen

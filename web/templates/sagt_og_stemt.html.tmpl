@@ -21,27 +21,28 @@
 
   <p class="prose-lede">
     Alle <strong>{{.PartyCount}} stortingspartier</strong> måles etter samme målestokk:
-    partienes egne ord fra stortingsvalgprogram 2025–2029 og stortingssalen satt rett ved
-    siden av hva partiet faktisk har stemt, foreslått eller merknadsført i Stortinget.
-    Her brukes ingen merkelapper og ingen dom — bare ordrett kilde, stortingshandling og
-    nøktern kontekst.
+    partienes egne ord fra stortingsvalgprogram 2025–2029, presse og stortingssalen satt rett ved
+    siden av hva partiet faktisk har stemt, foreslått eller merknadsført i Stortinget (kildegrad A).
+    Retningskoding av ordrette programsitater brukes kun til denne sammenligningen og
+    påvirker ikke poengene i valgomaten — her brukes ingen merkelapper og ingen dom, bare
+    ordrett kilde, stortingshandling og nøktern kontekst.
   </p>
 
   <div class="viz-stat-cards" aria-label="Fordeling av dokumenterte sammenligninger">
     <div class="viz-stat-card">
       <p class="viz-stat-num">{{.UlikTotal}}</p>
-      <p class="viz-stat-label">Endret posisjon / ulike kilder</p>
-      <p class="viz-stat-desc">Kodede kilder i cellen peker i ulik retning over tid eller viser dokumentert skifte.</p>
+      <p class="viz-stat-label">Ulik retning / skifte</p>
+      <p class="viz-stat-desc">Det kodede utsagnet peker i annen retning enn stortingshandlingen, eller kildene i cellen viser et dokumentert skifte over tid.</p>
     </div>
     <div class="viz-stat-card">
       <p class="viz-stat-num">{{.SammeTotal}}</p>
       <p class="viz-stat-label">Samme retning</p>
-      <p class="viz-stat-desc">Både det dokumenterte utsagnet og stortingshandlingen er kodet i samme retning.</p>
+      <p class="viz-stat-desc">Både det dokumenterte utsagnet (program, sal eller presse) og stortingshandlingen er kodet i samme retning.</p>
     </div>
     <div class="viz-stat-card">
       <p class="viz-stat-num">{{.KobletTotal}}</p>
       <p class="viz-stat-label">Programpunkt koblet til vedtak</p>
-      <p class="viz-stat-desc">Ordrett programsitat vises ved siden av et kildedokumentert vedtak uten egen tallkoding av sitatet.</p>
+      <p class="viz-stat-desc">Ordrett programsitat vises ved siden av et kildedokumentert vedtak uten egen tallkoding der sitatet ikke entydig avgjør utsagnet.</p>
     </div>
   </div>
 
@@ -59,7 +60,7 @@
           <tr>
             <th>Parti</th>
             <th>Sammenligninger</th>
-            <th>Endret / ulike kilder</th>
+            <th>Ulik retning / skifte</th>
             <th>Samme retning</th>
             <th>Program mot handling</th>
             <th>Filtrer</th>
@@ -104,7 +105,7 @@
         <span>Status</span>
         <select name="status">
           <option value="">Alle</option>
-          <option value="ulik"{{if eq .SelectedStatus "ulik"}} selected{{end}}>Ulik retning / sprik ({{.UlikTotal}})</option>
+          <option value="ulik"{{if eq .SelectedStatus "ulik"}} selected{{end}}>Ulik retning / skifte ({{.UlikTotal}})</option>
           <option value="samme"{{if eq .SelectedStatus "samme"}} selected{{end}}>Samme retning ({{.SammeTotal}})</option>
           <option value="koblet"{{if eq .SelectedStatus "koblet"}} selected{{end}}>Program mot handling ({{.KobletTotal}})</option>
         </select>

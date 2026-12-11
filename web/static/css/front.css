@@ -6,7 +6,6 @@
 /* Intro: the page's one task, answered in a few lines. */
 .front-snapshot { margin: 0 0 var(--sp-4); }
 .front-intro h1 { font-size: var(--fs-3xl); margin: 0 0 var(--sp-3); }
-.front-intro h2 { margin-top: 0; }
 .front-lede { margin-top: var(--sp-2); }
 /* Anti-bilateral 3-card receipt strip: three verifiable public records
    showing Norway's nine parties do not collapse into two camps. */
@@ -145,5 +144,5 @@
 }
 .front-dimensions-sum:hover { text-decoration: underline; }
 .front-dimensions[open] .front-dimensions-sum { margin-bottom: var(--sp-1); }
-.front-dimensions h3 { font-size: var(--fs-lg); margin: var(--sp-3) 0 var(--sp-2); }
+.front-dimensions h2 { font-size: var(--fs-lg); margin: var(--sp-3) 0 var(--sp-2); }
 .front-dimensions-sum::-webkit-details-marker { color: var(--accent); }

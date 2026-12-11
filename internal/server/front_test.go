@@ -382,3 +382,38 @@ func TestFrontPageCTAAboveReceiptsNoCountContradictionAndSingleHeadline(t *testi
 		}
 	}
 }
+
+func TestFrontPageNeverSkipsHeadingLevelsAndLoadsRommetCSS(t *testing.T) {
+	srv := newTestServer()
+	w := httptest.NewRecorder()
+	srv.ServeHTTP(w, httptest.NewRequest("GET", "/", nil))
+	if w.Code != http.StatusOK {
+		t.Fatalf("GET / status = %d, want 200", w.Code)
+	}
+	body := w.Body.String()
+
+	if !strings.Contains(body, `rommet.css`) {
+		t.Error("GET / should load rommet.css so .rom-dot-* party dots render in ephemeral inline results")
+	}
+
+	withoutScripts := regexp.MustCompile(`(?is)<script\b[^>]*>.*?</script>`).ReplaceAllString(body, "")
+	headingRe := regexp.MustCompile(`(?i)<h([1-6])\b[^>]*>`)
+	matches := headingRe.FindAllStringSubmatch(withoutScripts, -1)
+	if len(matches) < 2 {
+		t.Fatalf("GET / found only %d headings; guard proved nothing", len(matches))
+	}
+	prev := 0
+	for i, m := range matches {
+		lvl, err := strconv.Atoi(m[1])
+		if err != nil {
+			t.Fatalf("parse heading level %q: %v", m[1], err)
+		}
+		if i == 0 && lvl != 1 {
+			t.Errorf("GET / first heading is h%d, want h1", lvl)
+		}
+		if prev > 0 && lvl > prev+1 {
+			t.Errorf("GET / skips heading level: h%d followed by h%d", prev, lvl)
+		}
+		prev = lvl
+	}
+}

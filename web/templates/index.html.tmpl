@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{template "head" .Meta}}
+<link rel="stylesheet" href="{{asset "/static/css/rommet.css"}}">
 <link rel="stylesheet" href="{{asset "/static/css/quiz-flow.css"}}">
 <link rel="stylesheet" href="{{asset "/static/css/front.css"}}">
 </head>
@@ -142,7 +143,7 @@
        nothing about the author's work. */}}
   <details class="card front-dimensions">
     <summary class="front-dimensions-sum">Se temaene du blir spurt om ({{len .AllDimensionRows}})</summary>
-    <h3>Kjerneverdiene (dimensjonene)</h3>
+    <h2>Kjerneverdiene (dimensjonene)</h2>
     <p class="lede">
       Forskningsnotatet deler «god samfunnsutvikling» inn i ni
       verdidimensjoner, hver med sitt eget hovedspørsmål. To dimensjoner

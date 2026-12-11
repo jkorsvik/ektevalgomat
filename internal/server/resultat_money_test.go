@@ -261,6 +261,8 @@ func TestQuizJSHandlesFiveStatementTransparencyResultAndCompletionBanner(t *test
 		`quiz-complete-banner`,
 		`Du har svart på alle `,
 		`quiz-inline-back`,
+		`result-money-inline`,
+		`focusRegionHeading(qRegion)`,
 	} {
 		if !strings.Contains(js, want) {
 			t.Errorf("web/static/js/quiz.js missing %q", want)

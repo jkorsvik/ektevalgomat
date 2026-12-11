@@ -2071,6 +2071,18 @@
     return card;
   }
 
+  function mountMoneyCard(card, moneyMount, fallbackWrap) {
+    if (!card) return;
+    if (moneyMount) {
+      moneyMount.appendChild(card);
+    } else if (fallbackWrap) {
+      var inlineWrap = el("section", "result-money-inline");
+      inlineWrap.setAttribute("aria-label", "Penger og åpenhet for dine topp-partier");
+      inlineWrap.appendChild(card);
+      fallbackWrap.appendChild(inlineWrap);
+    }
+  }
+
   function renderSummary(tradeoffMount, moneyMount) {
     var documented = DATA.statements.filter(function (st) {
       // Only a position on the scale enters the match. A skipped
@@ -2150,6 +2162,10 @@
           var r = resumePoint();
           currentIndex = r ? r.index : 0;
           renderQuiz();
+          if (viewMode === "enkel") {
+            var qRegion = document.getElementById("quiz-region");
+            if (qRegion) focusRegionHeading(qRegion);
+          }
         });
         scopeActions.appendChild(contBtn);
       }
@@ -2211,10 +2227,7 @@
       }
 
       wrap.appendChild(renderBarChart(transpOverall));
-      if (moneyMount) {
-        var transpMoneyCard = renderResultMoney(transpOverall);
-        if (transpMoneyCard) moneyMount.appendChild(transpMoneyCard);
-      }
+      mountMoneyCard(renderResultMoney(transpOverall), moneyMount, wrap);
       return wrap;
     }
 
@@ -2311,10 +2324,7 @@
     }
 
     wrap.appendChild(renderBarChart(overall));
-    if (moneyMount) {
-      var moneyCard = renderResultMoney(overall);
-      if (moneyCard) moneyMount.appendChild(moneyCard);
-    }
+    mountMoneyCard(renderResultMoney(overall), moneyMount, wrap);
     (tradeoffMount || wrap).appendChild(buildAvveining(documented));
 
     var dims = [];

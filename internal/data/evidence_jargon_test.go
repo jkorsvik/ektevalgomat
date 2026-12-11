@@ -14,7 +14,17 @@ func TestNoInternalQAJargonInPublicEvidence(t *testing.T) {
 		"batchen gir cellen",
 		"dobbeltsjekkes",
 		"tools/autopilot",
+		"loop-tracks.md",
+		"position-scale.md",
+		"position-scale-",
+		"flipped_",
+		"-polarity",
+		"docs/",
+		"tools/",
 	}
+	mdFilename := regexp.MustCompile(`(?i)\b[a-z0-9_-]+\.md\b`)
+	todoMarker := regexp.MustCompile(`\b(?:TODO|FIXME)\b`)
+
 	if len(Store.Evidence) == 0 {
 		t.Fatal("no evidence loaded")
 	}
@@ -22,15 +32,23 @@ func TestNoInternalQAJargonInPublicEvidence(t *testing.T) {
 		for _, field := range []struct {
 			name, val string
 		}{
-			{"context_note", e.ContextNote},
-			{"claim_action", e.ClaimAction},
 			{"scan_summary", e.ScanSummary},
+			{"claim_action", e.ClaimAction},
+			{"context_note", e.ContextNote},
+			{"verbatim_excerpt", e.VerbatimExcerpt},
+			{"source_name", e.SourceName},
 		} {
 			lower := strings.ToLower(field.val)
 			for _, term := range forbidden {
 				if strings.Contains(lower, term) {
-					t.Errorf("%s %s contains internal QA jargon %q", e.ID, field.name, term)
+					t.Errorf("%s %s contains internal QA jargon/token %q", e.ID, field.name, term)
 				}
+			}
+			if match := mdFilename.FindString(field.val); match != "" {
+				t.Errorf("%s %s contains internal markdown filename %q", e.ID, field.name, match)
+			}
+			if match := todoMarker.FindString(field.val); match != "" {
+				t.Errorf("%s %s contains internal marker %q", e.ID, field.name, match)
 			}
 		}
 	}

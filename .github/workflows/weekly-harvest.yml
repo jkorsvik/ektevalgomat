@@ -1,0 +1,151 @@
+name: weekly-harvest
+
+# Scheduled symmetrical 9-party press-room, government & Stortinget floor-speech
+# harvester. Produces staged leads, immutable pre-vote SHA-256 snapshots, and a
+# JSON/Markdown candidate summary as a workflow artifact for human editorial
+# review. NEVER auto-commits or auto-merges unverified claims to main.
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Validate 9-party symmetry and keywords without network requests"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: install python dependencies
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet --disable-pip-version-check pyyaml
+
+      - name: run symmetrical 9-party press & floor-speech harvester
+        id: harvest
+        env:
+          DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
+        run: |
+          set -euo pipefail
+          OUT_DIR="${RUNNER_TEMP}/weekly-harvest"
+          mkdir -p "$OUT_DIR"
+          echo "out_dir=$OUT_DIR" >> "$GITHUB_OUTPUT"
+
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 tools/harvester/harvest_press.py \
+              --dry-run \
+              --sources tools/harvester/sources.yaml \
+              >"$OUT_DIR/harvest.stdout.log" 2>"$OUT_DIR/harvest.stderr.log"
+            cat "$OUT_DIR/harvest.stdout.log"
+          else
+            python3 tools/harvester/harvest_press.py \
+              --sources tools/harvester/sources.yaml \
+              --out-dir "$OUT_DIR" \
+              --limit 25 \
+              >"$OUT_DIR/harvest.stdout.log" 2>"$OUT_DIR/harvest.stderr.log"
+            cat "$OUT_DIR/harvest.stdout.log"
+            cat "$OUT_DIR/harvest.stderr.log" >&2
+          fi
+
+      - name: generate JSON candidate report and GitHub step summary
+        env:
+          OUT_DIR: ${{ steps.harvest.outputs.out_dir }}
+          DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          out_dir = Path(os.environ["OUT_DIR"])
+          dry_run = os.environ.get("DRY_RUN", "false").lower() == "true"
+          canonical_parties = ["ap", "frp", "h", "krf", "mdg", "rodt", "sp", "sv", "v"]
+          counts = {p: 0 for p in canonical_parties}
+          counts["institutional"] = 0
+
+          report_md = out_dir / "press-leads.md"
+          if report_md.exists():
+              for line in report_md.read_text(encoding="utf-8").splitlines():
+                  m = re.match(r"^##\s+\S+\s+—\s+\[([^\]]+)\]", line)
+                  if m:
+                      key = m.group(1).strip()
+                      counts[key] = counts.get(key, 0) + 1
+
+          stderr_path = out_dir / "harvest.stderr.log"
+          stderr_lines = stderr_path.read_text(encoding="utf-8").splitlines() if stderr_path.exists() else []
+          warnings = [ln.strip() for ln in stderr_lines if "fetch/parse failed" in ln]
+          fetched_sources = [ln.strip() for ln in stderr_lines if ln.strip().startswith("fetched ")]
+
+          stdout_path = out_dir / "harvest.stdout.log"
+          stdout_text = stdout_path.read_text(encoding="utf-8").strip() if stdout_path.exists() else ""
+
+          skeletons_dir = out_dir / "skeletons"
+          skeleton_count = len(list(skeletons_dir.glob("*.yaml"))) if skeletons_dir.exists() else 0
+          snapshots_dir = out_dir / "snapshots"
+          snapshot_count = len(list(snapshots_dir.glob("*"))) if snapshots_dir.exists() else 0
+
+          summary = {
+              "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "dry_run": dry_run,
+              "total_candidates": sum(counts.values()),
+              "skeleton_files": skeleton_count,
+              "snapshot_files": snapshot_count,
+              "per_party_candidates": counts,
+              "fetched_sources": fetched_sources,
+              "fetch_warnings": warnings,
+              "stdout": stdout_text,
+          }
+          (out_dir / "summary.json").write_text(
+              json.dumps(summary, indent=2, ensure_ascii=False) + "\n",
+              encoding="utf-8",
+          )
+
+          lines = [
+              "## Weekly 9-Party Press & Floor-Speech Harvest",
+              "",
+              f"- **Mode:** `{'dry-run (no network)' if dry_run else 'live harvest'}`",
+              f"- **Total matched candidates:** `{summary['total_candidates']}`",
+              f"- **Staged skeletons:** `{skeleton_count}` | **Verbatim snapshots:** `{snapshot_count}`",
+              f"- **Fetch warnings:** `{len(warnings)}`",
+              "",
+              "| Party | Candidates |",
+              "|---|---:|",
+          ]
+          for p in canonical_parties + ["institutional"]:
+              lines.append(f"| `{p}` | {counts.get(p, 0)} |")
+
+          if warnings:
+              lines.extend(["", "### Fetch warnings", ""])
+              for w in warnings:
+                  lines.append(f"- `{w}`")
+
+          lines.extend([
+              "",
+              "_Staged leads only — never auto-committed. Download the `weekly-harvest-report` artifact to review primary sources before promotion._",
+              "",
+          ])
+
+          summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_file:
+              with open(summary_file, "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(lines))
+          PY
+
+      - name: upload weekly harvest candidate report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-harvest-report
+          path: ${{ steps.harvest.outputs.out_dir }}
+          retention-days: 30
+          if-no-files-found: error

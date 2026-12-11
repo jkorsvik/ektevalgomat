@@ -52,10 +52,9 @@ context_note: >
   mekanisme Stortinget bruker for barnetrygden, ikke hva noe parti mener
   om utsagnet. Derfor position: null og party_id: "". Raden koder ingen
   partiposisjon og påstår ingen norm.
-  Nullfunn, målt i den maskinelt uttrukne teksten (931 377 tegn,
-  re-ekstrahert med tools/verify/verify_excerpts.to_text): «lovfest» 0
-  forekomster, «indeksregulering» 0 forekomster. Dokumentet uttaler seg
-  altså ikke om lovfesting av prisjusteringen. En innstilling inneholder
-  ingen avstemmingstall, og kap. 845 post 70 har ingen avstemming i dette
+  Fullteksten i innstillingen har 0 forekomster av «lovfest» og 0
+  forekomster av «indeksregulering». Dokumentet uttaler seg altså ikke om
+  lovfesting av prisjusteringen. En innstilling inneholder ingen
+  avstemmingstall, og kap. 845 post 70 har ingen avstemming i dette
   dokumentet; det er derfor ingen avstemming å sitere.
 retrieved_at: "2026-10-29"

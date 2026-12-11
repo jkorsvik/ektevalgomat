@@ -24,10 +24,6 @@ points:
   topic: Desinformasjon og algoritmer
   quote: Følge nøye med på spredning, og ta nødvendige tiltak både nasjonalt, sammen med EU, og internasjonalt for å motvirke storskala spredning av desinformasjon, spesielt gjennom algoritmer og sosiale medier.
   where: Kapittel 9 Demokrati og teknologi
-  statements: ["utsagn-04"]
-  word_positions: {utsagn-04: -1}
-  word_position_note: "Programmet vil følge nøye med på og ta nye nasjonale og internasjonale tiltak mot storskala desinformasjon utover dagens innsats."
-  # begrunnelse: vil overvåke og sette inn nye tiltak mot storskala spredning av desinformasjon
 - dimension: Norsk handlefrihet
   topic: Redusere avhengighet av autoritære regimer
   quote: Samarbeide med EU for å redusere avhengigheten av Kina, Russland og andre autoritære regimer innen kritiske råvarer og strategisk infrastruktur.

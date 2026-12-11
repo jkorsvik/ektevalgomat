@@ -116,6 +116,16 @@ func samePositionDirection(a, b *int) bool {
 	return (*a > 0 && *b > 0) || (*a < 0 && *b < 0) || (*a == 0 && *b == 0)
 }
 
+// oppositePositionDirection reports whether two coded positions point in
+// genuinely opposite directions (one strictly positive, the other strictly
+// negative). A neutral/open position (0) is never treated as opposite.
+func oppositePositionDirection(a, b *int) bool {
+	if a == nil || b == nil {
+		return false
+	}
+	return (*a > 0 && *b < 0) || (*a < 0 && *b > 0)
+}
+
 // hasOuterQuotePair reports whether s is wrapped in a single outer pair of
 // open/close delimiters (as opposed to two separate quoted phrases like
 // «A» og «B»).
@@ -465,16 +475,12 @@ func buildSagtStemtView(ds *data.Dataset, snapshotDate string) sagtStemtView {
 				}
 				ulikTotal++
 				summaries[pIdx].Ulik++
-			case row.HasCodedWord && !samePositionDirection(wordPos, topAction.Position):
+			case row.HasCodedWord && oppositePositionDirection(wordPos, topAction.Position):
 				row.Status = sagtStemtStatusUlik
 				row.StatusLabel = "Ulik retning / skifte"
-				dirPhrase := "peker i ulik retning"
-				if wordPos != nil && topAction.Position != nil && (*wordPos == 0 || *topAction.Position == 0) {
-					dirPhrase = "peker ikke i samme retning"
-				}
 				baseNote := fmt.Sprintf(
-					"Det dokumenterte utsagnet (%s) og stortingshandlingen (%s) %s. Samlet vurdering i valgomaten: %s (evidensstyrke: %s).",
-					row.WordPositionLabel, row.ActionPositionLabel, dirPhrase, cell.PositionText(), cell.Evidensstyrke,
+					"Det dokumenterte utsagnet (%s) og stortingshandlingen (%s) peker i ulik retning. Samlet vurdering i valgomaten: %s (evidensstyrke: %s).",
+					row.WordPositionLabel, row.ActionPositionLabel, cell.PositionText(), cell.Evidensstyrke,
 				)
 				if noteSentence != "" {
 					row.ContextNote = noteSentence + " " + baseNote
@@ -508,7 +514,17 @@ func buildSagtStemtView(ds *data.Dataset, snapshotDate string) sagtStemtView {
 			default:
 				row.Status = sagtStemtStatusKoblet
 				row.StatusLabel = "Programpunkt koblet til vedtak"
-				if cell.Konsistens != "" &&
+				if row.HasCodedWord {
+					baseNote := fmt.Sprintf(
+						"Det dokumenterte utsagnet (%s) og stortingshandlingen (%s) gir ikke entydig sammenfallende eller motsatt retning; begge vises side om side (samlet vurdering: %s).",
+						row.WordPositionLabel, row.ActionPositionLabel, cell.PositionText(),
+					)
+					if noteSentence != "" {
+						row.ContextNote = noteSentence + " " + baseNote
+					} else {
+						row.ContextNote = baseNote
+					}
+				} else if cell.Konsistens != "" &&
 					cell.Konsistens != "Ikke nok data til å vurdere utvikling over tid" &&
 					cell.Konsistens != "Ingen evidens innhentet ennå" {
 					row.ContextNote = fmt.Sprintf(

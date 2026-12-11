@@ -499,6 +499,7 @@ func TestSagtStemtProgramWordPositionsClassification(t *testing.T) {
 			{ID: "utsagn-103", Number: 103, ShortName: "Nøytral", Text: "Nøytral", Dimension: "Test"},
 			{ID: "utsagn-104", Number: 104, ShortName: "Ukodet", Text: "Ukodet", Dimension: "Test"},
 			{ID: "utsagn-105", Number: 105, ShortName: "Prioritet", Text: "Prioritet", Dimension: "Test"},
+			{ID: "utsagn-106", Number: 106, ShortName: "Motsatt negativ", Text: "Motsatt negativ", Dimension: "Test"},
 		},
 		Programs: []data.Program{{
 			ID:         "ap",
@@ -556,6 +557,15 @@ func TestSagtStemtProgramWordPositionsClassification(t *testing.T) {
 					WordPositions:    map[string]int{"utsagn-105": -2},
 					WordPositionNote: "Presist kodet mot forslaget.",
 				},
+				{
+					Dimension:        "Test",
+					Topic:            "Motsatt negativ mot positiv",
+					Quote:            "Vi går imot dette grepet.",
+					Where:            "s. 16",
+					Statements:       []string{"utsagn-106"},
+					WordPositions:    map[string]int{"utsagn-106": -1},
+					WordPositionNote: "Programmet går imot grepet.",
+				},
 			},
 		}},
 		Evidence: []data.Evidence{
@@ -584,6 +594,11 @@ func TestSagtStemtProgramWordPositionsClassification(t *testing.T) {
 				EvidenceType: "voteringsspor", SourceTier: "A", Position: intPtr(-1),
 				ScanSummary: "Stemte mot forslaget.", SourceName: "Stortinget",
 			},
+			{
+				ID: "ev-a-106", StatementID: "utsagn-106", PartyID: "ap", Date: "2026-05-01",
+				EvidenceType: "voteringsspor", SourceTier: "A", Position: intPtr(1),
+				ScanSummary: "Stemte for grepet.", SourceName: "Stortinget",
+			},
 		},
 	}
 
@@ -611,13 +626,10 @@ func TestSagtStemtProgramWordPositionsClassification(t *testing.T) {
 		t.Errorf("utsagn-102: Status=%q HasCodedWord=%v, want samme / true", r102.Status, r102.HasCodedWord)
 	}
 
-	// 3. Neutral 0 vs +1 -> ulik (never samme)
+	// 3. Neutral 0 vs +1 -> koblet (never ulik or samme; an open/neutral quote is not an opposite direction)
 	r103 := byStmt["utsagn-103"]
-	if r103.Status == sagtStemtStatusSamme || !r103.HasCodedWord {
-		t.Errorf("utsagn-103: Status=%q HasCodedWord=%v, want non-samme (ulik) / true", r103.Status, r103.HasCodedWord)
-	}
-	if r103.Status != sagtStemtStatusUlik {
-		t.Errorf("utsagn-103: Status=%q, want ulik for neutral 0 vs +1", r103.Status)
+	if r103.Status != sagtStemtStatusKoblet || !r103.HasCodedWord {
+		t.Errorf("utsagn-103: Status=%q HasCodedWord=%v, want koblet / true for neutral 0 vs +1", r103.Status, r103.HasCodedWord)
 	}
 
 	// 4. Uncoded -> koblet
@@ -632,20 +644,33 @@ func TestSagtStemtProgramWordPositionsClassification(t *testing.T) {
 		t.Errorf("utsagn-105: Status=%q HasCodedWord=%v WordTopic=%q, want samme / true / Kodet deretter",
 			r105.Status, r105.HasCodedWord, r105.WordTopic)
 	}
+
+	// 6. Opposite direction (-1 vs +1) -> ulik
+	r106 := byStmt["utsagn-106"]
+	if r106.Status != sagtStemtStatusUlik || !r106.HasCodedWord {
+		t.Errorf("utsagn-106: Status=%q HasCodedWord=%v, want ulik / true", r106.Status, r106.HasCodedWord)
+	}
 }
 
 func TestSagtStemtSymmetricalCodedCoverageAcrossAllNineParties(t *testing.T) {
 	vm := buildSagtStemtView(data.Store, SnapshotDate)
 
+	if len(vm.PartySummaries) != 9 {
+		t.Fatalf("PartySummaries len = %d, want 9", len(vm.PartySummaries))
+	}
 	codedTotal := vm.UlikTotal + vm.SammeTotal
-	if codedTotal < 35 {
-		t.Errorf("total coded comparisons = %d (ulik=%d, samme=%d), want >= 35",
+	t.Logf("Sagt-og-stemt totals: ulik=%d samme=%d coded=%d koblet=%d total=%d",
+		vm.UlikTotal, vm.SammeTotal, codedTotal, vm.KobletTotal, len(vm.Rows))
+	if codedTotal < 30 {
+		t.Errorf("total coded comparisons = %d (ulik=%d, samme=%d), want >= 30",
 			codedTotal, vm.UlikTotal, vm.SammeTotal)
 	}
 	for _, ps := range vm.PartySummaries {
 		partyCoded := ps.Ulik + ps.Samme
-		if partyCoded < 3 {
-			t.Errorf("party %s (%s) has only %d coded comparisons (ulik=%d, samme=%d, koblet=%d), want >= 3",
+		t.Logf("  %-4s (%-22s): ulik=%d samme=%d coded=%d koblet=%d total=%d",
+			ps.ID, ps.Name, ps.Ulik, ps.Samme, partyCoded, ps.Koblet, ps.Total)
+		if partyCoded < 2 {
+			t.Errorf("party %s (%s) has only %d coded comparisons (ulik=%d, samme=%d, koblet=%d), want >= 2",
 				ps.ID, ps.Name, partyCoded, ps.Ulik, ps.Samme, ps.Koblet)
 		}
 	}

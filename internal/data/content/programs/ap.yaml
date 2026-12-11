@@ -20,8 +20,6 @@ points:
     quote: "styrke evnen både nasjonalt og lokalt til å oppdage forsøk på valgpåvirkning og forebygge digitale angrep før, under og etter valg"
     where: "Et sterkt demokrati (s. 11)"
     statements: ["utsagn-04"]
-    word_positions: {utsagn-04: -1}
-    word_position_note: "I partiprogrammet 2025–2029 vil Ap styrke evnen til å oppdage valgpåvirkning, mens partiet i 2023 stemte mot et særskilt kartleggingsoppdrag med begrunnelsen at arbeidet allerede var ivaretatt."
     # begrunnelse: vil oppdage og forebygge valgpåvirkning og digitale angrep
   - dimension: Demokratisk åpenhet
     topic: Makt- og demokratiutredning
@@ -190,8 +188,6 @@ points:
     quote: "sikre nødvendige lagre av matkorn og andre kritiske innsatsfaktorer til matproduksjon"
     where: "Justis og beredskap: Samfunnssikkerhet og beredskap (s. 109)"
     statements: ["utsagn-38"]
-    word_positions: {utsagn-38: 1}
-    word_position_note: "Programmet vil sikre nødvendige lagre av matkorn uten å låse lagringsmodellen; i Stortinget stemte Ap mot gårdsmodell-forslaget og viste til jordbruksforhandlingene."
     # begrunnelse: vil sikre lagre av matkorn og kritiske innsatsfaktorer
   - dimension: Robusthet / adaptabilitet
     topic: Følge opp Totalberedskapsmeldingen

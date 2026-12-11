@@ -104,8 +104,6 @@ points:
     quote: "Øke barnetrygden til 2500 kr i måneden."
     where: "En god barndom varer hele livet: Familie og oppvekst, s. 5"
     statements: ["utsagn-31"]
-    word_positions: {utsagn-31: 1}
-    word_position_note: "Programmet angir et fast kronebeløp for barnetrygden (2 500 kr i måneden) gjennom politiske vedtak, uten å ta til orde for lovfestet automatisk prisjustering."
     # begrunnelse: vil øke barnetrygden til 2500 kr i måneden
   - dimension: "Barns muligheter"
     topic: "Rett til barnehageplass"

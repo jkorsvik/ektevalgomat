@@ -106,8 +106,6 @@ points:
     quote: "Senterpartiet vil opprettholde desentraliserte strukturer innenfor helse, og beholde og videreutvikle sykehus som grunnmuren i helseberedskapen."
     where: "s. 13, kapitlet «Beredskap: Styrket nasjonalt totalforsvar», underkapittel «Nødetatene»"
     statements: ["utsagn-28"]
-    word_positions: {utsagn-28: 1}
-    word_position_note: "Programmet vil opprettholde desentraliserte helsestrukturer og videreutvikle sykehus som grunnmur i helseberedskapen."
     # begrunnelse: vil beholde og videreutvikle sykehus som grunnmuren i helseberedskapen
 
   # Dimensjon 7: Barns muligheter
@@ -138,8 +136,6 @@ points:
     quote: "Styrke og beskytt norsk matproduksjon og foredling i hele landet for å sikre vår kapasitet til å produsere og beredskapslagre mat."
     where: "s. 12, kapitlet «Beredskap: Styrket nasjonalt totalforsvar»"
     statements: ["utsagn-38", "utsagn-39"]
-    word_positions: {utsagn-38: 1}
-    word_position_note: "Programmet vil sikre kapasitet til å produsere og beredskapslagre mat i hele landet; i Stortinget stemte Sp mot forslaget om desentralisert gårdsmodell uten egen dokumentert merknad."
     # begrunnelse: vil beredskapslagre mat og sikre matproduksjon i hele landet
   - dimension: Robusthet / adaptabilitet
     topic: Bosetting og spredt infrastruktur som beredskap

@@ -12,8 +12,6 @@ points:
     quote: "sikre valg i Norge mot utenlandsk påvirkning ved å forsterke valgprosessene, samt styrke myndighetenes arbeid med å forebygge og avdekke mulige påvirkningsoperasjoner"
     where: "«Valg og demokrati», s. 98"
     statements: ["utsagn-04"]
-    word_positions: {utsagn-04: -1}
-    word_position_note: "Programmet vil forsterke valgprosessene og styrke myndighetenes arbeid med å avdekke påvirkningsoperasjoner utover dagens innsats."
     # begrunnelse: vil forsterke valgvernet mot utenlandsk påvirkning
   - dimension: Demokratisk åpenhet
     topic: KI-risiko i valg og demokratisk debatt

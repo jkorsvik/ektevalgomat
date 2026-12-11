@@ -237,8 +237,6 @@ points:
     quote: "At prinsippet om barnets beste skal ligge til grunn for hele tjenestetilbudet gjennom oppveksten og følges tett opp."
     where: "Kap. 2.2.1 God barndom og familieliv, s. 26"
     statements: ["utsagn-36"]
-    word_positions: {utsagn-36: 1}
-    word_position_note: "Programmet slår fast at prinsippet om barnets beste skal ligge til grunn for hele tjenestetilbudet gjennom oppveksten; i Stortinget stemte MDG mot lovfesting i sosialtjenesteloven uten egen merknad."
     # begrunnelse: vil at barnets beste skal ligge til grunn for tjenestetilbudet
   - dimension: "Barns muligheter"
     topic: "Barns rett til å bli hørt i barnevernet"
@@ -273,8 +271,6 @@ points:
     quote: "Styrke landets beredskapslagring av medisiner, medisinsk utstyr, matkorn, matvarer og annet samfunnskritisk materiell, samt produsere mer medisiner i Norge."
     where: "Kap. 7.1 Beredskap, s. 101"
     statements: ["utsagn-38"]
-    word_positions: {utsagn-38: 1}
-    word_position_note: "Programmet vil styrke landets beredskapslagring av matkorn og matvarer."
     # begrunnelse: vil styrke beredskapslagring av medisiner, mat og materiell
   - dimension: "Robusthet / adaptabilitet"
     topic: "Regionale klimatilpasningsplaner"

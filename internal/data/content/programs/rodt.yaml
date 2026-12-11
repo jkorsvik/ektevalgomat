@@ -93,8 +93,6 @@ points:
     quote: "Rødt mener Norge må ha en langt større grad av selvforsyning, samt reetablere beredskapslagre av kritiske varer som mat, medisin og drivstoff, og generelt styrke hele samfunnets motstandskraft i møte med kriser og krig."
     where: "Sivil beredskap (s. 89)"
     statements: ["utsagn-38"]
-    word_positions: {utsagn-38: 1}
-    word_position_note: "Programmet vil reetablere beredskapslagre av kritiske varer som mat og øke selvforsyningen."
     # begrunnelse: vil reetablere beredskapslagre av kritiske varer
   - dimension: "Robusthet / adaptabilitet"
     topic: "Styrke sivilforsvaret"

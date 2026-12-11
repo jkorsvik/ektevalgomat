@@ -98,8 +98,6 @@ points:
     quote: "fortsette tannhelsereformen. Ingen skal måtte betale mer for å gå til tannlegen enn for å gå til legen."
     where: "Kap. 1.4 Redd velferdsstaten, s. 10–11"
     statements: ["utsagn-25"]
-    word_positions: {utsagn-25: -1}
-    word_position_note: "Programmet krever en universell tannhelsereform likestilt med vanlige legetjenester, fremfor en begrenset målrettet utvidelse."
     # begrunnelse: vil fortsette tannhelsereformen
   - dimension: "Universell grunnmur"
     topic: "Tredje boligsektor"
@@ -115,8 +113,8 @@ points:
     quote: "skape en skole med muligheter for alle. Vi vil innføre gratis måltid hver dag på ungdomsskole og videregående skole."
     where: "Kap. 1.8 Et løft for ungdommen, s. 16–17"
     statements: ["utsagn-35"]
-    word_positions: {utsagn-35: 2}
-    word_position_note: "Programmet går direkte inn for å innføre et daglig gratis skolemåltid."
+    word_positions: {utsagn-35: 1}
+    word_position_note: "Programmet går inn for å innføre et daglig gratis skolemåltid på ungdomsskole og videregående skole."
     # begrunnelse: vil innføre gratis skolemåltid
   - dimension: "Barns muligheter"
     topic: "Retten til fritidsklubb"
@@ -144,8 +142,6 @@ points:
     quote: "øke selvforsyningen og opprettholde matproduksjon i hele landet, øke beredskapslagring på korn og sørge for at sjømat blir ilandført og videreforedlet i Norge"
     where: "Kap. 2.16 Forsvar og beredskap, «Samfunnssikkerhet og beredskap», s. 94–95"
     statements: ["utsagn-38", "utsagn-39"]
-    word_positions: {utsagn-38: 1}
-    word_position_note: "Programmet går inn for å øke beredskapslagring på korn og opprettholde matproduksjon i hele landet."
     # begrunnelse: vil øke beredskapslagring på korn og opprettholde matproduksjon
   - dimension: "Robusthet / adaptabilitet"
     topic: "Kritisk infrastruktur"

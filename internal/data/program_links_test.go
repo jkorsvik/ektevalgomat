@@ -27,10 +27,10 @@ var crossDimension = map[string]string{
 // be a deliberate act, not a side effect of another edit.
 func TestEveryProgramLinkResolvesAndIsPlaced(t *testing.T) {
 	ds := Store
-	// PR-28 added 6 same-dimension programme links (frp[4], sp[6], sv[4],
-	// rodt[4], mdg[9] -> utsagn-07; v[2] -> utsagn-04).
-	const wantLinks = 70
-	const wantPoints = 65
+	// PR-28 added 5 same-dimension programme links (frp[4], sp[6], sv[4],
+	// rodt[4], mdg[9] -> utsagn-07).
+	const wantLinks = 69
+	const wantPoints = 64
 
 	links, points := 0, 0
 	byStatement := map[string]int{}

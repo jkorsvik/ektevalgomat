@@ -352,7 +352,13 @@
 }
 
 .party-card {
-  scroll-margin-top: var(--sp-7);
+  scroll-margin-top: calc(var(--sp-9) + var(--sp-6));
+}
+
+@media (max-width: 480px) {
+  .party-card {
+    scroll-margin-top: calc(var(--sp-9) + var(--sp-8));
+  }
 }
 
 .party-card:target {

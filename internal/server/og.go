@@ -322,7 +322,7 @@ func (s *ogStore) handleStatement(w http.ResponseWriter, r *http.Request) {
 	spec := ogCardSpec{
 		Kicker:      kicker,
 		Headline:    strings.TrimSpace(st.Text),
-		Subtitle:    "Dokumenterte partiposisjoner fra Stortinget · ektevalgomat.no",
+		Subtitle:    "Dokumenterte partiposisjoner fra Stortinget",
 		AccentStrip: ogBrandAccent,
 		AccentText:  ogBrandAccent,
 	}
@@ -354,7 +354,7 @@ func (s *ogStore) handleParty(w http.ResponseWriter, r *http.Request) {
 	spec := ogCardSpec{
 		Kicker:      "Stortingsparti · " + party.Short,
 		Headline:    party.Name,
-		Subtitle:    "Stortingsvalgprogram, stemmer, budsjett og partipenger · ektevalgomat.no",
+		Subtitle:    "Stortingsvalgprogram, stemmer, budsjett og partipenger",
 		AccentStrip: accentStrip,
 		AccentText:  accentText,
 	}

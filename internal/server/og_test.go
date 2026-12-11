@@ -356,7 +356,7 @@ func TestReceiptCopyMarkupOnSagtOgStemtAndStatement(t *testing.T) {
 	bodySS := wSS.Body.String()
 
 	cardIDRe := regexp.MustCompile(`<article class="ss-card [^"]*" id="(ss-[a-z]+-\d+)">`)
-	copyBtnRe := regexp.MustCompile(`<button type="button" class="receipt-copy-btn" data-copy-fragment="(ss-[a-z]+-\d+)">Kopier lenke</button>`)
+	copyBtnRe := regexp.MustCompile(`<button type="button" class="receipt-copy-btn" data-copy-fragment="(ss-[a-z]+-\d+)" aria-label="(Kopier lenke til [^"]+, utsagn \d+)">Kopier lenke</button>`)
 
 	cardMatches := cardIDRe.FindAllStringSubmatch(bodySS, -1)
 	btnMatches := copyBtnRe.FindAllStringSubmatch(bodySS, -1)
@@ -365,17 +365,25 @@ func TestReceiptCopyMarkupOnSagtOgStemtAndStatement(t *testing.T) {
 		t.Errorf("/sagt-og-stemt: found %d .ss-card ids, want %d", len(cardMatches), vm.TotalRows)
 	}
 	if len(btnMatches) != vm.TotalRows {
-		t.Errorf("/sagt-og-stemt: found %d receipt-copy-btn buttons, want %d", len(btnMatches), vm.TotalRows)
+		t.Errorf("/sagt-og-stemt: found %d receipt-copy-btn buttons with distinct aria-label, want %d", len(btnMatches), vm.TotalRows)
 	}
 	seenIDs := map[string]bool{}
+	seenLabels := map[string]bool{}
 	for i, m := range cardMatches {
 		id := m[1]
 		if seenIDs[id] {
 			t.Errorf("/sagt-og-stemt: duplicate card id %q", id)
 		}
 		seenIDs[id] = true
-		if i < len(btnMatches) && btnMatches[i][1] != id {
-			t.Errorf("/sagt-og-stemt: card %d has id %q but button targets %q", i, id, btnMatches[i][1])
+		if i < len(btnMatches) {
+			if btnMatches[i][1] != id {
+				t.Errorf("/sagt-og-stemt: card %d has id %q but button targets %q", i, id, btnMatches[i][1])
+			}
+			label := btnMatches[i][2]
+			if seenLabels[label] {
+				t.Errorf("/sagt-og-stemt: duplicate receipt button aria-label %q", label)
+			}
+			seenLabels[label] = true
 		}
 	}
 	if !strings.Contains(bodySS, `aria-live="polite"`) || !strings.Contains(bodySS, `sr-only`) {
@@ -385,7 +393,7 @@ func TestReceiptCopyMarkupOnSagtOgStemtAndStatement(t *testing.T) {
 		t.Error("/sagt-og-stemt does not load versioned /static/js/receipt-copy.js")
 	}
 
-	// 2. /utsagn/1: every .party-card keeps id="party-<id>" and gets matching copy button.
+	// 2. /utsagn/1: every .party-card keeps id="party-<id>" and gets matching copy button with distinct aria-label.
 	wSt := httptest.NewRecorder()
 	h.ServeHTTP(wSt, httptest.NewRequest("GET", "/utsagn/1", nil))
 	if wSt.Code != http.StatusOK {
@@ -394,7 +402,7 @@ func TestReceiptCopyMarkupOnSagtOgStemtAndStatement(t *testing.T) {
 	bodySt := wSt.Body.String()
 
 	partyCardRe := regexp.MustCompile(`<div class="card party-card" id="(party-[a-z]+)">`)
-	partyBtnRe := regexp.MustCompile(`<button type="button" class="receipt-copy-btn" data-copy-fragment="(party-[a-z]+)">Kopier lenke</button>`)
+	partyBtnRe := regexp.MustCompile(`<button type="button" class="receipt-copy-btn" data-copy-fragment="(party-[a-z]+)" aria-label="(Kopier lenke til [^"]+, utsagn 1)">Kopier lenke</button>`)
 
 	pCards := partyCardRe.FindAllStringSubmatch(bodySt, -1)
 	pBtns := partyBtnRe.FindAllStringSubmatch(bodySt, -1)
@@ -402,11 +410,19 @@ func TestReceiptCopyMarkupOnSagtOgStemtAndStatement(t *testing.T) {
 		t.Fatal("/utsagn/1: found 0 party cards")
 	}
 	if len(pBtns) != len(pCards) {
-		t.Errorf("/utsagn/1: found %d receipt-copy-btn buttons for %d party cards", len(pBtns), len(pCards))
+		t.Errorf("/utsagn/1: found %d receipt-copy-btn buttons with distinct aria-label for %d party cards", len(pBtns), len(pCards))
 	}
+	seenPartyLabels := map[string]bool{}
 	for i, m := range pCards {
-		if i < len(pBtns) && pBtns[i][1] != m[1] {
-			t.Errorf("/utsagn/1: party card %d has id %q but button targets %q", i, m[1], pBtns[i][1])
+		if i < len(pBtns) {
+			if pBtns[i][1] != m[1] {
+				t.Errorf("/utsagn/1: party card %d has id %q but button targets %q", i, m[1], pBtns[i][1])
+			}
+			label := pBtns[i][2]
+			if seenPartyLabels[label] {
+				t.Errorf("/utsagn/1: duplicate receipt button aria-label %q", label)
+			}
+			seenPartyLabels[label] = true
 		}
 	}
 	if !strings.Contains(bodySt, `aria-live="polite"`) || !strings.Contains(bodySt, `sr-only`) {
@@ -416,7 +432,7 @@ func TestReceiptCopyMarkupOnSagtOgStemtAndStatement(t *testing.T) {
 		t.Error("/utsagn/1 does not load versioned /static/js/receipt-copy.js")
 	}
 
-	// 3. Static JS file is served cleanly.
+	// 3. Static JS file is served cleanly, guards decodeURIComponent, and registers hashchange before init call.
 	wJS := httptest.NewRecorder()
 	h.ServeHTTP(wJS, httptest.NewRequest("GET", "/static/js/receipt-copy.js", nil))
 	if wJS.Code != http.StatusOK {
@@ -427,5 +443,27 @@ func TestReceiptCopyMarkupOnSagtOgStemtAndStatement(t *testing.T) {
 		if !strings.Contains(jsBody, want) {
 			t.Errorf("/static/js/receipt-copy.js missing %q", want)
 		}
+	}
+	if !regexp.MustCompile(`(?s)try\s*\{[^}]*decodeURIComponent\([^)]+\)[^}]*\}\s*catch\s*\([^)]*\)\s*\{\s*return;\s*\}`).MatchString(jsBody) {
+		t.Error("/static/js/receipt-copy.js must guard decodeURIComponent with try/catch returning early")
+	}
+	hashchangePos := strings.Index(jsBody, `window.addEventListener("hashchange", revealHashTarget)`)
+	readyStatePos := strings.Index(jsBody, `document.readyState`)
+	if hashchangePos < 0 || readyStatePos < 0 || hashchangePos > readyStatePos {
+		t.Errorf("/static/js/receipt-copy.js must register hashchange listener before init readyState check (hashchange=%d readyState=%d)", hashchangePos, readyStatePos)
+	}
+
+	// 4. statement.css clears .sticky-context on desktop and mobile (<=480px) using spacing tokens.
+	wCSS := httptest.NewRecorder()
+	h.ServeHTTP(wCSS, httptest.NewRequest("GET", "/static/css/statement.css", nil))
+	if wCSS.Code != http.StatusOK {
+		t.Fatalf("GET /static/css/statement.css status = %d, want 200", wCSS.Code)
+	}
+	cssBody := wCSS.Body.String()
+	if !regexp.MustCompile(`(?s)\.party-card\s*\{[^}]*scroll-margin-top:\s*calc\(var\(--sp-9\)\s*\+\s*var\(--sp-6\)\)`).MatchString(cssBody) {
+		t.Error("/static/css/statement.css: .party-card scroll-margin-top must use calc(var(--sp-9) + var(--sp-6)) on desktop")
+	}
+	if !regexp.MustCompile(`(?s)@media\s*\(max-width:\s*480px\)\s*\{[^}]*\.party-card\s*\{[^}]*scroll-margin-top:\s*calc\(var\(--sp-9\)\s*\+\s*var\(--sp-8\)\)`).MatchString(cssBody) {
+		t.Error("/static/css/statement.css: .party-card scroll-margin-top must use calc(var(--sp-9) + var(--sp-8)) at <= 480px")
 	}
 }

@@ -78,7 +78,12 @@
     if (!hash || hash.length < 2) {
       return;
     }
-    var id = decodeURIComponent(hash.slice(1));
+    var id;
+    try {
+      id = decodeURIComponent(hash.slice(1));
+    } catch (_) {
+      return;
+    }
     var target = document.getElementById(id);
     if (!target) {
       return;
@@ -110,10 +115,10 @@
     );
   });
 
+  window.addEventListener("hashchange", revealHashTarget);
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", revealHashTarget);
   } else {
     revealHashTarget();
   }
-  window.addEventListener("hashchange", revealHashTarget);
 })();

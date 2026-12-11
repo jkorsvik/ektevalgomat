@@ -282,3 +282,39 @@ func TestAccessibleCSSRules(t *testing.T) {
 		t.Error("viz.css: .data-table uses display: block, breaking screen-reader table semantics")
 	}
 }
+
+// TestPR23MobileLayoutDropdownChevronAndTouchTargets guards against mobile
+// overflow on /utsagn/1, missing dropdown chevron on Utforsk, full-width
+// closed .nav-explore bloating mobile header height, and undersized touch
+// targets on interactive controls.
+func TestPR23MobileLayoutDropdownChevronAndTouchTargets(t *testing.T) {
+	stmtBytes, err := fs.ReadFile(Static, "static/css/statement.css")
+	if err != nil {
+		t.Fatalf("read statement.css: %v", err)
+	}
+	stmtCSS := string(stmtBytes)
+	if !regexp.MustCompile(`(?s)\.pc-split\s*\{[^}]*min-width:\s*0`).MatchString(stmtCSS) {
+		t.Error("statement.css: .pc-split missing min-width: 0 to prevent horizontal overflow")
+	}
+	if !regexp.MustCompile(`(?s)\.pc-split\s+\.sc-pos\s*\{[^}]*white-space:\s*normal`).MatchString(stmtCSS) {
+		t.Error("statement.css: .pc-split .sc-pos must set white-space: normal so adjacent tags wrap at 375px")
+	}
+
+	styleBytes, err := fs.ReadFile(Static, "static/css/style.css")
+	if err != nil {
+		t.Fatalf("read style.css: %v", err)
+	}
+	styleCSS := string(styleBytes)
+	if !regexp.MustCompile(`(?s)\.nav-explore\s*>\s*summary::after\s*\{[^}]*content:`).MatchString(styleCSS) {
+		t.Error("style.css: .nav-explore > summary::after missing dropdown chevron indicator")
+	}
+	if regexp.MustCompile(`(?s)\.nav-explore\s*\{\s*width:\s*100%;\s*\}`).MatchString(styleCSS) {
+		t.Error("style.css: closed .nav-explore must not force width: 100% on mobile (bloats header to 4 rows)")
+	}
+	for _, sel := range []string{`\.weight-btn`, `\.quiz-to-result`, `\.quiz-track-btn`, `\.program-nav-link`} {
+		re := regexp.MustCompile(`(?s)` + sel + `\s*\{[^}]*min-height:\s*(40|44)px`)
+		if !re.MatchString(styleCSS) {
+			t.Errorf("style.css: %s must define min-height: 40px or 44px for touch targets", sel)
+		}
+	}
+}

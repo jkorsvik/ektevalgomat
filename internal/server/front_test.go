@@ -330,3 +330,90 @@ func TestFrontPageHasThreeReceiptCardsAndFolgPengeneEntry(t *testing.T) {
 		}
 	}
 }
+
+func TestFrontPageCTAAboveReceiptsNoCountContradictionAndSingleHeadline(t *testing.T) {
+	srv := newTestServer()
+	w := httptest.NewRecorder()
+	srv.ServeHTTP(w, httptest.NewRequest("GET", "/", nil))
+	if w.Code != http.StatusOK {
+		t.Fatalf("GET / status = %d, want 200", w.Code)
+	}
+	body := w.Body.String()
+
+	// Primary actions must appear above the 3-card receipt strip so mobile
+	// visitors see "Start valgomaten" above the fold.
+	actionsIdx := strings.Index(body, `class="front-actions"`)
+	receiptsIdx := strings.Index(body, `class="front-receipts-wrap"`)
+	if actionsIdx < 0 || receiptsIdx < 0 {
+		t.Fatalf("missing front sections: actions=%d receipts=%d", actionsIdx, receiptsIdx)
+	}
+	if actionsIdx > receiptsIdx {
+		t.Errorf("GET /: .front-actions (idx %d) appears after .front-receipts-wrap (idx %d); primary CTA must sit above receipt cards", actionsIdx, receiptsIdx)
+	}
+
+	// Front page <h1> must carry the headline rather than repeating the brand bar verbatim.
+	h1Re := regexp.MustCompile(`<h1[^>]*>([^<]+)</h1>`)
+	h1Match := h1Re.FindStringSubmatch(body)
+	if h1Match == nil {
+		t.Fatal("GET / missing <h1>")
+	}
+	if strings.TrimSpace(h1Match[1]) == "Ekte valgomat" {
+		t.Errorf("GET / repeats brand bar verbatim as <h1>Ekte valgomat</h1>; use the front-page headline as <h1>")
+	}
+
+	// Avoid contradicting "Alle (58 utsagn)" inside the quiz when some statements have no coded positions.
+	uncomp := uncomparableStatements(data.Store)
+	if len(uncomp) > 0 {
+		contradiction := "alle " + strconv.Itoa(len(data.Store.Statements)) + " utsagn"
+		if strings.Contains(body, contradiction) {
+			t.Errorf("GET / prints %q while %d statements have no coded party positions", contradiction, len(uncomp))
+		}
+	}
+
+	// Receipt card CTAs must bind the trailing arrow with a non-breaking space so it cannot orphan onto a new line.
+	receiptCTARe := regexp.MustCompile(`(?s)<p class="front-receipt-cta">(.*?)</p>`)
+	ctas := receiptCTARe.FindAllStringSubmatch(body, -1)
+	if len(ctas) != 3 {
+		t.Fatalf("GET / has %d .front-receipt-cta elements, want 3", len(ctas))
+	}
+	for i, m := range ctas {
+		if !strings.Contains(m[1], "&nbsp;<span") && !strings.Contains(m[1], "\u00a0<span") {
+			t.Errorf("GET / receipt CTA %d does not glue arrow with non-breaking space: %s", i+1, strings.TrimSpace(m[1]))
+		}
+	}
+}
+
+func TestFrontPageNeverSkipsHeadingLevelsAndLoadsRommetCSS(t *testing.T) {
+	srv := newTestServer()
+	w := httptest.NewRecorder()
+	srv.ServeHTTP(w, httptest.NewRequest("GET", "/", nil))
+	if w.Code != http.StatusOK {
+		t.Fatalf("GET / status = %d, want 200", w.Code)
+	}
+	body := w.Body.String()
+
+	if !strings.Contains(body, `rommet.css`) {
+		t.Error("GET / should load rommet.css so .rom-dot-* party dots render in ephemeral inline results")
+	}
+
+	withoutScripts := regexp.MustCompile(`(?is)<script\b[^>]*>.*?</script>`).ReplaceAllString(body, "")
+	headingRe := regexp.MustCompile(`(?i)<h([1-6])\b[^>]*>`)
+	matches := headingRe.FindAllStringSubmatch(withoutScripts, -1)
+	if len(matches) < 2 {
+		t.Fatalf("GET / found only %d headings; guard proved nothing", len(matches))
+	}
+	prev := 0
+	for i, m := range matches {
+		lvl, err := strconv.Atoi(m[1])
+		if err != nil {
+			t.Fatalf("parse heading level %q: %v", m[1], err)
+		}
+		if i == 0 && lvl != 1 {
+			t.Errorf("GET / first heading is h%d, want h1", lvl)
+		}
+		if prev > 0 && lvl > prev+1 {
+			t.Errorf("GET / skips heading level: h%d followed by h%d", prev, lvl)
+		}
+		prev = lvl
+	}
+}

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{template "head" .Meta}}
+<link rel="stylesheet" href="{{asset "/static/css/rommet.css"}}">
 <link rel="stylesheet" href="{{asset "/static/css/quiz-flow.css"}}">
 <link rel="stylesheet" href="{{asset "/static/css/front.css"}}">
 </head>
@@ -13,8 +14,7 @@
 {{template "header" .}}
 
 <main id="main-content">
-  <h1>Ekte valgomat</h1>
-  <span class="snapshot-badge">Øyeblikksbilde: hendelser til og med {{.SnapshotDate}}</span>
+  <span class="snapshot-badge front-snapshot">Øyeblikksbilde: hendelser til og med {{.SnapshotDate}}</span>
 
   {{/* Front page: the quiz is the primary task, paired with three live
        receipt cards proving Norway has nine distinct parties across funding,
@@ -22,13 +22,38 @@
        /utforsk and /folg-pengene. Why this exists and how it is built stay
        on /om and /metode. */}}
   <section class="card front-intro">
-    <h2>Svar på utsagn. Kontroller partienes kilder.</h2>
+    <h1>Svar på utsagn. Kontroller partienes kilder.</h1>
     <p class="lede front-lede">
       Se hvilke partier som er nærmest deg, målt mot <strong>hva de faktisk
       har stemt, foreslått og prioritert på Stortinget</strong>. Du kan
       kontrollere hver dokumenterte posisjon mot kilden.
     </p>
     <p class="front-facts">Ingen registrering · Svarene blir i nettleseren din</p>
+    <div class="front-actions">
+      <p class="front-start">
+        <a class="start-link" href="#quiz-frame">Start valgomaten&nbsp;<span aria-hidden="true">↓</span></a>
+      </p>
+      <p class="front-explore front-follow">
+        <a class="explore-link" href="/folg-pengene">Følg pengene på 60 sekunder&nbsp;<span aria-hidden="true">→</span></a>
+        <span>Se sammenhengen mellom partipenger, lobby-blindsonen, voteringer og statsbudsjettet.</span>
+      </p>
+      <p class="front-explore">
+        <a class="explore-link" href="/utforsk">Utforsk sakene og kildene&nbsp;<span aria-hidden="true">→</span></a>
+        <span>Ingen matchscore. Velg et utsagn og se hva partiene har gjort.</span>
+      </p>
+    </div>
+    <p class="front-all">Velg åpenhetssporet (5 utsagn), hurtigmodus med 12 nøkkelutsagn eller alle utsagnene med dokumentert partiposisjon.</p>
+    {{if .NoPosition}}
+    <details class="disclosure front-caveat">
+      <summary>{{len .NoPosition}} utsagn teller ikke ennå</summary>
+      <p>
+        {{range $i, $s := .NoPosition}}{{if $i}}, {{end}}<a href="/utsagn/{{$s.Number}}">Utsagn {{$s.Number}}</a>{{end}}
+        har ennå ingen kodede partiposisjoner og hoppes derfor over i
+        valgomaten til posisjonene er på plass. Resultatsiden sier det samme
+        hvis du har svart på dem tidligere.
+      </p>
+    </details>
+    {{end}}
     <div class="front-receipts-wrap">
       <p class="front-receipts-head">Norge har ni partier, ikke to leire — tre kvitteringer du kan sjekke selv.</p>
       <div class="front-receipts" aria-label="Tre kildesjekkede kvitteringer på tvers av partiene">
@@ -43,7 +68,7 @@
             organisasjoner, privatpersoner og næringsliv — for alle ni partier.
           </p>
           <p class="front-receipt-cta">
-            <a href="/penger">Åpne partifinansieringen <span aria-hidden="true">→</span></a>
+            <a href="/penger">Åpne partifinansieringen&nbsp;<span aria-hidden="true">→</span></a>
           </p>
         </article>
         <article class="front-receipt-card">
@@ -58,7 +83,7 @@
             I stortingssalen stemmer {{.Receipts.CrossPairLabel}} likt i <strong>{{.Receipts.CrossPairPct}} %</strong> av {{.Receipts.CrossPairCompared}} voteringer.
           </p>
           <p class="front-receipt-cta">
-            <a href="/utsagn/{{.Receipts.LobbyStatementNumber}}">Åpne kildene og voteringen <span aria-hidden="true">→</span></a>
+            <a href="/utsagn/{{.Receipts.LobbyStatementNumber}}">Åpne kildene og voteringen&nbsp;<span aria-hidden="true">→</span></a>
           </p>
         </article>
         <article class="front-receipt-card">
@@ -72,36 +97,11 @@
             ulike alternative partibudsjetter ({{.Receipts.BudgetAltText}}).
           </p>
           <p class="front-receipt-cta">
-            <a href="/budsjett#rammevedtak-2027">Sammenlign alle budsjettene <span aria-hidden="true">→</span></a>
+            <a href="/budsjett#rammevedtak-2027">Sammenlign alle budsjettene&nbsp;<span aria-hidden="true">→</span></a>
           </p>
         </article>
       </div>
     </div>
-    <div class="front-actions">
-      <p class="front-start">
-        <a class="start-link" href="#quiz-frame">Start valgomaten <span aria-hidden="true">↓</span></a>
-      </p>
-      <p class="front-explore">
-        <a class="explore-link" href="/utforsk">Utforsk sakene og kildene <span aria-hidden="true">→</span></a>
-        <span>Ingen matchscore. Velg et utsagn og se hva partiene har gjort.</span>
-      </p>
-      <p class="front-explore front-follow">
-        <a class="explore-link" href="/folg-pengene">Følg pengene på 60 sekunder <span aria-hidden="true">→</span></a>
-        <span>Se sammenhengen mellom partipenger, lobby-blindsonen, voteringer og statsbudsjettet.</span>
-      </p>
-    </div>
-    <p class="front-all">Velg hurtigmodus med 12 nøkkelutsagn eller alle {{.Statements}} utsagn inne i valgomaten.</p>
-    {{if .NoPosition}}
-    <details class="disclosure front-caveat">
-      <summary>{{len .NoPosition}} utsagn teller ikke ennå</summary>
-      <p>
-        {{range $i, $s := .NoPosition}}{{if $i}}, {{end}}<a href="/utsagn/{{$s.Number}}">Utsagn {{$s.Number}}</a>{{end}}
-        har ennå ingen kodede partiposisjoner og hoppes derfor over i
-        valgomaten til posisjonene er på plass. Resultatsiden sier det samme
-        hvis du har svart på dem tidligere.
-      </p>
-    </details>
-    {{end}}
     <p class="front-more">
       Les <a href="/om">hvorfor dette finnes</a>,
       <a href="/metode">metoden</a>,
@@ -143,7 +143,7 @@
        nothing about the author's work. */}}
   <details class="card front-dimensions">
     <summary class="front-dimensions-sum">Se temaene du blir spurt om ({{len .AllDimensionRows}})</summary>
-    <h3>Kjerneverdiene (dimensjonene)</h3>
+    <h2>Kjerneverdiene (dimensjonene)</h2>
     <p class="lede">
       Forskningsnotatet deler «god samfunnsutvikling» inn i ni
       verdidimensjoner, hver med sitt eget hovedspørsmål. To dimensjoner

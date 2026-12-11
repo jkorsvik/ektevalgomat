@@ -55,12 +55,18 @@
   font-size: var(--fs-2xs);
   color: var(--muted);
   margin: 0;
+  min-width: 0;
 }
 .sc-type { text-transform: uppercase; letter-spacing: 0.04em; }
 /* A coded stance, shown next to the source it was coded from; the same
    tag appears in the party card's divergence line, so a reader can match
    them up. Never colour-only: it is the label text that carries it. */
-.sc-pos { font-weight: 700; color: var(--accent-strong); white-space: nowrap; }
+.sc-pos {
+  font-weight: 700;
+  color: var(--accent-strong);
+  white-space: nowrap;
+  max-width: 100%;
+}
 
 /* Question 2: the one sober sentence. Stronger than body, below a heading. */
 .sc-what {
@@ -158,6 +164,12 @@
   margin: 0 0 var(--sp-5);
   font-size: var(--fs-md);
   line-height: 1.5;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+.pc-split .sc-pos {
+  white-space: normal;
 }
 .pc-split .sc-pos + .sc-pos::before {
   content: " · ";
@@ -336,4 +348,5 @@
 }
 @media (max-width: 640px) {
   .perspectives-grid { grid-template-columns: 1fr; }
+  .sc-pos { white-space: normal; }
 }

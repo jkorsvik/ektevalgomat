@@ -94,7 +94,7 @@ func TestOGSiteCardPNG(t *testing.T) {
 func TestOGSideCardsAllEditorialSlugs(t *testing.T) {
 	h := New(slog.New(slog.NewTextHandler(io.Discard, nil)))
 	slugs := []string{
-		"sagt-og-stemt", "folg-pengene", "budsjett", "penger", "personer",
+		"sammenlign", "sagt-og-stemt", "folg-pengene", "budsjett", "penger", "personer",
 		"partier", "metode", "data", "resultat", "utforsk", "kart",
 		"stemmer", "tidslinje", "rommet", "makt", "eierskap", "bidra", "om",
 	}
@@ -266,6 +266,7 @@ func TestOGMetaTagsWiredOnEveryPublicPage(t *testing.T) {
 	}{
 		{"/", siteBase + "/og/site.png"},
 		{"/personvern", siteBase + "/og/site.png"},
+		{"/sammenlign", siteBase + "/og/side/sammenlign.png"},
 		{"/sagt-og-stemt", siteBase + "/og/side/sagt-og-stemt.png"},
 		{"/folg-pengene", siteBase + "/og/side/folg-pengene.png"},
 		{"/budsjett", siteBase + "/og/side/budsjett.png"},

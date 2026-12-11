@@ -63,8 +63,8 @@ var exploreGroupDefinitions = []struct {
 	{
 		ID:          "posisjoner",
 		Title:       "Hva mener partiene?",
-		Description: "Sammenlign partienes ord mot stortingsvedtak, se hvor partiene skiller seg, og kontroller hvor langt tilbake kildene rekker.",
-		Hrefs:       []string{"/sagt-og-stemt", "/kart", "/rommet", "/tidslinje"},
+		Description: "Sammenlign to valgfrie partier side om side, hold ord mot stortingsvedtak, se hvor partiene skiller seg, og kontroller hvor langt tilbake kildene rekker.",
+		Hrefs:       []string{"/sammenlign", "/sagt-og-stemt", "/kart", "/rommet", "/tidslinje"},
 	},
 	{
 		ID:          "handling",

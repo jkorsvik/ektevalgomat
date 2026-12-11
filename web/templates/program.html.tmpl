@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{template "head" .Meta}}
+<link rel="stylesheet" href="{{asset "/static/css/rommet.css"}}">
+<link rel="stylesheet" href="{{asset "/static/css/viz.css"}}">
 </head>
 <body>
 
@@ -31,6 +33,69 @@
     {{else}}
     <p class="hero-question">Programmet er ikke lest inn ennå. Vi fyller inn parti for parti (se <a href="/metode">metoden</a>). Til da står det tomt med vilje, ikke som «partiet sier ingenting».</p>
     {{end}}
+    <p class="party-compare-bar">
+      <a class="party-compare-cta" href="/sammenlign?a={{.Party.ID}}&amp;b={{.Receipts.ComparePartnerID}}">Sammenlign {{.Party.Short}} med et annet parti <span aria-hidden="true">→</span></a>
+    </p>
+  </section>
+
+  <section class="party-receipts" aria-labelledby="party-receipts-title">
+    <h2 id="party-receipts-title">Fire offentlige kvitteringer for {{.Party.Short}}</h2>
+    <div class="party-receipt-grid">
+      <article class="party-receipt-card">
+        <p class="viz-kicker">Partiregnskap · {{.Receipts.Money.Year}}</p>
+        <h3>Partipenger (SSB)</h3>
+        {{if .Receipts.Money.HasData}}
+        <p class="party-receipt-figure"><strong>{{.Receipts.Money.IncomeMill}} mill. kr</strong> i samlede inntekter</p>
+        <p class="party-receipt-detail">
+          Statlig støtte: <strong>{{.Receipts.Money.StateSupportMill}} mill. kr</strong> ({{.Receipts.Money.StateShare}} %) ·
+          Bidrag: <strong>{{.Receipts.Money.ContribMill}} mill. kr</strong> ({{.Receipts.Money.ContribShare}} %)
+        </p>
+        {{else}}
+        <p class="party-receipt-detail">Ingen årsregnskap registrert for siste år i SSB tabell {{.Receipts.Money.Table}}.</p>
+        {{end}}
+        <p class="party-receipt-link"><a href="/penger">Se regnskap og tidsserie på /penger <span aria-hidden="true">→</span></a></p>
+      </article>
+
+      <article class="party-receipt-card">
+        <p class="viz-kicker">Demokratisk åpenhet · 5 utsagn</p>
+        <h3>Åpenhet og lobby</h3>
+        <p class="party-receipt-figure"><strong>{{.Receipts.TransparencySummary}}</strong> på utsagn 1–5</p>
+        <ul class="party-receipt-transp-list">
+          {{range .Receipts.Transparency}}
+          <li>
+            <a href="{{.Href}}">Utsagn {{.Number}}: {{.ShortName}}</a>
+            <span class="party-receipt-stance">{{.PositionWord}}</span>
+          </li>
+          {{end}}
+        </ul>
+      </article>
+
+      <article class="party-receipt-card">
+        <p class="viz-kicker">{{.Receipts.Budget.InnstDoc}} · {{.Receipts.Budget.Year}}</p>
+        <h3>Statsbudsjettet {{.Receipts.Budget.Year}}</h3>
+        <p class="party-receipt-figure">
+          Netto avvik: <strong class="party-receipt-delta is-{{.Receipts.Budget.NetChangeClass}}">{{.Receipts.Budget.NetChange}} mrd. kr</strong>
+        </p>
+        <p class="party-receipt-detail">
+          Utgifter (omr. 1–20): <strong>{{.Receipts.Budget.SpendingChange}} mrd. kr</strong> ·
+          Skatter/inntekter (omr. 21–22): <strong>{{.Receipts.Budget.RevenueChange}} mrd. kr</strong> ·
+          Netto rammesum: <strong>{{.Receipts.Budget.NetAmount}} mrd. kr</strong>
+        </p>
+        <p class="party-receipt-note">{{.Receipts.Budget.BasisLabel}}. {{.Receipts.Budget.VoteStance}}.</p>
+        <p class="party-receipt-link"><a href="/budsjett">Sammenlign alle 22 områdene på /budsjett <span aria-hidden="true">→</span></a></p>
+      </article>
+
+      <article class="party-receipt-card">
+        <p class="viz-kicker">Stortinget {{.Receipts.People.Session}} · per {{.Receipts.People.RegisterDate}}</p>
+        <h3>Representanter og verv</h3>
+        <p class="party-receipt-figure"><strong>{{.Receipts.People.SeatsText}}</strong> på Stortinget</p>
+        <p class="party-receipt-detail">
+          <strong>{{.Receipts.People.VervText}}</strong> og <strong>{{.Receipts.People.InterestText}}</strong> registrert
+          ({{.Receipts.People.WithVerv}} av {{.Receipts.People.Seats}} representanter med oppførte verv).
+        </p>
+        <p class="party-receipt-link"><a href="/personer?parti={{.Party.ID}}">Se {{.Party.Short}}-representantene på /personer <span aria-hidden="true">→</span></a></p>
+      </article>
+    </div>
   </section>
 
   {{if .Statements}}

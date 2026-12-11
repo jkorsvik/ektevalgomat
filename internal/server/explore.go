@@ -31,6 +31,11 @@ type exploreStep struct {
 // explorePages is the set of analysis pages, in menu order.
 var explorePages = []exploreStep{
 	{
+		Href:     "/sammenlign",
+		Label:    "Sammenlign partier",
+		Question: "Hvordan står to valgfrie partier mot hverandre i voteringer, utsagn, budsjett, partipenger og åpenhet?",
+	},
+	{
 		Href:     "/sagt-og-stemt",
 		Label:    "Sagt mot stemt",
 		Question: "Hvordan står partienes egne ord fra program og sal opp mot det de faktisk stemte i Stortinget?",
@@ -161,6 +166,11 @@ func exploreSource(href string) string {
 	pv := data.PersonVoteSummary()
 	ci := data.CommitteeSummary()
 	switch href {
+	case "/sammenlign":
+		return fmt.Sprintf("%s voteringer, %d utsagn, SSB tabell 11233, %s (%d) og %s representanter i Stortingets vervregister.",
+			thousands(len(data.Votes())), len(data.Store.Statements),
+			data.BudgetFrames2027Data().Sources.Innst2S.Document, data.BudgetFrames2027Data().Year,
+			thousands(len(data.People())))
 	case "/sagt-og-stemt":
 		vm := buildSagtStemtView(data.Store, SnapshotDate)
 		return fmt.Sprintf("%s dokumenterte sammenligninger på tvers av alle %d partier: ordrette programsitater og innlegg side om side med kildegrad A-handlinger i Stortinget.",
@@ -203,6 +213,8 @@ func exploreGap(href string) string {
 	pv := data.PersonVoteSummary()
 	ci := data.CommitteeSummary()
 	switch href {
+	case "/sammenlign":
+		return "Sammenligningen viser bare registrerte kilder: tre partier (Ap, Sp, R) hadde ikke eget enkeltpartibudsjett i tabell 3.2 og vises mot det vedtatte rammevedtaket de stemte for, og utsagn uten kodet posisjon for begge partier telles utenfor."
 	case "/sagt-og-stemt":
 		return "Et programpunkt er ikke en numerisk stemme, og bare utsagn med både dokumentert ord og stortingshandling (kildegrad A) vises her."
 	case "/kart", "/rommet":

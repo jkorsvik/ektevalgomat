@@ -66,8 +66,15 @@ REPORTS_DIR = HARVESTER_DIR / "reports"
 CANONICAL_PARTY_IDS: frozenset[str] = frozenset(
     {"ap", "frp", "h", "krf", "mdg", "rodt", "sp", "sv", "v"}
 )
-VALID_SOURCE_KINDS: frozenset[str] = frozenset({"rss", "atom", "html", "stortinget_json"})
-VALID_EVIDENCE_TYPES: frozenset[str] = frozenset({"pressemelding", "plenumsinnlegg"})
+VALID_STORTINGET_PARTY_CODES: frozenset[str] = frozenset(
+    {"A", "FrP", "H", "KrF", "MDG", "R", "Sp", "SV", "V"}
+)
+VALID_SOURCE_KINDS: frozenset[str] = frozenset(
+    {"rss", "atom", "html", "stortinget_json", "wp_json"}
+)
+VALID_EVIDENCE_TYPES: frozenset[str] = frozenset(
+    {"pressemelding", "plenumsinnlegg", "uttalelse"}
+)
 VALID_SOURCE_TIERS: frozenset[str] = frozenset({"C"})
 RETRYABLE_HTTP_CODES: frozenset[int] = frozenset({429, 500, 502, 503, 504})
 
@@ -257,6 +264,7 @@ class Source:
     url: str
     evidence_type: str
     source_tier: str
+    stortinget_party_code: str = ""
 
 
 @dataclass(frozen=True)
@@ -407,7 +415,14 @@ def fetch_url(
             if exc.code in RETRYABLE_HTTP_CODES:
                 last_err = exc
                 if attempt + 1 < tries:
-                    time.sleep(backoff)
+                    delay = backoff
+                    retry_after = (exc.headers or {}).get("Retry-After") if exc.headers else None
+                    if retry_after:
+                        try:
+                            delay = min(max(1.0, float(retry_after)), 30.0)
+                        except ValueError:
+                            pass
+                    time.sleep(delay)
                     backoff = min(backoff * 2.0, 30.0)
                     continue
                 break
@@ -477,6 +492,14 @@ def load_sources(path: Path) -> list[Source]:
                     f"{path}: source entry #{idx} field {field!r} must be a string, got {type(entry[field]).__name__}"
                 )
 
+        raw_stortinget_code = entry.get("stortinget_party_code", "")
+        if not isinstance(raw_stortinget_code, str):
+            raise ValueError(
+                f"{path}: source entry #{idx} field 'stortinget_party_code' must be a string, "
+                f"got {type(raw_stortinget_code).__name__}"
+            )
+        stortinget_code = raw_stortinget_code.strip()
+
         src = Source(
             id=entry["id"].strip(),
             party_id=entry["party_id"].strip(),
@@ -485,6 +508,7 @@ def load_sources(path: Path) -> list[Source]:
             url=entry["url"].strip(),
             evidence_type=entry["evidence_type"].strip(),
             source_tier=entry["source_tier"].strip(),
+            stortinget_party_code=stortinget_code,
         )
         if not src.id:
             raise ValueError(f"{path}: source entry #{idx} has empty id")
@@ -508,6 +532,11 @@ def load_sources(path: Path) -> list[Source]:
             raise ValueError(
                 f"{path}: source {src.id!r} has invalid source_tier {src.source_tier!r}; "
                 f"expected one of {sorted(VALID_SOURCE_TIERS)}"
+            )
+        if src.stortinget_party_code and src.stortinget_party_code not in VALID_STORTINGET_PARTY_CODES:
+            raise ValueError(
+                f"{path}: source {src.id!r} has invalid stortinget_party_code "
+                f"{src.stortinget_party_code!r}; expected one of {sorted(VALID_STORTINGET_PARTY_CODES)}"
             )
         if not src.url.startswith(("http://", "https://")):
             raise ValueError(f"{path}: source {src.id!r} url must be http(s): {src.url!r}")
@@ -935,6 +964,13 @@ class _PressHTMLParser(HTMLParser):
             self._time_buf.append(data)
 
 
+_SPA_PLACEHOLDER_RE = re.compile(r"^\s*(?:@\{[^}]+\}|\{\{[^}]+\}\})\s*$")
+
+
+def _is_spa_placeholder(text: str) -> bool:
+    return bool(_SPA_PLACEHOLDER_RE.match(text))
+
+
 def _is_usable_href(href: str) -> bool:
     low = href.strip().lower()
     if not low or low.startswith(("#", "javascript:", "mailto:", "tel:")):
@@ -954,13 +990,14 @@ def parse_html_press_index(html_text: str, base_url: str, source: Source) -> lis
     for art in parser.articles:
         title = art["title"].strip()
         raw_href = (art["href"] or art["fallback_href"]).strip()
-        if not title or not _is_usable_href(raw_href):
+        if not title or _is_spa_placeholder(title) or not _is_usable_href(raw_href):
             continue
         resolved_url = urllib.parse.urljoin(base_url, raw_href)
         if resolved_url in seen_urls:
             continue
         seen_urls.add(resolved_url)
-        summary = " ".join(art["paragraphs"]).strip()
+        paragraphs = [p for p in art["paragraphs"] if not _is_spa_placeholder(p)]
+        summary = " ".join(paragraphs).strip()
         published_at = _parse_date_iso(art["date"])
         verbatim = f"{title}\n\n{summary}" if summary else title
         items.append(
@@ -984,7 +1021,7 @@ def parse_html_press_index(html_text: str, base_url: str, source: Source) -> lis
     for hl in parser.heading_links:
         title = hl["title"].strip()
         raw_href = hl["href"].strip()
-        if not title or not _is_usable_href(raw_href):
+        if not title or _is_spa_placeholder(title) or not _is_usable_href(raw_href):
             continue
         resolved_url = urllib.parse.urljoin(base_url, raw_href)
         if resolved_url in seen_urls:
@@ -1007,12 +1044,53 @@ def parse_html_press_index(html_text: str, base_url: str, source: Source) -> lis
     return items
 
 
+def parse_wp_json(payload: Any, source: Source) -> list[PressItem]:
+    """Parse WordPress REST API (/wp-json/wp/v2/posts) JSON into PressItems."""
+    if not isinstance(payload, list):
+        raise ValueError(f"expected JSON list for wp_json from {source.id}")
+
+    items: list[PressItem] = []
+    for rec in payload:
+        if not isinstance(rec, dict):
+            continue
+        content_obj = rec.get("content") if isinstance(rec.get("content"), dict) else {}
+        if content_obj.get("protected") is True:
+            continue
+        title_obj = rec.get("title") if isinstance(rec.get("title"), dict) else {}
+        excerpt_obj = rec.get("excerpt") if isinstance(rec.get("excerpt"), dict) else {}
+
+        title = _strip_html(str(title_obj.get("rendered") or ""))
+        if not title or title.lower().startswith("beskyttet:"):
+            continue
+        link = str(rec.get("link") or "").strip()
+        if link:
+            link = urllib.parse.urljoin(source.url, link)
+        published_at = _parse_date_iso(str(rec.get("date") or rec.get("date_gmt") or ""))
+        summary = _strip_html(str(excerpt_obj.get("rendered") or ""))
+        full_content = _strip_html(str(content_obj.get("rendered") or ""))
+        verbatim = full_content or summary or title
+        items.append(
+            PressItem(
+                source_id=source.id,
+                party_id=source.party_id,
+                title=title,
+                url=link,
+                published_at=published_at,
+                summary=summary,
+                verbatim_text=normalize_verbatim_text(verbatim),
+                evidence_type=source.evidence_type,
+                source_tier=source.source_tier,
+            )
+        )
+    return items
+
+
 def parse_stortinget_referater(
     payload: dict[str, Any] | list[dict[str, Any]],
     source: Source,
 ) -> list[PressItem]:
-    """Parse Stortinget publikasjoner (referat) or saker JSON into PressItems."""
-    is_saker = False
+    """Parse Stortinget publikasjoner (referat), saker, or skriftligesporsmal JSON."""
+    record_kind = "referat"
     if isinstance(payload, list):
         records = payload
     elif isinstance(payload, dict):
@@ -1020,7 +1098,10 @@ def parse_stortinget_referater(
             records = payload.get("publikasjoner_liste") or []
         elif "saker_liste" in payload:
             records = payload.get("saker_liste") or []
-            is_saker = True
+            record_kind = "sak"
+        elif "sporsmal_liste" in payload:
+            records = payload.get("sporsmal_liste") or []
+            record_kind = "sporsmal"
         else:
             raise ValueError(
                 f"unexpected Stortinget JSON payload keys from {source.id}: {sorted(payload)}"
@@ -1032,6 +1113,52 @@ def parse_stortinget_referater(
     for rec in records:
         if not isinstance(rec, dict):
             continue
+
+        if record_kind == "sporsmal":
+            fra = rec.get("sporsmal_fra") if isinstance(rec.get("sporsmal_fra"), dict) else {}
+            parti_obj = fra.get("parti") if isinstance(fra.get("parti"), dict) else {}
+            stortinget_pid = str(parti_obj.get("id") or "").strip()
+            if source.stortinget_party_code and stortinget_pid != source.stortinget_party_code:
+                continue
+
+            rec_id = str(rec.get("id") or "").strip()
+            title = _strip_html(str(rec.get("tittel") or ""))
+            speaker = " ".join(
+                p for p in (str(fra.get("fornavn") or "").strip(), str(fra.get("etternavn") or "").strip()) if p
+            )
+            emner = [
+                _strip_html(str(e.get("navn") or ""))
+                for e in (rec.get("emne_liste") or [])
+                if isinstance(e, dict) and e.get("navn")
+            ]
+            summary_parts = [p for p in (speaker, ", ".join(emner)) if p]
+            summary = " — ".join(summary_parts)
+            raw_date = str(rec.get("datert_dato") or rec.get("sendt_dato") or "")
+            published_at = _parse_date_iso(raw_date)
+            url = (
+                f"https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/"
+                f"Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid={rec_id}"
+                if rec_id
+                else ""
+            )
+            verbatim = "\n\n".join(p for p in (title, summary) if p)
+            if not title and not url:
+                continue
+            items.append(
+                PressItem(
+                    source_id=source.id,
+                    party_id=source.party_id,
+                    title=title,
+                    url=url,
+                    published_at=published_at,
+                    summary=summary,
+                    verbatim_text=normalize_verbatim_text(verbatim),
+                    evidence_type=source.evidence_type,
+                    source_tier=source.source_tier,
+                )
+            )
+            continue
+
         rec_id = str(rec.get("id") or "").strip()
         title = _strip_html(str(rec.get("tittel") or rec.get("korttittel") or ""))
         subtitle = _strip_html(str(rec.get("undertittel") or rec.get("henvisning") or ""))
@@ -1054,7 +1181,7 @@ def parse_stortinget_referater(
 
         url = str(rec.get("url") or "").strip()
         if not url and rec_id:
-            if is_saker:
+            if record_kind == "sak":
                 url = f"https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p={rec_id}"
             else:
                 sesjon = str(rec.get("sesjon_id") or "").strip()
@@ -1519,7 +1646,7 @@ def write_staged_outputs(
 
 def fetch_source_items(source: Source, *, limit: int | None = None) -> list[PressItem]:
     """Fetch and parse one source according to its declared kind."""
-    accept = "application/json" if source.kind == "stortinget_json" else None
+    accept = "application/json" if source.kind in {"stortinget_json", "wp_json"} else None
     raw_bytes = fetch_url(source.url, accept=accept)
     if source.kind in {"rss", "atom"}:
         items = parse_rss_or_atom(raw_bytes, source)
@@ -1529,6 +1656,9 @@ def fetch_source_items(source: Source, *, limit: int | None = None) -> list[Pres
     elif source.kind == "stortinget_json":
         payload = json.loads(raw_bytes.decode("utf-8"))
         items = parse_stortinget_referater(payload, source)
+    elif source.kind == "wp_json":
+        payload = json.loads(raw_bytes.decode("utf-8"))
+        items = parse_wp_json(payload, source)
     else:
         raise ValueError(f"unsupported source kind {source.kind!r}")
 

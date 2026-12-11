@@ -694,3 +694,44 @@ func TestSagtStemtSymmetricalCodedCoverageAcrossAllNineParties(t *testing.T) {
 		t.Errorf("/sagt-og-stemt contains accusatory jargon %q", m)
 	}
 }
+
+func TestSagtStemtIncludesArchivedPlenumsinnleggAndPressemelding(t *testing.T) {
+	vm := buildSagtStemtView(data.Store, SnapshotDate)
+
+	plenumParties := map[string]bool{}
+	pressParties := map[string]bool{}
+	for _, r := range vm.Rows {
+		switch r.WordSourceKind {
+		case "Plenumsinnlegg i Stortinget":
+			if !r.WordIsVerbatim || strings.TrimSpace(r.WordQuote) == "" || strings.TrimSpace(r.WordSourceURL) == "" {
+				t.Errorf("%s/%s: Plenumsinnlegg row must have verbatim quote and source URL", r.StatementID, r.PartyID)
+			}
+			plenumParties[r.PartyID] = true
+		case "Pressemelding":
+			if !r.WordIsVerbatim || strings.TrimSpace(r.WordQuote) == "" || strings.TrimSpace(r.WordSourceURL) == "" {
+				t.Errorf("%s/%s: Pressemelding row must have verbatim quote and source URL", r.StatementID, r.PartyID)
+			}
+			pressParties[r.PartyID] = true
+		}
+	}
+
+	if len(plenumParties) < 6 {
+		t.Errorf("/sagt-og-stemt has Plenumsinnlegg i Stortinget for %d parties (%v), want >= 6 across the spectrum", len(plenumParties), plenumParties)
+	}
+	if len(pressParties) < 2 {
+		t.Errorf("/sagt-og-stemt has Pressemelding for %d parties (%v), want >= 2 across blocs", len(pressParties), pressParties)
+	}
+
+	srv := newTestServer()
+	w := httptest.NewRecorder()
+	srv.ServeHTTP(w, httptest.NewRequest("GET", "/sagt-og-stemt", nil))
+	if w.Code != http.StatusOK {
+		t.Fatalf("GET /sagt-og-stemt status = %d, want 200", w.Code)
+	}
+	body := w.Body.String()
+	for _, want := range []string{"Plenumsinnlegg i Stortinget", "Pressemelding"} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/sagt-og-stemt HTML missing live word source label %q", want)
+		}
+	}
+}

@@ -1,0 +1,33 @@
+id: ev-2026-05-21-mdg-kjernekraft-plenum
+statement_id: utsagn-13
+party_id: "mdg"
+actor: "Miljøpartiet De Grønne (Frøya Skjold Sjursæther)"
+date: "2026-05-21"
+evidence_type: plenumsinnlegg
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Frøya Skjold Sjursæther (MDG) sa MDG støtter kjernekraft på sikt, men
+  avviser FrPs forslag om å etablere ny industri nå og støtter en
+  stortingsmelding.
+claim_action: >
+  Innlegg i stortingsdebatten om Innst. 278 S, 21. mai 2026.
+verbatim_excerpt: >
+  MDG støtter kjernekraft i Norge, for vi trenger all den grønne kraften vi
+  kan få om vi skal klare å erstatte kull, olje og gass, men det betyr ikke
+  at vi kommer til å stemme for Fremskrittspartiets forslag om å etablere en
+  helt ny kjernekraftindustri i Norge gjennom et representantforslag på
+  Stortinget. […] Derfor er jeg veldig glad for at de rød-grønne partiene har
+  funnet sammen om en stortingsmelding for kjernekraft i Norge, og at
+  regjeringen har blitt med på å starte opp arbeidet.
+status: uttalt
+position: -1
+source_tier: A
+evidensstyrke_cap: moderat
+source_name: "Stortingsreferat 21.05.2026 (Innst. 278 S)"
+source_url: "https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202526-05-21"
+claim_confidence: dokumentert
+context_note: >
+  Kodet -1: talspersonen er positiv til kjernekraft på lang sikt, men
+  avviser tydelig å vedta ny kommersiell kjernekraftindustri gjennom et
+  representantforslag nå og stiller seg bak en stortingsmelding først.
+retrieved_at: "2026-12-11"

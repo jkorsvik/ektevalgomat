@@ -1,0 +1,32 @@
+id: ev-2026-05-21-frp-kjernekraft-plenum
+statement_id: utsagn-13
+party_id: "frp"
+actor: "Fremskrittspartiet (Rikard Spets)"
+date: "2026-05-21"
+evidence_type: plenumsinnlegg
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Rikard Spets (FrP) sa tiden er inne for å legge til rette for kjernekraft
+  nå, fremfor nye kommisjoner, meldinger og utredninger.
+claim_action: >
+  Innlegg i stortingsdebatten om Innst. 278 S, 21. mai 2026, der
+  Fremskrittspartiet tok opp sine forslag om å legge til rette for
+  kjernekraft i Norge.
+verbatim_excerpt: >
+  Fremskrittspartiet ønsker en teknologinøytral tilnærming til
+  kraftproduksjon. Derfor mener vi at tiden er inne for å legge til rette for
+  kjernekraft som en del av det norske kraftsystemet. […] Mens andre land
+  tilrettelegger for framtidens energisystem, blir Norge stående igjen på
+  perrongen – med endeløse kommisjoner, meldinger og utredninger.
+status: uttalt
+position: 2
+source_tier: A
+evidensstyrke_cap: moderat
+source_name: "Stortingsreferat 21.05.2026 (Innst. 278 S)"
+source_url: "https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202526-05-21"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +2: talspersonen tar opp partiets egne forslag og argumenterer
+  tydelig for å starte tilretteleggingen for kjernekraft nå i stedet for å
+  vente på flere meldinger og utredninger.
+retrieved_at: "2026-12-11"

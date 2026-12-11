@@ -735,3 +735,165 @@ def test_cli_party_filter_rejects_r_and_accepts_rodt_dry_run(capsys):
     assert "rodt_presserom" in out
     assert "selected sources: 1" in out
 
+
+# ---------------------------------------------------------------------------
+# 8. WordPress JSON, Stortinget sporsmal_liste party filter, SPA guard, Retry-After
+# ---------------------------------------------------------------------------
+
+
+def test_parse_wp_json_extracts_posts_and_skips_protected():
+    payload = [
+        {
+            "id": 350375,
+            "date": "2026-12-10T21:49:33",
+            "link": "https://www.venstre.no/artikkel/2026/12/10/kjernekraft-og-kraftnett/",
+            "title": {"rendered": "Venstre vil ha kjernekraft &amp; raskere nettutbygging"},
+            "excerpt": {"rendered": "<p>Kort ingress om kjernekraft.</p>"},
+            "content": {
+                "rendered": "<p>Full tekst om kjernekraft og utslippsfrie energikilder.</p>",
+                "protected": False,
+            },
+        },
+        {
+            "id": 350376,
+            "date": "2026-12-09T10:00:00",
+            "link": "https://www.venstre.no/artikkel/2026/12/09/privat/",
+            "title": {"rendered": "Beskyttet: Internt notat"},
+            "excerpt": {"rendered": ""},
+            "content": {"rendered": "", "protected": True},
+        },
+    ]
+    src = _make_source(
+        source_id="v_presserom",
+        party_id="v",
+        kind="wp_json",
+        url="https://www.venstre.no/wp-json/wp/v2/posts?per_page=20",
+    )
+    items = hp.parse_wp_json(payload, src)
+
+    assert len(items) == 1
+    item = items[0]
+    assert item.source_id == "v_presserom"
+    assert item.party_id == "v"
+    assert item.title == "Venstre vil ha kjernekraft & raskere nettutbygging"
+    assert item.url == "https://www.venstre.no/artikkel/2026/12/10/kjernekraft-og-kraftnett/"
+    assert item.published_at == "2026-12-10"
+    assert item.summary == "Kort ingress om kjernekraft."
+    assert "Full tekst om kjernekraft" in item.verbatim_text
+
+
+def test_parse_stortinget_sporsmal_filters_by_stortinget_party_code():
+    payload = {
+        "sesjon_id": "2026-2027",
+        "sporsmal_liste": [
+            {
+                "id": 131684,
+                "datert_dato": "/Date(1796722713459+0100)/",
+                "tittel": "Vil statsråden innføre et nasjonalt konsesjonssystem for datasentre?",
+                "sporsmal_fra": {
+                    "fornavn": "Bjørnar",
+                    "etternavn": "Moxnes",
+                    "parti": {"id": "R", "navn": "Rødt"},
+                },
+                "emne_liste": [{"navn": "Energi"}, {"navn": "Datasentre"}],
+            },
+            {
+                "id": 131685,
+                "datert_dato": "/Date(1796722713459+0100)/",
+                "tittel": "Spørsmål fra et annet parti.",
+                "sporsmal_fra": {
+                    "fornavn": "Ola",
+                    "etternavn": "Nordmann",
+                    "parti": {"id": "H", "navn": "Høyre"},
+                },
+                "emne_liste": [],
+            },
+        ],
+    }
+    src = hp.Source(
+        id="rodt_presserom",
+        party_id="rodt",
+        name="Rødt — Skriftlige spørsmål",
+        kind="stortinget_json",
+        url="https://data.stortinget.no/eksport/skriftligesporsmal?sesjonid=2026-2027&format=json",
+        evidence_type="uttalelse",
+        source_tier="C",
+        stortinget_party_code="R",
+    )
+    items = hp.parse_stortinget_referater(payload, src)
+
+    assert len(items) == 1
+    item = items[0]
+    assert item.party_id == "rodt"
+    assert item.evidence_type == "uttalelse"
+    assert item.url == "https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=131684"
+    assert "konsesjonssystem for datasentre" in item.title.lower()
+    assert "Bjørnar Moxnes" in item.summary
+    assert item.published_at.startswith("2026-")
+
+
+def test_load_sources_rejects_invalid_stortinget_party_code(tmp_path: Path):
+    entries = _full_nine_party_entries()
+    entries[0]["stortinget_party_code"] = "BOGUS"
+    path = _write_sources_yaml(tmp_path / "bad_code.yaml", entries)
+
+    with pytest.raises(ValueError, match="stortinget_party_code"):
+        hp.load_sources(path)
+
+
+def test_parse_html_press_index_ignores_spa_template_placeholders():
+    html_doc = """<!doctype html>
+    <html><body>
+      <article class="articles__item">
+        <a href="/nyheter/template"><h2 class="articles__title">@{ item.title }</h2></a>
+        <p>{{ item.summary }}</p>
+      </article>
+      <article class="articles__item">
+        <a href="/nyheter/ekte-sak"><h2>Ekte pressemelding om krafteksport</h2></a>
+        <p>Kort sammendrag.</p>
+      </article>
+    </body></html>"""
+    src = _make_source(source_id="frp_presserom", party_id="frp", kind="html", url="https://www.frp.no/nyheter")
+    items = hp.parse_html_press_index(html_doc, "https://www.frp.no/nyheter", src)
+
+    assert len(items) == 1
+    assert items[0].title == "Ekte pressemelding om krafteksport"
+
+
+def test_fetch_url_honors_retry_after_header_on_429(monkeypatch):
+    calls = 0
+    slept: list[float] = []
+
+    class _FakeResp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return b"recovered"
+
+    def fake_urlopen(req, timeout=30):
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            raise urllib.error.HTTPError(
+                req.full_url,
+                429,
+                "Too Many Requests",
+                {"Retry-After": "7"},
+                io.BytesIO(b""),
+            )
+        return _FakeResp()
+
+    monkeypatch.setattr(hp, "_urlopen", fake_urlopen)
+    monkeypatch.setattr(hp, "wait_for_slot", lambda: None)
+    monkeypatch.setattr(hp.time, "sleep", lambda sec: slept.append(sec))
+
+    data = hp.fetch_url("https://example.no/rate-limited", tries=3)
+    assert data == b"recovered"
+    assert calls == 2
+    assert slept == [7.0]
+
+

@@ -1,0 +1,27 @@
+id: ev-2026-12-03-sp-datasenterkonsesjon-pressemelding
+statement_id: utsagn-11
+party_id: "sp"
+actor: "Senterpartiet (Ole Herman Sveian)"
+date: "2026-12-03"
+evidence_type: pressemelding
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Senterpartiet trakk frem datasenter-enigheten som innebærer at regjeringen
+  skal utrede en nasjonal konsesjonsordning for datasentre.
+claim_action: >
+  Offisiell pressemelding fra Senterpartiet om stortingsenigheten om kontroll
+  med datasenterutbygging, publisert 3. desember 2026.
+verbatim_excerpt: >
+  Enigheten innebærer en midlertidig stopp til august 2027, og at regjeringen
+  innen den tid skal utrede en nasjonal konsesjonsordning for datasentre.
+status: uttalt
+position: 2
+source_tier: C
+source_name: "Senterpartiet — pressemelding 03.12.2026 (Datasenterutbygging)"
+source_url: "https://www.senterpartiet.no/aktuelt/senterpartiet-sikrer-kontroll-med-datasenterutbygging"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +2: partiets egen pressemelding slutter seg eksplisitt til kravet om
+  at regjeringen skal utrede en nasjonal konsesjonsordning for datasentre,
+  i direkte samsvar med kjernepåstanden i utsagnet.
+retrieved_at: "2026-12-11"

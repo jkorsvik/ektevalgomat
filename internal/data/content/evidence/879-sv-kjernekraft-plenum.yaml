@@ -1,0 +1,30 @@
+id: ev-2026-05-21-sv-kjernekraft-plenum
+statement_id: utsagn-13
+party_id: "sv"
+actor: "Sosialistisk Venstreparti (Lars Haltbrekken)"
+date: "2026-05-21"
+evidence_type: plenumsinnlegg
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Lars Haltbrekken (SV) avviste hurtigbehandling av kjernekraft i Stortinget
+  før offentlig debatt og stortingsmelding.
+claim_action: >
+  Innlegg i stortingsdebatten om Innst. 278 S, 21. mai 2026.
+verbatim_excerpt: >
+  Dette er ikke et spørsmål man kan hurtigbehandle i Stortinget.
+  Kjernekraftutvalget har nylig lagt fram sin rapport, og den er sendt på
+  høring av regjeringen. Det da å skulle vedta en rekke forslag her og nå –
+  før vi har hatt en offentlig debatt om det, og før man har fått en
+  stortingsmelding om det – viser manglende respekt for demokratiet.
+status: uttalt
+position: -2
+source_tier: A
+evidensstyrke_cap: moderat
+source_name: "Stortingsreferat 21.05.2026 (Innst. 278 S)"
+source_url: "https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202526-05-21"
+claim_confidence: dokumentert
+context_note: >
+  Kodet -2: talspersonen går prinsipielt og skarpt imot å vedta
+  kjernekraftforslag nå før offentlig høring og stortingsmelding, og viser
+  også til kostnader og uløst radioaktivt avfall.
+retrieved_at: "2026-12-11"

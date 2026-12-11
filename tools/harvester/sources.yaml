@@ -33,9 +33,9 @@ sources:
 
   - id: frp_presserom
     party_id: frp
-    name: "Fremskrittspartiet — Nyheter"
-    kind: html
-    url: "https://www.frp.no/nyheter"
+    name: "Fremskrittspartiet — Nyheter (RSS)"
+    kind: rss
+    url: "https://www.frp.no/feed.rss"
     evidence_type: pressemelding
     source_tier: C
 
@@ -49,26 +49,30 @@ sources:
 
   - id: krf_presserom
     party_id: krf
-    name: "Kristelig Folkeparti — Nyheter"
-    kind: html
-    url: "https://krf.no/nyheter/"
+    name: "Kristelig Folkeparti — Nyheter (RSS)"
+    kind: rss
+    url: "https://krf.no/nyheter/feed/"
     evidence_type: pressemelding
     source_tier: C
 
   - id: mdg_presserom
     party_id: mdg
-    name: "Miljøpartiet De Grønne — Nyheter"
-    kind: html
-    url: "https://www.mdg.no/nyheter"
+    name: "Miljøpartiet De Grønne — Nyheter (RSS)"
+    kind: rss
+    url: "https://mdg.no/_service/505819/feed/view/5797593"
     evidence_type: pressemelding
     source_tier: C
 
+  # roedt.no answers automated fetches with HTTP 429 (Vercel bot filter), so
+  # Rødt is monitored symmetrically via Stortinget's official open JSON API
+  # filtered to Rødt's parliamentary group ("R") while keeping party_id: rodt.
   - id: rodt_presserom
     party_id: rodt
-    name: "Rødt — Nyheter"
-    kind: html
-    url: "https://roedt.no/nyheter"
-    evidence_type: pressemelding
+    name: "Rødt — Skriftlige spørsmål på Stortinget"
+    kind: stortinget_json
+    url: "https://data.stortinget.no/eksport/skriftligesporsmal?sesjonid=2026-2027&format=json"
+    stortinget_party_code: "R"
+    evidence_type: uttalelse
     source_tier: C
 
   - id: sp_presserom
@@ -81,26 +85,26 @@ sources:
 
   - id: sv_presserom
     party_id: sv
-    name: "Sosialistisk Venstreparti — Aktuelt"
-    kind: html
-    url: "https://www.sv.no/aktuelt/"
+    name: "Sosialistisk Venstreparti — Aktuelt (RSS)"
+    kind: rss
+    url: "https://www.sv.no/feed/"
     evidence_type: pressemelding
     source_tier: C
 
   - id: v_presserom
     party_id: v
-    name: "Venstre — Artikler og nyheter"
-    kind: html
-    url: "https://www.venstre.no/artikler/"
+    name: "Venstre — Artikler og nyheter (WP REST)"
+    kind: wp_json
+    url: "https://www.venstre.no/wp-json/wp/v2/posts?per_page=20"
     evidence_type: pressemelding
     source_tier: C
 
   # --- Institutional sources (party_id: "") ---
   - id: regjeringen
     party_id: ""
-    name: "Regjeringen — Aktuelt og pressemeldinger"
-    kind: html
-    url: "https://www.regjeringen.no/no/aktuelt/nyheter/id2006120/"
+    name: "Regjeringen — Aktuelt og pressemeldinger (RSS)"
+    kind: rss
+    url: "https://www.regjeringen.no/no/rss/Rss/2581966/"
     evidence_type: pressemelding
     source_tier: C
 

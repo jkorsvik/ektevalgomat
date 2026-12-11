@@ -1,0 +1,31 @@
+id: ev-2026-05-21-rodt-kjernekraft-plenum
+statement_id: utsagn-13
+party_id: "rodt"
+actor: "Rødt (Seher Aydar)"
+date: "2026-05-21"
+evidence_type: plenumsinnlegg
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Seher Aydar (Rødt) avviste kommersiell drift nå og støttet en grundig
+  stortingsmelding under offentlig kontroll.
+claim_action: >
+  Innlegg i stortingsdebatten om Innst. 278 S, 21. mai 2026.
+verbatim_excerpt: >
+  Rødt mener, i motsetning til forslagsstillerne, at kjernekraft av både
+  sikkerhetsmessige og økonomiske årsaker bør være under streng offentlig
+  kontroll og utvikles i offentlig regi. Vi mener det er klokt at Stortinget
+  får behandle en skikkelig stortingsmelding om kjernekraft. Vi trenger ikke
+  tut og kjør og kommersiell drift, men vi trenger seriøse diskusjoner om
+  både utredning og utvikling av kjernekraft i Norge.
+status: uttalt
+position: -1
+source_tier: A
+evidensstyrke_cap: moderat
+source_name: "Stortingsreferat 21.05.2026 (Innst. 278 S)"
+source_url: "https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202526-05-21"
+claim_confidence: dokumentert
+context_note: >
+  Kodet -1: talspersonen avviser kommersiell drift nå og støtter en
+  stortingsmelding, samtidig som Rødt holder døren åpen for utredning og
+  eventuell utvikling i offentlig regi på lengre sikt.
+retrieved_at: "2026-12-11"

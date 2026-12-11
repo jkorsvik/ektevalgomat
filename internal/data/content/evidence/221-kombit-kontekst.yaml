@@ -26,13 +26,11 @@ source_url: "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/I
 claim_confidence: dokumentert
 attribution_confidence: null
 context_note: >
-  Andre statement fra Innovasjon/omstillingsevne-dimensjonen (21-23,
-  nå 2/3 real) og fjerde forskjellige forslag hentet fra samme
-  Innst. 225 S som utsagn-19/20/24 — se docs/roadmap.md for hvordan
-  votering_id-formelen (27496 − forslagsnummer) ble utledet og
-  bekreftet. Statementets kjerne ("bygge felles offentlig kapasitet
-  vs. hver enkelt kjøper separat") passer godt til dimensjonens
-  spørsmål, i motsetning til forslag 8 (Palantir-forbud) og forslag
+  Fjerde ulike forslag hentet fra Innst. 225 S (samme sak som utsagn 19,
+  20 og 24; votering_id følger rekkefølgen 27496 − forslagsnummer).
+  Utsagnets kjerne («bygge felles offentlig kapasitet mot at hver enkelt
+  kjøper separat») gjelder offentlig innovasjon og omstillingsevne, i
+  motsetning til forslag 8 (Palantir-forbud) og forslag
   11 (statlig sky), som handler om KONTROLL over infrastruktur og
   derfor ble kodet under Teknologisk kapasitet i stedet. Interessant
   detalj: dette er det ENESTE forslaget i hele Innst. 225 S-saken der

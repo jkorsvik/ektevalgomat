@@ -27,7 +27,7 @@ claim_confidence: dokumentert
 context_note: >
   Posisjon oppdatert 2026-09-23 etter at eksakt forslagstekst ble hentet
   og lest fra Stortingets voteringsdetaljer for alle tre forslag
-  (tidligere: ukodet, se rettelsesloggen på /om og docs/roadmap.md). Kodet til +1
+  (tidligere ukodet, se rettelsesloggen på /om). Kodet til +1
   («for»), ikke +2 («sterkt for») som Rødt: alle tre forslag ber om å
   UTREDE en registreringsordning («utrede, med sikte på å innføre» / 
   «utrede mulige modeller»), uten Rødts konkrete krav om

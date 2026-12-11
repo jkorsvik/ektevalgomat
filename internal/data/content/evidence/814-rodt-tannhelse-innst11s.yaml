@@ -36,30 +36,24 @@ source_tier: A
 source_name: Innst. 11 S (2025–2026), helse- og omsorgskomiteen, punkt 2.6 og 2.8
 source_url: https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2025-2026/inns-202526-011s/?all=true
 claim_confidence: dokumentert
-context_note: 'Kodet +1. «År for år» er den bærende formuleringen: Rødt beskriver en gradvis
-  opptrapping, ikke en bindende universell rett innen 2030, og det er mekanismen utsagnet
-  spør om. Det er konsistent med Rødts egen stemme 2025-06-04 (+1,
-  i voteringen den kilden siterer: Rødt 0 for og 5 mot SVs forslag om en bindende 2030-frist).
-  Samtidig viser samme merknad hvorfor kodingen ikke kan bli ren: Rødt skriver at «[d]ette
-  medlem peker på at det er nødvendig å sikre like helserettigheter til alle» og at «[m]ålet
-  for helsepolitikken må være å utjevne forskjellene og sikre lik rett til helsehjelp for
-  alle» — en universalistisk ambisjon som ligger nærmere uenig-polen enn regjeringens linje
-  i punkt 3.37 (høringsnotat høsten 2026, oppstart 2027). Raden koder mekanismen (utvidelse
-  år for år, med et eget tall) og ikke den langsiktige målsetningen, som Rødt selv beskriver
-  som likestilling. At Rødt har et eget budsjettall på posten gir ikke styrke 2: etter position-scale.md
-  må tallet bære selve påstanden, og +3 732 700 er en bevilgning til utvidelse av tannbehandling,
-  ikke et tall som uttrykker hvor sterk forpliktelsen mot en universell rett er. Det er samme
-  linje som avgjørelsen i krf-skatteniva-polarity: et tall som ikke uttrykker påstanden direkte
-  gir ikke styrke 2 og kan heller ikke flytte cellen. Radene 767–772 koder riktignok partikolonner
-  i et budsjett til ±2, men der ER tallet påstanden — skatte- og avgiftsnivået selv, sitert
-  som radens egen tabellinje. Her er posten et virkemiddel, ikke påstanden. Rødts merknad
-  uttrykker dessuten begge retninger, og en selvmotsigende kilde kan etter samme regel ikke
-  flytte cellen i noen retning. Punktet er flagget i NOTES.md, ikke avgjort her. Ingen egen
-  votering om tannhelse finnes i punkt 5 «Forslag fra mindretall». TREKT 2026-11-11: den kodede
-  posisjonen er fjernet fordi utsagn-25 nå deklarerer codes_on: avvist_alternativ. Utsagnet
-  krever at en rad uttaler seg om forpliktelsen, og denne merknaden koder virkemiddelet og
-  hviler på at Rødt ikke binder seg til 2030 — altså på fravær. Selve artefaktet er beholdt:
-  sitatet, kilden og resonnementet står, slik at endringen kan leses og etterprøves. Cellens
-  2025-bein bæres av voteringen 2025-06-04, der Rødt stemte
-  mot et forslag om en bindende 2030-frist. Se LOOP-TRACKS.md.'
+context_note: >
+  Opprinnelig kodet +1 ut fra formuleringen «år for år», fordi Rødt her
+  beskriver en gradvis opptrapping snarere enn en bindende universell rett innen
+  2030 — i tråd med Rødts egen stemme 2025-06-04 (0 for og 5 mot SVs forslag om
+  en bindende 2030-frist). Samtidig viser merknaden en tydelig spenning: Rødt
+  skriver at «[d]ette medlem peker på at det er nødvendig å sikre like
+  helserettigheter til alle» og at «[m]ålet for helsepolitikken må være å
+  utjevne forskjellene og sikre lik rett til helsehjelp for alle» — en
+  universalistisk ambisjon som ligger lenger mot uenig-polen enn regjeringens
+  linje i punkt 3.37 (høringsnotat høsten 2026, oppstart 2027). Budsjettallet
+  på +3 732 700 tusen kroner i Rødts kolonne er en bevilgning til utvidet
+  tannbehandling som virkemiddel, ikke et tall som direkte avgjør spørsmålet om
+  en lovfestet universell rett innen 2030. Ingen egen votering om tannhelse
+  finnes i punkt 5 «Forslag fra mindretall». Den kodede posisjonen ble trukket
+  2026-11-11 fordi utsagnet gjelder om partiet slutter opp om eller avviser en
+  bindende universell rett innen 2030, mens denne merknaden primært beskriver
+  virkemiddelet og ikke binder seg til et bestemt årstall. Kilden, sitatet og
+  begrunnelsen er beholdt ukodet slik at vurderingen kan leses og etterprøves.
+  Rødts kodede 2025-posisjon bæres av voteringen 2025-06-04, der partiet stemte
+  mot et forslag om en bindende 2030-frist.
 retrieved_at: '2026-10-29'

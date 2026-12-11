@@ -33,9 +33,8 @@ source_url: "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/R
 claim_confidence: dokumentert
 context_note: >
   Kodet -2, ikke uklart eller positivt, selv om FrP stemte MOT komiteens
-  endelige tilråding — dette er nøyaktig den fellen forskningsnotatene
-  advarer mot (se docs/research-notes/dimension-2-3-leads.md): en ren
-  voteringstall-lesning ville sett "FrP stemte mot" og trukket feil
+  endelige tilråding: en ren
+  voteringstall-lesning ville sett «FrP stemte mot» og trukket feil
   konklusjon. Den faktiske grunnen FrP stemte mot: tilrådingen ("legg
   frem en stortingsmelding") var svakere enn FrPs egne 13 forslag, som
   alle falt. FrPs EGEN tekst (forslag 2, 5) ber uttrykkelig om

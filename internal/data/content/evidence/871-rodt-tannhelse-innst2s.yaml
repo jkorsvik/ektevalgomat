@@ -41,17 +41,17 @@ source_tier: A
 source_name: Innst. 2 S (2023–2024), finanskomiteen, punkt 3.1.2.5 «Merknader fra Rødt»
 source_url: https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2023-2024/inns-202324-002s.pdf
 claim_confidence: dokumentert
-context_note: 'Kodet −1 etter regelen i statement-feltet codes_on: avvist_alternativ. Utsagnet
-  avviser en universell rett innen 2030, så en rad må si noe om den forpliktelsen. Rødt sier
-  seg enig i den: «offentlig finansiert gratis tannhelse», «gratis tannhelse for alle» som
-  mål, og likestilling «i løpet av fire år». En tidsfestet universell målsetting før 2030
-  er nettopp det utsagnet avviser, så raden ligger på uenig-siden. De to blinde anmelderne
-  leste også −1. Jeg leste først +1 på virkemiddelet og trakk det samme minutt som det ble
-  prøvd mot regelen: virkemiddelet — refusjon over egenandel, målrettet mot dem med størst
-  utgifter — er den halvdelen alle partier hevder, og budsjettmerknaden i Innst. 11 S fra 2025-12-08
-  (+1) koder nettopp virkemiddelet og hviler på at Rødt ikke binder seg til 2030, altså på
-  fravær. Etter regelen er den raden ikke adgangsberettiget, og den er flagget i LOOP-TRACKS.md.
-  Cellens 2025-bein bæres uansett av voteringen 2025-06-04,
-  der Rødt stemte mot et forslag om en bindende 2030-frist, så omslaget hviler ikke på den
-  flaggede raden.'
+context_note: >
+  Kodet −1 fordi utsagnet gjelder om det bør innføres en universell rett til
+  tannhelse innen 2030, og en kilde derfor må ta stilling til selve den
+  forpliktelsen. Her stiller Rødt seg bak en tidsfestet universell målsetting:
+  «offentlig finansiert gratis tannhelse», «gratis tannhelse for alle» som mål
+  og likestilling «i løpet av fire år» — altså før 2030. Det virkemiddelet
+  partiet skisserer som første steg (refusjon over egenandel for dem med størst
+  utgifter) deles av flere partier, og budsjettmerknaden i Innst. 11 S fra
+  2025-12-08 står ukodet fordi den bare beskriver gradvis opptrapping uten å
+  binde seg til et årstall. Rødts 2025-posisjon bæres uansett av voteringen
+  2025-06-04, der partiet stemte mot et forslag om en bindende 2030-frist, slik
+  at endringen mellom 2023 og 2025 hviler på voteringen og ikke på den ukodede
+  budsjettmerknaden.
 retrieved_at: '2026-11-11'

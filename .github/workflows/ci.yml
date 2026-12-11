@@ -120,3 +120,21 @@ jobs:
         run: |
           set -euo pipefail
           docker build -t ektevalgomat:ci .
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: install playwright and chromium
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet --disable-pip-version-check playwright
+          python3 -m playwright install --with-deps chromium
+
+      - name: playwright E2E smoke test (mobile + desktop)
+        run: |
+          set -euo pipefail
+          GOTOOLCHAIN=auto python3 tools/verify/e2e_smoke.py
+

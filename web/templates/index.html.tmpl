@@ -43,17 +43,6 @@
       </p>
     </div>
     <p class="front-all">Velg åpenhetssporet (5 utsagn), hurtigmodus med 12 nøkkelutsagn eller alle utsagnene med dokumentert partiposisjon.</p>
-    {{if .NoPosition}}
-    <details class="disclosure front-caveat">
-      <summary>{{len .NoPosition}} utsagn teller ikke ennå</summary>
-      <p>
-        {{range $i, $s := .NoPosition}}{{if $i}}, {{end}}<a href="/utsagn/{{$s.Number}}">Utsagn {{$s.Number}}</a>{{end}}
-        har ennå ingen kodede partiposisjoner og hoppes derfor over i
-        valgomaten til posisjonene er på plass. Resultatsiden sier det samme
-        hvis du har svart på dem tidligere.
-      </p>
-    </details>
-    {{end}}
     <div class="front-receipts-wrap">
       <p class="front-receipts-head">Norge har ni partier, ikke to leire — tre kvitteringer du kan sjekke selv.</p>
       <div class="front-receipts" aria-label="Tre kildesjekkede kvitteringer på tvers av partiene">
@@ -174,6 +163,18 @@
       neste utsagn.
     </p>
   </details>
+
+  {{if .NoPosition}}
+  <details class="card disclosure front-caveat">
+    <summary>{{len .NoPosition}} utsagn teller ikke ennå</summary>
+    <p>
+      {{range $i, $s := .NoPosition}}{{if $i}}, {{end}}<a href="/utsagn/{{$s.Number}}">Utsagn {{$s.Number}}</a>{{end}}
+      har ennå ingen kodede partiposisjoner og hoppes derfor over i
+      valgomaten til posisjonene er på plass. Resultatsiden sier det samme
+      hvis du har svart på dem tidligere.
+    </p>
+  </details>
+  {{end}}
 
   {{/* "Meld interesse" deliberately last: a feedback channel for a
        specific dimension/statement above, a separate ask to actually

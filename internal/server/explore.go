@@ -93,9 +93,10 @@ var explorePages = []exploreStep{
 }
 
 var (
-	exploreCacheOnce sync.Once
-	exploreInfoCache map[string]exploreStep
-	exploreMenuCache []exploreHubGroup
+	exploreCacheOnce     sync.Once
+	exploreInfoCache     map[string]exploreStep
+	exploreMenuCache     []exploreHubGroup
+	exploreDropdownCache []exploreHubGroup
 )
 
 // initExploreCache derives every explore page's source/gap contract, related
@@ -137,18 +138,27 @@ func initExploreCache() {
 		}
 
 		groups := make([]exploreHubGroup, 0, len(exploreGroupDefinitions))
+		dropdown := make([]exploreHubGroup, 0, len(exploreGroupDefinitions))
 		for _, definition := range exploreGroupDefinitions {
 			group := exploreHubGroup{
 				ID: definition.ID, Title: definition.Title, Description: definition.Description,
 			}
+			dropGroup := exploreHubGroup{
+				ID: definition.ID, Title: definition.Title, Description: definition.Description,
+			}
 			for _, href := range definition.Hrefs {
 				group.Steps = append(group.Steps, info[href])
+				if isExplorePath(href) {
+					dropGroup.Steps = append(dropGroup.Steps, info[href])
+				}
 			}
 			groups = append(groups, group)
+			dropdown = append(dropdown, dropGroup)
 		}
 
 		exploreInfoCache = info
 		exploreMenuCache = groups
+		exploreDropdownCache = dropdown
 	})
 }
 
@@ -167,13 +177,13 @@ func exploreSource(href string) string {
 	ci := data.CommitteeSummary()
 	switch href {
 	case "/sammenlign":
-		return fmt.Sprintf("%s voteringer, %d utsagn, SSB tabell 11233, %s (%d) og %s representanter i Stortingets vervregister.",
+		return fmt.Sprintf("%s voteringer, %d utsagn, SSB tabell 11233, statsbudsjettet for %d (Innst. 2 S) og %s representanter i Stortingets vervregister.",
 			thousands(len(data.Votes())), len(data.Store.Statements),
-			data.BudgetFrames2027Data().Sources.Innst2S.Document, data.BudgetFrames2027Data().Year,
+			data.BudgetFrames2027Data().Year,
 			thousands(len(data.People())))
 	case "/sagt-og-stemt":
 		vm := buildSagtStemtView(data.Store, SnapshotDate)
-		return fmt.Sprintf("%s dokumenterte sammenligninger på tvers av alle %d partier: ordrette programsitater og innlegg side om side med kildegrad A-handlinger i Stortinget.",
+		return fmt.Sprintf("%s dokumenterte sammenligninger på tvers av alle %d partier: ordrette programsitater og innlegg side om side med offisielle stortingsvedtak og voteringer.",
 			thousands(vm.TotalRows), vm.PartyCount)
 	case "/kart", "/rommet":
 		return fmt.Sprintf("%s påstander om %s partier, hver med en kilde. %s av dem har et ordrett sitat lagret.",
@@ -193,7 +203,7 @@ func exploreSource(href string) string {
 		return fmt.Sprintf("Stortingssalen og regjeringsapparatet: %s representanter, %s statsråd, %s partier.",
 			thousands(len(data.People())), thousands(countPost("statsrad")), thousands(len(data.Store.Parties)))
 	case "/folg-pengene":
-		return fmt.Sprintf("SSB tabell 11233, %s representanter, %s voteringer, Innst. 2 S (%d) og statens eieroversikt (%d selskaper).",
+		return fmt.Sprintf("SSB tabell 11233, %s representanter, %s voteringer, statsbudsjettet for %d (Innst. 2 S) og statens eieroversikt (%d selskaper).",
 			thousands(len(data.People())), thousands(len(data.Votes())), data.BudgetFrames2027Data().Year, data.SummariseOwnership().Companies)
 	case "/budsjett":
 		return "Partienes egne budsjettforslag og regjeringens forslag, per departement."
@@ -216,7 +226,7 @@ func exploreGap(href string) string {
 	case "/sammenlign":
 		return "Sammenligningen viser bare registrerte kilder: tre partier (Ap, Sp, R) hadde ikke eget enkeltpartibudsjett i tabell 3.2 og vises mot det vedtatte rammevedtaket de stemte for, og utsagn uten kodet posisjon for begge partier telles utenfor."
 	case "/sagt-og-stemt":
-		return "Et programpunkt er ikke en numerisk stemme, og bare utsagn med både dokumentert ord og stortingshandling (kildegrad A) vises her."
+		return "Et programpunkt er ikke en numerisk stemme, og bare utsagn med både dokumentert ord og offisielle stortingsvedtak eller voteringer vises her."
 	case "/kart", "/rommet":
 		return fmt.Sprintf("%s påstander har ingen lagret sitat, og en posisjon uten sitat kan ikke etterprøves uten å åpne kilden selv.",
 			thousands(without))

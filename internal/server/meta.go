@@ -109,20 +109,20 @@ type navLink struct {
 // a page is missing here.
 var navLinks = []navLink{
 	{"/", "Valgomat", "core"},
-	{"/resultat", "Resultat", "core"},
+	{"/sagt-og-stemt", "Sagt mot stemt", "core"},
+	{"/folg-pengene", "Følg pengene", "core"},
+	{"/sammenlign", "Sammenlign", "core"},
 	{"/partier", "Partiene", "core"},
-	// Utforsk starts at a question-led hub. The nine analysis pages remain
+	{"/resultat", "Resultat", "core"},
+	// Utforsk starts at a question-led hub. The nine deeper analysis pages remain
 	// directly available in the menu, grouped by the question they answer.
 	{"/utforsk", "Utforsk", "explore"},
-	{"/sammenlign", "Sammenlign partier", "explore"},
-	{"/sagt-og-stemt", "Sagt mot stemt", "explore"},
 	{"/kart", "Kartet", "explore"},
 	{"/rommet", "Uenigheter", "explore"},
 	{"/stemmer", "Stemmemønster", "explore"},
 	{"/tidslinje", "År for år", "explore"},
 	{"/personer", "Personer", "explore"},
 	{"/makt", "Makt", "explore"},
-	{"/folg-pengene", "Følg pengene", "explore"},
 	{"/budsjett", "Budsjettet", "explore"},
 	{"/penger", "Penger", "explore"},
 	{"/eierskap", "Eierskap", "explore"},
@@ -148,6 +148,20 @@ func metaNavLinks() []navLink    { return navGroup("meta") }
 
 func isExplorePath(path string) bool {
 	for _, link := range exploreNavLinks() {
+		if link.Href == path {
+			return true
+		}
+	}
+	return false
+}
+
+// isNavDropdownPath reports whether path lives inside the Utforsk dropdown
+// (deeper explore pages or project meta pages).
+func isNavDropdownPath(path string) bool {
+	if isExplorePath(path) {
+		return true
+	}
+	for _, link := range metaNavLinks() {
 		if link.Href == path {
 			return true
 		}

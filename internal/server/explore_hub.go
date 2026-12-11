@@ -87,8 +87,12 @@ func buildExploreGroups() []exploreHubGroup {
 	return exploreMenuCache
 }
 
-// exploreMenuGroups is the template-facing form used by the global menu.
-func exploreMenuGroups() []exploreHubGroup { return buildExploreGroups() }
+// exploreMenuGroups is the template-facing form used by the global Utforsk
+// dropdown, containing the deeper analytical routes not promoted to core nav.
+func exploreMenuGroups() []exploreHubGroup {
+	initExploreCache()
+	return exploreDropdownCache
+}
 
 func buildExploreHub(ds *data.Dataset, rawQuery, rawTopic string) exploreHubView {
 	query := strings.TrimSpace(rawQuery)

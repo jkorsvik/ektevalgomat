@@ -149,7 +149,7 @@ main > h1, .wrap > h1 { font-size: var(--fs-3xl); margin: var(--sp-1) 0 var(--sp
 .brand:hover { color: var(--ink); }
 .brand-mark { width: 1.75rem; height: 1.75rem; fill: none; stroke: var(--accent-strong); stroke-width: 3; flex-shrink: 0; }
 
-header.site nav { display: flex; flex-wrap: wrap; gap: 0 var(--sp-6); }
+header.site nav { display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); align-items: center; }
 header.site nav a {
   color: var(--muted);
   text-decoration: none;
@@ -219,6 +219,27 @@ header.site nav .nav-explore-home {
   letter-spacing: .04em;
 }
 .nav-explore-group a { display: flex; font-size: var(--fs-sm); }
+.nav-explore-meta {
+  grid-column: 1 / -1;
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line);
+}
+.nav-explore-meta > p {
+  margin: 0 0 var(--sp-1);
+  color: var(--muted);
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  line-height: 1.35;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.nav-explore-meta-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-5);
+}
+.nav-explore-meta-links a { font-size: var(--fs-sm); }
 @media (min-width: 521px) {
   header.site nav .nav-explore-group a { display: flex; }
 }
@@ -1530,8 +1551,10 @@ details[open] > .budget-section-sum h2 { color: var(--ink); }
 .doc-hash { word-break: break-all; font-size: var(--fs-xs); }
 
 /* Front-page caveat for statements with no documented party position
-   (2026-10-25): a question that cannot count says so before the answer. */
-.front-caveat { font-size: var(--fs-sm); color: var(--muted); margin: var(--sp-4) 0 0; max-width: 62ch; }
+   (2026-10-25): sits cleanly below the quiz/overview so the hero stays crisp. */
+.front-caveat { font-size: var(--fs-sm); color: var(--muted); padding: var(--sp-4) var(--sp-6); }
+.front-caveat > summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.front-caveat > p { margin: var(--sp-2) 0 0; max-width: 62ch; }
 
 /* Partienes egne budsjetter (/budsjett): the deviation columns carry direction in
    colour and sign, and a party that proposed nothing keeps a dash, never a zero.

@@ -688,6 +688,7 @@ func New(logger *slog.Logger) http.Handler {
 		"exploreNav":         exploreNavLinks,
 		"metaNav":            metaNavLinks,
 		"isExplorePath":      isExplorePath,
+		"isNavDropdownPath":  isNavDropdownPath,
 		"nok":                nok,
 		"dateNO":             dateNO,
 		"pct":                pct,

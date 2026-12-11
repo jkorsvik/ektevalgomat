@@ -37,7 +37,7 @@
     <nav aria-label="Hovedmeny">
       {{range coreNav}}<a href="{{.Href}}"{{if eq .Href $.Meta.Path}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}
       <details class="nav-explore">
-        <summary{{if isExplorePath .Meta.Path}} class="is-current"{{end}}>Utforsk</summary>
+        <summary{{if isNavDropdownPath .Meta.Path}} class="is-current"{{end}}>Utforsk</summary>
         <div class="nav-explore-list">
           <a class="nav-explore-home" href="/utforsk"{{if eq "/utforsk" $.Meta.Path}} aria-current="page"{{end}}>Start med et spørsmål</a>
           {{range exploreMenu}}
@@ -46,9 +46,14 @@
             {{range .Steps}}<a href="{{.Href}}"{{if eq .Href $.Meta.Path}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}
           </div>
           {{end}}
+          <div class="nav-explore-meta">
+            <p>Om prosjektet</p>
+            <div class="nav-explore-meta-links">
+              {{range metaNav}}<a href="{{.Href}}"{{if eq .Href $.Meta.Path}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}
+            </div>
+          </div>
         </div>
       </details>
-      {{range metaNav}}<a href="{{.Href}}"{{if eq .Href $.Meta.Path}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}
     </nav>
   </div>
 </header>{{end}}

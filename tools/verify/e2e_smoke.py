@@ -183,61 +183,84 @@ def check_mobile_transparency_track(page: Page, base_url: str) -> None:
     console_errors: list[str] = []
     page_errors: list[str] = []
     failed_requests: list[str] = []
+    http_errors: list[str] = []
 
-    page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
-    page.on("pageerror", lambda e: page_errors.append(str(e)))
-    page.on("requestfailed", lambda r: failed_requests.append(f"{r.method} {r.url} ({r.failure})"))
+    def on_console(msg: Any) -> None:
+        if msg.type == "error":
+            console_errors.append(msg.text)
 
-    page.goto(f"{base_url}/", wait_until="networkidle")
-    page.evaluate("() => { localStorage.clear(); sessionStorage.clear(); }")
-    page.reload(wait_until="networkidle")
+    def on_pageerror(err: Any) -> None:
+        page_errors.append(str(err))
 
-    track_btn = page.locator("button.quiz-track-btn", has_text="Åpenhet og penger")
-    assert track_btn.is_visible(), "[mobile] track: Åpenhet og penger button not visible"
-    track_btn.click()
+    def on_requestfailed(req: Any) -> None:
+        failed_requests.append(f"{req.method} {req.url} ({req.failure})")
 
-    for idx in range(5):
-        answer_btn = page.locator("#quiz-region .scale button:not(.scale-skip)").first
-        answer_btn.wait_for(state="visible", timeout=5000)
-        answer_btn.click()
-        if idx < 4:
-            next_btn = page.locator("#quiz-nav button.quiz-next")
-            next_btn.wait_for(state="visible", timeout=5000)
-            next_btn.click()
+    def on_response(resp: Any) -> None:
+        if resp.status >= 400:
+            http_errors.append(f"{resp.status} {resp.url}")
 
-    banner = page.locator("#quiz-complete-banner")
-    banner.wait_for(state="visible", timeout=5000)
-    assert banner.is_visible(), "[mobile] track: #quiz-complete-banner not visible after 5 answers"
+    page.on("console", on_console)
+    page.on("pageerror", on_pageerror)
+    page.on("requestfailed", on_requestfailed)
+    page.on("response", on_response)
 
-    resp = page.goto(f"{base_url}/resultat", wait_until="networkidle")
-    assert resp is not None and resp.status == 200, "[mobile] track: /resultat did not return 200"
+    try:
+        page.goto(f"{base_url}/", wait_until="networkidle")
+        page.evaluate("() => { localStorage.clear(); sessionStorage.clear(); }")
+        page.reload(wait_until="networkidle")
 
-    body_text = page.locator("main").inner_text()
-    assert "5 av 5" in body_text, (
-        "[mobile] track: /resultat missing '5 av 5' unlocked transparency result"
-    )
-    assert "for tynt grunnlag" not in body_text.lower(), (
-        "[mobile] track: /resultat unexpectedly showed <10 thin-sample blocker"
-    )
-    assert "svar på minst 10" not in body_text.lower(), (
-        "[mobile] track: /resultat unexpectedly showed <10 minimum blocker"
-    )
+        track_btn = page.locator("button.quiz-track-btn", has_text="Åpenhet og penger")
+        assert track_btn.is_visible(), "[mobile] track: Åpenhet og penger button not visible"
+        track_btn.click()
 
-    money_root = page.locator("#result-money-root")
-    money_root.wait_for(state="visible", timeout=5000)
-    money_text = money_root.inner_text().strip()
-    assert len(money_text) > 50, (
-        f"[mobile] track: #result-money-root too short ({len(money_text)} chars): {money_text!r}"
-    )
+        for idx in range(5):
+            answer_btn = page.locator("#quiz-region .scale button:not(.scale-skip)").first
+            answer_btn.wait_for(state="visible", timeout=5000)
+            answer_btn.click()
+            if idx < 4:
+                next_btn = page.locator("#quiz-nav button.quiz-next")
+                next_btn.wait_for(state="visible", timeout=5000)
+                next_btn.click()
 
-    overflow = page.evaluate(
-        "() => document.documentElement.scrollWidth <= window.innerWidth"
-    )
-    assert overflow, "[mobile] track: /resultat has horizontal overflow after answering track"
+        banner = page.locator("#quiz-complete-banner")
+        banner.wait_for(state="visible", timeout=5000)
+        assert banner.is_visible(), "[mobile] track: #quiz-complete-banner not visible after 5 answers"
 
-    assert not console_errors, f"[mobile] track: console errors: {console_errors}"
-    assert not page_errors, f"[mobile] track: uncaught page errors: {page_errors}"
-    assert not failed_requests, f"[mobile] track: failed requests: {failed_requests}"
+        resp = page.goto(f"{base_url}/resultat", wait_until="networkidle")
+        assert resp is not None and resp.status == 200, "[mobile] track: /resultat did not return 200"
+
+        body_text = page.locator("main").inner_text()
+        assert "5 av 5" in body_text, (
+            "[mobile] track: /resultat missing '5 av 5' unlocked transparency result"
+        )
+        assert "for tynt grunnlag" not in body_text.lower(), (
+            "[mobile] track: /resultat unexpectedly showed <10 thin-sample blocker"
+        )
+        assert "svar på minst 10" not in body_text.lower(), (
+            "[mobile] track: /resultat unexpectedly showed <10 minimum blocker"
+        )
+
+        money_root = page.locator("#result-money-root")
+        money_root.wait_for(state="visible", timeout=5000)
+        money_text = money_root.inner_text().strip()
+        assert len(money_text) > 50, (
+            f"[mobile] track: #result-money-root too short ({len(money_text)} chars): {money_text!r}"
+        )
+
+        overflow = page.evaluate(
+            "() => document.documentElement.scrollWidth <= window.innerWidth"
+        )
+        assert overflow, "[mobile] track: /resultat has horizontal overflow after answering track"
+
+        assert not console_errors, f"[mobile] track: console errors: {console_errors}"
+        assert not page_errors, f"[mobile] track: uncaught page errors: {page_errors}"
+        assert not failed_requests, f"[mobile] track: failed requests: {failed_requests}"
+        assert not http_errors, f"[mobile] track: HTTP >=400 sub-responses: {http_errors}"
+    finally:
+        page.remove_listener("console", on_console)
+        page.remove_listener("pageerror", on_pageerror)
+        page.remove_listener("requestfailed", on_requestfailed)
+        page.remove_listener("response", on_response)
 
 
 def check_sagt_og_stemt(page: Page, base_url: str, label: str) -> None:

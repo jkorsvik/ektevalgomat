@@ -245,3 +245,25 @@ func TestQuizJSImplementsMoneyReceiptsAndTransparencyTrack(t *testing.T) {
 		}
 	}
 }
+
+func TestQuizJSHandlesFiveStatementTransparencyResultAndCompletionBanner(t *testing.T) {
+	jsBytes, err := fs.ReadFile(web.Static, "static/js/quiz.js")
+	if err != nil {
+		t.Fatalf("read quiz.js: %v", err)
+	}
+	js := string(jsBytes)
+	for _, want := range []string{
+		`var MIN_RANKING_N = 10;`,
+		`Åpenhet og penger (5 av 5 utsagn)`,
+		`Temabasert delresultat: basert kun på de 5 åpenhetsutsagnene.`,
+		`result-scoped-banner`,
+		`renderResultMoney(transpOverall)`,
+		`quiz-complete-banner`,
+		`Du har svart på alle `,
+		`quiz-inline-back`,
+	} {
+		if !strings.Contains(js, want) {
+			t.Errorf("web/static/js/quiz.js missing %q", want)
+		}
+	}
+}

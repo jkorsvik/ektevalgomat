@@ -801,6 +801,7 @@
         markAnswered(st, opt.value);
         updateProgress();
         updateDimensionOverview();
+        updateCompletionBanner();
         announce("Utsagn " + st.number + ": " + opt.label + ".");
       });
       scale.appendChild(btn);
@@ -821,6 +822,7 @@
       markAnswered(st, SKIP);
       updateProgress();
       updateDimensionOverview();
+      updateCompletionBanner();
       announce("Utsagn " + st.number + ": " + SKIP_LABEL + ".");
     });
     scale.appendChild(skipBtn);
@@ -935,6 +937,7 @@
       // so without this the control kept showing the link it was built
       // with. 2026-10-23.
       renderNav();
+      updateCompletionBanner();
       paintNote();
       if (ephemeral) {
         announce("Midlertidig økt er slått på. Nye svar lagres ikke på denne enheten.");
@@ -1100,6 +1103,71 @@
     if (target) target.focus();
   }
 
+  // updateCompletionBanner shows a prominent inline CTA right below the last
+  // question of any track (Q5/5, Q12/12, Q58/58) once answered, without
+  // re-rendering the question card or disturbing focus on the answer button.
+  function updateCompletionBanner() {
+    var banner = document.getElementById("quiz-complete-banner");
+    if (!banner) return;
+    if (PAGE === "resultat" || viewMode !== "enkel" || reviewing || showingResult) {
+      banner.hidden = true;
+      banner.innerHTML = "";
+      return;
+    }
+    var stList = activeStatements();
+    if (!stList.length || currentIndex !== stList.length - 1) {
+      banner.hidden = true;
+      banner.innerHTML = "";
+      return;
+    }
+    var lastSt = stList[currentIndex];
+    if (!lastSt || answers[lastSt.id] === undefined) {
+      banner.hidden = true;
+      banner.innerHTML = "";
+      return;
+    }
+    var repliedCount = 0;
+    var answeredCount = 0;
+    stList.forEach(function (st) {
+      if (answers[st.id] !== undefined) repliedCount++;
+      if (isPosition(answers[st.id])) answeredCount++;
+    });
+    var text;
+    if (repliedCount === stList.length && answeredCount === stList.length) {
+      text = "Du har svart på alle " + stList.length + " utsagn i dette sporet — se resultatet ditt nå.";
+    } else if (repliedCount === stList.length) {
+      text = "Du har gått gjennom alle " + stList.length + " utsagn i dette sporet (" + answeredCount + " besvart).";
+    } else {
+      text = "Du er ved siste utsagn i dette sporet (" + answeredCount + " av " + stList.length + " besvart).";
+    }
+    banner.innerHTML = "";
+    banner.appendChild(el("p", "quiz-complete-text", text));
+    var actions = el("div", "quiz-complete-actions");
+    if (ephemeral) {
+      var resBtn = el("button", "quiz-btn quiz-next quiz-complete-cta", "Se resultatet her");
+      resBtn.type = "button";
+      resBtn.addEventListener("click", function () {
+        renderInlineResult();
+      });
+      actions.appendChild(resBtn);
+    } else {
+      var resLink = document.createElement("a");
+      resLink.className = "quiz-btn quiz-next quiz-complete-cta";
+      resLink.href = "/resultat";
+      resLink.textContent = "Se resultatet ditt\u00a0";
+      appendArrow(resLink);
+      actions.appendChild(resLink);
+    }
+    var revBtn = el("button", "quiz-btn quiz-back", "Se over svarene dine");
+    revBtn.type = "button";
+    revBtn.addEventListener("click", function () {
+      renderReview();
+    });
+    actions.appendChild(revBtn);
+    banner.appendChild(actions);
+    banner.hidden = false;
+  }
+
   // showQuestion renders exactly one statement in focus, updates the position
   // indicator and the nav. It is the one-question view's single step.
   function showQuestion(idx, focus) {
@@ -1128,6 +1196,7 @@
       );
     }
     updateProgress();
+    updateCompletionBanner();
     renderNav();
     if (focus) {
       focusRegionHeading(region);
@@ -1249,6 +1318,7 @@
     }
     region.appendChild(wrap);
     updateProgress();
+    updateCompletionBanner();
     renderNav();
     heading.focus();
     announce("Se over svarene dine.");
@@ -1279,6 +1349,7 @@
       )
     );
     updateProgress();
+    updateCompletionBanner();
     renderNav();
     var heading = region.querySelector("h2") || region.querySelector(".empty-state-count");
     if (heading) {
@@ -1294,6 +1365,10 @@
     var region = el("div", "quiz-region");
     region.id = "quiz-region";
     root.appendChild(region);
+    var completeBanner = el("div", "quiz-complete-banner");
+    completeBanner.id = "quiz-complete-banner";
+    completeBanner.hidden = true;
+    root.appendChild(completeBanner);
     var nav = el("div", "quiz-nav");
     nav.id = "quiz-nav";
     root.appendChild(nav);
@@ -2029,6 +2104,120 @@
     // exactly one question. The per-statement tables below still show the
     // per-question match, which is honest at any N.
     var MIN_RANKING_N = 10;
+    var transpDoc = documented.filter(function (st) {
+      return !!TRANSPARENCY_SET[st.id];
+    });
+    var hasFullTransparency =
+      TRANSPARENCY_STATEMENT_IDS.length > 0 &&
+      transpDoc.length === TRANSPARENCY_STATEMENT_IDS.length;
+
+    if (documented.length < MIN_RANKING_N && hasFullTransparency) {
+      var remainingTransp = MIN_RANKING_N - documented.length;
+      var transpOverall = computeAggregate(transpDoc);
+      wrap.appendChild(el("h2", null, "Åpenhet og penger (5 av 5 utsagn)"));
+
+      var scopeBanner = el("div", "result-scoped-banner");
+      scopeBanner.appendChild(
+        el(
+          "p",
+          "result-scoped-text",
+          "Temabasert delresultat: basert kun på de 5 åpenhetsutsagnene. Svar på " +
+            remainingTransp +
+            " utsagn til for helhetlig partirangering på tvers av alle temaer."
+        )
+      );
+      var scopeActions = el("div", "result-scoped-actions");
+      if (PAGE === "resultat") {
+        var contLink = document.createElement("a");
+        contLink.className = "result-scoped-cta";
+        contLink.href = "/#quiz-frame";
+        contLink.textContent = "Fortsett valgomaten\u00a0";
+        appendArrow(contLink);
+        contLink.addEventListener("click", function () {
+          focusTrack = "";
+          persistFocusTrack("");
+        });
+        scopeActions.appendChild(contLink);
+      } else {
+        var contBtn = el("button", "result-scoped-cta", "Fortsett valgomaten");
+        contBtn.type = "button";
+        contBtn.addEventListener("click", function () {
+          focusTrack = "";
+          quickMode = false;
+          showingResult = false;
+          persistFocusTrack("");
+          persistQuickMode(false);
+          var r = resumePoint();
+          currentIndex = r ? r.index : 0;
+          renderQuiz();
+        });
+        scopeActions.appendChild(contBtn);
+      }
+      var moneyTourLink = document.createElement("a");
+      moneyTourLink.className = "result-scoped-link";
+      moneyTourLink.href = "/folg-pengene";
+      moneyTourLink.textContent = "Åpne Følg pengene\u00a0";
+      appendArrow(moneyTourLink);
+      scopeActions.appendChild(moneyTourLink);
+      scopeBanner.appendChild(scopeActions);
+      wrap.appendChild(scopeBanner);
+
+      var transpExact = leaders(transpOverall);
+      var transpNear = nearLeaders(transpOverall);
+      if (transpExact.length > 0) {
+        var transpSummary;
+        if (transpExact.length > 1) {
+          transpSummary =
+            "På de 5 åpenhetsutsagnene er du like mye på linje med " +
+            AV.namesList(transpExact.map(partyName)) +
+            " (" + transpExact[0].avg + "% samsvar hver).";
+        } else if (transpNear.length > 1) {
+          transpSummary =
+            AV.namesList(transpNear.map(partyName)) +
+            " ligger nærmest på de 5 åpenhetsutsagnene, innen " +
+            EkteScoring.NEAR_LEADER_TOLERANCE +
+            " prosentpoeng. " +
+            transpExact[0].party.name +
+            " har " + transpExact[0].avg + "% samsvar.";
+        } else {
+          transpSummary =
+            "På de 5 åpenhetsutsagnene er du mest på linje med " +
+            transpExact[0].party.name +
+            " (" + transpExact[0].avg + "% samsvar).";
+        }
+        wrap.appendChild(el("p", "summary-lede", transpSummary));
+      }
+
+      wrap.appendChild(
+        el(
+          "p",
+          "lede",
+          "Prosentene viser samsvar kun på de fem åpenhetsutsagnene, ikke hele partiet. " +
+            "Antall utsagn bak hvert snitt står ved siden av baren."
+        )
+      );
+      var transpWeighted = transpDoc.filter(function (st) {
+        return weightOf(weights, st.id) > 1;
+      }).length;
+      if (transpWeighted > 0) {
+        wrap.appendChild(
+          el(
+            "p",
+            "lede",
+            "Du har merket " + transpWeighted +
+              " av åpenhetsutsagnene som viktigere enn de andre. De teller mer i snittet under."
+          )
+        );
+      }
+
+      wrap.appendChild(renderBarChart(transpOverall));
+      if (moneyMount) {
+        var transpMoneyCard = renderResultMoney(transpOverall);
+        if (transpMoneyCard) moneyMount.appendChild(transpMoneyCard);
+      }
+      return wrap;
+    }
+
     if (documented.length < MIN_RANKING_N) {
       var remaining = MIN_RANKING_N - documented.length;
       wrap.appendChild(el("h2", null, "Resultatet ditt så langt"));
@@ -2054,11 +2243,25 @@
       appendArrow(fpLink);
       cta.appendChild(fpLink);
       cta.appendChild(document.createTextNode(" · "));
-      var backLink = document.createElement("a");
-      backLink.href = "/";
-      backLink.textContent = "Tilbake til valgomaten\u00a0";
-      appendArrow(backLink);
-      cta.appendChild(backLink);
+      if (PAGE === "resultat") {
+        var backLink = document.createElement("a");
+        backLink.href = "/";
+        backLink.textContent = "Tilbake til valgomaten\u00a0";
+        appendArrow(backLink);
+        cta.appendChild(backLink);
+      } else {
+        var backBtn = el("button", "quiz-inline-back", "Tilbake til valgomaten");
+        backBtn.type = "button";
+        backBtn.addEventListener("click", function () {
+          showingResult = false;
+          if (viewMode === "utforsker") {
+            renderQuiz();
+          } else {
+            showQuestion(currentIndex, true);
+          }
+        });
+        cta.appendChild(backBtn);
+      }
       wrap.appendChild(cta);
       return wrap;
     }

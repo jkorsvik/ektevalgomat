@@ -322,10 +322,12 @@ type evidenceView struct {
 	Window *data.SourceWindow
 }
 
-// withWindow attaches the archived source window for one evidence row.
+// withWindow attaches the archived source window for one evidence row,
+// applying display-time cleanup without mutating the underlying archive.
 func withWindow(e data.Evidence) evidenceView {
 	v := evidenceView{Evidence: e, SourceTierLabel: sourceTierLabel(e.SourceTier)}
 	if w, ok := data.SourceWindowFor(e.ID); ok {
+		w.Text = cleanSourceWindowDisplay(w.Text)
 		v.Window = &w
 	}
 	return v

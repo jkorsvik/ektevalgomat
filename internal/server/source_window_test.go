@@ -146,3 +146,84 @@ func itoa(n int) string {
 	}
 	return string(b)
 }
+
+func TestStatementPageStripsStortingetFooterAndRedundantEyebrow(t *testing.T) {
+	h := New(slog.New(slog.NewTextHandler(os.Stderr, nil)))
+
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, httptest.NewRequest("GET", "/utsagn/1", nil))
+	if w.Code != 200 {
+		t.Fatalf("/utsagn/1 status = %d, want 200", w.Code)
+	}
+	body := w.Body.String()
+
+	// Display-time footer stripping: Stortinget page footer boilerplate must
+	// never appear inside rendered statement pages.
+	for _, boilerplate := range []string{
+		"Stortinget Postboks 1700",
+		"Ansvarlig redaktør:",
+	} {
+		if strings.Contains(body, boilerplate) {
+			t.Errorf("/utsagn/1 renders Stortinget footer boilerplate %q inside source window", boilerplate)
+		}
+	}
+
+	// No redundant double eyebrow: sticky-context must not repeat
+	// "<Dimension> · utsagn <N>" right above .hero-meta.
+	if strings.Contains(body, "Demokratisk åpenhet · utsagn 1") {
+		t.Error("/utsagn/1 still repeats redundant eyebrow 'Demokratisk åpenhet · utsagn 1' in sticky-context")
+	}
+	if !strings.Contains(body, `<span>Utsagn 1</span>`) {
+		t.Error("/utsagn/1 sticky-context should show concise 'Utsagn 1'")
+	}
+
+	// Every archived window cleaned via withWindow must strip Stortinget
+	// boilerplate, stay non-empty, and never leave raw clipped word starts like
+	// "lfelle at det er ønskelig".
+	checked := 0
+	for _, e := range data.Store.Evidence {
+		ev := withWindow(e)
+		if ev.Window == nil {
+			continue
+		}
+		checked++
+		txt := ev.Window.Text
+		if strings.TrimSpace(txt) == "" {
+			t.Errorf("%s cleaned source window became empty", e.ID)
+		}
+		if strings.Contains(txt, "Postboks 1700") || strings.Contains(txt, "Ansvarlig redaktør:") {
+			t.Errorf("%s cleaned source window still contains Stortinget footer", e.ID)
+		}
+		if e.ID == "ev-2026-03-26-presidentskapet-innstilling" {
+			if strings.HasPrefix(txt, "lfelle") {
+				t.Errorf("%s still starts with clipped word fragment 'lfelle': %q", e.ID, txt[:40])
+			}
+			if !strings.HasPrefix(txt, "…") {
+				t.Errorf("%s clipped start should be prefixed with '…': %q", e.ID, txt[:40])
+			}
+		}
+	}
+	if checked == 0 {
+		t.Fatal("checked 0 archived windows")
+	}
+}
+
+func TestCleanSourceWindowDisplayEdgeCases(t *testing.T) {
+	// Leading clipped fragment + trailing clipped fragment.
+	in := "lfelle at det er ønskelig å innføre et lobbyregister for Stortinget og regjeringen som er ri"
+	got := cleanSourceWindowDisplay(in)
+	if !strings.HasPrefix(got, "… at det er ønskelig") {
+		t.Errorf("leading fragment not trimmed cleanly: %q", got)
+	}
+	if !strings.HasSuffix(got, "som er …") {
+		t.Errorf("trailing fragment not trimmed cleanly: %q", got)
+	}
+
+	// Footer cut leaves clean sentence ending with period (no spurious trailing ellipsis).
+	withFooter := "Stortinget ber regjeringen fremme forslag om minstesats.\r\n  Gå til voteringsoversikten    Stortinget Postboks 1700 Sentrum 0026 Oslo Ansvarlig redaktør: Mona"
+	gotFooter := cleanSourceWindowDisplay(withFooter)
+	wantFooter := "Stortinget ber regjeringen fremme forslag om minstesats."
+	if gotFooter != wantFooter {
+		t.Errorf("footer stripping = %q, want %q", gotFooter, wantFooter)
+	}
+}

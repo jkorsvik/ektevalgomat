@@ -1139,6 +1139,26 @@
   color: var(--ink);
 }
 
+.ss-koblet-details {
+  margin: var(--sp-5) 0 var(--sp-6);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: var(--sp-4) var(--sp-5);
+}
+
+.ss-koblet-details > summary {
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.ss-koblet-details[open] > summary {
+  margin-bottom: var(--sp-4);
+}
+
 @media (max-width: 720px) {
   .ss-filter,
   .ss-columns {

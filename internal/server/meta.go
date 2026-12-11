@@ -25,15 +25,30 @@ type pageMeta struct {
 	// Path is the route this page lives on. The navigation marks the current page
 	// from it, so a reader can see where they are without reading the URL.
 	Path string
+	// Image is the canonical Open Graph preview card URL (1200×630 PNG) and
+	// ImageAlt describes the card for assistive technology and link scrapers.
+	Image    string
+	ImageAlt string
 }
 
 func meta(title, description, path string) pageMeta {
+	img, alt := ogMetaForPath(path)
 	return pageMeta{
 		Title:       title,
 		Description: trimTo(description, 155),
 		Canonical:   siteBase + path,
 		Path:        path,
+		Image:       img,
+		ImageAlt:    alt,
 	}
+}
+
+func ogMetaForPath(path string) (string, string) {
+	slug := strings.TrimPrefix(path, "/")
+	if spec, ok := ogSideCards[slug]; ok {
+		return siteBase + "/og/side/" + slug + ".png", spec.Alt
+	}
+	return siteBase + "/og/site.png", ogSiteCard.Alt
 }
 
 // trimTo keeps a description near the length search engines show, and cuts
@@ -56,12 +71,16 @@ func trimTo(s string, max int) string {
 const statementSuffix = " Se hva hvert parti har gjort med det, med kilde."
 
 func statementMeta(s data.Statement) pageMeta {
-	title := "Utsagn " + strconv.Itoa(s.Number)
+	num := strconv.Itoa(s.Number)
+	title := "Utsagn " + num
 	if s.ShortName != "" {
 		title += ": " + s.ShortName
 	}
 	desc := trimTo(s.Text, 105) + statementSuffix
-	return meta(title+" · Ekte valgomat", desc, "/utsagn/"+strconv.Itoa(s.Number))
+	m := meta(title+" · Ekte valgomat", desc, "/utsagn/"+num)
+	m.Image = siteBase + "/og/utsagn/" + num + ".png"
+	m.ImageAlt = "Utsagn " + num + ": " + trimTo(s.Text, 120) + " · Ekte valgomat"
+	return m
 }
 
 func partyMeta(p data.Party, points int) pageMeta {
@@ -69,7 +88,10 @@ func partyMeta(p data.Party, points int) pageMeta {
 	if points > 0 {
 		desc += " " + strconv.Itoa(points) + " utvalgte løfter, sitert med side."
 	}
-	return meta(p.Name+" · partiprogram · Ekte valgomat", desc, "/parti/"+p.ID)
+	m := meta(p.Name+" · partiprogram · Ekte valgomat", desc, "/parti/"+p.ID)
+	m.Image = siteBase + "/og/parti/" + p.ID + ".png"
+	m.ImageAlt = p.Name + " — stortingsvalgprogram, stemmer, budsjett og partipenger · Ekte valgomat"
+	return m
 }
 
 // navLink is one destination in the site's navigation.

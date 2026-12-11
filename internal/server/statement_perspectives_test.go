@@ -17,7 +17,7 @@ func TestStatementPerspectivesRenderedOnTransparencyStatements(t *testing.T) {
 	dotCellRe := regexp.MustCompile(`>[-−]?[0-9]+\.[0-9]+<`)
 	dotProseRe := regexp.MustCompile(`\b[0-9]+\.[0-9]+\b`)
 	inlineStyleRe := regexp.MustCompile(`(?i)\bstyle\s*=`)
-	inlineScriptRe := regexp.MustCompile(`(?i)<script\b[^>]*>[^<]*\S`)
+	inlineScriptRe := regexp.MustCompile(`(?i)<script\b[^>]*>[^<]*[^\s<]`)
 	idAttrRe := regexp.MustCompile(`\bid="([^"]+)"`)
 	hashHrefRe := regexp.MustCompile(`href="#([^"]+)"`)
 

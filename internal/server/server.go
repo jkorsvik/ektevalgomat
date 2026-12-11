@@ -726,7 +726,7 @@ func New(logger *slog.Logger) http.Handler {
 	notFoundTmpl := page("notfound.html.tmpl")
 
 	renderNotFound := func(w http.ResponseWriter, r *http.Request) {
-		if strings.HasPrefix(r.URL.Path, "/api/") {
+		if strings.HasPrefix(r.URL.Path, "/api/") || strings.HasPrefix(r.URL.Path, "/og/") {
 			http.NotFound(w, r)
 			return
 		}
@@ -760,6 +760,11 @@ func New(logger *slog.Logger) http.Handler {
 	})
 
 	mux.Handle("GET /static/", cacheStatic(http.FileServerFS(web.Static)))
+
+	mux.HandleFunc("GET /og/site.png", state.og.handleSite)
+	mux.HandleFunc("GET /og/side/{file}", state.og.handleSide)
+	mux.HandleFunc("GET /og/utsagn/{file}", state.og.handleStatement)
+	mux.HandleFunc("GET /og/parti/{file}", state.og.handleParty)
 
 	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
 		renderNotFound(w, r)
@@ -1137,6 +1142,7 @@ type startupState struct {
 	folgPengeneVM folgPengeneView
 	sagtStemtVM   sagtStemtView
 	openData      openDataBundle
+	og            *ogStore
 }
 
 var (
@@ -1168,6 +1174,7 @@ func initStartupState(ds *data.Dataset) *startupState {
 			folgPengeneVM: buildFolgPengeneView(ds, SnapshotDate),
 			sagtStemtVM:   buildSagtStemtView(ds, SnapshotDate),
 			openData:      buildOpenDataBundle(ds),
+			og:            newOGStore(ds),
 		}
 	})
 	return cachedLaunch

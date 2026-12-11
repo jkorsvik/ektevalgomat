@@ -240,8 +240,13 @@ func TestSagtStemtRouteMeetsSiteInvariantsAndFiltersSafely(t *testing.T) {
 	}
 
 	// Zero inline scripts, inline styles, on*= handlers, or dot-decimals.
-	if strings.Contains(strings.ToLower(body), "<script") {
-		t.Error("/sagt-og-stemt must not emit any <script> tags")
+	for _, tag := range scriptOpenTagRe.FindAllString(body, -1) {
+		if !scriptSrcAttrRe.MatchString(tag) {
+			t.Errorf("/sagt-og-stemt must not emit inline <script> tags: %s", tag)
+		}
+	}
+	if regexp.MustCompile(`(?i)<script\b[^>]*>[^<]*[^\s<]`).MatchString(body) {
+		t.Error("/sagt-og-stemt must not emit inline <script> content")
 	}
 	if regexp.MustCompile(`(?i)\bstyle\s*=`).MatchString(body) {
 		t.Error("/sagt-og-stemt must not contain inline style= attributes")
@@ -274,7 +279,7 @@ func TestSagtStemtRouteMeetsSiteInvariantsAndFiltersSafely(t *testing.T) {
 		t.Fatalf("XSS GET status = %d, want 200", wx.Code)
 	}
 	xbody := wx.Body.String()
-	if strings.Contains(strings.ToLower(xbody), "<script") || strings.Contains(xbody, "onerror=1") {
+	if strings.Contains(strings.ToLower(xbody), "<script>") || strings.Contains(xbody, "alert(1)") || strings.Contains(xbody, "onerror=1") {
 		t.Error("/sagt-og-stemt reflected XSS payload in HTML")
 	}
 }

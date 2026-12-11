@@ -196,6 +196,9 @@
       {{range $i, $e := .Evidence}}{{if ne $i $lead}}{{template "evidence-item" $e}}{{end}}{{end}}
     </details>
     {{end}}
+    <div class="party-card-actions">
+      <button type="button" class="receipt-copy-btn" data-copy-fragment="party-{{.Party.ID}}">Kopier lenke</button>
+    </div>
   </div>
   {{end}}
   {{/* The evidence chain (2026-10-13): which steps of claim-to-outcome
@@ -286,6 +289,7 @@
     {{end}}
   </nav>
 
+  <p class="sr-only visually-hidden" data-copy-status aria-live="polite" role="status"></p>
 </main>
 
 <footer class="site">
@@ -300,6 +304,7 @@
   {{template "footerlinks"}}
 </footer>
 
+<script src="{{asset "/static/js/receipt-copy.js"}}"></script>
 </body>
 </html>
 

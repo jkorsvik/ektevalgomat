@@ -166,22 +166,28 @@
     </div>
   </aside>
 
+  <p class="sr-only visually-hidden" data-copy-status aria-live="polite" role="status"></p>
+
   {{template "explore-next" (explore "/sagt-og-stemt")}}
 </main>
 
 {{template "sitefooter"}}
 
+<script src="{{asset "/static/js/receipt-copy.js"}}"></script>
 </body>
 </html>
 
 {{define "sagt-stemt-card"}}
-<article class="ss-card ss-card-{{.Status}}">
+<article class="ss-card ss-card-{{.Status}}" id="ss-{{.PartyID}}-{{.StatementNumber}}">
   <header class="ss-card-head">
     <div class="ss-card-id">
       <span class="party-tag"><span class="rom-dot rom-dot-{{.PartyID}}" aria-hidden="true"></span>{{.PartyName}}</span>
       <span class="ss-stmt-ref">Utsagn {{.StatementNumber}}: <a href="{{.StatementHref}}">{{.StatementShort}}</a></span>
     </div>
-    <span class="ss-status-badge ss-status-{{.Status}}">{{.StatusLabel}}</span>
+    <div class="ss-card-head-actions">
+      <span class="ss-status-badge ss-status-{{.Status}}">{{.StatusLabel}}</span>
+      <button type="button" class="receipt-copy-btn" data-copy-fragment="ss-{{.PartyID}}-{{.StatementNumber}}">Kopier lenke</button>
+    </div>
   </header>
 
   <div class="ss-columns">

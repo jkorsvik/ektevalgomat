@@ -137,7 +137,7 @@ func TestQuizPayloadIncludesLivePartyReceiptsForAllNineParties(t *testing.T) {
 			if rec.Budget2027Change != vedtattChange {
 				t.Errorf("%s: Budget2027Change = %q, want %q", p.ID, rec.Budget2027Change, vedtattChange)
 			}
-			wantLabel := "Stemte for rammevedtaket (" + vedtattChange + ")"
+			wantLabel := "Stemte for rammevedtaket (" + vedtattChange + " netto)"
 			if rec.Budget2027Label != wantLabel {
 				t.Errorf("%s: Budget2027Label = %q, want %q", p.ID, rec.Budget2027Label, wantLabel)
 			}

@@ -76,13 +76,13 @@
           <tr>
             <td colspan="6">
               <details class="disclosure">
-                <summary>Begrunnelse og kilder for {{.PacketID}}</summary>
+                <summary>Begrunnelse og kilder for {{packetLabel .PacketID}}</summary>
                 <p><strong>A:</strong> {{.ReviewerAReason}}</p>
                 <p><strong>B:</strong> {{.ReviewerBReason}}</p>
                 {{if .AdjudicationRationale}}<p><strong>Adjudikasjon:</strong> {{.AdjudicationRationale}}</p>{{end}}
                 <p>{{if .Adjudicated}}Separat adjudikasjon.{{else}}Ingen separat adjudikasjon nødvendig.{{end}}
                 {{if gt (len .SourceURLs) 0}}Kontrollerte kilder:{{end}}
-                {{range .SourceURLs}} <a href="{{.}}" target="_blank" rel="noopener">åpne</a>{{end}}</p>
+                {{range $i, $u := .SourceURLs}}{{if $i}} · {{else}} {{end}}<a href="{{$u}}" target="_blank" rel="noopener">åpne</a>{{end}}</p>
               </details>
             </td>
           </tr>
@@ -95,7 +95,7 @@
     <details class="disclosure metode-disclosure">
       <summary>Metodeavgjørelsene som var nødvendige</summary>
       {{range .CodingReview.Ambiguities}}
-      <p><strong>{{.ID}}</strong>: {{.Text}}</p>
+      <p><strong>{{.ID}}</strong>: {{localizePacketRefs .Text}}</p>
       {{end}}
     </details>
     {{end}}

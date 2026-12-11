@@ -13,7 +13,7 @@
 {{template "header" .}}
 
 <main id="main-content">
-  <span class="snapshot-badge">Kvitteringer fra offentlige kilder · per {{.SnapshotDate}}</span>
+  <span class="snapshot-badge">Utsagn per {{.SnapshotDate}} · Rammevedtak {{.BudgetDate}}</span>
 
   <h1>Følg pengene</h1>
 
@@ -238,21 +238,29 @@
     <h2 id="trinn-4-title">Statsbudsjettet for {{.BudgetYear}} og statens eierskap</h2>
     <p class="prose-lede">
       Også når fellesskapets penger skal fordeles, viser kildene et flerpartibilde — ikke to
-      ensartede blokker. Regjeringens forslag (Prop. 1 S) hadde en samlet utgiftsramme på
-      <strong>{{.BudgetProp1sMrd}} mrd. kr</strong> over {{.BudgetAreaCount}} rammeområder.
-      Den {{.BudgetVoteDate}} vedtok Stortinget budsjettrammen med
+      ensartede blokker. I regjeringens forslag (Prop. 1 S) var summen av utgiftskapitlene
+      <strong>{{.BudgetSpendingMrd}}</strong>, mens alle {{.BudgetAreaCount}} rammeområder
+      samlet ga en netto rammesum på <strong>{{.BudgetProp1sMrd}} mrd. kr</strong>
+      (utgiftsrammer minus skatte- og inntektsrammer, før lånetransaksjoner og overføringer
+      til/fra oljefondet). Den {{.BudgetVoteDate}} vedtok Stortinget budsjettrammen med
       <strong>{{.BudgetVoteFor}} for og {{.BudgetVoteMot}} mot</strong>
-      ({{.BudgetVedtattChange}} mrd. kr sammenlignet med Prop. 1 S, totalt {{.BudgetVedtattMrd}} mrd. kr).
+      ({{.BudgetVedtattChange}} mrd. kr netto sammenlignet med Prop. 1 S, netto rammesum {{.BudgetVedtattMrd}} mrd. kr).
     </p>
 
     <div class="viz-panel" aria-label="Seks ulike partibudsjetter for {{.BudgetYear}}">
       <div class="viz-head">
-        <p class="viz-kicker">{{.BudgetInnstDoc}} ({{.BudgetSession}}) · {{.BudgetAreaCount}} rammeområder</p>
+        <p class="viz-kicker">{{.BudgetInnstDoc}} · {{.BudgetAreaCount}} rammeområder</p>
         <h3 class="viz-title">Seks enkeltpartier — seks ulike budsjettprofiler</h3>
         <p class="viz-subtitle">
-          Samlet avvik i milliarder kroner fra Prop. 1 S for hvert partis alternative {{.BudgetYear}}-budsjett.
-          Vedtatt ramme ({{.BudgetVedtattChange}} mrd. kr) fikk støtte fra {{.BudgetPartiesForText}},
+          Netto avvik i milliarder kroner fra Prop. 1 S for hvert partis alternative {{.BudgetYear}}-budsjett.
+          Vedtatt ramme ({{.BudgetVedtattChange}} mrd. kr netto) fikk støtte fra {{.BudgetPartiesForText}},
           mens {{.BudgetPartiesMotText}} stemte mot.
+        </p>
+        <p class="viz-subtitle">
+          <strong>Slik leser du fortegnet:</strong> I Stortingets regnskap føres inntektsområdene
+          (rammeområde 21 <em>Skatter og avgifter</em> og 22 <em>Utbytte mv.</em>) med minustegn.
+          Et <strong>minus (−)</strong> på netto sum betyr derfor høyere skatter/inntekter eller lavere
+          oljepengebruk, mens et <strong>pluss (+)</strong> betyr høyere utgifter eller skattekutt.
         </p>
       </div>
       <div class="fp-budget-grid">
@@ -260,7 +268,9 @@
         <div class="fp-budget-card">
           <div class="party-tag"><span class="rom-dot rom-dot-{{.ID}}"></span>{{.Name}}</div>
           <p class="fp-budget-delta is-{{.Class}}">{{.Change}} mrd. kr</p>
-          <p class="fp-budget-meta">Samlet ramme: {{.AmountMrd}} mrd. kr</p>
+          <p class="fp-budget-meta">Utgifter (omr. 1–20): {{.SpendingChange}} mrd. kr</p>
+          <p class="fp-budget-meta">Skatter/inntekter (omr. 21–22): {{.RevenueChange}} mrd. kr</p>
+          <p class="fp-budget-meta">Netto sum: {{.AmountMrd}} mrd. kr</p>
         </div>
         {{end}}
       </div>

@@ -118,17 +118,20 @@ func buildPartyReceipts(
 	if partyCols[partyID] {
 		if val, ok := budgetFrames.Totals.Values[partyID]; ok {
 			chg := formatMrdRounded(val.ChangeKr)
+			spendKr, revKr := budget2027AreaSplit(budgetFrames, partyID)
+			spendChg := formatMrdRounded(spendKr)
+			revChg := formatMrdRounded(revKr)
 			rec.Budget2027Change = chg + " mrd. kr"
 			if votedForRamme[partyID] {
-				rec.Budget2027Label = fmt.Sprintf("Eget alternativ (%s mrd. kr) · stemte for rammevedtaket", chg)
+				rec.Budget2027Label = fmt.Sprintf("Eget alternativ (%s mrd. kr netto: %s utgifter, %s skatt/inntekter) · stemte for rammevedtaket", chg, spendChg, revChg)
 			} else {
-				rec.Budget2027Label = fmt.Sprintf("Eget alternativ (%s mrd. kr)", chg)
+				rec.Budget2027Label = fmt.Sprintf("Eget alternativ (%s mrd. kr netto: %s utgifter, %s skatt/inntekter)", chg, spendChg, revChg)
 			}
 			hasAny = true
 		}
 	} else if votedForRamme[partyID] && vedtattChange != "" {
 		rec.Budget2027Change = vedtattChange
-		rec.Budget2027Label = fmt.Sprintf("Stemte for rammevedtaket (%s)", vedtattChange)
+		rec.Budget2027Label = fmt.Sprintf("Stemte for rammevedtaket (%s netto)", vedtattChange)
 		hasAny = true
 	}
 

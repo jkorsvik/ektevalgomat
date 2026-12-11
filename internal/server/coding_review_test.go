@@ -21,7 +21,7 @@ func TestMetodePublishesTheWholeCodingReview(t *testing.T) {
 			t.Errorf("/metode missing %q", want)
 		}
 	}
-	if got := strings.Count(body, "Begrunnelse og kilder for packet-"); got != len(review.Packets) {
+	if got := strings.Count(body, "Begrunnelse og kilder for Stikkprøve "); got != len(review.Packets) {
 		t.Errorf("/metode shows %d audit rationales, want %d", got, len(review.Packets))
 	}
 	if got := strings.Count(body, " · rettet"); got != review.Meta.ChangedPositions {

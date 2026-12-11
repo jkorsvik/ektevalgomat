@@ -65,13 +65,15 @@ type folgPengeneVotePair struct {
 
 // folgPengeneBudgetAlt is one single-party 2027 budget alternative from Innst. 2 S.
 type folgPengeneBudgetAlt struct {
-	ID        string
-	Short     string
-	Name      string
-	ChangeKr  int64
-	Change    string
-	AmountMrd string
-	Class     string // "up", "down", or "flat"
+	ID             string
+	Short          string
+	Name           string
+	ChangeKr       int64
+	Change         string
+	SpendingChange string
+	RevenueChange  string
+	AmountMrd      string
+	Class          string // "up", "down", or "flat"
 }
 
 // folgPengeneView is the precomputed, live-data-driven view model for /folg-pengene.
@@ -115,10 +117,12 @@ type folgPengeneView struct {
 	BudgetYear           int
 	BudgetSession        string
 	BudgetInnstDoc       string
+	BudgetDate           string
 	BudgetVoteDate       string
 	BudgetVoteFor        int
 	BudgetVoteMot        int
 	BudgetVoteAbsent     int
+	BudgetSpendingMrd    string
 	BudgetProp1sMrd      string
 	BudgetVedtattMrd     string
 	BudgetVedtattChange  string
@@ -379,6 +383,19 @@ func buildFolgPengeneView(ds *data.Dataset, snapshotDate string) folgPengeneView
 		}
 	}
 
+	budgetSpendingMrd := ""
+	if b2027, ok := ds.Budget("budsjett-2027"); ok {
+		for _, kf := range b2027.KeyFigures {
+			if kf.Label == "Sum av utgiftskapitlene" {
+				budgetSpendingMrd = kf.Value
+				if strings.HasSuffix(budgetSpendingMrd, " mrd") {
+					budgetSpendingMrd += ". kr"
+				}
+				break
+			}
+		}
+	}
+
 	altOrder := []string{"frp", "h", "krf", "v", "sv", "mdg"}
 	budgetAlts := make([]folgPengeneBudgetAlt, 0, len(altOrder))
 	for _, key := range altOrder {
@@ -388,14 +405,17 @@ func buildFolgPengeneView(ds *data.Dataset, snapshotDate string) folgPengeneView
 		}
 		p := byID[key]
 		chg := formatMrdRounded(val.ChangeKr)
+		spendKr, revKr := budget2027AreaSplit(budgetFrames, key)
 		budgetAlts = append(budgetAlts, folgPengeneBudgetAlt{
-			ID:        key,
-			Short:     partyShortLabel(ds, key),
-			Name:      p.Name,
-			ChangeKr:  val.ChangeKr,
-			Change:    chg,
-			AmountMrd: formatMrdAmountRounded(val.AmountKr),
-			Class:     rammerCellClass(val.ChangeKr, chg),
+			ID:             key,
+			Short:          partyShortLabel(ds, key),
+			Name:           p.Name,
+			ChangeKr:       val.ChangeKr,
+			Change:         chg,
+			SpendingChange: formatMrdRounded(spendKr),
+			RevenueChange:  formatMrdRounded(revKr),
+			AmountMrd:      formatMrdAmountRounded(val.AmountKr),
+			Class:          rammerCellClass(val.ChangeKr, chg),
 		})
 	}
 
@@ -440,10 +460,12 @@ func buildFolgPengeneView(ds *data.Dataset, snapshotDate string) folgPengeneView
 		BudgetYear:           budgetFrames.Year,
 		BudgetSession:        budgetFrames.Session,
 		BudgetInnstDoc:       budgetFrames.Sources.Innst2S.Document,
+		BudgetDate:           budgetFrames.Vote.Date,
 		BudgetVoteDate:       norwegianLongDate(budgetFrames.Vote.Date),
 		BudgetVoteFor:        budgetFrames.Vote.For,
 		BudgetVoteMot:        budgetFrames.Vote.Mot,
 		BudgetVoteAbsent:     budgetFrames.Vote.IkkeTilstede,
+		BudgetSpendingMrd:    budgetSpendingMrd,
 		BudgetProp1sMrd:      formatMrdAmountRounded(budgetFrames.Totals.Prop1sKr),
 		BudgetVedtattMrd:     formatMrdAmountRounded(budgetFrames.Totals.Values["vedtatt"].AmountKr),
 		BudgetVedtattChange:  formatMrdRounded(budgetFrames.Totals.Values["vedtatt"].ChangeKr),

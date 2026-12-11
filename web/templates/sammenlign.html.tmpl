@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{template "head" .Meta}}
+<link rel="stylesheet" href="{{asset "/static/css/prose.css"}}">
+<link rel="stylesheet" href="{{asset "/static/css/rommet.css"}}">
+<link rel="stylesheet" href="{{asset "/static/css/viz.css"}}">
+</head>
+<body>
+
+{{template "header" .}}
+
+<main id="main-content">
+  <span class="snapshot-badge">Utsagn per {{.SnapshotDate}} · Rammevedtak {{.ReceiptsA.Budget.VoteDate}}</span>
+
+  <h1>Sammenlign to partier</h1>
+
+  {{template "explore-contract" (explore "/sammenlign")}}
+
+  <p class="prose-lede">
+    Norsk politikk har ni partier, ikke to faste leire. Velg to partier under for å se hvordan
+    <strong>{{.PartyA.Name}}</strong> og <strong>{{.PartyB.Name}}</strong> faktisk står mot
+    hverandre i stortingsvoteringer, på de {{.StatementTotal}} kodede utsagnene, i partiregnskapet
+    hos SSB, i statsbudsjettet for {{.ReceiptsA.Budget.Year}} og på åpenhet og verv.
+  </p>
+
+  <form class="cmp-form" action="/sammenlign" method="get" aria-label="Velg to partier å sammenligne">
+    <label class="personer-filter-field" for="cmp-party-a">
+      <span>Parti A</span>
+      <select id="cmp-party-a" name="a">
+        {{range .PartyOptions}}
+        <option value="{{.ID}}"{{if .SelectedA}} selected{{end}}>{{.Name}} ({{.Short}})</option>
+        {{end}}
+      </select>
+    </label>
+    <label class="personer-filter-field" for="cmp-party-b">
+      <span>Parti B</span>
+      <select id="cmp-party-b" name="b">
+        {{range .PartyOptions}}
+        <option value="{{.ID}}"{{if .SelectedB}} selected{{end}}>{{.Name}} ({{.Short}})</option>
+        {{end}}
+      </select>
+    </label>
+    <button class="personer-filter-submit" type="submit">Sammenlign</button>
+  </form>
+
+  {{if .Notice}}
+  <p class="cmp-notice" role="status">{{.Notice}}</p>
+  {{end}}
+
+  <nav class="cmp-quick" aria-label="Hurtigvalg på tvers av partiene">
+    <span class="cmp-quick-label">Hurtigvalg:</span>
+    {{range .QuickPairs}}
+    <a class="cmp-quick-link{{if .Active}} is-active{{end}}" href="{{.Href}}">{{.Label}}</a>
+    {{end}}
+  </nav>
+
+  <div class="cmp-banner" aria-label="Valgte partier">
+    <div class="cmp-banner-party">
+      <a class="party-tag" href="/parti/{{.PartyA.ID}}"><span class="rom-dot rom-dot-{{.PartyA.ID}}"></span><strong>{{.PartyA.Name}}</strong> ({{.PartyA.Short}})</a>
+      <span class="cmp-banner-meta">{{.ReceiptsA.People.SeatsText}} på Stortinget</span>
+    </div>
+    <span class="cmp-banner-vs" aria-hidden="true">mot</span>
+    <div class="cmp-banner-party">
+      <a class="party-tag" href="/parti/{{.PartyB.ID}}"><span class="rom-dot rom-dot-{{.PartyB.ID}}"></span><strong>{{.PartyB.Name}}</strong> ({{.PartyB.Short}})</a>
+      <span class="cmp-banner-meta">{{.ReceiptsB.People.SeatsText}} på Stortinget</span>
+    </div>
+  </div>
+
+  <section class="fp-section" id="stortinget-og-sakene" aria-labelledby="cmp-s1-title">
+    <p class="viz-kicker">Del 01 · Stortinget &amp; sakene</p>
+    <h2 id="cmp-s1-title">Voteringer i salen og de {{.StatementTotal}} kodede utsagnene</h2>
+
+    <div class="viz-panel" aria-label="Stemmeenighet i Stortinget og fordeling på kodede utsagn">
+      <div class="viz-head">
+        <p class="viz-kicker">Stortingsvoteringer · {{.VoteTotalText}} registrerte voteringer</p>
+        <h3 class="viz-title">
+          {{if .VoteAgreement.HasData}}
+          {{.PartyA.Short}} og {{.PartyB.Short}} stemte likt i {{.VoteAgreement.Pct}} % av voteringene
+          {{else}}
+          Ingen felles voteringer registrert mellom {{.PartyA.Short}} og {{.PartyB.Short}}
+          {{end}}
+        </h3>
+        {{if .VoteAgreement.HasData}}
+        <p class="viz-subtitle">
+          Begge partier deltok i <strong>{{.VoteComparedText}} voteringer</strong> og stemte på samme side
+          i <strong>{{.VoteAgreeText}}</strong> av dem. Tallet regnes fra samme voteringsgrunnlag som
+          <a href="/stemmer">/stemmer</a>.
+        </p>
+        {{end}}
+      </div>
+      {{if .VoteAgreement.HasData}}
+      <div class="viz-bars">
+        <div class="viz-bar-row fp-pair-row">
+          <div class="viz-bar-label">
+            <span class="party-tag"><span class="rom-dot rom-dot-{{.PartyA.ID}}"></span>{{.PartyA.Short}}</span>
+            <span class="fp-pair-sep">+</span>
+            <span class="party-tag"><span class="rom-dot rom-dot-{{.PartyB.ID}}"></span>{{.PartyB.Short}}</span>
+          </div>
+          <div class="viz-bar-track" role="img" aria-label="{{.PartyA.Name}} og {{.PartyB.Name}}: {{.VoteAgreement.Pct}} % enighet over {{.VoteComparedText}} voteringer">
+            <span class="viz-bar-fill {{.VoteAgreement.BarClass}}"></span>
+          </div>
+          <div class="viz-bar-val"><strong>{{.VoteAgreement.Pct}} %</strong> <span class="viz-bar-sub">({{.VoteAgreeText}} av {{.VoteComparedText}})</span></div>
+        </div>
+      </div>
+      {{end}}
+
+      <div class="viz-stat-cards cmp-stat-cards">
+        <div class="viz-stat-card">
+          <p class="viz-stat-num">{{.DisagreeCount}}</p>
+          <p class="viz-stat-label">Uenige (motsatt side)</p>
+          <p class="viz-stat-desc">Ett parti for, det andre mot</p>
+        </div>
+        <div class="viz-stat-card">
+          <p class="viz-stat-num">{{.PartialCount}}</p>
+          <p class="viz-stat-label">Ulik styrke / delvis</p>
+          <p class="viz-stat-desc">Samme side med ulik styrke, eller ett delt</p>
+        </div>
+        <div class="viz-stat-card">
+          <p class="viz-stat-num">{{.AgreeCount}}</p>
+          <p class="viz-stat-label">Enige (likt standpunkt)</p>
+          <p class="viz-stat-desc">Samme kodede posisjon på skalaen</p>
+        </div>
+      </div>
+      <p class="viz-caption">
+        Sammenlignet på <strong>{{.BothCodedCount}} av {{.StatementTotal}} utsagn</strong> der begge partier har kodet standpunkt{{if gt .UncomparedCount 0}} ({{.UncomparedCount}} utsagn mangler kodet standpunkt for minst ett av partiene){{end}}.
+        <a href="/stemmer">Se hele 9×9-matrisen på /stemmer <span aria-hidden="true">→</span></a>
+      </p>
+    </div>
+
+    <h3>Her skiller de lag ({{.DisagreeCount}} utsagn)</h3>
+    {{if .DisagreeRows}}
+    <p class="prose-lede">
+      Utsagn der {{.PartyA.Name}} og {{.PartyB.Name}} står på motsatt side, sortert etter størst avstand først.
+      Åpne et utsagn for å sjekke primærkildene bak hvert standpunkt.
+    </p>
+    <div class="table-scroll">
+      <table class="data-table cmp-stmt-table">
+        <thead>
+          <tr>
+            <th scope="col">Utsagn</th>
+            <th scope="col"><span class="party-tag"><span class="rom-dot rom-dot-{{.PartyA.ID}}"></span>{{.PartyA.Short}}</span></th>
+            <th scope="col"><span class="party-tag"><span class="rom-dot rom-dot-{{.PartyB.ID}}"></span>{{.PartyB.Short}}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .DisagreeRows}}
+          <tr>
+            <td>
+              <a href="{{.Href}}">Utsagn {{.Number}}: {{.ShortName}}</a>
+              <span class="cmp-dim">{{.Dimension}}</span>
+            </td>
+            <td class="cmp-pos-cell"><strong>{{.PosAWord}}</strong> <span class="muted">({{.PosALabel}})</span></td>
+            <td class="cmp-pos-cell"><strong>{{.PosBWord}}</strong> <span class="muted">({{.PosBLabel}})</span></td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+    {{else}}
+    <p class="prose-lede">Ingen av de {{.BothCodedCount}} sammenlignbare utsagnene plasserer {{.PartyA.Short}} og {{.PartyB.Short}} på direkte motsatt side.</p>
+    {{end}}
+
+    {{if .PartialRows}}
+    <details class="cmp-details">
+      <summary>Ulik styrke eller delvis ulik posisjon ({{.PartialCount}} utsagn)</summary>
+      <div class="table-scroll">
+        <table class="data-table cmp-stmt-table">
+          <thead>
+            <tr>
+              <th scope="col">Utsagn</th>
+              <th scope="col">{{.PartyA.Short}}</th>
+              <th scope="col">{{.PartyB.Short}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{range .PartialRows}}
+            <tr>
+              <td>
+                <a href="{{.Href}}">Utsagn {{.Number}}: {{.ShortName}}</a>
+                <span class="cmp-dim">{{.Dimension}}</span>
+              </td>
+              <td class="cmp-pos-cell"><strong>{{.PosAWord}}</strong> <span class="muted">({{.PosALabel}})</span></td>
+              <td class="cmp-pos-cell"><strong>{{.PosBWord}}</strong> <span class="muted">({{.PosBLabel}})</span></td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    {{end}}
+
+    <details class="cmp-details">
+      <summary>Her står de på samme side ({{.AgreeCount}} utsagn)</summary>
+      {{if .AgreeRows}}
+      <div class="table-scroll">
+        <table class="data-table cmp-stmt-table">
+          <thead>
+            <tr>
+              <th scope="col">Utsagn</th>
+              <th scope="col">{{.PartyA.Short}}</th>
+              <th scope="col">{{.PartyB.Short}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{range .AgreeRows}}
+            <tr>
+              <td>
+                <a href="{{.Href}}">Utsagn {{.Number}}: {{.ShortName}}</a>
+                <span class="cmp-dim">{{.Dimension}}</span>
+              </td>
+              <td class="cmp-pos-cell"><strong>{{.PosAWord}}</strong> <span class="muted">({{.PosALabel}})</span></td>
+              <td class="cmp-pos-cell"><strong>{{.PosBWord}}</strong> <span class="muted">({{.PosBLabel}})</span></td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+      {{else}}
+      <p class="muted">Ingen utsagn med identisk kodet posisjon blant de sammenlignbare utsagnene.</p>
+      {{end}}
+    </details>
+  </section>
+
+  <section class="fp-section" id="partipenger" aria-labelledby="cmp-s2-title">
+    <p class="viz-kicker">Del 02 · Partipenger (SSB tabell {{.ReceiptsA.Money.Table}})</p>
+    <h2 id="cmp-s2-title">Hvem betaler for {{.PartyA.Short}} og {{.PartyB.Short}}?</h2>
+    <p class="prose-lede">
+      Årsregnskap for {{.ReceiptsA.Money.Year}} fra SSB tabell {{.ReceiptsA.Money.Table}}
+      (hentet {{.ReceiptsA.Money.Retrieved}}). Andeler vises alltid ved siden av kronebeløpet
+      fordi store og små partier har helt ulik totalinntekt.
+    </p>
+
+    <div class="table-scroll">
+      <table class="data-table cmp-metric-table">
+        <thead>
+          <tr>
+            <th scope="col">Post ({{.ReceiptsA.Money.Year}})</th>
+            <th scope="col"><span class="party-tag"><span class="rom-dot rom-dot-{{.PartyA.ID}}"></span>{{.PartyA.Name}}</span></th>
+            <th scope="col"><span class="party-tag"><span class="rom-dot rom-dot-{{.PartyB.ID}}"></span>{{.PartyB.Name}}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Samlede inntekter</th>
+            <td><strong>{{.ReceiptsA.Money.IncomeMill}} mill. kr</strong></td>
+            <td><strong>{{.ReceiptsB.Money.IncomeMill}} mill. kr</strong></td>
+          </tr>
+          <tr>
+            <th scope="row">Statlig støtte (offentlig)</th>
+            <td>{{.ReceiptsA.Money.StateSupportMill}} mill. kr <span class="muted">({{.ReceiptsA.Money.StateShare}} %)</span></td>
+            <td>{{.ReceiptsB.Money.StateSupportMill}} mill. kr <span class="muted">({{.ReceiptsB.Money.StateShare}} %)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Bidrag (privat, medlemmer og organisasjoner)</th>
+            <td>{{.ReceiptsA.Money.ContribMill}} mill. kr <span class="muted">({{.ReceiptsA.Money.ContribShare}} %)</span></td>
+            <td>{{.ReceiptsB.Money.ContribMill}} mill. kr <span class="muted">({{.ReceiptsB.Money.ContribShare}} %)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Egeninnsamling og øvrige inntekter</th>
+            <td>{{.ReceiptsA.Money.OwnShare}} %</td>
+            <td>{{.ReceiptsB.Money.OwnShare}} %</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="viz-caption">
+      Kilde: SSB tabell {{.ReceiptsA.Money.Table}} ({{.ReceiptsA.Money.FirstYear}}–{{.ReceiptsA.Money.Year}}).
+      <a href="/penger">Se hele tidsserien og Partiregisteret på /penger <span aria-hidden="true">→</span></a>
+    </p>
+  </section>
+
+  <section class="fp-section" id="statsbudsjettet-2027" aria-labelledby="cmp-s3-title">
+    <p class="viz-kicker">Del 03 · Statsbudsjettet {{.ReceiptsA.Budget.Year}} (rammevedtak)</p>
+    <h2 id="cmp-s3-title">Prioriteringer i {{.ReceiptsA.Budget.Year}}-budsjettet</h2>
+    <p class="prose-lede">
+      Tallene bygger på {{.ReceiptsA.Budget.InnstDoc}} tabell 3.2 og stortingsvoteringen
+      {{.ReceiptsA.Budget.VoteDateHuman}} (sammenlignet med regjeringens Prop. 1 S, som hadde netto
+      rammesum {{.ReceiptsA.Budget.Prop1sAmount}} mrd. kr).
+    </p>
+    <p class="cmp-sign-note">
+      <strong>Slik leser du fortegnet:</strong> I Stortingets rammevedtak føres skatte- og
+      inntektsområdene (rammeområde 21–22) med minustegn. Et <strong>minus (−)</strong> på omr.
+      21–22 betyr økte skatter/inntekter, mens et <strong>pluss (+)</strong> betyr skattekutt.
+      Netto rammesum er utgiftsrammer minus inntektsrammer.
+    </p>
+
+    <div class="table-scroll">
+      <table class="data-table cmp-metric-table">
+        <thead>
+          <tr>
+            <th scope="col">Rammevedtak {{.ReceiptsA.Budget.Year}}</th>
+            <th scope="col"><span class="party-tag"><span class="rom-dot rom-dot-{{.PartyA.ID}}"></span>{{.PartyA.Name}}</span></th>
+            <th scope="col"><span class="party-tag"><span class="rom-dot rom-dot-{{.PartyB.ID}}"></span>{{.PartyB.Name}}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Grunnlag i {{.ReceiptsA.Budget.InnstDoc}}</th>
+            <td>{{.ReceiptsA.Budget.BasisLabel}}</td>
+            <td>{{.ReceiptsB.Budget.BasisLabel}}</td>
+          </tr>
+          <tr>
+            <th scope="row">Utgifter (omr. 1–20, avvik fra Prop. 1 S)</th>
+            <td><strong>{{.ReceiptsA.Budget.SpendingChange}} mrd. kr</strong></td>
+            <td><strong>{{.ReceiptsB.Budget.SpendingChange}} mrd. kr</strong></td>
+          </tr>
+          <tr>
+            <th scope="row">Skatter og inntekter (omr. 21–22, avvik)</th>
+            <td><strong>{{.ReceiptsA.Budget.RevenueChange}} mrd. kr</strong></td>
+            <td><strong>{{.ReceiptsB.Budget.RevenueChange}} mrd. kr</strong></td>
+          </tr>
+          <tr>
+            <th scope="row">Netto avvik fra Prop. 1 S</th>
+            <td><strong>{{.ReceiptsA.Budget.NetChange}} mrd. kr</strong></td>
+            <td><strong>{{.ReceiptsB.Budget.NetChange}} mrd. kr</strong></td>
+          </tr>
+          <tr>
+            <th scope="row">Netto rammesum (alle 22 områder)</th>
+            <td>{{.ReceiptsA.Budget.NetAmount}} mrd. kr</td>
+            <td>{{.ReceiptsB.Budget.NetAmount}} mrd. kr</td>
+          </tr>
+          <tr>
+            <th scope="row">Votering 7. desember 2026</th>
+            <td>{{.ReceiptsA.Budget.VoteStance}}</td>
+            <td>{{.ReceiptsB.Budget.VoteStance}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="viz-caption">
+      Kilde: {{.ReceiptsA.Budget.InnstDoc}} tabell 3.2 og stortingsvotering {{.ReceiptsA.Budget.VoteDateHuman}}.
+      <a href="/budsjett">Sammenlign alle 22 rammeområdene på /budsjett <span aria-hidden="true">→</span></a>
+    </p>
+  </section>
+
+  <section class="fp-section" id="apenhet-og-verv" aria-labelledby="cmp-s4-title">
+    <p class="viz-kicker">Del 04 · Åpenhet, lobbyregister &amp; verv</p>
+    <h2 id="cmp-s4-title">Åpenhetssakene (utsagn 1–5) og registrerte verv</h2>
+    <p class="prose-lede">
+      De fem utsagnene om demokratisk åpenhet viser hvordan {{.PartyA.Short}} og {{.PartyB.Short}}
+      har stilt seg til lobbyregister, politisk reklame, anonyme partibidrag, utenlandsk påvirkning
+      og etterprøvbarhet. Under ser du også antall stortingsrepresentanter og registrerte verv og
+      selskapsinteresser fra Stortingets register (per {{.ReceiptsA.People.RegisterDate}}).
+    </p>
+
+    <div class="table-scroll">
+      <table class="data-table cmp-stmt-table">
+        <thead>
+          <tr>
+            <th scope="col">Åpenhetsutsagn (utsagn 1–5)</th>
+            <th scope="col"><span class="party-tag"><span class="rom-dot rom-dot-{{.PartyA.ID}}"></span>{{.PartyA.Short}}</span></th>
+            <th scope="col"><span class="party-tag"><span class="rom-dot rom-dot-{{.PartyB.ID}}"></span>{{.PartyB.Short}}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .TransparencyRows}}
+          <tr>
+            <td><a href="{{.Href}}">Utsagn {{.Number}}: {{.Short}}</a></td>
+            <td class="cmp-pos-cell"><strong>{{.PosAWord}}</strong>{{if .PosALbl}} <span class="muted">({{.PosALbl}})</span>{{end}}</td>
+            <td class="cmp-pos-cell"><strong>{{.PosBWord}}</strong>{{if .PosBLbl}} <span class="muted">({{.PosBLbl}})</span>{{end}}</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-scroll">
+      <table class="data-table cmp-metric-table">
+        <thead>
+          <tr>
+            <th scope="col">Representanter og verv (sesjon {{.ReceiptsA.People.Session}})</th>
+            <th scope="col"><span class="party-tag"><span class="rom-dot rom-dot-{{.PartyA.ID}}"></span>{{.PartyA.Name}}</span></th>
+            <th scope="col"><span class="party-tag"><span class="rom-dot rom-dot-{{.PartyB.ID}}"></span>{{.PartyB.Name}}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Stortingsrepresentanter</th>
+            <td><strong>{{.ReceiptsA.People.SeatsText}}</strong></td>
+            <td><strong>{{.ReceiptsB.People.SeatsText}}</strong></td>
+          </tr>
+          <tr>
+            <th scope="row">Registrerte verv i registeret</th>
+            <td>{{.ReceiptsA.People.VervText}} <span class="muted">({{.ReceiptsA.People.WithVerv}} av {{.ReceiptsA.People.Seats}} representanter)</span></td>
+            <td>{{.ReceiptsB.People.VervText}} <span class="muted">({{.ReceiptsB.People.WithVerv}} av {{.ReceiptsB.People.Seats}} representanter)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Registrerte selskapsinteresser</th>
+            <td>{{.ReceiptsA.People.InterestText}}</td>
+            <td>{{.ReceiptsB.People.InterestText}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="viz-caption">
+      Kilde: Stortingets vervregister ({{.ReceiptsA.People.RegisterDate}}).
+      <a href="/personer?parti={{.PartyA.ID}}">Se {{.PartyA.Short}} på /personer <span aria-hidden="true">→</span></a> ·
+      <a href="/personer?parti={{.PartyB.ID}}">Se {{.PartyB.Short}} på /personer <span aria-hidden="true">→</span></a> ·
+      <a href="/personer">Alle representanter på /personer <span aria-hidden="true">→</span></a>
+    </p>
+  </section>
+
+  {{template "explore-next" (explore "/sammenlign")}}
+</main>
+
+{{template "sitefooter"}}
+
+</body>
+</html>

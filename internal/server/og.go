@@ -70,6 +70,14 @@ var ogSiteCard = ogCardSpec{
 // ogSideCards defines the allowlisted editorial preview cards served at
 // /og/side/{slug}.png and referenced by pageMeta. Unknown slugs return 404.
 var ogSideCards = map[string]ogCardSpec{
+	"sammenlign": {
+		Kicker:      "SAMMENLIGN PARTIER",
+		Headline:    "To valgfrie stortingspartier — side om side",
+		Subtitle:    "Voteringer, kodede utsagn, partipenger fra SSB, 2027-budsjett og åpenhet med kilder.",
+		AccentStrip: ogBrandAccent,
+		AccentText:  ogBrandAccent,
+		Alt:         "Sammenlign partier — to stortingspartier side om side på Ekte valgomat",
+	},
 	"sagt-og-stemt": {
 		Kicker:      "SAGT MOT STEMT",
 		Headline:    "Hva partiene sa — og hva de stemte i Stortinget",

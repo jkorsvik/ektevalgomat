@@ -40,6 +40,7 @@ type programPage struct {
 	SplitCount      int
 	ConsistentCount int
 	SingleSource    int
+	Receipts        partyFourReceipts
 }
 
 type programGroup struct {
@@ -109,7 +110,11 @@ func groupPoints(ds *data.Dataset, p data.Program) []programGroup {
 }
 
 func buildPartyProgramPage(ds *data.Dataset, party data.Party) programPage {
-	pp := programPage{Meta: partyMeta(party, 0), Party: party}
+	pp := programPage{
+		Meta:     partyMeta(party, 0),
+		Party:    party,
+		Receipts: buildPartyFourReceipts(ds, party),
+	}
 	if prog, ok := ds.Program(party.ID); ok {
 		pp.Program = prog
 		pp.Groups = groupPoints(ds, prog)

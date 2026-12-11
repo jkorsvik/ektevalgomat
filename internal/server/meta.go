@@ -114,6 +114,7 @@ var navLinks = []navLink{
 	// Utforsk starts at a question-led hub. The nine analysis pages remain
 	// directly available in the menu, grouped by the question they answer.
 	{"/utforsk", "Utforsk", "explore"},
+	{"/sammenlign", "Sammenlign partier", "explore"},
 	{"/sagt-og-stemt", "Sagt mot stemt", "explore"},
 	{"/kart", "Kartet", "explore"},
 	{"/rommet", "Uenigheter", "explore"},

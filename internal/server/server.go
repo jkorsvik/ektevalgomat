@@ -723,6 +723,7 @@ func New(logger *slog.Logger) http.Handler {
 	bidraTmpl := page("bidra.html.tmpl")
 	folgPengeneTmpl := page("folg_pengene.html.tmpl")
 	sagtStemtTmpl := page("sagt_og_stemt.html.tmpl")
+	sammenlignTmpl := page("sammenlign.html.tmpl")
 	notFoundTmpl := page("notfound.html.tmpl")
 
 	renderNotFound := func(w http.ResponseWriter, r *http.Request) {
@@ -936,6 +937,13 @@ func New(logger *slog.Logger) http.Handler {
 		q := r.URL.Query()
 		view := filterSagtStemtView(state.sagtStemtVM, q.Get("parti"), q.Get("status"))
 		renderHTML(w, logger, "sagt og stemt", sagtStemtTmpl, view)
+	})
+
+	// Head-to-head 2-party comparison across roll-call votes, coded statements,
+	// SSB party finances, 2027 budget frames, and transparency/verv records.
+	mux.HandleFunc("GET /sammenlign", func(w http.ResponseWriter, r *http.Request) {
+		view := buildSammenlignView(ds, data.Votes(), r.URL.Query(), SnapshotDate)
+		renderHTML(w, logger, "sammenlign", sammenlignTmpl, view)
 	})
 
 	// Derived from the state-ownership index once at startup; the index is

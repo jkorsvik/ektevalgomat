@@ -148,9 +148,12 @@ def test_same_year_inverted_dates_fail():
 
 
 def test_snapshot_cutoff_full_iso_and_effective_date():
+    import datetime
+
     assert G.verv_snapshot_date() == "2026-10-30"
     eff = G.effective_snapshot_date()
-    assert eff == "2026-10-30", eff
+    assert eff == max(G.verv_snapshot_date(), G.snapshot_date()), eff
+    day_after = (datetime.date.fromisoformat(eff) + datetime.timedelta(days=1)).isoformat()
 
     scope = _scope()
     with tempfile.TemporaryDirectory() as d:
@@ -158,13 +161,13 @@ def test_snapshot_cutoff_full_iso_and_effective_date():
         p_ok = _write_person(tmp, roles=[_valid_role(**{"from": "2026-10-30", "to": ""})], filename="ok.yaml")
         assert G.validate(p_ok, scope, eff, False) == []
 
-        p_after = _write_person(tmp, roles=[_valid_role(**{"from": "2026-10-31", "to": ""})], filename="after.yaml")
+        p_after = _write_person(tmp, roles=[_valid_role(**{"from": day_after, "to": ""})], filename="after.yaml")
         errs_after = G.validate(p_after, scope, eff, False)
-        assert any("SnapshotDate" in e and "2026-10-31" in e for e in errs_after), errs_after
+        assert any("SnapshotDate" in e and day_after in e for e in errs_after), errs_after
 
-        p_to_after = _write_person(tmp, roles=[_valid_role(**{"from": "2026-10-01", "to": "2026-10-31"})], filename="to_after.yaml")
+        p_to_after = _write_person(tmp, roles=[_valid_role(**{"from": "2026-10-01", "to": day_after})], filename="to_after.yaml")
         errs_to = G.validate(p_to_after, scope, eff, False)
-        assert any("SnapshotDate" in e and "2026-10-31" in e for e in errs_to), errs_to
+        assert any("SnapshotDate" in e and day_after in e for e in errs_to), errs_to
 
         p_yr = _write_person(tmp, roles=[_valid_role(**{"from": "2026", "to": ""})], filename="yr.yaml")
         assert G.validate(p_yr, scope, eff, False) == []
@@ -252,7 +255,8 @@ def test_promote_all_forwards_no_fetch_and_rolls_back_on_test_failure():
             rc = P.promote_all(argparse.Namespace(apply=False, force=True, no_fetch=False, skip_tests=False))
             assert rc == 0
             assert seen_fetches == [True, True], seen_fetches
-            assert seen_snaps == ["2026-10-30", "2026-10-30"], seen_snaps
+            want_eff = G.effective_snapshot_date()
+            assert seen_snaps == [want_eff, want_eff], seen_snaps
             assert not (dest / "NEWP.yaml").exists()
             assert (dest / "EXIST.yaml").read_text(encoding="utf-8") == orig_exist
 

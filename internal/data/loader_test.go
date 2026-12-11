@@ -292,8 +292,14 @@ func TestStoreLoadsExpectedCounts(t *testing.T) {
 	// 2026-10-03 (digital dependencies): +19 evidence files, 730-748,
 	// for utsagn-59 (13 coded party items, 6 with position: null: 3
 	// kontekst files, 2 press items (tier D) and Sp's programme).
-	if got := len(Store.Evidence); got != 730 {
-		t.Errorf("Evidence = %d, want 730", got)
+	//
+	// 2026-12-11 (PR-30 floor speeches & press releases): +12 archived
+	// verbatim evidence files, 872-883 — 9 plenumsinnlegg across all 9
+	// parties (8 on utsagn-13 from refs-202526-05-21 + Venstre on
+	// utsagn-01 from refs-202526-04-14) and 3 official pressemeldinger
+	// across left/center/right (SV utsagn-25, Sp utsagn-11, FrP utsagn-55).
+	if got := len(Store.Evidence); got != 742 {
+		t.Errorf("Evidence = %d, want 742", got)
 	}
 }
 

@@ -1,0 +1,32 @@
+id: ev-2026-05-21-ap-kjernekraft-plenum
+statement_id: utsagn-13
+party_id: "ap"
+actor: "Arbeiderpartiet (Torbjørn Vereide)"
+date: "2026-05-21"
+evidence_type: plenumsinnlegg
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Torbjørn Vereide (Ap) ba Stortinget samle seg om en stortingsmelding om
+  kjernekraft før nye vedtak fattes.
+claim_action: >
+  Innlegg i stortingsdebatten om Innst. 278 S, 21. mai 2026, fem dager før
+  voteringen over forslagene om å tilrettelegge for kommersiell kjernekraft.
+verbatim_excerpt: >
+  Nettopp difor manar vi no til eit sterkt fleirtal i Stortinget for å få ei
+  stortingsmelding, sånn at vi kan få eit litt betre kunnskapsgrunnlag om
+  teknologiutvikling, om korleis vi skal styre med dette, og om korleis
+  ansvarsfordelinga skal vere, at vi blir tryggare på uavklarte spørsmål og
+  kan gå vidare på ein nøktern og kunnskapsbasert måte.
+status: uttalt
+position: -1
+source_tier: A
+evidensstyrke_cap: moderat
+source_name: "Stortingsreferat 21.05.2026 (Innst. 278 S)"
+source_url: "https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202526-05-21"
+claim_confidence: dokumentert
+context_note: >
+  Kodet -1: partiets talsperson i energi- og miljøkomiteen argumenterer
+  eksplisitt for å hente inn et bedre kunnskapsgrunnlag gjennom en
+  stortingsmelding fremfor å vedta lovendringer for kommersiell kjernekraft
+  nå, uten å avvise kjernekraft prinsipielt på lengre sikt.
+retrieved_at: "2026-12-11"

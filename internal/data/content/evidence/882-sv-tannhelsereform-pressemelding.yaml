@@ -1,0 +1,32 @@
+id: ev-2026-10-19-sv-tannhelsereform-pressemelding
+statement_id: utsagn-25
+party_id: "sv"
+actor: "Sosialistisk Venstreparti (Kirsti Bergstø)"
+date: "2026-10-19"
+evidence_type: pressemelding
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  SV-leder Kirsti Bergstø fremhevet at flertallet nå forplikter seg til en
+  helhetlig tannhelsereform slik at det ikke skal koste mer å gå til
+  tannlegen enn til legen.
+claim_action: >
+  Offisiell pressemelding fra Sosialistisk Venstreparti ved fremleggelsen av
+  høringsforslaget om tannhelsereform, publisert 19. oktober 2026.
+verbatim_excerpt: >
+  Det er gledelig å se at SVs arbeid de siste åra nå legger grunnlaget for en
+  historisk rødgrønn reform og at flertallet forplikter seg til en helhetlig
+  tannhelsereform. Dette har vi kjempa for siden 2004, og endelig sier
+  flertallet at det ikke lenger skal koste mer å gå til tannlegen enn til
+  legen, påpeker Bergstø.
+status: uttalt
+position: -2
+source_tier: C
+source_name: "SV — pressemelding 19.10.2026 (Tannhelsereformen)"
+source_url: "https://www.sv.no/blog/2026/10/19/tannhelsereformen-far-nye-rodgronne-ben-a-ga-pa/"
+claim_confidence: dokumentert
+context_note: >
+  Kodet -2: utsagnet spør om offentlig tannhelse bør utvides kun gradvis og
+  målrettet uten forpliktelse til en universell reform. SV-lederen krever
+  og feirer uttrykkelig en forpliktende, helhetlig tannhelsereform på linje
+  med annen helsehjelp.
+retrieved_at: "2026-12-11"

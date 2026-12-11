@@ -1,0 +1,33 @@
+id: ev-2026-05-21-krf-kjernekraft-plenum
+statement_id: utsagn-13
+party_id: "krf"
+actor: "Kristelig Folkeparti (Hans Edvard Askjer)"
+date: "2026-05-21"
+evidence_type: plenumsinnlegg
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Hans Edvard Askjer (KrF) advarte mot å trenere prosessen med nye meldinger
+  og fremmet forslag om mål for små modulære reaktorer innen 2040.
+claim_action: >
+  Innlegg i stortingsdebatten om Innst. 278 S, 21. mai 2026, der KrF fremmet
+  to løse forslag for raskere tilrettelegging for kjernekraft.
+verbatim_excerpt: >
+  Å be om nye runder, nye meldinger og nye treneringer er ikke ansvarlig
+  forvaltning. Det er å trenere en nødvendig utvikling. […] KrF har to løse
+  forslag. Vi ber regjeringen sikre at virkemiddelapparatet sidestiller
+  kjernekraft med de andre grønne energikildene, og at det settes et tydelig
+  nasjonalt mål om operativ strømleveranse for små modulære reaktorer i Norge
+  innen 2040.
+status: uttalt
+position: 1
+source_tier: A
+evidensstyrke_cap: moderat
+source_name: "Stortingsreferat 21.05.2026 (Innst. 278 S)"
+source_url: "https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202526-05-21"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +1: talspersonen kritiserer eksplisitt å vente på nye meldinger og
+  fremmer forslag om fremdrift og mål for små modulære reaktorer innen 2040,
+  men knytter ikke innlegget særskilt til ren privat finansiering uten
+  virkemiddelapparat.
+retrieved_at: "2026-12-11"

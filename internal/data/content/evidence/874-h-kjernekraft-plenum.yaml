@@ -1,0 +1,31 @@
+id: ev-2026-05-21-h-kjernekraft-plenum
+statement_id: utsagn-13
+party_id: "h"
+actor: "Høyre (Aleksander Stokkebø)"
+date: "2026-05-21"
+evidence_type: plenumsinnlegg
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Aleksander Stokkebø (H) sa Høyre vil starte prosessen nå og tilrettelegge
+  for at private kan finansiere og bygge ut kjernekraft i Norge.
+claim_action: >
+  Innlegg som saksordfører og talsperson for Høyre i stortingsdebatten om
+  Innst. 278 S, 21. mai 2026.
+verbatim_excerpt: >
+  Vi ønsker en kunnskapsbasert, grundig og ansvarlig prosess videre, men
+  prosessen bør startes og drives framover, ikke treneres. […] Høyre ønsker
+  å tilrettelegge for at private kan finansiere og bygge ut kjernekraft i
+  Norge, med tre tydelige forbehold.
+status: uttalt
+position: 2
+source_tier: A
+evidensstyrke_cap: moderat
+source_name: "Stortingsreferat 21.05.2026 (Innst. 278 S)"
+source_url: "https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202526-05-21"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +2: talspersonen tar opp Høyres forslag og knytter saken direkte til
+  privat finansiert, kommersiell utbygging av kjernekraft uten statlige
+  subsidier eller statlig eierskap, og ber om at prosessen drives fremover
+  nå.
+retrieved_at: "2026-12-11"

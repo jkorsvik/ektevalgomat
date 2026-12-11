@@ -49,7 +49,7 @@ var chainStageOrder = []struct {
 // list.
 var chainContextTypes = []string{
 	"kontekst", "faktakontekst", "plenumsinnlegg", "komitemerknad",
-	"presse", "presseuttalelse", "nettverksanalyse", "attribusjon",
+	"presse", "pressemelding", "presseuttalelse", "nettverksanalyse", "attribusjon",
 }
 
 // chainTypeToStage indexes the map once at startup.

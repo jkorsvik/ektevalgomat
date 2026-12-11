@@ -1,0 +1,31 @@
+id: ev-2026-05-21-sp-kjernekraft-plenum
+statement_id: utsagn-13
+party_id: "sp"
+actor: "Senterpartiet (Ole Herman Sveian)"
+date: "2026-05-21"
+evidence_type: plenumsinnlegg
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Ole Herman Sveian (Sp) sa Senterpartiet ikke vil konkludere i dag, men
+  trenger en stortingsmelding som vurderer kjernekraft grundig.
+claim_action: >
+  Innlegg i stortingsdebatten om Innst. 278 S, 21. mai 2026.
+verbatim_excerpt: >
+  For Senterpartiet handler det ikke om å konkludere for eller imot i dag.
+  Det handler om å få en grundig tilnærming. […] Derfor trenger vi en
+  stortingsmelding som kan gå grundig inn i både muligheter og utfordringer,
+  og som kan vurdere kjernekraft som en mulig del av den framtidige
+  energimiksen og sette det i sammenheng med resten av den energipolitikken
+  vi har.
+status: uttalt
+position: -1
+source_tier: A
+evidensstyrke_cap: moderat
+source_name: "Stortingsreferat 21.05.2026 (Innst. 278 S)"
+source_url: "https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202526-05-21"
+claim_confidence: dokumentert
+context_note: >
+  Kodet -1: talspersonen avviser å fatte vedtak om kjernekraft nå og krever
+  en grundig stortingsmelding først, samtidig som partiet holder en åpen
+  linje til kunnskapsgrunnlaget videre.
+retrieved_at: "2026-12-11"

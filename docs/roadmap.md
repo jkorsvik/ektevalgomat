@@ -8,7 +8,7 @@ every claim is honestly sourced, and that discipline has to apply to
 this project's own scope claims too, including its own mistakes (see
 "Correction" below).
 
-## Current state (2026-11-11)
+## Current state (2026-12-11)
 
 Read this section first. The phase entries below are the build log, in
 order, and their "FINAL STATE" lines were true on the day they were
@@ -21,7 +21,7 @@ written, not today.
   The complete sample, rationales, model identities and method ambiguities are
   published at `/metode#kodingskontroll` and checked against the live cells by
   `internal/scoring/coding_review_test.go`.
-- **60 statements, 730 evidence files.** Memo statements 1-42, two
+- **60 statements, 742 evidence files.** Memo statements 1-42, two
   "Tillegg" extras (44, 45), two dimensions the owner approved after
   user feedback: "Tilgang, integrering og rettsstat" (46-51) and
   "Finansiering av fellesskapet" (52-58), utsagn-59 in "Norsk
@@ -66,7 +66,7 @@ written, not today.
   `internal/server/consistency_test.go` fails if its text drifts from
   the code.
 - **Snapshot.** The badge reads "Øyeblikksbilde: hendelser til og med
-  2026-10-12". Sources can be retrieved later (most were), but no
+  2026-12-11". Sources can be retrieved later (most were), but no
   evidence event may be dated after the cutoff. `TestNoEvidenceAfterSnapshotDate`
   enforces it.
 - **Statement page headline** counts coded positions ("Kodet posisjon

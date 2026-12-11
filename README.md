@@ -7,7 +7,7 @@ source. Built from the research memo in `docs/research-memo.md`
 (2026-09-23) — see `docs/roadmap.md` for the full build history and
 exactly what's deliberately not built yet (an ownership graph,
 double-coding reviewer workflow, and `beneficiaries`/`cost_bearers`
-fields the memo describes but no evidence yet needs). Current state (2026-11-11): 60 statements, 730 evidence
+fields the memo describes but no evidence yet needs). Current state (2026-12-11): 60 statements, 742 evidence
 files. That is the memo's 42 (utsagn 1-42), 2 "Tillegg" extras (44, 45),
 two owner-approved dimensions added after user feedback,
 "Tilgang, integrering og rettsstat" (46-51) and "Finansiering av
@@ -23,8 +23,8 @@ claim with a "Hva betyr et svar i praksis?" box, and 14 are phrased in the
 opposite direction to hold the acquiescence spread at 12 points (was 41).
 Tests enforce both, see the roadmap. Every verbatim excerpt and every
 "stemte for/mot" is checked against its source by
-`tools/verify/verify_excerpts.py` and `tools/verify/verify_votes.py`; 406 of
-the 730 evidence rows carry such an excerpt, and the rest are votes and
+`tools/verify/verify_excerpts.py` and `tools/verify/verify_votes.py`; 418 of
+the 742 evidence rows carry such an excerpt, and the rest are votes and
 documents where the claim is the action itself, not a quotation.
 
 Live at **https://ektevalgomat.no**. A "small public Go server": Go

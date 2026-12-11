@@ -1,0 +1,31 @@
+id: ev-2026-04-14-v-lobbyregister-plenum
+statement_id: utsagn-01
+party_id: "v"
+actor: "Venstre (Abid Raja)"
+date: "2026-04-14"
+evidence_type: plenumsinnlegg
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Abid Raja (V) sa befolkningen har krav på å vite hvem som forsøker å
+  påvirke de folkevalgte i åpent lys gjennom et lobbyregister.
+claim_action: >
+  Innlegg i stortingsdebatten om Innst. 135 S (lobbyregister for Stortinget
+  og regjeringen), 14. april 2026, én uke før voteringen 21. april 2026.
+verbatim_excerpt: >
+  Ingen her i salen ønsker åpenhet mer enn Venstre. […] Befolkningen har
+  krav på å få vite hvem som forsøker å påvirke de folkevalgte – ikke for å
+  stoppe påvirkningen, men for at den skal skje i åpent lys. Det er
+  forskjell på lobbyisme og hemmelig lobbyisme. Det ene styrker demokratiet,
+  det andre undergraver det.
+status: uttalt
+position: 2
+source_tier: A
+evidensstyrke_cap: moderat
+source_name: "Stortingsreferat 14.04.2026 (Innst. 135 S)"
+source_url: "https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202526-04-14"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +2: talspersonen for forslagsstillerpartiet Venstre argumenterer
+  prinsipielt og entydig for et offentlig lobbyregister for både Stortinget
+  og regjeringen, og varsler at partiet vil følge opp utredningen videre.
+retrieved_at: "2026-12-11"

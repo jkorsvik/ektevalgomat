@@ -15,11 +15,13 @@ import (
 // SnapshotDate is the cutoff the pages advertise ("Øyeblikksbilde:
 // hendelser til og med <date>"). It was 2026-09-23 for the first version;
 // it advanced to 2026-10-12 when the 2027 statsbudsjett (presented
-// 2026-10-07) and the party programmes were added — an event dated after
-// the cutoff would make the badge false, and TestNoEvidenceAfterSnapshotDate
-// exists to enforce exactly that. Advancing the cutoff is the sanctioned way
-// to add a newer observation; history is added, never rewritten in place.
-const SnapshotDate = "2026-10-12"
+// 2026-10-07) and the party programmes were added, and to 2026-12-11 when
+// verified October–December 2026 press releases and 2026 plenary floor
+// speeches entered the dataset. An event dated after the cutoff would make
+// the badge false, and TestNoEvidenceAfterSnapshotDate exists to enforce
+// exactly that. Advancing the cutoff is the sanctioned way to add a newer
+// observation; history is added, never rewritten in place.
+const SnapshotDate = "2026-12-11"
 
 // quizPayload is the full dataset the client-side quiz needs, serialized
 // once at startup and embedded directly into index.html — no separate

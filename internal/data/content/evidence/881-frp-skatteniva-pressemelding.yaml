@@ -1,0 +1,27 @@
+id: ev-2026-11-27-frp-skatteniva-pressemelding
+statement_id: utsagn-55
+party_id: "frp"
+actor: "Fremskrittspartiet"
+date: "2026-11-27"
+evidence_type: pressemelding
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  FrP lovet i sin pressemelding om alternativt statsbudsjett for 2027
+  skattekutt til alle, halvert matmoms og kraftige kutt i drivstoffavgiftene.
+claim_action: >
+  Offisiell pressemelding fra Fremskrittspartiet ved fremleggelsen av
+  partiets alternative statsbudsjett for 2027, publisert 27. november 2026.
+verbatim_excerpt: >
+  Fremskrittspartiet vil gi skattekutt til alle, halvere matmomsen, gjøre
+  kraftige kutt i drivstoffavgiftene, sier nei til økt Norgespris på strøm.
+status: uttalt
+position: 2
+source_tier: C
+source_name: "Fremskrittspartiet — pressemelding 27.11.2026 (Alternativt budsjett 2027)"
+source_url: "https://www.frp.no/nyheter/frps-alternative-budsjett-for-2027-mer-frihet-og-trygghet"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +2: partiets egen budsjettpressemelding varsler brede kutt i både
+  skatter for alle og store forbruksavgifter, i tråd med partiets samlede
+  skattelettelser i budsjettinnstillingen.
+retrieved_at: "2026-12-11"

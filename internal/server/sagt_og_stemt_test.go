@@ -278,3 +278,157 @@ func TestSagtStemtRouteMeetsSiteInvariantsAndFiltersSafely(t *testing.T) {
 		t.Error("/sagt-og-stemt reflected XSS payload in HTML")
 	}
 }
+
+func TestSagtStemtNoDoubleQuotedGuillemets(t *testing.T) {
+	srv := newTestServer()
+	w := httptest.NewRecorder()
+	srv.ServeHTTP(w, httptest.NewRequest("GET", "/sagt-og-stemt", nil))
+	if w.Code != http.StatusOK {
+		t.Fatalf("GET /sagt-og-stemt status = %d, want 200", w.Code)
+	}
+	body := w.Body.String()
+	for _, bad := range []string{`«"`, `"»`, `«&#34;`, `&#34;»`, `««`, `»»`} {
+		if strings.Contains(body, bad) {
+			t.Errorf("/sagt-og-stemt contains double-quoted guillemet sequence %q", bad)
+		}
+	}
+}
+
+func TestSagtStemtSelfComparisonAndDirectionGuards(t *testing.T) {
+	intPtr := func(v int) *int { return &v }
+
+	// Case 1: A Tier-A evidence item whose EvidenceType is a word type
+	// (e.g. uttalelse or pressemelding) must NEVER be compared against itself.
+	dsSelf := &data.Dataset{
+		Parties: []data.Party{{ID: "ap", Short: "Ap", Name: "Arbeiderpartiet"}},
+		Statements: []data.Statement{{
+			ID: "utsagn-99", Number: 99, ShortName: "Test", Text: "Test", Dimension: "Test",
+		}},
+		Evidence: []data.Evidence{{
+			ID:           "ev-self-uttalelse",
+			StatementID:  "utsagn-99",
+			PartyID:      "ap",
+			Date:         "2026-05-01",
+			EvidenceType: "uttalelse",
+			SourceTier:   "A",
+			Position:     intPtr(1),
+			ScanSummary:  "Uttalelse i sal.",
+			SourceName:   "Stortinget",
+		}},
+	}
+	vmSelf := buildSagtStemtView(dsSelf, SnapshotDate)
+	if len(vmSelf.Rows) != 0 {
+		t.Errorf("Tier-A word evidence was compared against itself: got %d rows, want 0", len(vmSelf.Rows))
+	}
+
+	// Case 2: Word position (0, neutral) and action position (+1) do NOT share
+	// sign/direction; when ComputeCell does not mark ulik, row must NOT be
+	// classified as "samme" (must fall back to "koblet").
+	dsDir := &data.Dataset{
+		Parties: []data.Party{{ID: "ap", Short: "Ap", Name: "Arbeiderpartiet"}},
+		Statements: []data.Statement{{
+			ID: "utsagn-98", Number: 98, ShortName: "Retning", Text: "Retning", Dimension: "Test",
+		}},
+		Evidence: []data.Evidence{
+			{
+				ID:              "ev-word-neutral",
+				StatementID:     "utsagn-98",
+				PartyID:         "ap",
+				Date:            "2026-04-01",
+				EvidenceType:    "partiprogram",
+				SourceTier:      "C",
+				Position:        intPtr(0),
+				VerbatimExcerpt: `"Vi vil vurdere dette nærmere."`,
+				SourceName:      "Partiprogram",
+			},
+			{
+				ID:              "ev-action-pos",
+				StatementID:     "utsagn-98",
+				PartyID:         "ap",
+				Date:            "2026-05-01",
+				EvidenceType:    "voteringsspor",
+				SourceTier:      "A",
+				Position:        intPtr(1),
+				ScanSummary:     "Stemte for forslaget.",
+				VerbatimExcerpt: `"Stortinget ber regjeringen..."`,
+				SourceName:      "Votering",
+			},
+		},
+	}
+	vmDir := buildSagtStemtView(dsDir, SnapshotDate)
+	if len(vmDir.Rows) != 1 {
+		t.Fatalf("expected 1 row for direction guard test, got %d", len(vmDir.Rows))
+	}
+	if vmDir.Rows[0].Status == sagtStemtStatusSamme {
+		t.Errorf("word position 0 and action position +1 must NOT be labeled %q; got %q", sagtStemtStatusSamme, vmDir.Rows[0].Status)
+	}
+	if vmDir.Rows[0].Status != sagtStemtStatusKoblet && vmDir.Rows[0].Status != sagtStemtStatusUlik {
+		t.Errorf("unexpected status %q", vmDir.Rows[0].Status)
+	}
+	// Also verify quotes were stripped cleanly.
+	if strings.HasPrefix(vmDir.Rows[0].WordQuote, `"`) || strings.HasSuffix(vmDir.Rows[0].WordQuote, `"`) {
+		t.Errorf("WordQuote still wrapped in straight quotes: %q", vmDir.Rows[0].WordQuote)
+	}
+	if strings.HasPrefix(vmDir.Rows[0].ActionExcerpt, `"`) || strings.HasSuffix(vmDir.Rows[0].ActionExcerpt, `"`) {
+		t.Errorf("ActionExcerpt still wrapped in straight quotes: %q", vmDir.Rows[0].ActionExcerpt)
+	}
+}
+
+func TestSagtStemtUnfilteredCollapsesKobletAndFilteredExpands(t *testing.T) {
+	srv := newTestServer()
+
+	// Unfiltered page: coded cards visible directly, koblet cards collapsed inside <details class="ss-koblet-details">.
+	w := httptest.NewRecorder()
+	srv.ServeHTTP(w, httptest.NewRequest("GET", "/sagt-og-stemt", nil))
+	if w.Code != http.StatusOK {
+		t.Fatalf("GET /sagt-og-stemt status = %d", w.Code)
+	}
+	body := w.Body.String()
+
+	detailsIdx := strings.Index(body, `<details class="ss-koblet-details">`)
+	if detailsIdx < 0 {
+		t.Fatalf("unfiltered /sagt-og-stemt missing collapsed <details class=\"ss-koblet-details\">")
+	}
+	if strings.Contains(body, `<details class="ss-koblet-details" open`) {
+		t.Error("unfiltered /sagt-og-stemt must collapse .ss-koblet-details by default (no open attribute)")
+	}
+	beforeDetails := body[:detailsIdx]
+	afterDetails := body[detailsIdx:]
+	if !strings.Contains(beforeDetails, `ss-card-ulik`) || !strings.Contains(beforeDetails, `ss-card-samme`) {
+		t.Error("unfiltered /sagt-og-stemt must display ulik and samme cards directly before .ss-koblet-details")
+	}
+	if strings.Contains(beforeDetails, `ss-card-koblet`) {
+		t.Error("unfiltered /sagt-og-stemt must not display koblet cards outside .ss-koblet-details")
+	}
+	if !strings.Contains(afterDetails, `ss-card-koblet`) {
+		t.Error("unfiltered /sagt-og-stemt must render koblet cards inside .ss-koblet-details")
+	}
+	if !strings.Contains(afterDetails, `programpunkter koblet til vedtak`) {
+		t.Error("unfiltered /sagt-og-stemt .ss-koblet-details summary missing clear Norwegian label")
+	}
+
+	// Filtered by status=koblet: expanded directly, no .ss-koblet-details wrapper.
+	wk := httptest.NewRecorder()
+	srv.ServeHTTP(wk, httptest.NewRequest("GET", "/sagt-og-stemt?status=koblet", nil))
+	if wk.Code != http.StatusOK {
+		t.Fatalf("GET /sagt-og-stemt?status=koblet status = %d", wk.Code)
+	}
+	kbody := wk.Body.String()
+	if strings.Contains(kbody, `ss-koblet-details`) {
+		t.Error("filtered /sagt-og-stemt?status=koblet must show koblet rows expanded directly without .ss-koblet-details")
+	}
+	if !strings.Contains(kbody, `ss-card-koblet`) {
+		t.Error("filtered /sagt-og-stemt?status=koblet rendered no koblet cards")
+	}
+
+	// Filtered by parti=ap: expanded directly, no .ss-koblet-details wrapper.
+	wp := httptest.NewRecorder()
+	srv.ServeHTTP(wp, httptest.NewRequest("GET", "/sagt-og-stemt?parti=ap", nil))
+	if wp.Code != http.StatusOK {
+		t.Fatalf("GET /sagt-og-stemt?parti=ap status = %d", wp.Code)
+	}
+	pbody := wp.Body.String()
+	if strings.Contains(pbody, `ss-koblet-details`) {
+		t.Error("filtered /sagt-og-stemt?parti=ap must show matching rows expanded directly without .ss-koblet-details")
+	}
+}

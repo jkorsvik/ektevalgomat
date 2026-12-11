@@ -113,75 +113,39 @@
     </form>
 
     <p class="personer-filter-status" role="status">
-      Viser {{.ShownCount}} av {{.TotalRows}} sammenligninger{{if .Filtered}} · <a href="/sagt-og-stemt#sammenligninger">Nullstill filter</a>{{end}}
+      {{if .Filtered}}
+      Viser {{.ShownCount}} av {{.TotalRows}} sammenligninger · <a href="/sagt-og-stemt#sammenligninger">Nullstill filter</a>
+      {{else}}
+      Viser {{len .CodedRows}} tallkodede sammenligninger først · {{len .KobletRows}} programpunkter koblet til vedtak ligger samlet nedenfor ({{.TotalRows}} totalt)
+      {{end}}
     </p>
 
     {{if .Rows}}
-    <div class="ss-list">
-      {{range .Rows}}
-      <article class="ss-card ss-card-{{.Status}}">
-        <header class="ss-card-head">
-          <div class="ss-card-id">
-            <span class="party-tag"><span class="rom-dot rom-dot-{{.PartyID}}" aria-hidden="true"></span>{{.PartyName}}</span>
-            <span class="ss-stmt-ref">Utsagn {{.StatementNumber}}: <a href="{{.StatementHref}}">{{.StatementShort}}</a></span>
-          </div>
-          <span class="ss-status-badge ss-status-{{.Status}}">{{.StatusLabel}}</span>
-        </header>
-
-        <div class="ss-columns">
-          <div class="ss-col">
-            <h3 class="ss-col-title">Hva partiet sa</h3>
-            <p class="ss-col-meta">
-              <span>{{.WordSourceKind}}</span>{{if .WordTopic}} · <span>{{.WordTopic}}</span>{{end}}{{if .WordWhere}} · <span>{{.WordWhere}}</span>{{end}}
-            </p>
-            {{if .WordIsVerbatim}}
-            <blockquote class="ss-quote">«{{.WordQuote}}»</blockquote>
-            {{else}}
-            <p class="ss-body">{{.WordQuote}}</p>
-            {{end}}
-            {{if .HasCodedWord}}
-            <p class="ss-pos-line">Kodet posisjon i utsagnet: <strong>{{.WordPositionWord}}</strong> ({{.WordPositionLabel}})</p>
-            {{end}}
-            <p class="ss-source-line">
-              Kilde: {{if .WordSourceURL}}<a href="{{.WordSourceURL}}" target="_blank" rel="noopener">{{.WordSourceName}} <span aria-hidden="true">↗</span></a>{{else}}{{.WordSourceName}}{{end}}
-            </p>
-          </div>
-
-          <div class="ss-col">
-            <h3 class="ss-col-title">Hva partiet stemte i Stortinget</h3>
-            <p class="ss-col-meta">
-              <span>{{.ActionType}}</span> · <span class="date-cell">{{.ActionDate}}</span> · <strong>{{.ActionPositionWord}}</strong> ({{.ActionPositionLabel}})
-            </p>
-            <p class="ss-body">{{.ActionSummary}}</p>
-            {{if .ActionExcerpt}}
-            <blockquote class="ss-quote ss-quote-action">«{{.ActionExcerpt}}»</blockquote>
-            {{end}}
-            <p class="ss-source-line">
-              Kilde: {{if .ActionSourceURL}}<a href="{{.ActionSourceURL}}" target="_blank" rel="noopener">{{.ActionSourceName}} <span aria-hidden="true">↗</span></a>{{else}}{{.ActionSourceName}}{{end}}
-            </p>
-            <p class="ss-detail-link">
-              <a href="{{.StatementHref}}">Åpne alle kildene på utsagn {{.StatementNumber}} <span aria-hidden="true">→</span></a>
-            </p>
-          </div>
-
-          <div class="ss-col ss-col-context">
-            <h3 class="ss-col-title">Kontekst</h3>
-            <p class="ss-body">{{.ContextNote}}</p>
-            <dl class="ss-facts">
-              <div>
-                <dt>Samlet vurdering</dt>
-                <dd>{{.CellPositionText}}</dd>
-              </div>
-              <div>
-                <dt>Evidensstyrke</dt>
-                <dd>{{.CellEvidensstyrke}}</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </article>
+      {{if .Filtered}}
+      <div class="ss-list">
+        {{range .Rows}}
+        {{template "sagt-stemt-card" .}}
+        {{end}}
+      </div>
+      {{else}}
+      {{if .CodedRows}}
+      <div class="ss-list">
+        {{range .CodedRows}}
+        {{template "sagt-stemt-card" .}}
+        {{end}}
+      </div>
       {{end}}
-    </div>
+      {{if .KobletRows}}
+      <details class="ss-koblet-details">
+        <summary>Vis alle {{len .KobletRows}} programpunkter koblet til vedtak (ikke tallkodet i partiprogrammet)</summary>
+        <div class="ss-list">
+          {{range .KobletRows}}
+          {{template "sagt-stemt-card" .}}
+          {{end}}
+        </div>
+      </details>
+      {{end}}
+      {{end}}
     {{else}}
     <p class="prose-lede">
       Ingen sammenligninger passer til valgt filter. <a href="/sagt-og-stemt#sammenligninger">Vis alle {{.TotalRows}} sammenligninger</a>.
@@ -209,3 +173,67 @@
 
 </body>
 </html>
+
+{{define "sagt-stemt-card"}}
+<article class="ss-card ss-card-{{.Status}}">
+  <header class="ss-card-head">
+    <div class="ss-card-id">
+      <span class="party-tag"><span class="rom-dot rom-dot-{{.PartyID}}" aria-hidden="true"></span>{{.PartyName}}</span>
+      <span class="ss-stmt-ref">Utsagn {{.StatementNumber}}: <a href="{{.StatementHref}}">{{.StatementShort}}</a></span>
+    </div>
+    <span class="ss-status-badge ss-status-{{.Status}}">{{.StatusLabel}}</span>
+  </header>
+
+  <div class="ss-columns">
+    <div class="ss-col">
+      <h3 class="ss-col-title">Hva partiet sa</h3>
+      <p class="ss-col-meta">
+        <span>{{.WordSourceKind}}</span>{{if .WordTopic}} · <span>{{.WordTopic}}</span>{{end}}{{if .WordWhere}} · <span>{{.WordWhere}}</span>{{end}}
+      </p>
+      {{if .WordIsVerbatim}}
+      <blockquote class="ss-quote">«{{.WordQuote}}»</blockquote>
+      {{else}}
+      <p class="ss-body">{{.WordQuote}}</p>
+      {{end}}
+      {{if .HasCodedWord}}
+      <p class="ss-pos-line">Kodet posisjon i utsagnet: <strong>{{.WordPositionWord}}</strong> ({{.WordPositionLabel}})</p>
+      {{end}}
+      <p class="ss-source-line">
+        Kilde: {{if .WordSourceURL}}<a href="{{.WordSourceURL}}" target="_blank" rel="noopener">{{.WordSourceName}} <span aria-hidden="true">↗</span></a>{{else}}{{.WordSourceName}}{{end}}
+      </p>
+    </div>
+
+    <div class="ss-col">
+      <h3 class="ss-col-title">Hva partiet stemte i Stortinget</h3>
+      <p class="ss-col-meta">
+        <span>{{.ActionType}}</span> · <span class="date-cell">{{.ActionDate}}</span> · <strong>{{.ActionPositionWord}}</strong> ({{.ActionPositionLabel}})
+      </p>
+      <p class="ss-body">{{.ActionSummary}}</p>
+      {{if .ActionExcerpt}}
+      <blockquote class="ss-quote ss-quote-action">«{{.ActionExcerpt}}»</blockquote>
+      {{end}}
+      <p class="ss-source-line">
+        Kilde: {{if .ActionSourceURL}}<a href="{{.ActionSourceURL}}" target="_blank" rel="noopener">{{.ActionSourceName}} <span aria-hidden="true">↗</span></a>{{else}}{{.ActionSourceName}}{{end}}
+      </p>
+      <p class="ss-detail-link">
+        <a href="{{.StatementHref}}">Åpne alle kildene på utsagn {{.StatementNumber}} <span aria-hidden="true">→</span></a>
+      </p>
+    </div>
+
+    <div class="ss-col ss-col-context">
+      <h3 class="ss-col-title">Kontekst</h3>
+      <p class="ss-body">{{.ContextNote}}</p>
+      <dl class="ss-facts">
+        <div>
+          <dt>Samlet vurdering</dt>
+          <dd>{{.CellPositionText}}</dd>
+        </div>
+        <div>
+          <dt>Evidensstyrke</dt>
+          <dd>{{.CellEvidensstyrke}}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</article>
+{{end}}

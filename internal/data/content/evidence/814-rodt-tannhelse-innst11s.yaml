@@ -38,8 +38,8 @@ source_url: https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/In
 claim_confidence: dokumentert
 context_note: 'Kodet +1. «År for år» er den bærende formuleringen: Rødt beskriver en gradvis
   opptrapping, ikke en bindende universell rett innen 2030, og det er mekanismen utsagnet
-  spør om. Det er konsistent med Rødts egen stemme 2025-06-04 (rad ev-2025-06-04-rodt-tannhelse-universell-mot,
-  +1, i voteringa den raden siterer: Rødt 0 for og 5 mot SVs forslag om en bindende 2030-frist).
+  spør om. Det er konsistent med Rødts egen stemme 2025-06-04 (+1,
+  i voteringen den kilden siterer: Rødt 0 for og 5 mot SVs forslag om en bindende 2030-frist).
   Samtidig viser samme merknad hvorfor kodingen ikke kan bli ren: Rødt skriver at «[d]ette
   medlem peker på at det er nødvendig å sikre like helserettigheter til alle» og at «[m]ålet
   for helsepolitikken må være å utjevne forskjellene og sikre lik rett til helsehjelp for
@@ -60,6 +60,6 @@ context_note: 'Kodet +1. «År for år» er den bærende formuleringen: Rødt be
   krever at en rad uttaler seg om forpliktelsen, og denne merknaden koder virkemiddelet og
   hviler på at Rødt ikke binder seg til 2030 — altså på fravær. Selve artefaktet er beholdt:
   sitatet, kilden og resonnementet står, slik at endringen kan leses og etterprøves. Cellens
-  2025-bein bæres av voteringa i ev-2025-06-04-rodt-tannhelse-universell-mot, der Rødt stemte
+  2025-bein bæres av voteringen 2025-06-04, der Rødt stemte
   mot et forslag om en bindende 2030-frist. Se LOOP-TRACKS.md.'
 retrieved_at: '2026-10-29'

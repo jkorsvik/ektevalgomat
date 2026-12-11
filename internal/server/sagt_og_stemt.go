@@ -91,6 +91,8 @@ type sagtStemtView struct {
 	Filtered       bool
 	PartySummaries []sagtStemtPartySummary
 	Rows           []sagtStemtRow
+	CodedRows      []sagtStemtRow
+	KobletRows     []sagtStemtRow
 }
 
 var wordEvidenceTypes = map[string]bool{
@@ -103,6 +105,94 @@ var wordEvidenceTypes = map[string]bool{
 
 func isWordEvidence(e data.Evidence) bool {
 	return e.SourceTier == "C" || wordEvidenceTypes[e.EvidenceType]
+}
+
+// samePositionDirection reports whether two coded positions share the same
+// sign/direction (both positive, both negative, or both neutral 0).
+func samePositionDirection(a, b *int) bool {
+	if a == nil || b == nil {
+		return false
+	}
+	return (*a > 0 && *b > 0) || (*a < 0 && *b < 0) || (*a == 0 && *b == 0)
+}
+
+// hasOuterQuotePair reports whether s is wrapped in a single outer pair of
+// open/close delimiters (as opposed to two separate quoted phrases like
+// «A» og «B»).
+func hasOuterQuotePair(s, open, close string) bool {
+	if !strings.HasPrefix(s, open) || !strings.HasSuffix(s, close) {
+		return false
+	}
+	if len(s) < len(open)+len(close) {
+		return false
+	}
+	inner := s[len(open) : len(s)-len(close)]
+	if open == close {
+		return !strings.Contains(inner, open)
+	}
+	depth := 0
+	for i := 0; i < len(inner); {
+		if strings.HasPrefix(inner[i:], open) {
+			depth++
+			i += len(open)
+			continue
+		}
+		if strings.HasPrefix(inner[i:], close) {
+			if depth == 0 {
+				return false
+			}
+			depth--
+			i += len(close)
+			continue
+		}
+		i++
+	}
+	return depth == 0
+}
+
+// cleanGuillemetQuote strips outer quotation marks (straight double quotes,
+// curly double quotes, or Norwegian guillemets) and converts any remaining
+// inner guillemets to single quotes so rendering inside «...» never produces
+// doubled delimiters like «"..."» or ««...»».
+func cleanGuillemetQuote(s string) string {
+	s = strings.TrimSpace(s)
+	for {
+		prev := s
+		switch {
+		case hasOuterQuotePair(s, `"`, `"`):
+			s = strings.TrimSpace(s[1 : len(s)-1])
+		case hasOuterQuotePair(s, "«", "»"):
+			s = strings.TrimSpace(strings.TrimSuffix(strings.TrimPrefix(s, "«"), "»"))
+		case hasOuterQuotePair(s, "“", "”"):
+			s = strings.TrimSpace(strings.TrimSuffix(strings.TrimPrefix(s, "“"), "”"))
+		default:
+			if strings.HasPrefix(s, `"`) && !strings.Contains(s[1:], `"`) {
+				s = strings.TrimSpace(strings.TrimPrefix(s, `"`))
+			}
+			if strings.HasSuffix(s, `"`) && !strings.Contains(s[:len(s)-1], `"`) {
+				s = strings.TrimSpace(strings.TrimSuffix(s, `"`))
+			}
+		}
+		if s == prev {
+			break
+		}
+	}
+	if strings.Contains(s, "«") || strings.Contains(s, "»") {
+		s = strings.ReplaceAll(s, "«", "‘")
+		s = strings.ReplaceAll(s, "»", "’")
+	}
+	return s
+}
+
+func splitSagtStemtRows(rows []sagtStemtRow) (coded, koblet []sagtStemtRow) {
+	for _, r := range rows {
+		if r.Status == sagtStemtStatusKoblet {
+			koblet = append(koblet, r)
+		} else {
+			coded = append(coded, r)
+		}
+	}
+	return coded, koblet
 }
 
 func wordSourceKindLabel(e data.Evidence) string {
@@ -207,8 +297,8 @@ func buildSagtStemtView(ds *data.Dataset, snapshotDate string) sagtStemtView {
 		for pIdx, party := range ds.Parties {
 			cellItems := ds.EvidenceForCell(stmt.ID, party.ID)
 
-			// Collect Tier-A official parliamentary actions (excluding floor speeches
-			// so a single plenumsinnlegg is never compared against itself).
+			// Collect Tier-A official parliamentary actions (excluding all word
+			// evidence types so a speech/statement is never compared against itself).
 			var actionEvs []data.Evidence
 			var codedWordEvs []data.Evidence
 			var uncodedWordEvs []data.Evidence
@@ -220,17 +310,12 @@ func buildSagtStemtView(ds *data.Dataset, snapshotDate string) sagtStemtView {
 						uncodedWordEvs = append(uncodedWordEvs, e)
 					}
 				}
-				if e.SourceTier == "A" && e.Position != nil && e.EvidenceType != "plenumsinnlegg" {
+				if e.SourceTier == "A" && e.Position != nil && !isWordEvidence(e) {
 					actionEvs = append(actionEvs, e)
 				}
 			}
 
 			if len(actionEvs) == 0 {
-				continue
-			}
-
-			progEntries := progByCell[stmt.ID+"\x00"+party.ID]
-			if len(progEntries) == 0 && len(codedWordEvs) == 0 && len(uncodedWordEvs) == 0 {
 				continue
 			}
 
@@ -247,6 +332,24 @@ func buildSagtStemtView(ds *data.Dataset, snapshotDate string) sagtStemtView {
 			})
 			topAction := actionEvs[0]
 
+			// Guard against self-comparison by ID as well.
+			filterOutTop := func(in []data.Evidence) []data.Evidence {
+				out := make([]data.Evidence, 0, len(in))
+				for _, e := range in {
+					if e.ID != topAction.ID {
+						out = append(out, e)
+					}
+				}
+				return out
+			}
+			codedWordEvs = filterOutTop(codedWordEvs)
+			uncodedWordEvs = filterOutTop(uncodedWordEvs)
+
+			progEntries := progByCell[stmt.ID+"\x00"+party.ID]
+			if len(progEntries) == 0 && len(codedWordEvs) == 0 && len(uncodedWordEvs) == 0 {
+				continue
+			}
+
 			row := sagtStemtRow{
 				StatementID:         stmt.ID,
 				StatementNumber:     stmt.Number,
@@ -260,7 +363,7 @@ func buildSagtStemtView(ds *data.Dataset, snapshotDate string) sagtStemtView {
 				ActionDate:          dateNO(topAction.Date),
 				ActionType:          actionTypeLabel(topAction.EvidenceType),
 				ActionSummary:       strings.TrimSpace(topAction.ScanSummary),
-				ActionExcerpt:       strings.TrimSpace(topAction.VerbatimExcerpt),
+				ActionExcerpt:       cleanGuillemetQuote(topAction.VerbatimExcerpt),
 				ActionPositionWord:  scoring.PositionWord(topAction.Position),
 				ActionPositionLabel: scoring.PositionLabel(topAction.Position),
 				ActionSourceName:    strings.TrimSpace(topAction.SourceName),
@@ -274,6 +377,7 @@ func buildSagtStemtView(ds *data.Dataset, snapshotDate string) sagtStemtView {
 			// Pick the documented word: prefer a coded word evidence item when one
 			// exists (enabling direct coded comparison), otherwise use the verbatim
 			// 2025-2029 programme point, otherwise an uncoded Tier-C/word item.
+			var wordPos *int
 			switch {
 			case len(codedWordEvs) > 0:
 				sort.SliceStable(codedWordEvs, func(i, j int) bool {
@@ -283,10 +387,11 @@ func buildSagtStemtView(ds *data.Dataset, snapshotDate string) sagtStemtView {
 					return codedWordEvs[i].ID > codedWordEvs[j].ID
 				})
 				w := codedWordEvs[0]
+				wordPos = w.Position
 				populateRowWordFromEvidence(&row, w)
 			case len(progEntries) > 0:
 				pe := progEntries[0]
-				row.WordQuote = strings.TrimSpace(pe.point.Quote)
+				row.WordQuote = cleanGuillemetQuote(pe.point.Quote)
 				row.WordIsVerbatim = true
 				row.WordSourceKind = "Partiprogram 2025–2029"
 				row.WordTopic = strings.TrimSpace(pe.point.Topic)
@@ -327,7 +432,7 @@ func buildSagtStemtView(ds *data.Dataset, snapshotDate string) sagtStemtView {
 				}
 				ulikTotal++
 				summaries[pIdx].Ulik++
-			case row.HasCodedWord:
+			case row.HasCodedWord && samePositionDirection(wordPos, topAction.Position):
 				row.Status = sagtStemtStatusSamme
 				row.StatusLabel = "Samme retning"
 				if cell.ConsistencyKind == scoring.ConsistencyConsistent || cell.ConsistencyKind == scoring.ConsistencySameDirectionShift {
@@ -346,7 +451,12 @@ func buildSagtStemtView(ds *data.Dataset, snapshotDate string) sagtStemtView {
 			default:
 				row.Status = sagtStemtStatusKoblet
 				row.StatusLabel = "Programpunkt koblet til vedtak"
-				if cell.Konsistens != "" &&
+				if row.HasCodedWord {
+					row.ContextNote = fmt.Sprintf(
+						"Det dokumenterte utsagnet (%s) og stortingshandlingen (%s) har ikke samme retning; begge vises side om side (samlet vurdering: %s).",
+						row.WordPositionLabel, row.ActionPositionLabel, cell.PositionText(),
+					)
+				} else if cell.Konsistens != "" &&
 					cell.Konsistens != "Ikke nok data til å vurdere utvikling over tid" &&
 					cell.Konsistens != "Ingen evidens innhentet ennå" {
 					row.ContextNote = fmt.Sprintf(
@@ -380,6 +490,8 @@ func buildSagtStemtView(ds *data.Dataset, snapshotDate string) sagtStemtView {
 		return partyIndex[rows[i].PartyID] < partyIndex[rows[j].PartyID]
 	})
 
+	codedRows, kobletRows := splitSagtStemtRows(rows)
+
 	return sagtStemtView{
 		Meta: meta(
 			"Sagt mot stemt · ord og stortingsvedtak side om side · Ekte valgomat",
@@ -396,11 +508,13 @@ func buildSagtStemtView(ds *data.Dataset, snapshotDate string) sagtStemtView {
 		KobletTotal:    kobletTotal,
 		PartySummaries: summaries,
 		Rows:           rows,
+		CodedRows:      codedRows,
+		KobletRows:     kobletRows,
 	}
 }
 
 func populateRowWordFromEvidence(row *sagtStemtRow, w data.Evidence) {
-	if ex := strings.TrimSpace(w.VerbatimExcerpt); ex != "" {
+	if ex := cleanGuillemetQuote(w.VerbatimExcerpt); ex != "" {
 		row.WordQuote = ex
 		row.WordIsVerbatim = true
 	} else {
@@ -458,6 +572,7 @@ func filterSagtStemtView(base sagtStemtView, partyID, status string) sagtStemtVi
 		matched = append(matched, r)
 	}
 	out.Rows = matched
+	out.CodedRows, out.KobletRows = splitSagtStemtRows(matched)
 	out.ShownCount = len(matched)
 	return out
 }

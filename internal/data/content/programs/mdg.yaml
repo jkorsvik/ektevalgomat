@@ -13,6 +13,8 @@ points:
     quote: "Opprette et åpent tilgjengelig lobbyregister for Stortinget."
     where: "Kap. 4.6 Demokrati, s. 65"
     statements: ["utsagn-01"]
+    word_positions: {utsagn-01: 2}
+    word_position_note: "Programmet går direkte inn for å opprette et åpent tilgjengelig lobbyregister for Stortinget."
     # begrunnelse: sier åpent lobbyregister for Stortinget
   - dimension: "Demokratisk åpenhet"
     topic: "Offentlighetsloven og sanksjoner"
@@ -56,11 +58,17 @@ points:
     topic: "EUs energipakke i norsk rett"
     quote: "Arbeide for at EUs ren energi-pakke (Clean Energy Package) blir implementert i norsk rett i sin helhet."
     where: "Kap. 7.6 Europapolitikk, s. 107"
+    statements: ["utsagn-07"]
+    word_positions: {utsagn-07: 2}
+    word_position_note: "Programmet går uttrykkelig inn for full implementering av EUs ren energi-pakke i norsk rett."
+    # begrunnelse: vil implementere EUs ren energi-pakke i norsk rett i sin helhet
   - dimension: "Norsk handlefrihet"
     topic: "Europeisk kraftmarked og sjøkabler"
     quote: "Sikre at Norges energiressurser inngår i et mangfoldig og desentralisert felles kraftmarked med resten av Europa og bidrar til å erstatte fossil med fornybar energi, blant annet med å videreføre sjøkabler til våre naboland."
     where: "Kap. 7.6 Europapolitikk, s. 107"
     statements: ["utsagn-09"]
+    word_positions: {utsagn-09: 2}
+    word_position_note: "Programmet går direkte inn for å videreføre sjøkabler til nabolandene i et felles europeisk kraftmarked."
     # begrunnelse: vil at norsk kraft inngår i et felles europeisk marked
   - dimension: "Norsk handlefrihet"
     topic: "Nasjonalt eierskap til kritisk infrastruktur"
@@ -113,6 +121,8 @@ points:
     quote: "Gjøre programvare utviklet av eller på vegne av det offentlige tilgjengelig under frie lisenser og sikre at det offentlige tilrettelegger for bruk av fri programvare, åpen kildekode, åpne filformater og standarder i sin virksomhet der det er hensiktsmessig."
     where: "Kap. 4.7 Digitalisering og kunstig intelligens, s. 67"
     statements: ["utsagn-23"]
+    word_positions: {utsagn-23: 2}
+    word_position_note: "Programmet går uttrykkelig inn for åpne lisenser og tilrettelegging for åpen kildekode i offentlig sektor."
     # begrunnelse: vil gjøre offentlig programvare til åpen kildekode
   - dimension: "Teknologisk kapasitet"
     topic: "Digital kompetanse i offentlig forvaltning"
@@ -167,12 +177,16 @@ points:
     quote: "Innføre et gratis, sunt og bærekraftig skolemåltid."
     where: "Kap. 2.2.4 Skole og opplæring, s. 30"
     statements: ["utsagn-35"]
+    word_positions: {utsagn-35: 2}
+    word_position_note: "Programmet går direkte inn for å innføre et gratis, sunt skolemåltid."
     # begrunnelse: vil innføre et gratis skolemåltid
   - dimension: "Universell grunnmur"
     topic: "Moderasjonsordning for barnehage"
     quote: "Sikre moderasjonsordninger som gjør at familiens økonomi ikke blir et hinder for at barna får gå i barnehage."
     where: "Kap. 2.2.3 Barnehage, s. 29"
     statements: ["utsagn-34"]
+    word_positions: {utsagn-34: 1}
+    word_position_note: "Programmet vil sikre moderasjonsordninger slik at lav familieinntekt ikke hindrer barn i å gå i barnehage."
     # begrunnelse: vil ha moderasjonsordning så familiens økonomi ikke hindrer barnehage
   - dimension: "Universell grunnmur"
     topic: "Offentlig helsevesen for alle"
@@ -215,6 +229,8 @@ points:
     quote: "Arbeide for å halvere familiefattigdommen i Norge, blant annet ved å doble og skattlegge barnetrygden, øke barnetrygden for enslige forsørgere med 50 prosent, og prisjustere den hvert år."
     where: "Kap. 2.1.1 Fordeling og fattigdomsbekjempelse, s. 20"
     statements: ["utsagn-31"]
+    word_positions: {utsagn-31: -2}
+    word_position_note: "Programmet krever uttrykkelig å prisjustere barnetrygden hvert år, fremfor å la den fastsettes skjønnsmessig i årlige budsjetter."
     # begrunnelse: vil doble barnetrygden
   - dimension: "Barns muligheter"
     topic: "Barnets beste-prinsippet"

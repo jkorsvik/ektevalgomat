@@ -116,6 +116,16 @@ func samePositionDirection(a, b *int) bool {
 	return (*a > 0 && *b > 0) || (*a < 0 && *b < 0) || (*a == 0 && *b == 0)
 }
 
+// oppositePositionDirection reports whether two coded positions point in
+// genuinely opposite directions (one strictly positive, the other strictly
+// negative). A neutral/open position (0) is never treated as opposite.
+func oppositePositionDirection(a, b *int) bool {
+	if a == nil || b == nil {
+		return false
+	}
+	return (*a > 0 && *b < 0) || (*a < 0 && *b > 0)
+}
+
 // hasOuterQuotePair reports whether s is wrapped in a single outer pair of
 // open/close delimiters (as opposed to two separate quoted phrases like
 // «A» og «B»).
@@ -376,8 +386,10 @@ func buildSagtStemtView(ds *data.Dataset, snapshotDate string) sagtStemtView {
 
 			// Pick the documented word: prefer a coded word evidence item when one
 			// exists (enabling direct coded comparison), otherwise use the verbatim
-			// 2025-2029 programme point, otherwise an uncoded Tier-C/word item.
+			// 2025-2029 programme point (preferring one with WordPositions coded for
+			// this statement deterministically), otherwise an uncoded Tier-C/word item.
 			var wordPos *int
+			var wordPosNote string
 			switch {
 			case len(codedWordEvs) > 0:
 				sort.SliceStable(codedWordEvs, func(i, j int) bool {
@@ -391,6 +403,12 @@ func buildSagtStemtView(ds *data.Dataset, snapshotDate string) sagtStemtView {
 				populateRowWordFromEvidence(&row, w)
 			case len(progEntries) > 0:
 				pe := progEntries[0]
+				for _, cand := range progEntries {
+					if _, ok := cand.point.WordPositions[stmt.ID]; ok {
+						pe = cand
+						break
+					}
+				}
 				row.WordQuote = cleanGuillemetQuote(pe.point.Quote)
 				row.WordIsVerbatim = true
 				row.WordSourceKind = "Partiprogram 2025–2029"
@@ -398,7 +416,16 @@ func buildSagtStemtView(ds *data.Dataset, snapshotDate string) sagtStemtView {
 				row.WordWhere = strings.TrimSpace(pe.point.Where)
 				row.WordSourceName = strings.TrimSpace(pe.prog.SourceName)
 				row.WordSourceURL = strings.TrimSpace(pe.prog.SourceURL)
-				row.HasCodedWord = false
+				if pos, ok := pe.point.WordPositions[stmt.ID]; ok {
+					p := pos
+					wordPos = &p
+					row.HasCodedWord = true
+					row.WordPositionWord = scoring.PositionWord(wordPos)
+					row.WordPositionLabel = scoring.PositionLabel(wordPos)
+					wordPosNote = strings.TrimSpace(pe.point.WordPositionNote)
+				} else {
+					row.HasCodedWord = false
+				}
 			default:
 				sort.SliceStable(uncodedWordEvs, func(i, j int) bool {
 					if uncodedWordEvs[i].Date != uncodedWordEvs[j].Date {
@@ -409,16 +436,29 @@ func buildSagtStemtView(ds *data.Dataset, snapshotDate string) sagtStemtView {
 				populateRowWordFromEvidence(&row, uncodedWordEvs[0])
 			}
 
-			// Derive status and calm factual context strictly from scoring.ComputeCell.
+			// Derive cell summary strictly from scoring.ComputeCell (never from
+			// ProgramPoint.WordPositions) so quiz scores stay 100% unchanged.
 			cell := scoring.ComputeCell(ds, stmt.ID, party.ID)
 			row.CellPositionText = cell.PositionText()
 			row.CellEvidensstyrke = cell.Evidensstyrke
 			row.CellKonsistens = cell.Konsistens
 
+			ensureSentence := func(s string) string {
+				s = strings.TrimSpace(s)
+				if s == "" {
+					return ""
+				}
+				if strings.HasSuffix(s, ".") || strings.HasSuffix(s, "!") || strings.HasSuffix(s, "?") {
+					return s
+				}
+				return s + "."
+			}
+			noteSentence := ensureSentence(wordPosNote)
+
 			switch {
 			case cell.PositionDisagrees() || cell.ConsistencyKind == scoring.ConsistencyChangedOrSplit:
 				row.Status = sagtStemtStatusUlik
-				row.StatusLabel = "Endret posisjon / ulike kilder"
+				row.StatusLabel = "Ulik retning / skifte"
 				if cell.PositionDisagrees() {
 					row.ContextNote = fmt.Sprintf(
 						"Kildene på dette utsagnet peker i ulik retning over tid (%s). %s. Åpne utsagnssiden for hele tidslinjen.",
@@ -430,21 +470,44 @@ func buildSagtStemtView(ds *data.Dataset, snapshotDate string) sagtStemtView {
 						cell.Konsistens, cell.PositionText(), cell.Evidensstyrke,
 					)
 				}
+				if noteSentence != "" {
+					row.ContextNote = noteSentence + " " + row.ContextNote
+				}
+				ulikTotal++
+				summaries[pIdx].Ulik++
+			case row.HasCodedWord && oppositePositionDirection(wordPos, topAction.Position):
+				row.Status = sagtStemtStatusUlik
+				row.StatusLabel = "Ulik retning / skifte"
+				baseNote := fmt.Sprintf(
+					"Det dokumenterte utsagnet (%s) og stortingshandlingen (%s) peker i ulik retning. Samlet vurdering i valgomaten: %s (evidensstyrke: %s).",
+					row.WordPositionLabel, row.ActionPositionLabel, cell.PositionText(), cell.Evidensstyrke,
+				)
+				if noteSentence != "" {
+					row.ContextNote = noteSentence + " " + baseNote
+				} else {
+					row.ContextNote = baseNote
+				}
 				ulikTotal++
 				summaries[pIdx].Ulik++
 			case row.HasCodedWord && samePositionDirection(wordPos, topAction.Position):
 				row.Status = sagtStemtStatusSamme
 				row.StatusLabel = "Samme retning"
+				var baseNote string
 				if cell.ConsistencyKind == scoring.ConsistencyConsistent || cell.ConsistencyKind == scoring.ConsistencySameDirectionShift {
-					row.ContextNote = fmt.Sprintf(
+					baseNote = fmt.Sprintf(
 						"Både utsagn og stortingshandling er kodet i samme retning (%s). %s.",
 						cell.PositionText(), cell.Konsistens,
 					)
 				} else {
-					row.ContextNote = fmt.Sprintf(
+					baseNote = fmt.Sprintf(
 						"Både det dokumenterte utsagnet (%s) og stortingshandlingen (%s) er kodet i samme retning (evidensstyrke: %s).",
 						row.WordPositionLabel, row.ActionPositionLabel, cell.Evidensstyrke,
 					)
+				}
+				if noteSentence != "" {
+					row.ContextNote = noteSentence + " " + baseNote
+				} else {
+					row.ContextNote = baseNote
 				}
 				sammeTotal++
 				summaries[pIdx].Samme++
@@ -452,10 +515,15 @@ func buildSagtStemtView(ds *data.Dataset, snapshotDate string) sagtStemtView {
 				row.Status = sagtStemtStatusKoblet
 				row.StatusLabel = "Programpunkt koblet til vedtak"
 				if row.HasCodedWord {
-					row.ContextNote = fmt.Sprintf(
-						"Det dokumenterte utsagnet (%s) og stortingshandlingen (%s) har ikke samme retning; begge vises side om side (samlet vurdering: %s).",
+					baseNote := fmt.Sprintf(
+						"Det dokumenterte utsagnet (%s) og stortingshandlingen (%s) gir ikke entydig sammenfallende eller motsatt retning; begge vises side om side (samlet vurdering: %s).",
 						row.WordPositionLabel, row.ActionPositionLabel, cell.PositionText(),
 					)
+					if noteSentence != "" {
+						row.ContextNote = noteSentence + " " + baseNote
+					} else {
+						row.ContextNote = baseNote
+					}
 				} else if cell.Konsistens != "" &&
 					cell.Konsistens != "Ikke nok data til å vurdere utvikling over tid" &&
 					cell.Konsistens != "Ingen evidens innhentet ennå" {

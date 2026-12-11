@@ -299,6 +299,9 @@ func load() (*Dataset, error) {
 				// with a reason, in program_links_test.go — that test is
 				// the gate, so an eighth cannot appear unnoticed.
 			}
+			if err := validateProgramPointWordPositions(p.ID, i, pt); err != nil {
+				return nil, err
+			}
 		}
 		ds.programByID[p.ID] = p
 	}
@@ -370,6 +373,34 @@ func validateStatementPerspectives(s Statement) error {
 	}
 	if strings.TrimSpace(s.Perspectives.SourceNote) == "" {
 		return fmt.Errorf("statement %s: perspectives missing source_note", s.ID)
+	}
+	return nil
+}
+
+// validateProgramPointWordPositions enforces that optional /sagt-og-stemt
+// directional codings on a programme point never reference unlinked statements
+// and always stay within the canonical [-2, 2] scale.
+func validateProgramPointWordPositions(partyID string, idx int, pt ProgramPoint) error {
+	if len(pt.WordPositions) == 0 {
+		return nil
+	}
+	linked := make(map[string]bool, len(pt.Statements))
+	for _, sid := range pt.Statements {
+		linked[sid] = true
+	}
+	keys := make([]string, 0, len(pt.WordPositions))
+	for sid := range pt.WordPositions {
+		keys = append(keys, sid)
+	}
+	sort.Strings(keys)
+	for _, sid := range keys {
+		if !linked[sid] {
+			return fmt.Errorf("program %s point %d: word_positions key %q is not listed in statements", partyID, idx, sid)
+		}
+		pos := pt.WordPositions[sid]
+		if pos < -2 || pos > 2 {
+			return fmt.Errorf("program %s point %d: word_positions[%q] = %d out of range [-2, 2]", partyID, idx, sid, pos)
+		}
 	}
 	return nil
 }

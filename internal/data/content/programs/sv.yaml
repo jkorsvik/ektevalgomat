@@ -29,6 +29,10 @@ points:
     topic: "Energiunionen og energibyrået ACER"
     quote: "si nei til EUs fjerde energimarkedspakke og fornybardirektivet, og melde Norge ut av EUs energiunion og energibyrået ACER."
     where: "Kap. 1.6 Kraft på folkets og miljøets premisser, s. 13–14"
+    statements: ["utsagn-07"]
+    word_positions: {utsagn-07: -2}
+    word_position_note: "Programmet sier uttrykkelig nei til EUs fjerde energimarkedspakke og vil melde Norge ut av ACER."
+    # begrunnelse: vil si nei til fjerde energimarkedspakke og melde Norge ut av ACER
   - dimension: "Norsk handlefrihet"
     topic: "Nasjonal råderett og utenlandske baser"
     quote: "ha full nasjonal råderett på norsk jord og avvikle utenlandske baser"
@@ -47,6 +51,8 @@ points:
     quote: "opprette et statlig mineralselskap for bærekraftig utvinning av kritiske mineraler i Norge"
     where: "Kap. 2.12 Næring, s. 74–75"
     statements: ["utsagn-17"]
+    word_positions: {utsagn-17: 2}
+    word_position_note: "Programmet går direkte inn for å opprette et statlig mineralselskap for kritiske mineraler i Norge."
     # begrunnelse: vil opprette et statlig mineralselskap
   - dimension: "Forvaltning av fellesskapets ressurser / energi"
     topic: "Økt matselvforsyning"
@@ -62,6 +68,8 @@ points:
     quote: "utvikle egne skyløsninger for offentlig sektor"
     where: "Kap. 2.14 Demokrati, «Fellesskapets digitale makt», s. 86–87"
     statements: ["utsagn-19"]
+    word_positions: {utsagn-19: -2}
+    word_position_note: "Programmet vil utvikle egne offentlige skyløsninger fremfor å basere offentlig sektor på kommersielle skytjenester."
     # begrunnelse: vil utvikle egne skyløsninger for offentlig sektor
   - dimension: "Teknologisk kapasitet"
     topic: "Datatilsynet og kunstig intelligens"
@@ -105,6 +113,8 @@ points:
     quote: "skape en skole med muligheter for alle. Vi vil innføre gratis måltid hver dag på ungdomsskole og videregående skole."
     where: "Kap. 1.8 Et løft for ungdommen, s. 16–17"
     statements: ["utsagn-35"]
+    word_positions: {utsagn-35: 1}
+    word_position_note: "Programmet går inn for å innføre et daglig gratis skolemåltid på ungdomsskole og videregående skole."
     # begrunnelse: vil innføre gratis skolemåltid
   - dimension: "Barns muligheter"
     topic: "Retten til fritidsklubb"

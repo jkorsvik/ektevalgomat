@@ -30,6 +30,10 @@ points:
     topic: "EØS-avtalen sies opp"
     quote: "At EØS-avtalen sies opp og erstattes med en handelsavtale."
     where: "Et organisert arbeidsliv (s. 11)"
+    statements: ["utsagn-07"]
+    word_positions: {utsagn-07: -2}
+    word_position_note: "Programmet krever å si opp EØS-avtalen, som er motsatt av å beholde dagens EØS-tilknytning til EUs energimarkedsregelverk."
+    # begrunnelse: vil si opp EØS-avtalen og erstatte den med en handelsavtale
   - dimension: "Norsk handlefrihet"
     topic: "Reservasjonsretten mot EU-direktiver"
     quote: "Før dette skjer, må reservasjonsretten i avtalen benyttes overfor EU-direktiver som svekker fagbevegelsen og faglige rettigheter."
@@ -47,6 +51,8 @@ points:
     quote: "Nasjonal kontroll over kraften vår, og en makspris på strøm for husholdninger, industri og næringsliv."
     where: "Kamp mot Forskjells-Norge (s. 4)"
     statements: ["utsagn-12"]
+    word_positions: {utsagn-12: -2}
+    word_position_note: "Programmet krever en nasjonal makspris på strøm for husholdninger, industri og næringsliv fremfor rene støtteordninger."
     # begrunnelse: vil ha nasjonal kontroll over kraften og en makspris på strøm
   - dimension: "Forvaltning av fellesskapets ressurser / energi"
     topic: "Rettferdig grunnrentebeskatning"

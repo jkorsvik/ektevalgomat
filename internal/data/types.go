@@ -231,6 +231,17 @@ type ProgramPoint struct {
 	// empty field. A link is set by hand, with a stated reason, and the
 	// loader refuses one whose statement sits in another dimension.
 	Statements []string `yaml:"statements,omitempty"`
+	// WordPositions optionally records a per-statement directional coding
+	// ({-2, -1, 0, 1, 2}) for this verbatim programme quote on /sagt-og-stemt.
+	// Keyed by statement_id because one programme point can link to multiple
+	// statements with different polarities. Every key must appear in Statements.
+	// CRITICAL INVARIANT: WordPositions is NEVER read by scoring.ComputeCell or
+	// valgomat quiz scoring; it is used solely for side-by-side comparison on
+	// /sagt-og-stemt.
+	WordPositions map[string]int `yaml:"word_positions,omitempty"`
+	// WordPositionNote is an optional calm, factual 1-sentence Norwegian note
+	// explaining why the verbatim programme quote maps to WordPositions.
+	WordPositionNote string `yaml:"word_position_note,omitempty"`
 }
 
 // Budget is one statsbudsjett, collected and analysed as a whole: the

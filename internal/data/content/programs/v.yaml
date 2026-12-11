@@ -13,6 +13,8 @@ points:
   quote: Innføre et lobbyregister etter modell fra EU-institusjonene (EU Transparency Register), for å sikre åpenhet rundt politisk påvirkning.
   where: Kapittel 9 Demokrati og teknologi
   statements: ["utsagn-01"]
+  word_positions: {utsagn-01: 2}
+  word_position_note: "Programmet går direkte inn for å innføre et offentlig lobbyregister etter EU-modell."
   # begrunnelse: vil ha lobbyregister etter EU-modell
 - dimension: Demokratisk åpenhet
   topic: Sanksjoner mot brudd på offentleglova
@@ -53,6 +55,8 @@ points:
   quote: Starte arbeidet med å fornye det regulatoriske rammeverket for atomsikkerhet og kjernekraft i Norge, med sikte på å åpne for etablering og kommersiell drift av kjernekraft.
   where: Kapittel 1 Klima og natur / Energi
   statements: ["utsagn-13"]
+  word_positions: {utsagn-13: 2}
+  word_position_note: "Programmet vil starte arbeidet med å fornye regelverket for å åpne for etablering og kommersiell drift av kjernekraft."
   # begrunnelse: vil åpne for etablering av kjernekraft i Norge
 - dimension: Forvaltning av fellesskapets ressurser / energi
   topic: Enovas virkemiddelapparat
@@ -137,6 +141,8 @@ points:
   quote: Styrke beredskap innen kritisk infrastruktur og teknologi, både nasjonalt og i samarbeid med EU.
   where: Kapittel 6 Justis og beredskap
   statements: ["utsagn-41", "utsagn-42"]
+  word_positions: {utsagn-42: 1}
+  word_position_note: "Programmet vil styrke beredskapen innen kritisk infrastruktur og teknologi i samarbeid med EU."
   # begrunnelse: vil styrke beredskap i kritisk infrastruktur og teknologi, også med EU
 - dimension: Robusthet / adaptabilitet
   topic: Kommunal beredskap

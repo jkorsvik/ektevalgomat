@@ -15,6 +15,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/url"
+	"regexp"
 	"sort"
 	"strconv"
 	"strings"
@@ -601,10 +602,29 @@ func evidensstyrkeDots(label string) string {
 	}
 }
 
-// renderHTML executes a template into a buffer before writing to w, so a
-// template failure returns a clean HTTP 500 instead of 200 OK followed by
-// partial HTML and an appended error line.
-func renderHTML(w http.ResponseWriter, logger *slog.Logger, name string, tmpl *template.Template, data any, attrs ...any) {
+var packetIDRe = regexp.MustCompile(`\bpacket-0*([1-9][0-9]*)\b`)
+
+// packetLabel turns an internal audit packet ID like "packet-01" into the
+// localized Norwegian label "Stikkprøve 1".
+func packetLabel(id string) string {
+	if strings.HasPrefix(id, "packet-") {
+		if n, err := strconv.Atoi(strings.TrimPrefix(id, "packet-")); err == nil && n > 0 {
+			return fmt.Sprintf("Stikkprøve %d", n)
+		}
+	}
+	return id
+}
+
+// localizePacketRefs replaces inline "packet-01" references in audit prose with
+// "Stikkprøve 1" while leaving the underlying audit JSON untouched.
+func localizePacketRefs(s string) string {
+	return packetIDRe.ReplaceAllString(s, "Stikkprøve $1")
+}
+
+// renderHTMLStatus executes a template into a buffer before writing to w with
+// an explicit HTTP status code, so a template failure returns a clean HTTP 500
+// instead of partial HTML.
+func renderHTMLStatus(w http.ResponseWriter, logger *slog.Logger, status int, name string, tmpl *template.Template, data any, attrs ...any) {
 	var buf bytes.Buffer
 	if err := tmpl.Execute(&buf, data); err != nil {
 		logger.Error("render "+name, append([]any{"err", err}, attrs...)...)
@@ -612,9 +632,15 @@ func renderHTML(w http.ResponseWriter, logger *slog.Logger, name string, tmpl *t
 		return
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.WriteHeader(status)
 	if _, err := w.Write(buf.Bytes()); err != nil {
 		logger.Error("write "+name, append([]any{"err", err}, attrs...)...)
 	}
+}
+
+// renderHTML executes a template into a buffer before writing HTTP 200 OK to w.
+func renderHTML(w http.ResponseWriter, logger *slog.Logger, name string, tmpl *template.Template, data any, attrs ...any) {
+	renderHTMLStatus(w, logger, http.StatusOK, name, tmpl, data, attrs...)
 }
 
 // New builds the full handler. Panics on template or dataset errors —
@@ -657,14 +683,16 @@ func New(logger *slog.Logger) http.Handler {
 			}
 			return id
 		},
-		"nav":           func() []navLink { return navLinks },
-		"coreNav":       coreNavLinks,
-		"exploreNav":    exploreNavLinks,
-		"metaNav":       metaNavLinks,
-		"isExplorePath": isExplorePath,
-		"nok":           nok,
-		"dateNO":        dateNO,
-		"pct":           pct,
+		"nav":                func() []navLink { return navLinks },
+		"coreNav":            coreNavLinks,
+		"exploreNav":         exploreNavLinks,
+		"metaNav":            metaNavLinks,
+		"isExplorePath":      isExplorePath,
+		"nok":                nok,
+		"dateNO":             dateNO,
+		"pct":                pct,
+		"packetLabel":        packetLabel,
+		"localizePacketRefs": localizePacketRefs,
 	}
 
 	// Every page shares partials.tmpl ({{template "head"}}, {{template
@@ -695,10 +723,32 @@ func New(logger *slog.Logger) http.Handler {
 	bidraTmpl := page("bidra.html.tmpl")
 	folgPengeneTmpl := page("folg_pengene.html.tmpl")
 	sagtStemtTmpl := page("sagt_og_stemt.html.tmpl")
+	notFoundTmpl := page("notfound.html.tmpl")
+
+	renderNotFound := func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasPrefix(r.URL.Path, "/api/") {
+			http.NotFound(w, r)
+			return
+		}
+		vm := struct {
+			Meta pageMeta
+		}{
+			Meta: pageMeta{
+				Title:       "Siden finnes ikke · Ekte valgomat",
+				Description: "Fant ikke siden du lette etter på Ekte valgomat.",
+			},
+		}
+		renderHTMLStatus(w, logger, http.StatusNotFound, "notfound", notFoundTmpl, vm, "path", r.URL.Path)
+	}
 
 	state := initStartupState(ds)
 
 	mux := http.NewServeMux()
+
+	mux.HandleFunc("GET /robots.txt", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		_, _ = io.WriteString(w, "User-agent: *\nAllow: /\n\nSitemap: https://ektevalgomat.no/sitemap.xml\n")
+	})
 
 	mux.HandleFunc("GET /sitemap.xml", func(w http.ResponseWriter, r *http.Request) {
 		sitemap(w, r, ds)
@@ -710,6 +760,10 @@ func New(logger *slog.Logger) http.Handler {
 	})
 
 	mux.Handle("GET /static/", cacheStatic(http.FileServerFS(web.Static)))
+
+	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
+		renderNotFound(w, r)
+	})
 
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		data := struct {
@@ -750,7 +804,7 @@ func New(logger *slog.Logger) http.Handler {
 	mux.HandleFunc("GET /utsagn/{number}", func(w http.ResponseWriter, r *http.Request) {
 		n, err := strconv.Atoi(r.PathValue("number"))
 		if err != nil {
-			http.NotFound(w, r)
+			renderNotFound(w, r)
 			return
 		}
 		if n == 43 {
@@ -766,7 +820,7 @@ func New(logger *slog.Logger) http.Handler {
 			}
 		}
 		if found == nil {
-			http.NotFound(w, r)
+			renderNotFound(w, r)
 			return
 		}
 		page := buildStatementPage(ds, *found)
@@ -825,7 +879,7 @@ func New(logger *slog.Logger) http.Handler {
 	mux.HandleFunc("GET /parti/{id}", func(w http.ResponseWriter, r *http.Request) {
 		party, ok := ds.Party(r.PathValue("id"))
 		if !ok {
-			http.NotFound(w, r)
+			renderNotFound(w, r)
 			return
 		}
 		page := buildPartyProgramPage(ds, party)
@@ -905,7 +959,7 @@ func New(logger *slog.Logger) http.Handler {
 	mux.HandleFunc("GET /budsjett", func(w http.ResponseWriter, r *http.Request) {
 		view, ok := buildBudgetView(ds, "budsjett-2027")
 		if !ok {
-			http.NotFound(w, r)
+			renderNotFound(w, r)
 			return
 		}
 		// The party-budget table drills down to the posts of one rammeområde. It is a

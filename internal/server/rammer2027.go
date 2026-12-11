@@ -171,6 +171,37 @@ func partyShortLabel(ds *data.Dataset, pid string) string {
 	return pid
 }
 
+// budget2027AreaSplit sums deviations from Prop. 1 S separately for
+// expenditure-side areas (1..20) and tax/dividend revenue areas (21..22),
+// where Stortinget books revenues with a minus sign.
+func budget2027AreaSplit(f data.BudgetFrames2027, key string) (spendingChangeKr, revenueChangeKr int64) {
+	for _, a := range f.Areas {
+		val, ok := a.Values[key]
+		if !ok {
+			continue
+		}
+		if a.Area >= 21 {
+			revenueChangeKr += val.ChangeKr
+		} else {
+			spendingChangeKr += val.ChangeKr
+		}
+	}
+	return spendingChangeKr, revenueChangeKr
+}
+
+// cleanProposalText tidies verified typographical artefacts in Stortinget's raw
+// voteringsforslag text (e.g. duplicate "mrd. kroner mill. kroner" in Forslag
+// nr. 82 and an unmatched trailing "»" without an opening "«" in Forslag nr. 83)
+// without mutating the verbatim raw dataset in rammer-2027.json.
+func cleanProposalText(text string) string {
+	cleaned := strings.ReplaceAll(text, "mrd. kroner mill. kroner", "mrd. kroner")
+	cleaned = strings.TrimSpace(cleaned)
+	if strings.HasSuffix(cleaned, "»") && !strings.Contains(cleaned, "«") {
+		cleaned = strings.TrimSuffix(cleaned, "»")
+	}
+	return cleaned
+}
+
 func buildRammer2027Section(ds *data.Dataset) rammer2027Section {
 	f := data.BudgetFrames2027Data()
 
@@ -217,7 +248,7 @@ func buildRammer2027Section(ds *data.Dataset) rammer2027Section {
 			Number:      p.Number,
 			Proposer:    p.Proposer,
 			PartyLabels: strings.Join(labels, ", "),
-			Text:        p.Text,
+			Text:        cleanProposalText(p.Text),
 		})
 	}
 

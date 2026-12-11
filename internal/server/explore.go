@@ -175,8 +175,9 @@ func exploreSource(href string) string {
 		return fmt.Sprintf("Datoene på de %s påstandene og %s voteringene, ikke datoene de ble publisert.",
 			thousands(len(data.Store.Evidence)), thousands(len(data.Votes())))
 	case "/personer":
-		return fmt.Sprintf("%s representanter med %s daterte roller, %s komitéplass og %s navngitte stemmer.",
-			thousands(len(data.People())), thousands(countRoles()), thousands(ci.Counts["memberships"]),
+		return fmt.Sprintf("%s representanter med %s daterte roller, %s og %s navngitte stemmer.",
+			thousands(len(data.People())), thousands(countRoles()),
+			pluralNO(ci.Counts["memberships"], "komitéplass", "komitéplasser"),
 			thousands(pv.RepresentativeRows))
 	case "/makt":
 		return fmt.Sprintf("Stortingssalen og regjeringsapparatet: %s representanter, %s statsråd, %s partier.",
@@ -223,13 +224,22 @@ func exploreGap(href string) string {
 	case "/folg-pengene":
 		return "Norge har ingen offentlig logg over lobbyvirksomhet — hvem som betaler for å påvirke statsråder og stortingskomiteer er ikke synlig i åpne registre."
 	case "/budsjett":
-		return "Budsjettall er partienes egne forslag, ikke vedtatte bevilgninger."
+		return "Rammevedtaket for 2027 ble vedtatt 7. desember 2026 (52–49), mens fagkomiteenes innstillinger (Innst. 3 S–16 S) og endelig saldering gjenstår; partienes detaljerte postforslag under gjelder 2025–2026."
 	case "/penger":
 		return "Tallene sier hvor mye partiet får, ikke hvem som ga det."
 	case "/eierskap":
 		return "En eierpost sier ikke hvordan selskapet styres i praksis."
 	}
 	return ""
+}
+
+// pluralNO formats a count with Norwegian singular ("1 komitéplass") or plural
+// ("183 komitéplasser") noun inflection.
+func pluralNO(n int, singular, plural string) string {
+	if n == 1 {
+		return thousands(n) + " " + singular
+	}
+	return thousands(n) + " " + plural
 }
 
 // countRoles is the number of dated roles across all person records.

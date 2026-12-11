@@ -25,7 +25,7 @@ func TestPersonerPageRenders(t *testing.T) {
 	for _, want := range []string{
 		"<h1>Personer</h1>",
 		"Stortingsrepresentant",
-		"Øyeblikksbilde",
+		"Utsagn per " + SnapshotDate,
 		"ikke avsluttet i registeret",
 		"Vervregisteret ajourført " + data.VervSnapshotDate(),
 	} {

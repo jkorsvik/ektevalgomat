@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{template "head" .Meta}}
+<link rel="stylesheet" href="{{asset "/static/css/prose.css"}}">
+</head>
+<body>
+
+{{template "header" .}}
+
+<main id="main-content">
+  <h1>Siden finnes ikke</h1>
+  <p class="prose-lede">
+    Vi fant ingen side på denne adressen. Siden kan ha flyttet, eller lenken kan
+    inneholde en skrivefeil.
+  </p>
+  <p>Du kan gå videre til en av hovedsidene:</p>
+  <ul>
+    <li><a href="/">Ta valgomaten</a></li>
+    <li><a href="/utforsk">Utforsk alle utsagn og analyser</a></li>
+    <li><a href="/folg-pengene">Følg pengene på tvers av ni partier</a></li>
+    <li><a href="/partier">Les partiprogrammene og kildene</a></li>
+  </ul>
+</main>
+
+{{template "sitefooter"}}
+</body>
+</html>

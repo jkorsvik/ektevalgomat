@@ -88,6 +88,8 @@
 
     <p class="budget-status">Alle beløp i milliarder kroner, avrundet til én desimal (halvveis vekk fra null). Kolonnene etter Prop. 1 S viser avviket fra regjeringens forslag. Fordi alle seks alternative partibudsjetter og flertallets rammevedtak dekker samtlige 22 rammeområder i {{.Rammer2027.InnstDoc}} Tabell 3.2, er sumraden 100 % sammenlignbar på tvers av kolonnene (i motsetning til 2025–2026-tabellen lenger ned, der komitédekningen varierer). Vedtatt Forslag nr. 84 ligger +62,5 mill. kr over innstillingsforliket i Tabell 3.2 (begge avrunder til {{.Rammer2027.Totals.VedtattChange}} mrd. kr).</p>
 
+    <p class="budget-status"><strong>Slik leser du fortegnet i Tabell 3.2:</strong> I Stortingets budsjettregnskap føres inntektsområdene (rammeområde 21 <em>Skatter og avgifter</em> og 22 <em>Utbytte mv.</em>, samt netto petroleumsinntekter i område 12) med minustegn. På disse radene og i netto sumrad betyr <strong>minus (−)</strong> økte skatter/inntekter eller lavere netto uttak fra oljefondet, mens <strong>pluss (+)</strong> betyr økte utgifter eller skatte- og avgiftskutt.</p>
+
     <p class="party-budget-sort">
       Rekkefølge:
       <a href="/budsjett#rammevedtak-2027"{{if not .Rammer2027.Sort}} aria-current="true"{{end}}>rammeområde (1–22)</a>
@@ -250,16 +252,18 @@
       <h3>{{.Topic}}</h3>
       {{if .Quote}}<blockquote class="budget-quote">«{{.Quote}}»</blockquote>{{end}}
       {{if .Observations}}
-      <table class="budget-obs">
-        <thead><tr><th>Budsjettår</th><th>Hva tallet er</th><th class="num">Beløp</th></tr></thead>
-        <tbody>
-        {{range .Observations}}
-          <tr class="{{if .Latest}}obs-latest{{end}}">
-            <td>{{.Year}}</td><td>{{.Stage}}</td><td class="num">{{.Amount}}</td>
-          </tr>
-        {{end}}
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table class="budget-obs">
+          <thead><tr><th>Budsjettår</th><th>Hva tallet er</th><th class="num">Beløp</th></tr></thead>
+          <tbody>
+          {{range .Observations}}
+            <tr class="{{if .Latest}}obs-latest{{end}}">
+              <td>{{.Year}}</td><td>{{.Stage}}</td><td class="num">{{.Amount}}</td>
+            </tr>
+          {{end}}
+          </tbody>
+        </table>
+      </div>
       {{end}}
       <p>{{.Note}}</p>
       <p class="budget-finding-links">

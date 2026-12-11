@@ -26,9 +26,8 @@ type sitemapURLSet struct {
 // in their own browser, and /healthz, which is for the deployment. Listing a
 // page that renders empty to a crawler is a claim the page cannot keep.
 //
-// robots.txt is deliberately not served from here. Cloudflare serves one
-// with a copyright content-signals reservation, and replacing it would drop
-// that reservation. The Sitemap line belongs there instead.
+// /robots.txt is served directly from origin in server.go and points crawlers
+// at /sitemap.xml.
 func sitemap(w http.ResponseWriter, r *http.Request, ds *data.Dataset) {
 	set := sitemapURLSet{}
 	add := func(path string) {

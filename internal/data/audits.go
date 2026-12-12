@@ -64,6 +64,9 @@ func mustLoadAudits() auditsIndexFile {
 // AuditReports returns the reports, newest first.
 func AuditReports() []AuditReport { return auditsIndexDoc.Reports }
 
+// Audits returns the reports, newest first (alias for AuditReports).
+func Audits() []AuditReport { return AuditReports() }
+
 // AuditsSourceInfo returns the provenance of the index.
 func AuditsSourceInfo() (name, url, retrievedAt, note string) {
 	s := auditsIndexDoc.Source

@@ -220,7 +220,7 @@ def fetch(url: str, tries: int = 12, use_cache: bool = True) -> dict:
         try:
             wait_for_slot()
             req = urllib.request.Request(url, headers={"User-Agent": "ektevalgomat vote index"})
-            with _urlopen(req, timeout=60) as r:
+            with _urlopen(req, timeout=25) as r:
                 body = r.read()
             parsed = json.loads(body)
             tmp = f.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")
@@ -342,8 +342,10 @@ def session_from_date(d: str) -> str:
     return f"{start}-{start + 1}"
 
 
-def session_votes(sessions: list[str], use_cache: bool = True) -> tuple[dict[int, str], dict[int, str]]:
-    """votering id -> session, from every sak in every named session.
+def session_votes_with_meta(
+    sessions: list[str], use_cache: bool = True
+) -> tuple[dict[int, str], dict[int, str], dict[int, dict[str, str]]]:
+    """votering id -> (session, date, sak metadata) from every sak in every named session.
 
     A case that spans two sessions is listed by both, and each listing returns the
     case's whole `sak_votering_liste`, so a votering cited by a carried-over case is
@@ -358,6 +360,7 @@ def session_votes(sessions: list[str], use_cache: bool = True) -> tuple[dict[int
     """
     claims: dict[int, set[str]] = {}
     dates: dict[int, str] = {}
+    sak_claims: dict[int, dict[str, dict[str, str]]] = {}
     for ses in sessions:
         sak_list = fetch(SAKER.format(ses), use_cache=use_cache).get("saker_liste") or []
         got = 0
@@ -365,6 +368,8 @@ def session_votes(sessions: list[str], use_cache: bool = True) -> tuple[dict[int
             sid = sak.get("id")
             if not sid:
                 continue
+            sak_id_str = str(sid).strip()
+            sak_title = re.sub(r"\s+", " ", str(sak.get("korttittel") or sak.get("tittel") or "")).strip()
             try:
                 body = fetch(VOTERINGER.format(sid), use_cache=use_cache)
             except Exception as e:  # noqa: BLE001 - report, never hide
@@ -374,10 +379,16 @@ def session_votes(sessions: list[str], use_cache: bool = True) -> tuple[dict[int
                 vid = v.get("votering_id")
                 if not vid or vid < 0:
                     continue
-                claims.setdefault(int(vid), set()).add(ses)
+                ivid = int(vid)
+                claims.setdefault(ivid, set()).add(ses)
+                if sak_id_str:
+                    sak_claims.setdefault(ivid, {})[ses] = {
+                        "sak_id": sak_id_str,
+                        "sak_tittel": sak_title,
+                    }
                 d = _iso_date(v.get("votering_tid"))
                 if d:
-                    dates.setdefault(int(vid), d)
+                    dates.setdefault(ivid, d)
                 got += 1
         print(f"  {ses}: {len(sak_list)} saker, {got} voterings", file=sys.stderr)
     out: dict[int, str] = {}
@@ -401,6 +412,13 @@ def session_votes(sessions: list[str], use_cache: bool = True) -> tuple[dict[int
         else:
             out[vid] = ""
             ambiguous += 1
+    sak_meta: dict[int, dict[str, str]] = {}
+    for vid, by_ses in sak_claims.items():
+        ses = out.get(vid, "")
+        if ses and ses in by_ses:
+            sak_meta[vid] = by_ses[ses]
+        elif by_ses:
+            sak_meta[vid] = next(iter(by_ses.values()))
     if resolved:
         print(f"  {resolved} votering(s) named by more than one session resolved by votering_tid",
               file=sys.stderr)
@@ -409,6 +427,11 @@ def session_votes(sessions: list[str], use_cache: bool = True) -> tuple[dict[int
               f"date: session left empty rather than asserting a candidate", file=sys.stderr)
     print(f"  {len(dates)} votering(s) carry their own date from votering_tid",
           file=sys.stderr)
+    return out, dates, sak_meta
+
+
+def session_votes(sessions: list[str], use_cache: bool = True) -> tuple[dict[int, str], dict[int, str]]:
+    out, dates, _ = session_votes_with_meta(sessions, use_cache=use_cache)
     return out, dates
 
 
@@ -463,6 +486,7 @@ def main(argv: list[str]) -> int:
 
     wide: dict[int, str] = {}
     dates: dict[int, str] = {}
+    sak_meta: dict[int, dict[str, str]] = {}
     sessions = [x.strip() for x in args.sessions.split(",") if x.strip()]
     index_path = OUT / "index.json"
     existing_by_vid: dict[int, dict] = {}
@@ -481,7 +505,7 @@ def main(argv: list[str]) -> int:
             return 2
         existing_by_vid = {int(v["votering_id"]): dict(v) for v in existing_votes}
         if sessions:
-            wide, dates = session_votes(sessions, use_cache=args.use_cached_listings)
+            wide, dates, sak_meta = session_votes_with_meta(sessions, use_cache=args.use_cached_listings)
             print(f"{len(wide)} voterings found by walking {len(sessions)} session(s)", file=sys.stderr)
         to_fetch = sorted((set(wide) | {int(v) for v in cites}) - set(existing_by_vid))
         print(f"incremental: {len(existing_by_vid)} existing, {len(to_fetch)} missing to fetch",
@@ -509,7 +533,7 @@ def main(argv: list[str]) -> int:
                       file=sys.stderr)
                 sessions = added + sessions
         if sessions:
-            wide, dates = session_votes(sessions)
+            wide, dates, sak_meta = session_votes_with_meta(sessions)
             print(f"{len(wide)} voterings found by walking {len(sessions)} session(s)", file=sys.stderr)
         to_fetch = sorted({int(v) for v in cites} | set(wide))
 
@@ -538,7 +562,8 @@ def main(argv: list[str]) -> int:
         # Empty means the vote was reached through a citation, before any walk ran.
         # The date is read before the session, because the session falls back to it.
         date = dates.get(int(key), "")
-        return {
+        meta = sak_meta.get(int(key)) or {}
+        rec = {
             "votering_id": int(key),
             # A vote with no per-representative rows was taken unanimously (the
             # API returns resultat_type 5 and no party tally). It compares nothing,
@@ -559,6 +584,11 @@ def main(argv: list[str]) -> int:
             "session": session_from_date(date) or wide.get(int(key), ""),
             "date": date,
         }
+        if meta.get("sak_id"):
+            rec["sak_id"] = meta["sak_id"]
+        if meta.get("sak_tittel"):
+            rec["sak_tittel"] = meta["sak_tittel"]
+        return rec
 
     votes, failed = [], 0
     if args.incremental:
@@ -570,6 +600,11 @@ def main(argv: list[str]) -> int:
                 rec["date"] = dates[vid]
             if not rec.get("session"):
                 rec["session"] = session_from_date(rec.get("date", "")) or wide.get(vid, "")
+            if meta := sak_meta.get(vid):
+                if not rec.get("sak_id") and meta.get("sak_id"):
+                    rec["sak_id"] = meta["sak_id"]
+                if not rec.get("sak_tittel") and meta.get("sak_tittel"):
+                    rec["sak_tittel"] = meta["sak_tittel"]
             votes.append(rec)
 
     if to_fetch:

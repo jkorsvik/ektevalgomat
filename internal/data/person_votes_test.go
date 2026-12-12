@@ -90,3 +90,106 @@ func TestPersonVotesForUnknownIdIsAbsent(t *testing.T) {
 		t.Error("an unknown id must not return a zero record")
 	}
 }
+
+func TestRecentDeviationsAreValidSortedCappedAndCrossChecked(t *testing.T) {
+	pv := PersonVoteSummary()
+	if pv.PartyLineMismatches != 0 {
+		t.Fatalf("PartyLineMismatches = %d, want 0", pv.PartyLineMismatches)
+	}
+
+	votesByID := make(map[int]Vote, VoteCount())
+	for _, v := range Votes() {
+		votesByID[v.VoteringID] = v
+	}
+
+	withRecent := 0
+	for id, rec := range pv.Persons {
+		if len(rec.RecentDeviations) > 20 {
+			t.Errorf("%s has %d recent deviations, cap is 20", id, len(rec.RecentDeviations))
+		}
+		if len(rec.RecentDeviations) > 0 {
+			withRecent++
+			if rec.Deviation == 0 {
+				t.Errorf("%s has %d recent deviations but Deviation == 0", id, len(rec.RecentDeviations))
+			}
+		}
+		seenVid := map[int]bool{}
+		for i, dev := range rec.RecentDeviations {
+			if seenVid[dev.VoteringID] {
+				t.Errorf("%s: duplicate votering_id %d in RecentDeviations", id, dev.VoteringID)
+			}
+			seenVid[dev.VoteringID] = true
+			if dev.Session != "2026-2027" {
+				t.Errorf("%s: deviation %d has session %q, want 2026-2027", id, dev.VoteringID, dev.Session)
+			}
+			if dev.Vote != "for" && dev.Vote != "mot" {
+				t.Errorf("%s: deviation %d has vote %q, want for/mot", id, dev.VoteringID, dev.Vote)
+			}
+			if dev.PartyLine != "for" && dev.PartyLine != "mot" {
+				t.Errorf("%s: deviation %d has party_line %q, want for/mot", id, dev.VoteringID, dev.PartyLine)
+			}
+			if dev.Vote == dev.PartyLine {
+				t.Errorf("%s: deviation %d vote %q equals party_line %q", id, dev.VoteringID, dev.Vote, dev.PartyLine)
+			}
+			if dev.SakID == "" || dev.Date == "" || dev.Forslag == "" {
+				t.Errorf("%s: deviation %d missing SakID/Date/Forslag: %+v", id, dev.VoteringID, dev)
+			}
+			v, ok := votesByID[dev.VoteringID]
+			if !ok {
+				t.Errorf("%s: deviation votering %d missing from votes/index.json", id, dev.VoteringID)
+			} else {
+				if v.Date != dev.Date {
+					t.Errorf("%s: deviation %d date %q != vote date %q", id, dev.VoteringID, dev.Date, v.Date)
+				}
+				if v.SakID != dev.SakID {
+					t.Errorf("%s: deviation %d sak_id %q != vote sak_id %q", id, dev.VoteringID, dev.SakID, v.SakID)
+				}
+			}
+			if i > 0 {
+				prev := rec.RecentDeviations[i-1]
+				if prev.Date < dev.Date || (prev.Date == dev.Date && prev.VoteringID < dev.VoteringID) {
+					t.Errorf("%s: RecentDeviations not sorted newest (date, vid) DESC at %d: %+v before %+v",
+						id, i, prev, dev)
+				}
+			}
+		}
+	}
+	if withRecent == 0 {
+		t.Fatal("expected at least one MP with 2026-2027 RecentDeviations populated")
+	}
+
+	// Verify Dec 10 Representantytelser (sak 200468, vid 28868/28869) Ap deviation by HASABD.
+	hasabd, ok := PersonVotesFor("HASABD")
+	if !ok {
+		t.Fatal("missing HASABD in PersonVotesFor")
+	}
+	found200468 := false
+	for _, dev := range hasabd.RecentDeviations {
+		if dev.VoteringID == 28868 && dev.SakID == "200468" && dev.Vote == "mot" && dev.PartyLine == "for" {
+			found200468 = true
+			break
+		}
+	}
+	if !found200468 {
+		t.Errorf("HASABD missing Dec 10 representantytelser (vid=28868, sak=200468) deviation; got %+v", hasabd.RecentDeviations)
+	}
+
+	// Verify BÅH and ABIR have active 2026-2027 vote records (and any deviations respect invariants).
+	for _, pid := range []string{"BÅH", "ABIR"} {
+		rec, ok := PersonVotesFor(pid)
+		if !ok || rec.Voted == 0 {
+			t.Errorf("%s missing active vote record", pid)
+			continue
+		}
+		has2627 := false
+		for _, s := range rec.Sessions {
+			if s == "2026-2027" {
+				has2627 = true
+				break
+			}
+		}
+		if !has2627 {
+			t.Errorf("%s missing 2026-2027 in Sessions (%v)", pid, rec.Sessions)
+		}
+	}
+}

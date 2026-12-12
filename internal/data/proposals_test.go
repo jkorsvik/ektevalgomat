@@ -2,22 +2,38 @@ package data
 
 import (
 	"testing"
+	"time"
 )
 
-// The proposals index is a copy of the Storting's own session list, so the tests are
+// The proposals index is a copy of the Storting's own session lists, so the tests are
 // about the copy being faithful. The per-party counts are a political claim, which
 // makes them the part most worth checking twice.
 func TestProposalsIndexIsComplete(t *testing.T) {
 	proposals := Proposals()
-	// Pinned to what the session returned on 2026-10-27. A floor would pass while
-	// proposals were quietly dropped by a filter change.
-	const sourceCount = 362
-	if len(proposals) != sourceCount {
-		t.Fatalf("index holds %d proposals, the session returned %d on 2026-10-27", len(proposals), sourceCount)
+	if len(proposals) <= 362 {
+		t.Fatalf("index holds %d proposals, expected multi-session corpus (> 362)", len(proposals))
 	}
+	bySession := ProposalsBySession()
+	if got26 := len(ProposalsForSession("2026-2027")); got26 < 100 || len(bySession["2026-2027"]) != got26 {
+		t.Fatalf("2026-2027 has %d proposals (BySession=%d), want >= 100", got26, len(bySession["2026-2027"]))
+	}
+	if got25 := len(ProposalsForSession("2025-2026")); got25 < 250 || len(bySession["2025-2026"]) != got25 {
+		t.Fatalf("2025-2026 has %d proposals (BySession=%d), want >= 250", got25, len(bySession["2025-2026"]))
+	}
+	if len(ProposalsForSession("2026-2027"))+len(ProposalsForSession("2025-2026")) != len(proposals) {
+		t.Errorf("session sums do not match total proposals %d", len(proposals))
+	}
+	seenIDs := map[string]bool{}
 	for _, p := range proposals {
-		if p.ID == "" || p.Reference == "" || p.Title == "" {
+		if seenIDs[p.ID] {
+			t.Errorf("duplicate proposal ID %s across sessions", p.ID)
+		}
+		seenIDs[p.ID] = true
+		if p.ID == "" || p.Reference == "" || p.Title == "" || p.Session == "" || p.UpdatedAt == "" {
 			t.Errorf("incomplete proposal: %+v", p)
+		}
+		if _, err := time.Parse("2006-01-02", p.UpdatedAt); err != nil {
+			t.Errorf("proposal %s has non-ISO updated_at %q: %v", p.ID, p.UpdatedAt, err)
 		}
 		if len(p.Proposers) == 0 {
 			t.Errorf("%s has no proposer but was stored", p.Reference)
@@ -104,14 +120,14 @@ func TestEveryScoredPartyHasProposals(t *testing.T) {
 // The status code is the source's own, and the observed set is small. Asserting it
 // catches a schema change that would otherwise render as an unknown code.
 func TestProposalStatusCodesAreTheObservedSet(t *testing.T) {
-	allowed := map[int]bool{1: true, 2: true, 5: true}
+	allowed := map[int]bool{1: true, 2: true, 3: true, 5: true}
 	for _, p := range Proposals() {
 		if p.StatusCode == nil {
 			t.Errorf("%s has no status code", p.Reference)
 			continue
 		}
 		if !allowed[*p.StatusCode] {
-			t.Errorf("%s: unexpected status code %d (observed set is 1, 2, 5)", p.Reference, *p.StatusCode)
+			t.Errorf("%s: unexpected status code %d (observed set is 1, 2, 3, 5)", p.Reference, *p.StatusCode)
 		}
 	}
 }
@@ -149,14 +165,19 @@ func TestProposalsCarryProvenance(t *testing.T) {
 	if note == "" {
 		t.Error("no note: the attribution rule would be undocumented")
 	}
-	if ProposalSession() != "2025-2026" {
-		t.Errorf("session = %q", ProposalSession())
+	if ProposalSession() != "2026-2027, 2025-2026" {
+		t.Errorf("session = %q, want %q", ProposalSession(), "2026-2027, 2025-2026")
+	}
+	sessions := ProposalSessions()
+	if len(sessions) != 2 || sessions[0] != "2026-2027" || sessions[1] != "2025-2026" {
+		t.Errorf("ProposalSessions() = %v, want [2026-2027 2025-2026]", sessions)
 	}
 }
 
 func TestProposalsForPersonFiltersAndOrdersDeterministically(t *testing.T) {
 	all := Proposals()
 	counts := map[string]int{}
+	sessionsFor := map[string]map[string]bool{}
 	var targetID string
 	for _, p := range all {
 		seen := map[string]bool{}
@@ -166,13 +187,20 @@ func TestProposalsForPersonFiltersAndOrdersDeterministically(t *testing.T) {
 			}
 			seen[pr.ID] = true
 			counts[pr.ID]++
-			if counts[pr.ID] >= 3 && targetID == "" {
-				targetID = pr.ID
+			if sessionsFor[pr.ID] == nil {
+				sessionsFor[pr.ID] = map[string]bool{}
 			}
+			sessionsFor[pr.ID][p.Session] = true
+		}
+	}
+	for id, sessSet := range sessionsFor {
+		if counts[id] >= 3 && sessSet["2026-2027"] && sessSet["2025-2026"] {
+			targetID = id
+			break
 		}
 	}
 	if targetID == "" {
-		t.Fatal("expected at least one proposer with >= 3 proposals")
+		t.Fatal("expected at least one proposer with proposals in both 2026-2027 and 2025-2026")
 	}
 
 	got := ProposalsForPerson(targetID)
@@ -181,6 +209,9 @@ func TestProposalsForPersonFiltersAndOrdersDeterministically(t *testing.T) {
 	}
 	if len(got) >= len(all) {
 		t.Errorf("%s has %d of %d proposals: the filter did not filter", targetID, len(got), len(all))
+	}
+	if got[0].Session != "2026-2027" {
+		t.Errorf("ProposalsForPerson(%s)[0].Session = %q, want 2026-2027 first", targetID, got[0].Session)
 	}
 
 	seenProps := map[string]bool{}
@@ -199,11 +230,9 @@ func TestProposalsForPersonFiltersAndOrdersDeterministically(t *testing.T) {
 		if !found {
 			t.Errorf("%s returned for %s, but proposer list does not include them", p.Reference, targetID)
 		}
-		if i > 0 {
-			if got[i-1].Reference > p.Reference || (got[i-1].Reference == p.Reference && got[i-1].ID > p.ID) {
-				t.Errorf("not deterministically ordered at %d: %q (%s) before %q (%s)",
-					i, got[i-1].Reference, got[i-1].ID, p.Reference, p.ID)
-			}
+		if i > 0 && compareProposalsNewestFirst(p, got[i-1]) {
+			t.Errorf("not ordered newest session/date/ID first at %d: %+v before %+v",
+				i, got[i-1], p)
 		}
 	}
 

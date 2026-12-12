@@ -2,22 +2,24 @@ package data
 
 import (
 	"regexp"
+	"strings"
 	"testing"
 )
 
 var sessionPattern = regexp.MustCompile(`^no-\d{4}-\d{4}$`)
 
-// The audits index is a copy of a listing page, so the tests are about the copy
-// being faithful and about the partial coverage staying visible.
+// The audits index merges Riksrevisjonen's listing page with Stortinget's 2026-2027
+// Dokument 3 audit cases, deduplicated cleanly with partial coverage kept visible.
 func TestAuditsIndexIsUsable(t *testing.T) {
 	reports := AuditReports()
-	// A band, not a pin: the listing page changes every time Riksrevisjonen
-	// publishes, so an exact count would break on the next publication. The band
-	// still catches a parse that silently drops reports or a pagination change.
-	if len(reports) < 5 || len(reports) > 12 {
-		t.Fatalf("%d reports: the listing page carries about ten", len(reports))
+	if len(Audits()) != len(reports) {
+		t.Fatalf("Audits() len %d != AuditReports() len %d", len(Audits()), len(reports))
+	}
+	if len(reports) < 15 || len(reports) > 50 {
+		t.Fatalf("%d reports: expected merged Riksrevisjonen + 2026-2027 Dokument 3 corpus (15..50)", len(reports))
 	}
 	seen := map[string]bool{}
+	rrCount, stortingCount, dec2026 := 0, 0, 0
 	for _, r := range reports {
 		if r.Title == "" {
 			t.Errorf("%s has no title", r.URL)
@@ -32,6 +34,25 @@ func TestAuditsIndexIsUsable(t *testing.T) {
 		if !sessionPattern.MatchString(r.Session) {
 			t.Errorf("%s: session %q is not no-YYYY-YYYY", r.URL, r.Session)
 		}
+		if strings.HasPrefix(r.URL, "https://www.riksrevisjonen.no/rapporter-mappe/") {
+			rrCount++
+		} else if strings.HasPrefix(r.URL, "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=") {
+			stortingCount++
+		} else {
+			t.Errorf("unexpected audit report URL %q", r.URL)
+		}
+		if r.Session == "no-2026-2027" && r.Published >= "2026-12-08" {
+			dec2026++
+		}
+	}
+	if rrCount < 5 {
+		t.Errorf("only %d riksrevisjonen.no reports in index", rrCount)
+	}
+	if stortingCount < 5 {
+		t.Errorf("only %d Stortinget Dokument 3 reports in index (expected 2026-2027 Dokument 3 ingestion)", stortingCount)
+	}
+	if dec2026 == 0 {
+		t.Error("no 2026-2027 audit reports dated >= 2026-12-08 found")
 	}
 }
 

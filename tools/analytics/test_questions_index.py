@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import json
 import pathlib
+import socket
 import sys
+import urllib.error
 
 import pytest
 
@@ -199,3 +201,43 @@ def test_assert_no_forbidden_keys_rejects_contact_keys_and_allows_mobiltelefoner
     assert doc["questions"][0]["title"] == "Regulering av mobiltelefoner og epost i skolen?"
     serialized = json.dumps(doc, ensure_ascii=False)
     assert "x@y.no" not in serialized and "12345678" not in serialized
+
+
+def test_fetch_questions_prefers_ipv4_and_retries_on_enetunreach(monkeypatch):
+    addrs = [
+        (socket.AF_INET6, socket.SOCK_STREAM, 6, "", ("2a00:ed80:1::11", 443, 0, 0)),
+        (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("85.88.67.11", 443)),
+    ]
+    preferred = bqi._prefer_ipv4(addrs)
+    assert all(r[0] == socket.AF_INET for r in preferred)
+
+    class _FakeResp:
+        def __init__(self, payload: dict):
+            self._payload = payload
+
+        def read(self) -> bytes:
+            return json.dumps(self._payload).encode("utf-8")
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    attempts = {"n": 0}
+
+    def fake_urlopen(req, timeout=60):
+        attempts["n"] += 1
+        if attempts["n"] == 1:
+            raise urllib.error.URLError(OSError(101, "Network is unreachable"))
+        if attempts["n"] == 2:
+            raise TimeoutError("timed out")
+        return _FakeResp({"sporsmal_liste": [{"id": 1}]})
+
+    monkeypatch.setattr(bqi.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(bqi.time, "sleep", lambda _: None)
+
+    got = bqi.fetch_questions("2026-2027")
+    assert got == {"sporsmal_liste": [{"id": 1}]}
+    assert attempts["n"] == 3
+

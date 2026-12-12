@@ -280,6 +280,106 @@ def test_atomic_write_succeeds_without_leftover_tmp_files():
             bpvi.OUT, bpvi.PARTY_INDEX, bpvi.rows_for = old_out, old_pi, old_rf
 
 
+def test_recent_deviations_2026_2027_sorted_capped_and_excludes_absent_or_split():
+    # Build 23 2026-2027 divided votes + 1 2025-2026 vote + 1 2026-2027 split + 1 2026-2027 absent
+    divisions = []
+    by_vid = {}
+
+    # 2025-2026 deviation (must increment total deviation, NOT appear in recent_deviations)
+    divisions.append({
+        "votering_id": 25000,
+        "date": "2026-05-01",
+        "session": "2025-2026",
+        "sak_id": "199001",
+        "forslag": "Gammelt 2025-2026 forslag",
+        "parties": {"ap": "for"},
+    })
+    by_vid[25000] = [
+        _row("REB", "A", 3, "Rebell", "En"),
+        _row("LOY1", "A", 2, "Lojal", "En"),
+        _row("LOY2", "A", 2, "Lojal", "To"),
+        _row("LOY3", "A", 2, "Lojal", "Tre"),
+        _row("LOY4", "A", 2, "Lojal", "Fire"),
+    ]
+
+    # 2026-2027 split party vote (V is 1 for / 1 mot -> split, NOT a deviation)
+    divisions.append({
+        "votering_id": 28550,
+        "date": "2026-10-15",
+        "session": "2026-2027",
+        "sak_id": "200100",
+        "forslag": "Delt parti votering",
+        "parties": {"v": "split"},
+    })
+    by_vid[28550] = [
+        _row("VSPLIT", "V", 2, "Venstre", "Delt"),
+        _row("V2", "V", 3, "Venstre", "To"),
+    ]
+
+    # 2026-2027 absent row for REB (absent is NOT a deviation)
+    divisions.append({
+        "votering_id": 28551,
+        "date": "2026-10-16",
+        "session": "2026-2027",
+        "sak_id": "200101",
+        "forslag": "Fravaerende representant",
+        "parties": {"ap": "for"},
+    })
+    by_vid[28551] = [
+        _row("REB", "A", 1, "Rebell", "En"),
+        _row("LOY1", "A", 2, "Lojal", "En"),
+    ]
+
+    # 23 deviations for REB in 2026-2027 given out of chronological order, including same-date ties.
+    for idx in range(23):
+        vid = 28600 + (22 - idx)  # out of order
+        day = 1 + ((22 - idx) // 2)  # two votes per day for tie-breaking by votering_id DESC
+        date = f"2026-11-{day:02d}"
+        divisions.append({
+            "votering_id": vid,
+            "date": date,
+            "session": "2026-2027",
+            "sak_id": f"200{200 + idx}",
+            "forslag": f"Forslag {vid}",
+            "parties": {"ap": "for" if idx % 2 == 0 else "mot"},
+        })
+        reb_code = 3 if idx % 2 == 0 else 2
+        loy_code = 2 if idx % 2 == 0 else 3
+        by_vid[vid] = [
+            _row("REB", "A", reb_code, "Rebell", "En"),
+            _row("LOY1", "A", loy_code, "Lojal", "En"),
+            _row("LOY2", "A", loy_code, "Lojal", "To"),
+            _row("LOY3", "A", loy_code, "Lojal", "Tre"),
+            _row("LOY4", "A", loy_code, "Lojal", "Fire"),
+            _row("LOY5", "A", loy_code, "Lojal", "Fem"),
+        ]
+
+    doc, mismatches = bpvi.build_person_votes(divisions, lambda vid: by_vid[vid], progress=False)
+    assert mismatches == [], mismatches
+    assert doc is not None
+
+    reb = doc["persons"]["REB"]
+    assert reb["deviation"] == 24  # 1 in 2025-2026 + 23 in 2026-2027
+    devs = reb.get("recent_deviations")
+    assert isinstance(devs, list), f"missing recent_deviations on REB: {reb.keys()}"
+    assert len(devs) == 20, f"expected cap of 20 recent_deviations, got {len(devs)}"
+
+    # Strictly newest date DESC, then votering_id DESC -> vids 28622 down to 28603
+    assert [d["votering_id"] for d in devs] == list(range(28622, 28602, -1))
+    for d in devs:
+        assert set(d.keys()) == {"votering_id", "date", "session", "sak_id", "vote", "party_line", "forslag"}
+        assert d["session"] == "2026-2027"
+        assert d["vote"] in ("for", "mot")
+        assert d["party_line"] in ("for", "mot")
+        assert d["vote"] != d["party_line"]
+        assert d["sak_id"].startswith("200")
+        assert d["forslag"] == f"Forslag {d['votering_id']}"
+
+    # Loyal MP and split-party MP must not store recent_deviations bloat
+    assert "recent_deviations" not in doc["persons"]["LOY1"]
+    assert "recent_deviations" not in doc["persons"]["VSPLIT"]
+
+
 def main() -> int:
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     bad = 0

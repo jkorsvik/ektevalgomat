@@ -65,6 +65,10 @@ type Vote struct {
 	// the 26 005 votes carry at least one, almost all of them Pasientfokus or an
 	// independent, which is why this is not a rounding detail.
 	UnmappedParties map[string]string `json:"unmapped_parties,omitempty"`
+	// SakID and SakTitle optionally identify the Storting case (sak) a division
+	// belongs to (populated for 2026-2027 divisions when walked via saker).
+	SakID    string `json:"sak_id,omitempty"`
+	SakTitle string `json:"sak_tittel,omitempty"`
 }
 
 type voteIndexFile struct {

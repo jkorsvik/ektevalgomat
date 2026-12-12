@@ -12,17 +12,17 @@ func TestNavigationGroupsAreExplicitAndMarkExploreCurrent(t *testing.T) {
 	if got := len(coreNavLinks()); got != 6 {
 		t.Errorf("core navigation has %d links, want 6", got)
 	}
-	// The hub plus ten deeper analytical pages remain inside Utforsk;
+	// The hub plus eleven deeper analytical pages remain inside Utforsk;
 	// /sagt-og-stemt, /folg-pengene, and /sammenlign are promoted to core nav
 	// while still linked from the /utforsk hub.
-	if got := len(exploreNavLinks()); got != 11 {
-		t.Errorf("explore navigation has %d links, want 11", got)
+	if got := len(exploreNavLinks()); got != 12 {
+		t.Errorf("explore navigation has %d links, want 12", got)
 	}
 	if got := len(metaNavLinks()); got != 4 {
 		t.Errorf("meta navigation has %d links, want 4", got)
 	}
-	if got := len(navLinks); got != 21 {
-		t.Errorf("total navigation links = %d, want 21", got)
+	if got := len(navLinks); got != 22 {
+		t.Errorf("total navigation links = %d, want 22", got)
 	}
 	for _, link := range navLinks {
 		switch link.Group {
@@ -61,7 +61,7 @@ func TestNavigationGroupsAreExplicitAndMarkExploreCurrent(t *testing.T) {
 		}
 	}
 
-	// All 20 reader routes must remain reachable inside <nav>.
+	// All 22 reader routes must remain reachable inside <nav>.
 	for _, path := range readerPages() {
 		if !strings.Contains(navHTML, `href="`+path+`"`) {
 			t.Errorf("route %s is missing from <nav>", path)
@@ -96,16 +96,16 @@ func TestNavigationGroupsAreExplicitAndMarkExploreCurrent(t *testing.T) {
 		}
 	}
 
-	// The /utforsk hub must still link all three flagship tools.
+	// The /utforsk hub must link the flagship tools and the meeting explorer.
 	hubBody := bodyOf(t, srv, "/utforsk")
 	mainIdx := strings.Index(hubBody, `<main id="main-content"`)
 	if mainIdx < 0 {
 		t.Fatal("/utforsk missing <main id=\"main-content\"")
 	}
 	hubMain := hubBody[mainIdx:]
-	for _, href := range []string{"/sagt-og-stemt", "/folg-pengene", "/sammenlign"} {
+	for _, href := range []string{"/sagt-og-stemt", "/folg-pengene", "/sammenlign", "/lobby"} {
 		if !strings.Contains(hubMain, `href="`+href+`"`) {
-			t.Errorf("/utforsk hub main content missing flagship link %s", href)
+			t.Errorf("/utforsk hub main content missing link %s", href)
 		}
 	}
 }

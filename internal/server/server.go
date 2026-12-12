@@ -718,6 +718,7 @@ func New(logger *slog.Logger) http.Handler {
 	maktTmpl := page("makt.html.tmpl")
 	tidslinjeTmpl := page("tidslinje.html.tmpl")
 	rommetTmpl := page("rommet.html.tmpl")
+	lobbyTmpl := page("lobby.html.tmpl")
 	personvernTmpl := page("personvern.html.tmpl")
 	resultatTmpl := page("resultat.html.tmpl")
 	programTmpl := page("program.html.tmpl")
@@ -980,6 +981,12 @@ func New(logger *slog.Logger) http.Handler {
 		renderHTML(w, logger, "rommet", rommetTmpl, buildRommetView(ds, r.URL.Query()))
 	})
 
+	// Public meeting registers published by the parties themselves. The page
+	// names the two sources and never presents their coverage as national.
+	mux.HandleFunc("GET /lobby", func(w http.ResponseWriter, r *http.Request) {
+		renderHTML(w, logger, "lobby", lobbyTmpl, buildLobbyView(data.Lobby(), r.URL.Query()))
+	})
+
 	// Derived from the storting, proposals and audits indexes once at startup.
 	mux.HandleFunc("GET /makt", func(w http.ResponseWriter, r *http.Request) {
 		renderHTML(w, logger, "makt", maktTmpl, state.maktVM)
@@ -1060,6 +1067,7 @@ func New(logger *slog.Logger) http.Handler {
 			EvidenceCount  int
 			WithQuote      int
 			ArchiveCount   int
+			MeetingCount   int
 			Columns        []evidenceColumn
 		}{
 			Meta: meta("Data · Ekte valgomat",
@@ -1073,6 +1081,7 @@ func New(logger *slog.Logger) http.Handler {
 			EvidenceCount:  total,
 			WithQuote:      withQuote,
 			ArchiveCount:   data.SourceWindowCount(),
+			MeetingCount:   len(data.Lobby().Meetings),
 			Columns:        evidenceColumns,
 		}
 		renderHTML(w, logger, "data", dataTmpl, vm)
@@ -1087,6 +1096,8 @@ func New(logger *slog.Logger) http.Handler {
 	mux.HandleFunc("GET /data/evidens.json", state.openData.evidensJSON.serve)
 	mux.HandleFunc("GET /data/evidens.csv", state.openData.evidensCSV.serve)
 	mux.HandleFunc("GET /data/kildetekst.json", state.openData.kildetekstJSON.serve)
+
+	mux.HandleFunc("GET /data/moter.json", state.openData.moterJSON.serve)
 
 	mux.HandleFunc("GET /om", func(w http.ResponseWriter, r *http.Request) {
 		c44 := statementCoverage(ds, 44)

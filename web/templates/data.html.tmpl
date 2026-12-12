@@ -54,6 +54,11 @@
       <td>{{.ArchiveCount}} tekstutdrag rundt sitatene, med dato, kilde og dokumentets SHA-256</td>
       <td>JSON</td>
     </tr>
+    <tr>
+      <td><a href="/data/moter.json">moter.json</a></td>
+      <td>{{.MeetingCount}} møter fra Rødt og MDGs egne registre, med kildebeskrivelser i <code>sources</code></td>
+      <td>JSON</td>
+    </tr>
   </table>
 
   <p>
@@ -64,6 +69,13 @@
     en død lenke ellers sletter det påstanden hviler på, ikke fordi prosjektet
     kan viderelisensiere tekst den ikke eier. Vil du ha et utdrag fjernet, står
     fremgangsmåten under.
+  </p>
+
+  <p>
+    <code>moter.json</code> er et separat, selvrapportert materiale fra Rødt og
+    MDG, ikke et nasjonalt lobbyregister. Møteteksten tilhører partiene.
+    <code>sources</code> i filen lenker til originalregisteret og CSV-en hvert
+    parti publiserer. At andre partier mangler, betyr ikke at de ikke har møter.
   </p>
 
   <p>

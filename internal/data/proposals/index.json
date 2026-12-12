@@ -4,7 +4,7 @@
   "api": "https://data.stortinget.no/eksport",
   "human_url": "https://data.stortinget.no/",
   "session": "2025-2026",
-  "retrieved_at": "2026-10-27",
+  "retrieved_at": "2026-12-12",
   "note": "Representative proposals and other business that carries named proposers. A proposal is attributed to every proposer's party, not to the first signer. status_code is the source's own code and is not interpreted here."
  },
  "parties": {
@@ -26,7 +26,10 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Svangerskap",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "ABIR",
@@ -73,7 +76,10 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Språk",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "INF",
@@ -117,7 +123,7 @@
    "id": "100010",
    "reference": "Dokument 12:11 (2023-2024), Innst. 468 S (2025-2026)",
    "title": "Grunnlovsforslag om endring i §§ 25, 26 og 75 bokstav g (om forsvarsmakten og utenriksstyret)",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
    "subjects": [],
@@ -146,7 +152,7 @@
    "id": "100011",
    "reference": "Dokument 12:12 (2023-2024), Innst. 468 S (2025-2026)",
    "title": "Grunnlovsforslag om endringer i §§ 25 og 26 (om krav om Stortingets samtykke for bruk av norske styrker i utlandet og om konsultasjoner mellom Stortinget og regjeringen i viktige utenriks- og forsvarssaker)",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
    "subjects": [],
@@ -326,7 +332,7 @@
    "id": "100015",
    "reference": "Dokument 12:16 (2023-2024), Innst. 465 S (2025-2026)",
    "title": "Grunnlovsforslag om endring i § 41 (om at tronfølgerens førstefødte kan fungere som regent etter oppnådd myndighetsalder)",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
    "subjects": [],
@@ -376,7 +382,12 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Valg",
+    "Statsforfatning",
+    "Stortinget",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "MARMAR",
@@ -399,7 +410,10 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Menneskerettigheter",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "FROJAC",
@@ -416,7 +430,10 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Menneskerettigheter",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "FROJAC",
@@ -445,7 +462,13 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Rettsvesen",
+    "Domstoler",
+    "Skatter",
+    "Merverdiavgift",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "MIT",
@@ -462,7 +485,11 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Fiskerier",
+    "Fangst",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "BJRSKJ",
@@ -497,7 +524,10 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Politi og påtalemyndighet",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "ALYS",
@@ -526,7 +556,10 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Naturvern",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "FROJAC",
@@ -567,7 +600,11 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Innvandrere",
+    "Menneskerettigheter",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "BIRKJE",
@@ -614,7 +651,12 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Naturvern",
+    "Forskning",
+    "Husdyr",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "LANBER",
@@ -637,7 +679,11 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Naturvern",
+    "Stortinget",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "LAHA",
@@ -672,7 +718,10 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Skatter",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "BÅH",
@@ -707,7 +756,11 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Valg",
+    "Politiske partier",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "CIH",
@@ -724,7 +777,11 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Boligsaker",
+    "Menneskerettigheter",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "BIRKJE",
@@ -753,7 +810,10 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Naturvern",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "LAHA",
@@ -782,7 +842,11 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Statsforvaltning",
+    "Lokalforvaltning",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "MIT",
@@ -805,7 +869,10 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Svangerskap",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "ATR",
@@ -849,7 +916,7 @@
    "id": "100030",
    "reference": "Dokument 12:31 (2023-2024), Innst. 466 S (2025-2026)",
    "title": "Grunnlovsframlegg om endring i § 25 (om forbod mot atomvåpen på norsk jord)",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
    "subjects": [],
@@ -893,7 +960,11 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Statsforfatning",
+    "Stortinget",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "BJMO",
@@ -919,7 +990,7 @@
    "id": "100032",
    "reference": "Dokument 12:33 (2023-2024), Innst. 468 S (2025-2026)",
    "title": "Grunnlovsforslag om endring i §§ 25 og 26 (om bruk av forsvarsmakten utenfor rikets grenser og regjeringens plikt til å konsultere Stortinget)",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
    "subjects": [],
@@ -942,7 +1013,7 @@
    "id": "100033",
    "reference": "Dokument 12:34 (2023-2024), Innst. 467 S (2025-2026)",
    "title": "Grunnlovsforslag om endring i §§ 2, 4, 9, 16 og 44, ny § 99 og endring i tittel på kapittel B (om å fullføre skillet mellom staten og Den norske kirke)",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
    "subjects": [],
@@ -980,7 +1051,11 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Valg",
+    "Ungdommer",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "ALYS",
@@ -1003,7 +1078,10 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Politi og påtalemyndighet",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "FROJAC",
@@ -1026,7 +1104,12 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Valg",
+    "Statsforfatning",
+    "Stortinget",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "ALYS",
@@ -1061,7 +1144,12 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Sysselsetting",
+    "Fiskerier",
+    "Fangst",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "MLF",
@@ -1084,7 +1172,12 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Domstoler",
+    "Regjeringen",
+    "Språk",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "ALYS",
@@ -1107,7 +1200,10 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Språk",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "INF",
@@ -1166,7 +1262,10 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Domstoler",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "CIH",
@@ -1183,7 +1282,11 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Forskning",
+    "Menneskerettigheter",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "GREWOL",
@@ -1206,7 +1309,10 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Norges bank",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "NITB",
@@ -1241,7 +1347,11 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Landbruk",
+    "Jordbruk",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "ALYS",
@@ -1288,7 +1398,12 @@
    "status_code": 2,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Helsevesen",
+    "Svangerskap",
+    "Menneskerettigheter",
+    "Grunnloven"
+   ],
    "proposers": [
     {
      "id": "IREOJA",
@@ -1302,7 +1417,7 @@
    "id": "100008",
    "reference": "Dokument 12:9 (2023-2024), Innst. 464 S (2025-2026)",
    "title": "Grunnlovsforslag om endring i §§ 115 og 26 (om å avklare terskelen for suverenitetsavståelse)",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "KONTROLL",
    "committee": "Kontroll- og konstitusjonskomiteen",
    "subjects": [],
@@ -3497,7 +3612,10 @@
    "status_code": 2,
    "committee_id": "PRES",
    "committee": "Stortingets presidentskap",
-   "subjects": [],
+   "subjects": [
+    "Stortingsrepresentanter",
+    "Stortinget"
+   ],
    "proposers": [
     {
      "id": "INGLIL",
@@ -4900,12 +5018,16 @@
   },
   {
    "id": "200113",
-   "reference": "Dokument 8:182 S (2025-2026)",
+   "reference": "Dokument 8:182 S (2025-2026), Innst. 100 S (2026-2027)",
    "title": "Representantforslag om å bruke apotekenes kompetanse bedre for å styrke helse- og omsorgsvesenet",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "HELSEOMS",
    "committee": "Helse- og omsorgskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Helsevesen",
+    "Helseinstitusjoner",
+    "Helsepersonell"
+   ],
    "proposers": [
     {
      "id": "HANASK",
@@ -5898,12 +6020,16 @@
   },
   {
    "id": "200144",
-   "reference": "Dokument 8:207 S (2025-2026)",
+   "reference": "Dokument 8:207 S (2025-2026), Innst. 100 S (2026-2027)",
    "title": "Representantforslag om å utdanne og rekruttere legar til den offentlige helsetenesta i heile landet",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "HELSEOMS",
    "committee": "Helse- og omsorgskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Helsevesen",
+    "Helsepersonell",
+    "Høyere utdanning"
+   ],
    "proposers": [
     {
      "id": "ESAN",
@@ -5921,12 +6047,16 @@
   },
   {
    "id": "200142",
-   "reference": "Dokument 8:208 S (2025-2026)",
+   "reference": "Dokument 8:208 S (2025-2026), Innst. 100 S (2026-2027)",
    "title": "Representantforslag om rekruttering av bioingeniørar til norsk helseteneste",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "HELSEOMS",
    "committee": "Helse- og omsorgskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Helsevesen",
+    "Helsepersonell",
+    "Høyere utdanning"
+   ],
    "proposers": [
     {
      "id": "KJT",
@@ -6012,12 +6142,15 @@
   },
   {
    "id": "200140",
-   "reference": "Dokument 8:210 S (2025-2026)",
+   "reference": "Dokument 8:210 S (2025-2026), Innst. 100 S (2026-2027)",
    "title": "Representantforslag om økt bruk av optikere for å styrke øyehelsetjenesten",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "HELSEOMS",
    "committee": "Helse- og omsorgskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Helsevesen",
+    "Helsepersonell"
+   ],
    "proposers": [
     {
      "id": "AGHA",
@@ -7601,12 +7734,16 @@
   },
   {
    "id": "200197",
-   "reference": "Dokument 8:249 S (2025-2026)",
+   "reference": "Dokument 8:249 S (2025-2026), Innst. 31 L (2026-2027), Lovvedtak 2 (2026-2027)",
    "title": "Representantforslag om styrket vern av opphavsrett i møte med kunstig intelligens",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "FAMKULT",
    "committee": "Familie- og kulturkomiteen",
-   "subjects": [],
+   "subjects": [
+    "Kultur",
+    "Kunst",
+    "Kommunikasjonsteknologi"
+   ],
    "proposers": [
     {
      "id": "INF",
@@ -8198,12 +8335,16 @@
   },
   {
    "id": "200192",
-   "reference": "Dokument 8:264 S (2025-2026)",
+   "reference": "Dokument 8:264 S (2025-2026), Innst. 21 S (2026-2027)",
    "title": "Representantforslag om utredning av selvbestemt livsavslutning",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "HELSEOMS",
    "committee": "Helse- og omsorgskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Omsorgstjenester",
+    "Helsevesen",
+    "Sykdommer"
+   ],
    "proposers": [
     {
      "id": "GKAL",
@@ -8599,12 +8740,14 @@
   },
   {
    "id": "200280",
-   "reference": "Dokument 8:275 S (2025-2026)",
+   "reference": "Dokument 8:275 S (2025-2026), Innst. 22 S (2026-2027)",
    "title": "Representantforslag om en tydelig og forpliktende integreringskontrakt",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "KOMMFORV",
    "committee": "Kommunal- og forvaltningskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Innvandrere"
+   ],
    "proposers": [
     {
      "id": "BLA",
@@ -8634,12 +8777,14 @@
   },
   {
    "id": "200282",
-   "reference": "Dokument 8:276 S (2025-2026)",
+   "reference": "Dokument 8:276 S (2025-2026), Innst. 24 S (2026-2027)",
    "title": "Representantforslag om å be regjeringa greie ut alternativet «Ny framtid for Nationaltheatret» grundigare",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "FAMKULT",
    "committee": "Familie- og kulturkomiteen",
-   "subjects": [],
+   "subjects": [
+    "Kultur"
+   ],
    "proposers": [
     {
      "id": "ESAN",
@@ -8663,12 +8808,15 @@
   },
   {
    "id": "200281",
-   "reference": "Dokument 8:277 S (2025-2026)",
+   "reference": "Dokument 8:277 S (2025-2026), Innst. 23 S (2026-2027)",
    "title": "Representantforslag om obligatorisk beredskapskurs for alle i vernepliktig alder som ikke gjennomfører førstegangstjenesten",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "UFK",
    "committee": "Utenriks- og forsvarskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Forsvar",
+    "Samfunnssikkerhet"
+   ],
    "proposers": [
     {
      "id": "HANASK",
@@ -8692,12 +8840,14 @@
   },
   {
    "id": "200284",
-   "reference": "Dokument 8:278 S (2025-2026)",
+   "reference": "Dokument 8:278 S (2025-2026), Innst. 75 S (2026-2027)",
    "title": "Representantforslag om hastetiltak for å sette politiet bedre i stand til å trygge samfunnet i en usikker tid",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "JUSTIS",
    "committee": "Justiskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Politi og påtalemyndighet"
+   ],
    "proposers": [
     {
      "id": "AE",
@@ -8729,10 +8879,14 @@
    "id": "200288",
    "reference": "Dokument 8:279 S (2025-2026)",
    "title": "Representantforslag om å nedsette en forskjellskommisjon",
-   "status_code": 2,
+   "status_code": 5,
    "committee_id": "FINANS",
    "committee": "Finanskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Likestilling",
+    "Skatter",
+    "Lønn og inntekt"
+   ],
    "proposers": [
     {
      "id": "KIB",
@@ -8802,12 +8956,14 @@
   },
   {
    "id": "200292",
-   "reference": "Dokument 8:280 S (2025-2026)",
+   "reference": "Dokument 8:280 S (2025-2026), Innst. 37 S (2026-2027)",
    "title": "Representantforslag om en kjønnsnøytral likestillings- og diskrimineringslov",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "FAMKULT",
    "committee": "Familie- og kulturkomiteen",
-   "subjects": [],
+   "subjects": [
+    "Likestilling"
+   ],
    "proposers": [
     {
      "id": "LIG",
@@ -8837,12 +8993,15 @@
   },
   {
    "id": "200293",
-   "reference": "Dokument 8:281 S (2025-2026)",
+   "reference": "Dokument 8:281 S (2025-2026), Innst. 25 S (2026-2027)",
    "title": "Representantforslag om egenbetaling for tolketjenester etter tre års opphold i Norge",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "KOMMFORV",
    "committee": "Kommunal- og forvaltningskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Innvandrere",
+    "Språk"
+   ],
    "proposers": [
     {
      "id": "BLA",
@@ -8909,12 +9068,16 @@
   },
   {
    "id": "200298",
-   "reference": "Dokument 8:283 S (2025-2026)",
+   "reference": "Dokument 8:283 S (2025-2026), Innst. 74 S (2026-2027)",
    "title": "Representantforslag om å bekjempe voldelige og ekstremistiske digitale nettverk rettet mot barn og unge",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "JUSTIS",
    "committee": "Justiskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Barn",
+    "Ungdommer",
+    "Kommunikasjonsteknologi"
+   ],
    "proposers": [
     {
      "id": "ANNFRE",
@@ -9001,10 +9164,13 @@
    "id": "200302",
    "reference": "Dokument 8:285 S (2025-2026), Innst. 20 S (2026-2027)",
    "title": "Representantforslag om forskuttering av sykepenger",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "ARBSOS",
    "committee": "Arbeids- og sosialkomiteen",
-   "subjects": [],
+   "subjects": [
+    "Lønn og inntekt",
+    "Trygder"
+   ],
    "proposers": [
     {
      "id": "AIM",
@@ -9034,12 +9200,16 @@
   },
   {
    "id": "200303",
-   "reference": "Dokument 8:286 S (2025-2026)",
+   "reference": "Dokument 8:286 S (2025-2026), Innst. 73 S (2026-2027)",
    "title": "Representantforslag om å stoppe internettrelaterte overgrep mot barn",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "JUSTIS",
    "committee": "Justiskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Strafferett",
+    "Barn",
+    "Kommunikasjonsteknologi"
+   ],
    "proposers": [
     {
      "id": "MAHF",
@@ -9133,12 +9303,16 @@
   },
   {
    "id": "200309",
-   "reference": "Dokument 8:289 S (2025-2026)",
+   "reference": "Dokument 8:289 S (2025-2026), Innst. 3 S (2026-2027)",
    "title": "Representantforslag om forenklinger i SkatteFUNN-ordningen",
    "status_code": 2,
    "committee_id": "FINANS",
    "committee": "Finanskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Forskning",
+    "Skattefradrag",
+    "Næringsutvikling"
+   ],
    "proposers": [
     {
      "id": "BJAG",
@@ -9199,7 +9373,11 @@
    "status_code": 2,
    "committee_id": "NÆRING",
    "committee": "Næringskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Landbruk",
+    "Jordbruk",
+    "Reindrift"
+   ],
    "proposers": [
     {
      "id": "GP",
@@ -9278,12 +9456,15 @@
   },
   {
    "id": "200321",
-   "reference": "Dokument 8:292 S (2025-2026)",
+   "reference": "Dokument 8:292 S (2025-2026), Innst. 72 S (2026-2027)",
    "title": "Representantforslag om tiltak mot kjønnslemlestelse",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "JUSTIS",
    "committee": "Justiskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Barn",
+    "Menneskerettigheter"
+   ],
    "proposers": [
     {
      "id": "ANNFRE",
@@ -9313,12 +9494,16 @@
   },
   {
    "id": "200322",
-   "reference": "Dokument 8:293 S (2025-2026)",
+   "reference": "Dokument 8:293 S (2025-2026), Innst. 27 S (2026-2027)",
    "title": "Representantforslag om at Norge må ta sin del av ansvaret for et fritt Palestina",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "UFK",
    "committee": "Utenriks- og forsvarskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Utenrikshandel",
+    "Utenrikssaker",
+    "Internasjonal rett"
+   ],
    "proposers": [
     {
      "id": "INF",
@@ -9342,12 +9527,15 @@
   },
   {
    "id": "200323",
-   "reference": "Dokument 8:294 S (2025-2026)",
+   "reference": "Dokument 8:294 S (2025-2026), Innst. 28 S (2026-2027)",
    "title": "Representantforslag om en handlingsplan for å redusere antall aborter",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "HELSEOMS",
    "committee": "Helse- og omsorgskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Helsevesen",
+    "Svangerskap"
+   ],
    "proposers": [
     {
      "id": "IDARSE",
@@ -9371,12 +9559,15 @@
   },
   {
    "id": "200325",
-   "reference": "Dokument 8:295 S (2025-2026)",
+   "reference": "Dokument 8:295 S (2025-2026), Innst. 55 S (2026-2027)",
    "title": "Representantforslag om en bedre politikk for å eie bolig og få bolig- og byggebransjen i gang",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "KOMMFORV",
    "committee": "Kommunal- og forvaltningskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Boligsaker",
+    "Bygningsvesen"
+   ],
    "proposers": [
     {
      "id": "BLA",
@@ -9412,12 +9603,16 @@
   },
   {
    "id": "200326",
-   "reference": "Dokument 8:296 S (2025-2026)",
+   "reference": "Dokument 8:296 S (2025-2026), Innst. 71 S (2026-2027)",
    "title": "Representantforslag om å sikre videre drift av gasskraftverket i Hammerfest",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "ENERGI",
    "committee": "Energi- og miljøkomiteen",
-   "subjects": [],
+   "subjects": [
+    "Energi",
+    "Elektrisitet",
+    "Olje og gass"
+   ],
    "proposers": [
     {
      "id": "BENBEN",
@@ -9441,16 +9636,24 @@
   },
   {
    "id": "200332",
-   "reference": "Dokument 8:297 S (2025-2026)",
+   "reference": "Dokument 8:297 S (2025-2026), Innst. 52 S (2026-2027)",
    "title": "Representantforslag regulering av prediksjonsmarkeder og styrket tilsyn",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "FAMKULT",
    "committee": "Familie- og kulturkomiteen",
-   "subjects": [],
+   "subjects": [
+    "Lotteri og spill"
+   ],
    "proposers": [
     {
      "id": "INF",
      "name": "Ingrid Fiskaa",
+     "party_name": "Sosialistisk Venstreparti",
+     "party_id": "sv"
+    },
+    {
+     "id": "KATLIE",
+     "name": "Kathy Lie",
      "party_name": "Sosialistisk Venstreparti",
      "party_id": "sv"
     },
@@ -9470,12 +9673,15 @@
   },
   {
    "id": "200339",
-   "reference": "Dokument 8:298 S (2025–2026)",
+   "reference": "Dokument 8:298 S (2025–2026), Innst. 69 S (2026-2027)",
    "title": "Representantforslag om innføring av makspris på egenandeler knyttet til praktisk bistand",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "HELSEOMS",
    "committee": "Helse- og omsorgskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Omsorgstjenester",
+    "Funksjonshemmede"
+   ],
    "proposers": [
     {
      "id": "ANNFRE",
@@ -9499,12 +9705,14 @@
   },
   {
    "id": "200342",
-   "reference": "Dokument 8:299 S (2025–2026)",
+   "reference": "Dokument 8:299 S (2025–2026), Innst. 58 S (2026-2027)",
    "title": "Representantforslag fra stortingsrepresentantene Remi Sølvberg, Mímir Kristjánsson og Marie Sneve Martinussen om å si opp trafikkavtalen med Go-Ahead Norge på Sørlandsbanen",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "SAM",
    "committee": "Samferdselskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Jernbaner"
+   ],
    "proposers": [
     {
      "id": "MARMAR",
@@ -9586,12 +9794,15 @@
   },
   {
    "id": "200343",
-   "reference": "Dokument 8:300 S (2025–2026)",
+   "reference": "Dokument 8:300 S (2025–2026), Innst. 70 S (2026-2027)",
    "title": "Representantforslag om likebehandling av husholdningsforbruk i kommunale boliger i ordningene for Norgespris og strømstøtte",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "ENERGI",
    "committee": "Energi- og miljøkomiteen",
-   "subjects": [],
+   "subjects": [
+    "Sosiale tjenester",
+    "Elektrisitet"
+   ],
    "proposers": [
     {
      "id": "ANNFRE",
@@ -9633,12 +9844,14 @@
   },
   {
    "id": "200344",
-   "reference": "Dokument 8:301 S (2025–2026)",
+   "reference": "Dokument 8:301 S (2025–2026), Innst. 68 S (2026-2027)",
    "title": "Representantforslag om å avvise innstramminger i regulering av snus",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "HELSEOMS",
    "committee": "Helse- og omsorgskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Folkehelse"
+   ],
    "proposers": [
     {
      "id": "GKAL",
@@ -9656,12 +9869,14 @@
   },
   {
    "id": "200347",
-   "reference": "Dokument 8:302 S (2025–2026)",
+   "reference": "Dokument 8:302 S (2025–2026), Innst. 58 S (2026-2027)",
    "title": "Representantforslag fra stortingsrepresentantene Geir Inge Lien og Bengt Fasteraune om forenkling og avbyråkratisering i jernbanesektoren",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "SAM",
    "committee": "Samferdselskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Jernbaner"
+   ],
    "proposers": [
     {
      "id": "BFA",
@@ -9679,12 +9894,14 @@
   },
   {
    "id": "200348",
-   "reference": "Dokument 8:303 S (2025–2026)",
+   "reference": "Dokument 8:303 S (2025–2026), Innst. 58 S (2026-2027)",
    "title": "Representantforslag fra stortingsrepresentantene Geir Inge Lien, Ole Herman Sveian og Bengt Fasteraune om å legge ned Jernbanedirektoratet",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "SAM",
    "committee": "Samferdselskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Jernbaner"
+   ],
    "proposers": [
     {
      "id": "BFA",
@@ -9713,7 +9930,9 @@
    "status_code": 2,
    "committee_id": "NÆRING",
    "committee": "Næringskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Havbruk"
+   ],
    "proposers": [
     {
      "id": "BERST",
@@ -9743,12 +9962,15 @@
   },
   {
    "id": "200356",
-   "reference": "Dokument 8:305 S (2025–2026)",
+   "reference": "Dokument 8:305 S (2025–2026), Innst. 67 S (2026-2027)",
    "title": "Representantforslag om modernisering av regelverket for offentlige søkerlister",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "JUSTIS",
    "committee": "Justiskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Statsforvaltning",
+    "Lokalforvaltning"
+   ],
    "proposers": [
     {
      "id": "AIM",
@@ -9784,12 +10006,14 @@
   },
   {
    "id": "200357",
-   "reference": "Dokument 8:306 S (2025–2026)",
+   "reference": "Dokument 8:306 S (2025–2026), Innst. 45 S (2026-2027)",
    "title": "Representantforslag om fleksibel skolestart",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "UFO",
    "committee": "Utdannings- og forskningskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Grunnskole"
+   ],
    "proposers": [
     {
      "id": "JOATAN",
@@ -9819,12 +10043,16 @@
   },
   {
    "id": "200358",
-   "reference": "Dokument 8:307 S (2025–2026)",
+   "reference": "Dokument 8:307 S (2025–2026), Innst. 33 S (2026-2027)",
    "title": "Representantforslag om likhet i folketrygden for rusbehandling, psykiatri og somatikk under innleggelse i behandlingsinstitusjoner",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "ARBSOS",
    "committee": "Arbeids- og sosialkomiteen",
-   "subjects": [],
+   "subjects": [
+    "Trygder",
+    "Rusmidler",
+    "Psykisk helse"
+   ],
    "proposers": [
     {
      "id": "ALFAND",
@@ -9854,12 +10082,18 @@
   },
   {
    "id": "200359",
-   "reference": "Dokument 8:308 S (2025–2026)",
+   "reference": "Dokument 8:308 S (2025–2026), Innst. 34 S (2026-2027)",
    "title": "Representantforslag om tiltak mot ungdomsledighet og ledighet blant nyutdannede",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "ARBSOS",
    "committee": "Arbeids- og sosialkomiteen",
-   "subjects": [],
+   "subjects": [
+    "Arbeidsliv",
+    "Sysselsetting",
+    "Ungdommer",
+    "Høyere utdanning",
+    "Arbeidsmiljø"
+   ],
    "proposers": [
     {
      "id": "ANEBRE",
@@ -9883,12 +10117,15 @@
   },
   {
    "id": "200360",
-   "reference": "Dokument 8:309 S (2025–2026)",
+   "reference": "Dokument 8:309 S (2025–2026), Innst. 66 S (2026-2027)",
    "title": "Representantforslag om å styrke kvinners tilgang på medikamentell abort utenfor sykehus",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "HELSEOMS",
    "committee": "Helse- og omsorgskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Helseinstitusjoner",
+    "Svangerskap"
+   ],
    "proposers": [
     {
      "id": "ANEBRE",
@@ -9986,12 +10223,15 @@
   },
   {
    "id": "200361",
-   "reference": "Dokument 8:310 S (2025–2026)",
+   "reference": "Dokument 8:310 S (2025–2026), Innst. 35 S (2026-2027)",
    "title": "Representantforslag fra stortingsrepresentantene Marian Hussein, Mirell Høyer-Berntsen, Anne Lise Gjerstad Fredlund og Sunniva Holmås Eidsvoll om styrket bruk av varig lønnstilskudd for å forebygge utstøting fra arbeidslivet",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "ARBSOS",
    "committee": "Arbeids- og sosialkomiteen",
-   "subjects": [],
+   "subjects": [
+    "Lønn og inntekt",
+    "Trygder"
+   ],
    "proposers": [
     {
      "id": "ANNFRE",
@@ -10021,12 +10261,16 @@
   },
   {
    "id": "200362",
-   "reference": "Dokument 8:311 S (2025–2026)",
+   "reference": "Dokument 8:311 S (2025–2026), Innst. 95 S (2026-2027)",
    "title": "Representantforslag om å gi stortingsrepresentanter og regjeringsmedlemmer vigselsrett",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "FAMKULT",
    "committee": "Familie- og kulturkomiteen",
-   "subjects": [],
+   "subjects": [
+    "Regjeringen",
+    "Stortingsrepresentanter",
+    "Familie"
+   ],
    "proposers": [
     {
      "id": "ABIR",
@@ -10050,12 +10294,15 @@
   },
   {
    "id": "200363",
-   "reference": "Dokument 8:312 S (2025–2026)",
+   "reference": "Dokument 8:312 S (2025–2026), Innst. 3 S (2026-2027)",
    "title": "Representantforslag om endringer i engangsavgiften for kjøretøy",
    "status_code": 2,
    "committee_id": "FINANS",
    "committee": "Finanskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Vegtrafikk",
+    "Avgifter"
+   ],
    "proposers": [
     {
      "id": "BERST",
@@ -10115,12 +10362,15 @@
   },
   {
    "id": "200364",
-   "reference": "Dokument 8:313 S (2025–2026)",
+   "reference": "Dokument 8:313 S (2025–2026), Innst. 59 S (2026-2027)",
    "title": "Representantforslag om rammebetingelser for entusiastkjøretøy",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "SAM",
    "committee": "Samferdselskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Vegtrafikk",
+    "Avgifter"
+   ],
    "proposers": [
     {
      "id": "BERST",
@@ -10186,12 +10436,14 @@
   },
   {
    "id": "200365",
-   "reference": "Dokument 8:314 S (2025–2026)",
+   "reference": "Dokument 8:314 S (2025–2026), Innst. 56 S (2026-2027)",
    "title": "Representantforslag om å øke vektgrensen for førerkortklasse B",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "SAM",
    "committee": "Samferdselskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Vegtrafikk"
+   ],
    "proposers": [
     {
      "id": "BÅH",
@@ -10239,12 +10491,17 @@
   },
   {
    "id": "200366",
-   "reference": "Dokument 8:315 S (2025–2026)",
+   "reference": "Dokument 8:315 S (2025–2026), Innst. 65 S (2026-2027)",
    "title": "Representantforslag om å styrke ytringsfriheten for lærere",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "KOMMFORV",
    "committee": "Kommunal- og forvaltningskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Arbeidsvilkår",
+    "Videregående skoler",
+    "Grunnskole",
+    "Lokalforvaltning"
+   ],
    "proposers": [
     {
      "id": "HANASK",
@@ -10274,12 +10531,16 @@
   },
   {
    "id": "200367",
-   "reference": "Dokument 8:316 S (2025–2026)",
+   "reference": "Dokument 8:316 S (2025–2026), Innst. 94 S (2026-2027)",
    "title": "Representantforslag om å tillate digitale lotterier for frivillige organisasjoner og idrettslag",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "FAMKULT",
    "committee": "Familie- og kulturkomiteen",
-   "subjects": [],
+   "subjects": [
+    "Idrett",
+    "Lotteri og spill",
+    "Frivillighet"
+   ],
    "proposers": [
     {
      "id": "LIG",
@@ -10303,12 +10564,16 @@
   },
   {
    "id": "200368",
-   "reference": "Dokument 8:317 S (2025–2026)",
+   "reference": "Dokument 8:317 S (2025–2026), Innst. 93 S (2026-2027)",
    "title": "Representantforslag om digital suverenitet og nasjonal kontroll over digital helseinfrastruktur",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "HELSEOMS",
    "committee": "Helse- og omsorgskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Personvern",
+    "Helsevesen",
+    "Kommunikasjonsteknologi"
+   ],
    "proposers": [
     {
      "id": "ANNFRE",
@@ -10338,12 +10603,15 @@
   },
   {
    "id": "200369",
-   "reference": "Dokument 8:318 S (2025–2026)",
+   "reference": "Dokument 8:318 S (2025–2026), Innst. 44 S (2026-2027)",
    "title": "Representantforslag om å styrke private barnehagers medvirkning, klageadgang og rettssikkerhet gjennom konkrete endringer i finansieringsforskriften",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "UFO",
    "committee": "Utdannings- og forskningskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Barnehager",
+    "Lokalforvaltning"
+   ],
    "proposers": [
     {
      "id": "JOATAN",
@@ -10378,7 +10646,10 @@
    "status_code": 2,
    "committee_id": "ENERGI",
    "committee": "Energi- og miljøkomiteen",
-   "subjects": [],
+   "subjects": [
+    "Energi",
+    "Elektrisitet"
+   ],
    "proposers": [
     {
      "id": "ALES",
@@ -10469,12 +10740,14 @@
   },
   {
    "id": "200380",
-   "reference": "Dokument 8:320 S (2025–2026)",
+   "reference": "Dokument 8:320 S (2025–2026), Innst. 43 S (2026-2027)",
    "title": "Representantforslag om en skole å bli nysgjerrig i",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "UFO",
    "committee": "Utdannings- og forskningskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Grunnskole"
+   ],
    "proposers": [
     {
      "id": "ABIR",
@@ -10498,12 +10771,16 @@
   },
   {
    "id": "200381",
-   "reference": "Dokument 8:321 S (2025–2026)",
+   "reference": "Dokument 8:321 S (2025–2026), Innst. 91 S (2026-2027)",
    "title": "Representantforslag om en nasjonal strategi for datasenterindustrien",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "NÆRING",
    "committee": "Næringskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Elektrisitet",
+    "Næringsutvikling",
+    "Kommunikasjonsteknologi"
+   ],
    "proposers": [
     {
      "id": "ALES",
@@ -10545,12 +10822,16 @@
   },
   {
    "id": "200382",
-   "reference": "Dokument 8:322 S (2025–2026)",
+   "reference": "Dokument 8:322 S (2025–2026), Innst. 57 S (2026-2027)",
    "title": "Representantforslag om et nasjonalt trafikklyssystem for trygge skoleveier",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "SAM",
    "committee": "Samferdselskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Barn",
+    "Vegtrafikk",
+    "Vegvesen"
+   ],
    "proposers": [
     {
      "id": "FRYSJU",
@@ -10580,12 +10861,14 @@
   },
   {
    "id": "200383",
-   "reference": "Dokument 8:323 S (2025–2026)",
+   "reference": "Dokument 8:323 S (2025–2026), Dokument 8:323 S (2025-2026), Innst. 98 S (2026-2027)",
    "title": "Representantforslag om bedre oppfølging av overlevende og etterlatte etter katastrofer",
-   "status_code": 2,
+   "status_code": 1,
    "committee_id": "HELSEOMS",
    "committee": "Helse- og omsorgskomiteen",
-   "subjects": [],
+   "subjects": [
+    "Psykisk helse"
+   ],
    "proposers": [
     {
      "id": "JULSTU",
@@ -10614,7 +10897,11 @@
    "status_code": 2,
    "committee_id": "ENERGI",
    "committee": "Energi- og miljøkomiteen",
-   "subjects": [],
+   "subjects": [
+    "Elektrisitet",
+    "Priser og konkurranseforhold",
+    "Forbrukersaker"
+   ],
    "proposers": [
     {
      "id": "ALES",
@@ -11163,7 +11450,7 @@
    "proposers": [
     {
      "id": "HILDAN",
-     "name": "Hilde Marie Gaebpie Danielsen",
+     "name": "Hilde Marie Gaebpie",
      "party_name": "Sosialistisk Venstreparti",
      "party_id": "sv"
     }

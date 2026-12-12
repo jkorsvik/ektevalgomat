@@ -23,21 +23,21 @@ roles:
   organisation: Global Citizen
   from: '2022'
   to: '2025'
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
   source_tier: A
-  retrieved_at: '2026-11-09'
+  retrieved_at: '2026-12-12'
 - role: verv
   organisation: FNs høynivåpanel for flerdimensjonal sårbarhetsindeks for SIDS-land
   from: '2022'
   to: '2024'
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
   source_tier: A
-  retrieved_at: '2026-11-09'
+  retrieved_at: '2026-12-12'
 - role: verv
   organisation: The Global Fund (til bekjempelse av Malaria, tuberkulose og AIDS)
   from: '2026-10-29'
   to: ''
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
   source_tier: A
-  retrieved_at: '2026-11-09'
+  retrieved_at: '2026-12-12'
   source_note: register states start 29. oktober 2026

@@ -33,26 +33,28 @@ REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "internal/data/verv/index.json"
 SOURCE_URL = (
     "https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/"
-    "arkiv_2026-2027/pr-30-oktober-2026.pdf"
+    "arkiv_2026-2027/pr-12-desember-2026.pdf"
 )
-SNAPSHOT_DATE = "2026-10-30"
+SNAPSHOT_DATE = "2026-12-12"
 
 PARTIES = {"A", "FrP", "H", "KrF", "MDG", "R", "Sp", "SV", "V", "PF", "Uav"}
 
 # § -> short label. Only these are kept.
 KEEP = {2: "verv", 3: "naering", 4: "lonnet_stilling", 9: "selskapsinteresse"}
-DROP = {
+DROP: dict[int | str, str] = {
     5: "tidligere_arbeidsgiver",
     6: "framtidig_arbeidsgiver",
     7: "okonomisk_stotte",
     8: "eiendom",
+    "9a": "gjeld",
     10: "utenlandsreiser",
     11: "gaver",
     15: "andre_forhold",
 }
 
 HEADER = re.compile(r"^(?P<name>[^§()]{3,80}?) \((?P<party>[A-Za-zÆØÅæøå]{1,6}), (?P<county>[^)]+)\)\s*$")
-SECTION = re.compile(r"^§(?P<num>\d{1,2})\s{2,}(?P<label>[A-Za-zÆØÅæøå. ]{3,40}?)(?:\s{2,}(?P<text>.*))?$")
+SECTION = re.compile(r"^§(?P<num>\d{1,2}[a-z]?)\s{2,}(?P<label>[A-Za-zÆØÅæøå. ]{3,40}?)(?:\s{2,}(?P<text>.*))?$")
+FOOTER = re.compile(r"^\s*(?:\d+\s+)?Ajourført pr\.\s+\d+\.\s+\w+\s+\d{4}(?:\s+\d+)?\s*$")
 
 
 def pdf_to_text(pdf: Path) -> str:
@@ -77,7 +79,7 @@ def clean(chunks: list[str]) -> str:
 def parse(text: str):
     people = []
     cur = None
-    sec = None
+    sec: int | str | None = None
     buf: list[str] = []
     dropped: dict[str, int] = {}
 
@@ -98,7 +100,7 @@ def parse(text: str):
 
     for raw in text.splitlines():
         line = raw.rstrip()
-        if not line.strip():
+        if not line.strip() or FOOTER.match(line):
             continue
         m = HEADER.match(line.strip())
         if m and m.group("party") in PARTIES:
@@ -114,8 +116,8 @@ def parse(text: str):
         s = SECTION.match(line)
         if s:
             flush()
-            n = int(s.group("num"))
-            sec = n
+            raw_sec = s.group("num")
+            sec = int(raw_sec) if raw_sec.isdigit() else raw_sec
             if s.group("text"):
                 buf.append(s.group("text"))
             continue
@@ -130,8 +132,12 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", type=Path, required=True)
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--source-url", default=SOURCE_URL, help="register PDF source URL")
+    ap.add_argument("--snapshot-date", default=SNAPSHOT_DATE, help="register snapshot date (YYYY-MM-DD)")
     ap.add_argument("--check", action="store_true", help="verify the existing index only")
     args = ap.parse_args()
+
+    dt.date.fromisoformat(args.snapshot_date)
 
     if args.check:
         if not args.out.exists():
@@ -160,8 +166,8 @@ def main() -> int:
 
     payload = {
         "generated_at": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
-        "snapshot_date": SNAPSHOT_DATE,
-        "source_url": SOURCE_URL,
+        "snapshot_date": args.snapshot_date,
+        "source_url": args.source_url,
         "source_sha256": hashlib.sha256(args.pdf.read_bytes()).hexdigest(),
         "not_stored": sorted(DROP.values()),
         "retained_note": (

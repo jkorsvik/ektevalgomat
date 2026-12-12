@@ -153,3 +153,74 @@ func TestProposalsCarryProvenance(t *testing.T) {
 		t.Errorf("session = %q", ProposalSession())
 	}
 }
+
+func TestProposalsForPersonFiltersAndOrdersDeterministically(t *testing.T) {
+	all := Proposals()
+	counts := map[string]int{}
+	var targetID string
+	for _, p := range all {
+		seen := map[string]bool{}
+		for _, pr := range p.Proposers {
+			if pr.ID == "" || seen[pr.ID] {
+				continue
+			}
+			seen[pr.ID] = true
+			counts[pr.ID]++
+			if counts[pr.ID] >= 3 && targetID == "" {
+				targetID = pr.ID
+			}
+		}
+	}
+	if targetID == "" {
+		t.Fatal("expected at least one proposer with >= 3 proposals")
+	}
+
+	got := ProposalsForPerson(targetID)
+	if len(got) != counts[targetID] {
+		t.Fatalf("ProposalsForPerson(%s) returned %d proposals, want %d", targetID, len(got), counts[targetID])
+	}
+	if len(got) >= len(all) {
+		t.Errorf("%s has %d of %d proposals: the filter did not filter", targetID, len(got), len(all))
+	}
+
+	seenProps := map[string]bool{}
+	for i, p := range got {
+		if seenProps[p.ID] {
+			t.Errorf("duplicate proposal %s returned for %s", p.ID, targetID)
+		}
+		seenProps[p.ID] = true
+		found := false
+		for _, pr := range p.Proposers {
+			if pr.ID == targetID {
+				found = true
+				break
+			}
+		}
+		if !found {
+			t.Errorf("%s returned for %s, but proposer list does not include them", p.Reference, targetID)
+		}
+		if i > 0 {
+			if got[i-1].Reference > p.Reference || (got[i-1].Reference == p.Reference && got[i-1].ID > p.ID) {
+				t.Errorf("not deterministically ordered at %d: %q (%s) before %q (%s)",
+					i, got[i-1].Reference, got[i-1].ID, p.Reference, p.ID)
+			}
+		}
+	}
+
+	again := ProposalsForPerson(targetID)
+	if len(again) != len(got) {
+		t.Fatalf("non-deterministic count across calls: %d vs %d", len(again), len(got))
+	}
+	for i := range got {
+		if got[i].ID != again[i].ID {
+			t.Fatalf("non-deterministic order at %d: %s vs %s", i, got[i].ID, again[i].ID)
+		}
+	}
+
+	if none := ProposalsForPerson("FINNES-IKKE"); len(none) != 0 {
+		t.Errorf("unknown person returned %d proposals", len(none))
+	}
+	if empty := ProposalsForPerson(""); len(empty) != 0 {
+		t.Errorf("empty person ID returned %d proposals", len(empty))
+	}
+}

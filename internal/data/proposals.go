@@ -4,6 +4,7 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
+	"sort"
 )
 
 // The proposals index is generated data: every record in a Storting session that
@@ -130,5 +131,29 @@ func ProposalsForParty(partyID string) []Proposal {
 			}
 		}
 	}
+	return out
+}
+
+// ProposalsForPerson returns every proposal where the given person ID appears as
+// a proposer, sorted deterministically by Reference (then ID).
+func ProposalsForPerson(personID string) []Proposal {
+	if personID == "" {
+		return nil
+	}
+	var out []Proposal
+	for _, p := range Proposals() {
+		for _, proposer := range p.Proposers {
+			if proposer.ID == personID {
+				out = append(out, p)
+				break
+			}
+		}
+	}
+	sort.SliceStable(out, func(i, j int) bool {
+		if out[i].Reference != out[j].Reference {
+			return out[i].Reference < out[j].Reference
+		}
+		return out[i].ID < out[j].ID
+	})
 	return out
 }

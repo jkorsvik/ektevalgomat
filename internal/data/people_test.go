@@ -48,13 +48,16 @@ func TestPeopleAreLoadableAndComplete(t *testing.T) {
 }
 
 func TestNoPersonRoleEndsAfterSnapshot(t *testing.T) {
+	if RegisterSnapshotDate != "2026-12-12" {
+		t.Errorf("RegisterSnapshotDate = %q, want 2026-12-12", RegisterSnapshotDate)
+	}
 	for _, p := range People() {
 		for _, r := range p.Roles {
 			if r.To == "" {
 				continue
 			}
-			if r.To > "2026-10-12" {
-				t.Errorf("%s/%s ends %s, after the snapshot 2026-10-12", p.ID, r.Role, r.To)
+			if r.To > RegisterSnapshotDate {
+				t.Errorf("%s/%s ends %s, after the snapshot %s", p.ID, r.Role, r.To, RegisterSnapshotDate)
 			}
 			if r.From > r.To {
 				t.Errorf("%s/%s starts %s and ends %s", p.ID, r.Role, r.From, r.To)
@@ -76,11 +79,13 @@ func TestRegisterSnapshotMatchesIndex(t *testing.T) {
 		t.Fatalf("verv index is committed and must be readable: %v", err)
 	}
 	var idx struct {
-		SnapshotDate string `json:"snapshot_date"`
+		SnapshotDate string   `json:"snapshot_date"`
+		NotStored    []string `json:"not_stored"`
 		People       []struct {
 			Name  string `json:"name"`
 			Roles []struct {
-				Section int `json:"section"`
+				Section int    `json:"section"`
+				Text    string `json:"text"`
 			} `json:"roles"`
 		} `json:"people"`
 	}
@@ -91,8 +96,29 @@ func TestRegisterSnapshotMatchesIndex(t *testing.T) {
 		t.Errorf("pinned RegisterSnapshotDate %q but index.json says %q; rebuild or repin",
 			RegisterSnapshotDate, idx.SnapshotDate)
 	}
-	if len(idx.People) < 150 {
-		t.Errorf("index.json holds %d people", len(idx.People))
+	if len(idx.People) < 240 {
+		t.Errorf("index.json holds %d people, want >= 240", len(idx.People))
+	}
+	hasGjeld := false
+	for _, s := range idx.NotStored {
+		if s == "gjeld" {
+			hasGjeld = true
+		}
+	}
+	if !hasGjeld {
+		t.Errorf("index.json not_stored %v is missing \"gjeld\" (§9a)", idx.NotStored)
+	}
+	for _, p := range idx.People {
+		for _, r := range p.Roles {
+			if r.Section != 2 && r.Section != 3 && r.Section != 4 && r.Section != 9 {
+				t.Errorf("%s: disallowed section %d stored in verv/index.json", p.Name, r.Section)
+			}
+			for _, leaked := range []string{"Rammelån", "Gjeld i selskapet", "Ajourført pr."} {
+				if strings.Contains(r.Text, leaked) {
+					t.Errorf("%s §%d leaked %q: %s", p.Name, r.Section, leaked, r.Text)
+				}
+			}
+		}
 	}
 }
 

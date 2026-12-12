@@ -150,7 +150,7 @@ def test_same_year_inverted_dates_fail():
 def test_snapshot_cutoff_full_iso_and_effective_date():
     import datetime
 
-    assert G.verv_snapshot_date() == "2026-10-30"
+    assert G.verv_snapshot_date() == "2026-12-12"
     eff = G.effective_snapshot_date()
     assert eff == max(G.verv_snapshot_date(), G.snapshot_date()), eff
     day_after = (datetime.date.fromisoformat(eff) + datetime.timedelta(days=1)).isoformat()

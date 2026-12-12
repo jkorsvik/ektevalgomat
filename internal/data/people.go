@@ -114,7 +114,7 @@ func mustLoadPeople() []Person {
 // It is pinned here because the index is a build artefact, not embedded content;
 // TestRegisterSnapshotMatchesIndex fails if the pinned value drifts from
 // internal/data/verv/index.json.
-const RegisterSnapshotDate = "2026-10-30"
+const RegisterSnapshotDate = "2026-12-12"
 
 // VervSnapshotDate returns the register snapshot date.
 func VervSnapshotDate() string { return RegisterSnapshotDate }

@@ -3,6 +3,7 @@ package server
 import (
 	"encoding/xml"
 	"net/http"
+	"net/url"
 	"strconv"
 
 	"github.com/jkorsvik/ektevalgomat/internal/data"
@@ -56,6 +57,9 @@ func sitemap(w http.ResponseWriter, r *http.Request, ds *data.Dataset) {
 	}
 	for _, p := range ds.Parties {
 		add("/parti/" + p.ID)
+	}
+	for _, p := range data.People() {
+		add("/person/" + url.PathEscape(p.ID))
 	}
 
 	out, err := xml.MarshalIndent(set, "", "  ")

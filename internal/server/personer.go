@@ -33,14 +33,19 @@ type personRoleView struct {
 }
 
 type personRow struct {
-	ID            string
-	Name          string
-	Party         string
-	PartyID       string
-	PartyShort    string
-	Roles         []personRoleView
-	VervCount     int
-	HasGovernment bool
+	ID             string
+	Name           string
+	DisplayName    string
+	County         string
+	Party          string
+	PartyID        string
+	PartyShort     string
+	Roles          []personRoleView
+	VervCount      int
+	InterestCount  int
+	ProposalsCount int
+	QuestionsCount int
+	HasGovernment  bool
 	// VoteText is one sentence about how this person actually voted, or empty
 	// when the source published no per-representative rows for them. It is built
 	// in Go rather than in the template so the wording sits next to the numbers
@@ -51,6 +56,14 @@ type personRow struct {
 	CommitteeText string
 }
 
+type personHighlightItem struct {
+	ID         string
+	Name       string
+	PartyID    string
+	PartyShort string
+	Metric     string
+}
+
 type partyCount struct {
 	ID    string
 	Party string
@@ -59,6 +72,7 @@ type partyCount struct {
 }
 
 type endedRole struct {
+	PersonID   string
 	Party      string
 	PartyID    string
 	PartyShort string
@@ -88,6 +102,12 @@ type personerView struct {
 	HistoryEnded   int
 	HistoryNew     int
 	HistoryPeople  int
+	// Factual discovery highlights above the full representative table.
+	CommitteeChairs []personHighlightItem
+	TopDeviations   []personHighlightItem
+	TopVerv         []personHighlightItem
+	TopQuestions    []personHighlightItem
+	QuestionSession string
 	// VoteCoverage states how much of the vote record is per-person, so a reader
 	// can weigh a person's number against what the source actually publishes.
 	VoteCoverage string
@@ -120,25 +140,110 @@ func buildPersonerView(ds *data.Dataset, snapshotDate string) personerView {
 	for _, p := range ds.Parties {
 		byID[p.ID] = p
 	}
+	repByID := make(map[string]data.Representative, len(data.Representatives()))
+	for _, r := range data.Representatives() {
+		repByID[r.ID] = r
+	}
+
+	type devEntry struct {
+		item      personHighlightItem
+		deviation int
+		voted     int
+	}
+	type vervEntry struct {
+		item  personHighlightItem
+		total int
+		verv  int
+	}
+	type qEntry struct {
+		item  personHighlightItem
+		count int
+	}
+	type chairEntry struct {
+		item      personHighlightItem
+		committee string
+	}
 
 	var rows []personRow
+	var chairs []chairEntry
+	var devs []devEntry
+	var vervs []vervEntry
+	var qs []qEntry
+	personIDByNameParty := map[string]string{}
+
 	partyTally := map[string]int{}
 	withVerv, withGov, roleTotal := 0, 0, 0
 
 	for _, p := range data.People() {
 		party := byID[p.PartyID]
+		rep := repByID[p.ID]
+		displayName := formatPersonDisplayName(p.Name)
+		if rep.FirstName != "" && rep.LastName != "" {
+			displayName = rep.FirstName + " " + rep.LastName
+		}
+		personIDByNameParty[p.Name+"|"+p.PartyID] = p.ID
+
+		seats := data.CommitteesForPerson(p.ID)
+		for _, seat := range seats {
+			if seat.Role == "Leder" {
+				chairs = append(chairs, chairEntry{
+					committee: seat.CommitteeName,
+					item: personHighlightItem{
+						ID:         p.ID,
+						Name:       displayName,
+						PartyID:    p.PartyID,
+						PartyShort: party.Short,
+						Metric:     seat.CommitteeName,
+					},
+				})
+			}
+		}
+
 		voteText := ""
 		if v, ok := data.PersonVotesFor(p.ID); ok && v.Voted > 0 {
 			voteText = voteSentence(v.Voted, v.Divisions, v.Deviation)
+			if v.Deviation > 0 {
+				devs = append(devs, devEntry{
+					deviation: v.Deviation,
+					voted:     v.Voted,
+					item: personHighlightItem{
+						ID:         p.ID,
+						Name:       displayName,
+						PartyID:    p.PartyID,
+						PartyShort: party.Short,
+						Metric:     fmt.Sprintf("%s avvik (av %s stemmer)", thousands(v.Deviation), thousands(v.Voted)),
+					},
+				})
+			}
 		}
+
+		propCount := len(data.ProposalsForPerson(p.ID))
+		qCount := len(data.QuestionsForPerson(p.ID))
+		if qCount > 0 {
+			qs = append(qs, qEntry{
+				count: qCount,
+				item: personHighlightItem{
+					ID:         p.ID,
+					Name:       displayName,
+					PartyID:    p.PartyID,
+					PartyShort: party.Short,
+					Metric:     fmt.Sprintf("%d spørsmål", qCount),
+				},
+			})
+		}
+
 		row := personRow{
-			VoteText:      voteText,
-			CommitteeText: committeeSentence(data.CommitteesForPerson(p.ID)),
-			ID:            p.ID,
-			Name:          p.Name,
-			Party:         party.Name,
-			PartyID:       p.PartyID,
-			PartyShort:    party.Short,
+			VoteText:       voteText,
+			CommitteeText:  committeeSentence(seats),
+			ID:             p.ID,
+			Name:           p.Name,
+			DisplayName:    displayName,
+			County:         rep.County,
+			Party:          party.Name,
+			PartyID:        p.PartyID,
+			PartyShort:     party.Short,
+			ProposalsCount: propCount,
+			QuestionsCount: qCount,
 		}
 		for _, r := range p.Roles {
 			openLabel := "ikke avsluttet i registeret"
@@ -163,6 +268,9 @@ func buildPersonerView(ds *data.Dataset, snapshotDate string) personerView {
 			if r.Role == "verv" {
 				row.VervCount++
 			}
+			if r.Role == "selskapsinteresse" {
+				row.InterestCount++
+			}
 			if r.Role == "statsrad" || r.Role == "statssekretar" {
 				row.HasGovernment = true
 			}
@@ -170,6 +278,26 @@ func buildPersonerView(ds *data.Dataset, snapshotDate string) personerView {
 		}
 		if row.VervCount > 0 {
 			withVerv++
+		}
+		if totalReg := row.VervCount + row.InterestCount; totalReg > 0 {
+			metric := fmt.Sprintf("%d oppføringer", totalReg)
+			if totalReg == 1 {
+				metric = "1 oppføring"
+			}
+			if row.InterestCount > 0 {
+				metric += fmt.Sprintf(" (%d verv, %d selskapsinteresser)", row.VervCount, row.InterestCount)
+			}
+			vervs = append(vervs, vervEntry{
+				total: totalReg,
+				verv:  row.VervCount,
+				item: personHighlightItem{
+					ID:         p.ID,
+					Name:       displayName,
+					PartyID:    p.PartyID,
+					PartyShort: party.Short,
+					Metric:     metric,
+				},
+			})
 		}
 		if row.HasGovernment {
 			withGov++
@@ -184,6 +312,57 @@ func buildPersonerView(ds *data.Dataset, snapshotDate string) personerView {
 		}
 		return rows[i].Name < rows[j].Name
 	})
+
+	sort.SliceStable(chairs, func(i, j int) bool {
+		if chairs[i].committee != chairs[j].committee {
+			return chairs[i].committee < chairs[j].committee
+		}
+		return chairs[i].item.ID < chairs[j].item.ID
+	})
+	committeeChairs := make([]personHighlightItem, 0, len(chairs))
+	for _, c := range chairs {
+		committeeChairs = append(committeeChairs, c.item)
+	}
+
+	sort.SliceStable(devs, func(i, j int) bool {
+		if devs[i].deviation != devs[j].deviation {
+			return devs[i].deviation > devs[j].deviation
+		}
+		if devs[i].voted != devs[j].voted {
+			return devs[i].voted > devs[j].voted
+		}
+		return devs[i].item.ID < devs[j].item.ID
+	})
+	const topN = 5
+	topDevs := make([]personHighlightItem, 0, topN)
+	for i := 0; i < len(devs) && i < topN; i++ {
+		topDevs = append(topDevs, devs[i].item)
+	}
+
+	sort.SliceStable(vervs, func(i, j int) bool {
+		if vervs[i].total != vervs[j].total {
+			return vervs[i].total > vervs[j].total
+		}
+		if vervs[i].verv != vervs[j].verv {
+			return vervs[i].verv > vervs[j].verv
+		}
+		return vervs[i].item.ID < vervs[j].item.ID
+	})
+	topVerv := make([]personHighlightItem, 0, topN)
+	for i := 0; i < len(vervs) && i < topN; i++ {
+		topVerv = append(topVerv, vervs[i].item)
+	}
+
+	sort.SliceStable(qs, func(i, j int) bool {
+		if qs[i].count != qs[j].count {
+			return qs[i].count > qs[j].count
+		}
+		return qs[i].item.ID < qs[j].item.ID
+	})
+	topQuestions := make([]personHighlightItem, 0, topN)
+	for i := 0; i < len(qs) && i < topN; i++ {
+		topQuestions = append(topQuestions, qs[i].item)
+	}
 
 	var parties []partyCount
 	for id, n := range partyTally {
@@ -204,12 +383,11 @@ func buildPersonerView(ds *data.Dataset, snapshotDate string) personerView {
 	})
 
 	hist := data.RegisterHistoryDiff()
-	apiToID := map[string]string{"A": "ap", "FrP": "frp", "H": "h", "SV": "sv", "Sp": "sp",
-		"R": "rodt", "MDG": "mdg", "KrF": "krf", "V": "v"}
 	var ended []endedRole
 	for _, c := range hist.Ended {
-		id := apiToID[c.Party]
+		id := registerPartyCodeToID[c.Party]
 		ended = append(ended, endedRole{
+			PersonID:   personIDByNameParty[c.Name+"|"+id],
 			Party:      byID[id].Name,
 			PartyID:    id,
 			PartyShort: byID[id].Short,
@@ -243,6 +421,11 @@ func buildPersonerView(ds *data.Dataset, snapshotDate string) personerView {
 		HistoryEnded:      hist.Counts.RolesEnded,
 		HistoryNew:        hist.Counts.RolesNew,
 		HistoryPeople:     hist.Counts.PeopleInBoth,
+		CommitteeChairs:   committeeChairs,
+		TopDeviations:     topDevs,
+		TopVerv:           topVerv,
+		TopQuestions:      topQuestions,
+		QuestionSession:   data.QuestionsSummary().Source.Session,
 		VoteCoverage:      voteCoverage(),
 		CommitteeCoverage: committeeCoverage(),
 	}
@@ -280,6 +463,8 @@ func filterPersonerView(view personerView, rawQuery, rawParty string) personerVi
 
 func personMatchesQuery(p personRow, qLower string) bool {
 	if strings.Contains(strings.ToLower(p.Name), qLower) ||
+		strings.Contains(strings.ToLower(p.DisplayName), qLower) ||
+		strings.Contains(strings.ToLower(p.County), qLower) ||
 		strings.Contains(strings.ToLower(p.Party), qLower) ||
 		strings.Contains(strings.ToLower(p.PartyShort), qLower) ||
 		strings.Contains(strings.ToLower(p.CommitteeText), qLower) {

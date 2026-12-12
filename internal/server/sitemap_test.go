@@ -6,9 +6,12 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"os"
 	"strings"
 	"testing"
+
+	"github.com/jkorsvik/ektevalgomat/internal/data"
 )
 
 // TestSitemapCoversEveryNavPage ties the sitemap to the navigation. The
@@ -77,6 +80,29 @@ func TestSitemapEveryURLReturns200(t *testing.T) {
 		}
 	}
 	t.Logf("verified %d sitemap URLs return HTTP 200", len(sm.URLs))
+}
+
+func TestSitemapIncludesAll169PersonDossiers(t *testing.T) {
+	h := New(slog.New(slog.NewTextHandler(io.Discard, nil)))
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, httptest.NewRequest("GET", "/sitemap.xml", nil))
+	if w.Code != http.StatusOK {
+		t.Fatalf("/sitemap.xml returned %d, want 200", w.Code)
+	}
+	body := w.Body.String()
+	ppl := data.People()
+	if len(ppl) != 169 {
+		t.Fatalf("len(data.People()) = %d, want 169", len(ppl))
+	}
+	for _, p := range ppl {
+		want := "<loc>" + siteBase + "/person/" + url.PathEscape(p.ID) + "</loc>"
+		if !strings.Contains(body, want) {
+			t.Errorf("sitemap missing person URL %s", want)
+		}
+	}
+	if !strings.Contains(body, "<loc>"+siteBase+"/person/B%C3%85H</loc>") {
+		t.Error("sitemap missing escaped UTF-8 URL for BÅH")
+	}
 }
 
 func TestRetiredURLsRedirect301(t *testing.T) {

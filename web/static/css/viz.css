@@ -1554,3 +1554,317 @@
   margin-bottom: var(--sp-3);
 }
 
+/* /personer: factual discovery highlight cards above the full table */
+.personer-highlights {
+  margin: var(--sp-7) 0 var(--sp-8);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--line);
+}
+
+.personer-highlights h2 {
+  margin-top: 0;
+}
+
+.personer-highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+  margin-top: var(--sp-5);
+}
+
+.personer-highlight-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+  padding: var(--sp-5);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.personer-highlight-card h3 {
+  margin: 0;
+  font-size: var(--fs-lg);
+}
+
+.personer-highlight-note {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.personer-highlight-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.personer-highlight-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-3);
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-sm);
+}
+
+.personer-highlight-list li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.personer-highlight-list a {
+  font-weight: 600;
+}
+
+.personer-highlight-metric {
+  flex-basis: 100%;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .personer-highlight-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* /person/{id}: individual primary-source MP dossier */
+.person-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: var(--sp-4) 0 var(--sp-3);
+}
+
+.person-badges .snapshot-badge {
+  margin: 0;
+}
+
+.person-hero {
+  padding: var(--sp-6);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 10px;
+  background: var(--card);
+  margin-bottom: var(--sp-7);
+  scroll-margin-top: var(--sp-6);
+}
+
+.person-hero:target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.person-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+}
+
+.person-hero h1 {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-3xl);
+}
+
+.person-register-name {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.person-share-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.person-identity-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: var(--sp-4) 0 var(--sp-3);
+}
+
+.person-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.person-canonical-line {
+  margin: 0 0 var(--sp-4);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.person-canonical-line code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.person-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-5);
+}
+
+.person-jump-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.person-jump-links a:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.person-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+
+.person-section {
+  padding-top: var(--sp-7);
+  margin-top: var(--sp-7);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: var(--sp-6);
+}
+
+.person-section h2 {
+  margin-top: 0;
+}
+
+.person-section h3 {
+  margin: var(--sp-6) 0 var(--sp-3);
+  font-size: var(--fs-xl);
+}
+
+.person-committee-card {
+  margin: var(--sp-4) 0 var(--sp-5);
+  padding: var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.person-committee-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+
+.person-questions-more {
+  margin: var(--sp-4) 0;
+  padding: var(--sp-3) var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.person-questions-more > summary {
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--accent-strong);
+  padding: var(--sp-2) 0;
+}
+
+.person-evidence-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  margin: var(--sp-4) 0 var(--sp-6);
+}
+
+.person-evidence-card {
+  padding: var(--sp-5);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.person-evidence-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.person-evidence-summary {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-md);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.person-evidence-links {
+  margin: var(--sp-3) 0 0;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.person-context-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-5);
+}
+
+@media (max-width: 720px) {
+  .person-hero {
+    padding: var(--sp-4);
+  }
+  .person-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .person-committee-card,
+  .person-evidence-card {
+    padding: var(--sp-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .person-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

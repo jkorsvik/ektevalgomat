@@ -2,6 +2,7 @@ package server
 
 import (
 	"bytes"
+	"container/list"
 	"crypto/sha256"
 	"fmt"
 	"image"
@@ -224,22 +225,38 @@ var ogSideCards = map[string]ogCardSpec{
 	},
 }
 
+const maxOGCacheEntries = 512
+
 type ogPNGAsset struct {
 	body []byte
 	etag string
 }
 
+type ogCacheEntry struct {
+	key   string
+	asset ogPNGAsset
+}
+
 // ogStore renders and caches Open Graph PNG cards safely across concurrent
-// HTTP handlers. Images are rendered lazily on first request and cached by
-// canonical route key so startup remains fast and repeat requests are zero-alloc.
+// HTTP handlers using a bounded LRU cache so memory remains capped while
+// hot cards serve without re-encoding.
 type ogStore struct {
 	ds         *data.Dataset
 	statements map[int]data.Statement
-	mu         sync.RWMutex
-	cache      map[string]ogPNGAsset
+	mu         sync.Mutex
+	maxEntries int
+	cache      map[string]*list.Element
+	lru        *list.List
 }
 
 func newOGStore(ds *data.Dataset) *ogStore {
+	return newOGStoreWithCap(ds, maxOGCacheEntries)
+}
+
+func newOGStoreWithCap(ds *data.Dataset, maxEntries int) *ogStore {
+	if maxEntries <= 0 {
+		maxEntries = maxOGCacheEntries
+	}
 	stmts := make(map[int]data.Statement, len(ds.Statements))
 	for _, s := range ds.Statements {
 		stmts[s.Number] = s
@@ -247,17 +264,21 @@ func newOGStore(ds *data.Dataset) *ogStore {
 	return &ogStore{
 		ds:         ds,
 		statements: stmts,
-		cache:      make(map[string]ogPNGAsset),
+		maxEntries: maxEntries,
+		cache:      make(map[string]*list.Element),
+		lru:        list.New(),
 	}
 }
 
 func (s *ogStore) getOrRender(key string, spec ogCardSpec) ogPNGAsset {
-	s.mu.RLock()
-	if asset, ok := s.cache[key]; ok {
-		s.mu.RUnlock()
+	s.mu.Lock()
+	if elem, ok := s.cache[key]; ok {
+		s.lru.MoveToFront(elem)
+		asset := elem.Value.(ogCacheEntry).asset
+		s.mu.Unlock()
 		return asset
 	}
-	s.mu.RUnlock()
+	s.mu.Unlock()
 
 	pngBytes := renderOGCardPNG(spec)
 	sum := sha256.Sum256(pngBytes)
@@ -267,11 +288,22 @@ func (s *ogStore) getOrRender(key string, spec ogCardSpec) ogPNGAsset {
 	}
 
 	s.mu.Lock()
-	if existing, ok := s.cache[key]; ok {
+	if elem, ok := s.cache[key]; ok {
+		s.lru.MoveToFront(elem)
+		existing := elem.Value.(ogCacheEntry).asset
 		s.mu.Unlock()
 		return existing
 	}
-	s.cache[key] = asset
+	elem := s.lru.PushFront(ogCacheEntry{key: key, asset: asset})
+	s.cache[key] = elem
+	for s.lru.Len() > s.maxEntries {
+		oldest := s.lru.Back()
+		if oldest == nil {
+			break
+		}
+		s.lru.Remove(oldest)
+		delete(s.cache, oldest.Value.(ogCacheEntry).key)
+	}
 	s.mu.Unlock()
 	return asset
 }
@@ -367,6 +399,81 @@ func (s *ogStore) handleParty(w http.ResponseWriter, r *http.Request) {
 		AccentText:  accentText,
 	}
 	s.getOrRender("parti:"+party.ID, spec).serve(w, r)
+}
+
+func (s *ogStore) handlePerson(w http.ResponseWriter, r *http.Request) {
+	raw := r.PathValue("file")
+	if !strings.HasSuffix(raw, ".png") {
+		http.NotFound(w, r)
+		return
+	}
+	id := strings.TrimSuffix(raw, ".png")
+	if id == "" {
+		http.NotFound(w, r)
+		return
+	}
+	p, ok := data.PersonByID(id)
+	if !ok {
+		http.NotFound(w, r)
+		return
+	}
+	party, _ := s.ds.Party(p.PartyID)
+	rep, hasRep := representativeByID(p.ID)
+	county := ""
+	displayName := formatPersonDisplayName(p.Name)
+	if hasRep {
+		county = rep.County
+		if rep.FirstName != "" && rep.LastName != "" {
+			displayName = rep.FirstName + " " + rep.LastName
+		}
+	}
+
+	accentStrip := ogBrandAccent
+	accentText := ogBrandAccent
+	if pal, ok := ogPartyPalette[p.PartyID]; ok {
+		accentStrip = pal.strip
+		accentText = pal.text
+	}
+
+	kicker := "Stortingsrepresentant"
+	if party.Name != "" {
+		kicker = party.Name
+		if party.Short != "" {
+			kicker += " (" + party.Short + ")"
+		}
+	}
+	if county != "" {
+		kicker += " · " + county
+	}
+
+	spec := ogCardSpec{
+		Kicker:      kicker,
+		Headline:    displayName,
+		Subtitle:    personOGSubtitle(p),
+		AccentStrip: accentStrip,
+		AccentText:  accentText,
+	}
+	s.getOrRender("person:"+p.ID, spec).serve(w, r)
+}
+
+func personOGSubtitle(p data.Person) string {
+	var parts []string
+	seats := data.CommitteesForPerson(p.ID)
+	if len(seats) > 0 {
+		parts = append(parts, seats[0].CommitteeName)
+	}
+	if v, ok := data.PersonVotesFor(p.ID); ok && v.Voted > 0 {
+		parts = append(parts, fmt.Sprintf("%s av %s stemmer", thousands(v.Voted), thousands(v.Divisions)))
+	}
+	props := len(data.ProposalsForPerson(p.ID))
+	qs := len(data.QuestionsForPerson(p.ID))
+	if props > 0 || qs > 0 {
+		parts = append(parts, fmt.Sprintf("%d forslag · %d spørsmål", props, qs))
+	}
+	if len(parts) == 0 {
+		return "Offentlige roller, verv og stortingsaktivitet med primærkilder"
+	}
+	return strings.Join(parts, " · ")
 }
 
 // ---- Editorial PNG rendering (pure Go stdlib) ------------------------------

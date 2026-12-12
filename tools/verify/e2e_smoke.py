@@ -38,7 +38,10 @@ ROUTES = (
     "/budsjett",
     "/folg-pengene",
     "/sagt-og-stemt",
+    "/penger",
     "/personer",
+    "/person/ABIR",
+    "/person/B%C3%85H",
     "/metode",
     "/resultat",
 )

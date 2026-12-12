@@ -163,3 +163,22 @@ func TestExploreCacheAndPrecomputedRoutesAreConcurrencySafe(t *testing.T) {
 	}
 	wg.Wait()
 }
+
+func TestPengerContractStatesBothSourcesAndRemainingGap(t *testing.T) {
+	src := exploreSource("/penger")
+	gap := exploreGap("/penger")
+
+	for _, want := range []string{"SSB tabell 11233", "Partiloven", "sentralleddet"} {
+		if !strings.Contains(src, want) {
+			t.Errorf("exploreSource(/penger) missing %q: %q", want, src)
+		}
+	}
+	if strings.Contains(gap, "ikke hvem som ga det") {
+		t.Errorf("exploreGap(/penger) still contains stale claim: %q", gap)
+	}
+	for _, want := range []string{"2024–2025", "sentralledd", "terskel", "lokallag", "ungdomspartier"} {
+		if !strings.Contains(gap, want) {
+			t.Errorf("exploreGap(/penger) missing %q: %q", want, gap)
+		}
+	}
+}

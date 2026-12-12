@@ -256,3 +256,81 @@ def test_fetch_central_donors_fails_loudly_on_partial_party_failure():
 
     with pytest.raises(urllib.error.HTTPError):
         bfi.fetch_central_donors(years=("2025",), codes=EXPECTED_LIST_CODES, post_page=failing_post)
+
+
+def test_fetch_central_donors_handles_absent_total_results_across_multiple_pages():
+    def multi_page_without_total(year: str, code: str, page_number: int = 1, page_size: int = 100) -> dict:
+        if page_number == 1:
+            return {
+                "LastPageNumber": 2,
+                "TotalResults": None,
+                "PageEntries": [
+                    {
+                        "PartyName": "Høyre",
+                        "PartyLevel": "Sentral partiorganisasjon",
+                        "ContributorName": "Giver 1",
+                        "Amount": 50000,
+                    },
+                    {
+                        "PartyName": "Høyre",
+                        "PartyLevel": "Sentral partiorganisasjon",
+                        "ContributorName": "Giver 2",
+                        "Amount": 60000,
+                    },
+                ],
+            }
+        return {
+            "LastPageNumber": 2,
+            "PageEntries": [
+                {
+                    "PartyName": "Høyre",
+                    "PartyLevel": "Sentral partiorganisasjon",
+                    "ContributorName": "Giver 3",
+                    "Amount": 70000,
+                }
+            ],
+        }
+
+    donors = bfi.fetch_central_donors(years=("2025",), codes={"H": "h"}, post_page=multi_page_without_total)
+    assert [d["contributor_name"] for d in donors] == ["Giver 3", "Giver 2", "Giver 1"]
+
+
+def test_fetch_central_donors_validates_total_results_strictly():
+    def mismatch_post(year: str, code: str, page_number: int = 1, page_size: int = 100) -> dict:
+        return {
+            "LastPageNumber": 1,
+            "TotalResults": 5,
+            "PageEntries": [
+                {
+                    "PartyName": "Høyre",
+                    "PartyLevel": "Sentral partiorganisasjon",
+                    "ContributorName": "Giver 1",
+                    "Amount": 50000,
+                }
+            ],
+        }
+
+    with pytest.raises(RuntimeError, match="TotalResults=5"):
+        bfi.fetch_central_donors(years=("2025",), codes={"H": "h"}, post_page=mismatch_post)
+
+    def zero_total_with_entry(year: str, code: str, page_number: int = 1, page_size: int = 100) -> dict:
+        return {
+            "LastPageNumber": 1,
+            "TotalResults": 0,
+            "PageEntries": [
+                {
+                    "PartyName": "Høyre",
+                    "PartyLevel": "Sentral partiorganisasjon",
+                    "ContributorName": "Giver 1",
+                    "Amount": 50000,
+                }
+            ],
+        }
+
+    with pytest.raises(RuntimeError, match="TotalResults=0"):
+        bfi.fetch_central_donors(years=("2025",), codes={"H": "h"}, post_page=zero_total_with_entry)
+
+    def zero_total_empty(year: str, code: str, page_number: int = 1, page_size: int = 100) -> dict:
+        return {"LastPageNumber": 1, "TotalResults": 0, "PageEntries": []}
+
+    assert bfi.fetch_central_donors(years=("2025",), codes={"H": "h"}, post_page=zero_total_empty) == []

@@ -252,14 +252,14 @@ def fetch_central_donors(
             first = post_page(str(year), list_code, page_number=1, page_size=100)
             entries = list(first.get("PageEntries") or [])
             last_page = int(first.get("LastPageNumber") or 1)
-            total_results = int(first.get("TotalResults") or len(entries))
+            raw_total = first.get("TotalResults")
             for page in range(2, last_page + 1):
                 nxt = post_page(str(year), list_code, page_number=page, page_size=100)
                 entries.extend(nxt.get("PageEntries") or [])
-            if total_results > 0 and len(entries) != total_results:
+            if raw_total is not None and len(entries) != int(raw_total):
                 raise RuntimeError(
                     f"paginated donors mismatch for {list_code} {year}: "
-                    f"got {len(entries)} entries, TotalResults={total_results}"
+                    f"got {len(entries)} entries, TotalResults={int(raw_total)}"
                 )
             for entry in entries:
                 donors.append(sanitize_donor_entry(entry, party_id=party_id, year=str(year)))

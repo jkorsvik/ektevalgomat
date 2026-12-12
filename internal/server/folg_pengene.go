@@ -116,6 +116,7 @@ type folgPengeneView struct {
 	HearingSession         string
 	HearingCount           string
 	HearingWithSubsCount   string
+	HearingHTTP500Count    int
 	HearingSubmissionCount string
 	HearingOrgCount        string
 	TopHearingOrgs         []folgPengeneHearingOrg
@@ -489,6 +490,7 @@ func buildFolgPengeneView(ds *data.Dataset, snapshotDate string) folgPengeneView
 		HearingSession:         hs.Session,
 		HearingCount:           thousands(hs.Hearings),
 		HearingWithSubsCount:   thousands(hs.HearingsWithSubmissions),
+		HearingHTTP500Count:    hs.HearingsHTTP500NoData,
 		HearingSubmissionCount: thousands(hs.Submissions),
 		HearingOrgCount:        thousands(hs.DistinctOrganisations),
 		TopHearingOrgs:         hearingOrgs,

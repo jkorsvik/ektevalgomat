@@ -271,6 +271,24 @@ func TestFolgPengeneStep2ShowsTopHearingOrgsAndDonorLink(t *testing.T) {
 	if !strings.Contains(body, "stortingskomiteer") && !strings.Contains(body, "Stortingets åpne høringer") {
 		t.Error("/folg-pengene Step 2 missing Stortinget hearings subsection heading")
 	}
+
+	hs := data.HearingsSummary()
+	if hs.HearingsHTTP500NoData != 106 {
+		t.Errorf("HearingsSummary().HearingsHTTP500NoData = %d, want 106", hs.HearingsHTTP500NoData)
+	}
+	if vm.HearingHTTP500Count != hs.HearingsHTTP500NoData {
+		t.Errorf("vm.HearingHTTP500Count = %d, want %d", vm.HearingHTTP500Count, hs.HearingsHTTP500NoData)
+	}
+	for _, want := range []string{
+		itoa(hs.HearingsHTTP500NoData) + " høringer mangler",
+		"HTTP 500",
+		"bare de " + thousands(hs.HearingsWithSubmissions) + " høringene",
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/folg-pengene Step 2 must disclose %q so readers are not misled about the 106 HTTP-500 hearings gap", want)
+		}
+	}
+
 	for _, org := range topOrgs {
 		if !strings.Contains(body, org.Organisation) {
 			t.Errorf("/folg-pengene missing top hearing organisation %q", org.Organisation)

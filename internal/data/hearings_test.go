@@ -27,6 +27,9 @@ func TestHearingsIndexIsNonEmptyAndNeverStoresTekst(t *testing.T) {
 	if s.DistinctOrganisations < 500 {
 		t.Errorf("HearingsSummary().DistinctOrganisations = %d, want >= 500", s.DistinctOrganisations)
 	}
+	if s.HearingsHTTP500NoData != 106 {
+		t.Errorf("HearingsSummary().HearingsHTTP500NoData = %d, want 106", s.HearingsHTTP500NoData)
+	}
 
 	// Stored summary must reconcile against the derived counts from hearings[].
 	stored := hearingsIndexDoc.Summary
@@ -35,6 +38,9 @@ func TestHearingsIndexIsNonEmptyAndNeverStoresTekst(t *testing.T) {
 	}
 	if stored.HearingsWithSubmissions != s.HearingsWithSubmissions {
 		t.Errorf("stored summary.hearings_with_submissions = %d, derived %d", stored.HearingsWithSubmissions, s.HearingsWithSubmissions)
+	}
+	if stored.HearingsHTTP500NoData != s.HearingsHTTP500NoData {
+		t.Errorf("stored summary.hearings_http_500_no_data = %d, derived %d", stored.HearingsHTTP500NoData, s.HearingsHTTP500NoData)
 	}
 	if stored.Submissions != s.Submissions {
 		t.Errorf("stored summary.submissions = %d, derived %d", stored.Submissions, s.Submissions)

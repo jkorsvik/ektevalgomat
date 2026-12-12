@@ -205,7 +205,10 @@
           Når stortingskomiteer holder åpne høringer, er deltakerne offentlige:
           {{.HearingSubmissionCount}} skriftlige innspill fra {{.HearingOrgCount}} ulike
           organisasjoner i de {{.HearingWithSubsCount}} høringene med publiserte innspill
-          (av {{.HearingCount}} høringer i {{.HearingSession}}). Blindsonen er påvirkningen
+          (av {{.HearingCount}} høringer i {{.HearingSession}}). {{.HearingHTTP500Count}}
+          høringer mangler foreløpig innspillsliste hos kilden (HTTP 500 hos Stortinget), så
+          de {{.HearingOrgCount}} organisasjonene omfatter bare de {{.HearingWithSubsCount}}
+          høringene der Stortinget faktisk publiserer innspill. Blindsonen er påvirkningen
           utenfor salen: hvem som betaler for uformell kontakt med statsråder og stortingskomiteer,
           mangler fortsatt offentlig logg. Se også
           <a href="/penger#givere">største registrerte givere til sentralleddet på /penger#givere</a>.

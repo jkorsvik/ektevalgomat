@@ -278,3 +278,23 @@ func TestSelectFinancePartiesHandlesEmptyYears(t *testing.T) {
 		t.Errorf("selectFinanceParties late-year match = %v, want [h]", got)
 	}
 }
+
+func TestPengerExploreContractReflectsStatutoryDonorsAndRemainingGap(t *testing.T) {
+	body := squash(getPenger(t))
+	if strings.Contains(body, "ikke hvem som ga det") {
+		t.Error(`/penger still renders stale claim "ikke hvem som ga det"`)
+	}
+	for _, want := range []string{
+		"SSB tabell 11233",
+		"Partiloven",
+		"sentralleddet",
+		"2024–2025",
+		"under terskelen",
+		"lokallag",
+		"ungdomspartier",
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/penger explore contract missing %q", want)
+		}
+	}
+}

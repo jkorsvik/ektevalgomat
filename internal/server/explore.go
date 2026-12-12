@@ -208,7 +208,7 @@ func exploreSource(href string) string {
 	case "/budsjett":
 		return "Partienes egne budsjettforslag og regjeringens forslag, per departement."
 	case "/penger":
-		return "SSB tabell 11233: statlig støtte og bidrag per parti og år."
+		return "SSB tabell 11233 (statlig støtte og bidrag per parti og år) og Partiloven-registrerte enkeltbidrag over lovens terskel til sentralleddet (partifinansiering.no)."
 	case "/eierskap":
 		return "Statens eierposter per departement og næring, fra regjeringens eierrapport og Brønnøysundregistrene."
 	}
@@ -248,7 +248,14 @@ func exploreGap(href string) string {
 	case "/budsjett":
 		return "Rammevedtaket for 2027 ble vedtatt 7. desember 2026 (52–49), mens fagkomiteenes innstillinger (Innst. 3 S–16 S) og endelig saldering gjenstår; partienes detaljerte postforslag under gjelder 2025–2026."
 	case "/penger":
-		return "Tallene sier hvor mye partiet får, ikke hvem som ga det."
+		donorYears := data.RegisterDonorYears()
+		span := "2024–2025"
+		if len(donorYears) >= 2 {
+			span = donorYears[len(donorYears)-1] + "–" + donorYears[0]
+		} else if len(donorYears) == 1 {
+			span = donorYears[0]
+		}
+		return fmt.Sprintf("Navngitte givere over lovens terskel vises for partienes sentralledd (%s), mens bidrag under terskelen samt givere til lokallag og ungdomspartier ikke er med her.", span)
 	case "/eierskap":
 		return "En eierpost sier ikke hvordan selskapet styres i praksis."
 	}

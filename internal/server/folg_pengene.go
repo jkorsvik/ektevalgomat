@@ -76,6 +76,13 @@ type folgPengeneBudgetAlt struct {
 	Class          string // "up", "down", or "flat"
 }
 
+type folgPengeneHearingOrg struct {
+	Name        string
+	Hearings    int
+	Submissions int
+	BarClass    string
+}
+
 // folgPengeneView is the precomputed, live-data-driven view model for /folg-pengene.
 // Every figure is derived from the embedded datasets at startup so nothing can drift.
 type folgPengeneView struct {
@@ -93,19 +100,25 @@ type folgPengeneView struct {
 	AnyUncategorised bool
 
 	// Step 2 — Påvirkning og blindsonen (/personer + /utsagn/1)
-	PeopleCount          string
-	PeopleCountRaw       int
-	RoleCount            string
-	CommitteeMemberships string
-	VoteTotal            string
-	VoteTotalRaw         int
-	NamedVoteRows        string
-	LobbyStatementNumber int
-	LobbyStatementText   string
-	LobbyFor             []folgPengenePartyChip
-	LobbyMot             []folgPengenePartyChip
-	LobbyOther           []folgPengenePartyChip
-	ReceiptRows          []folgPengeneReceiptRow
+	PeopleCount            string
+	PeopleCountRaw         int
+	RoleCount              string
+	CommitteeMemberships   string
+	VoteTotal              string
+	VoteTotalRaw           int
+	NamedVoteRows          string
+	LobbyStatementNumber   int
+	LobbyStatementText     string
+	LobbyFor               []folgPengenePartyChip
+	LobbyMot               []folgPengenePartyChip
+	LobbyOther             []folgPengenePartyChip
+	ReceiptRows            []folgPengeneReceiptRow
+	HearingSession         string
+	HearingCount           string
+	HearingWithSubsCount   string
+	HearingSubmissionCount string
+	HearingOrgCount        string
+	TopHearingOrgs         []folgPengeneHearingOrg
 
 	// Step 3 — Ni partier, ikke to leire (/stemmer + /makt)
 	PartyCount      int
@@ -421,6 +434,28 @@ func buildFolgPengeneView(ds *data.Dataset, snapshotDate string) folgPengeneView
 
 	own := data.SummariseOwnership()
 
+	hs := data.HearingsSummary()
+	topOrgs := data.TopHearingOrganisations(10)
+	maxHearings := 0
+	for _, o := range topOrgs {
+		if o.Hearings > maxHearings {
+			maxHearings = o.Hearings
+		}
+	}
+	hearingOrgs := make([]folgPengeneHearingOrg, 0, len(topOrgs))
+	for _, o := range topOrgs {
+		bar := "pct-0"
+		if maxHearings > 0 {
+			bar = pctStepClass(100 * float64(o.Hearings) / float64(maxHearings))
+		}
+		hearingOrgs = append(hearingOrgs, folgPengeneHearingOrg{
+			Name:        o.Organisation,
+			Hearings:    o.Hearings,
+			Submissions: o.Submissions,
+			BarClass:    bar,
+		})
+	}
+
 	return folgPengeneView{
 		Meta: meta(
 			"Følg pengene · makt, åpenhet og ni partier · Ekte valgomat",
@@ -438,19 +473,25 @@ func buildFolgPengeneView(ds *data.Dataset, snapshotDate string) folgPengeneView
 		FinanceParties:   finParties,
 		AnyUncategorised: anyUncat,
 
-		PeopleCount:          thousands(peopleCount),
-		PeopleCountRaw:       peopleCount,
-		RoleCount:            thousands(roleCount),
-		CommitteeMemberships: thousands(ci.Counts["memberships"]),
-		VoteTotal:            thousands(voteTotal),
-		VoteTotalRaw:         voteTotal,
-		NamedVoteRows:        thousands(pv.RepresentativeRows),
-		LobbyStatementNumber: lobbyNum,
-		LobbyStatementText:   lobbyText,
-		LobbyFor:             lobbyFor,
-		LobbyMot:             lobbyMot,
-		LobbyOther:           lobbyOther,
-		ReceiptRows:          receiptRows,
+		PeopleCount:            thousands(peopleCount),
+		PeopleCountRaw:         peopleCount,
+		RoleCount:              thousands(roleCount),
+		CommitteeMemberships:   thousands(ci.Counts["memberships"]),
+		VoteTotal:              thousands(voteTotal),
+		VoteTotalRaw:           voteTotal,
+		NamedVoteRows:          thousands(pv.RepresentativeRows),
+		LobbyStatementNumber:   lobbyNum,
+		LobbyStatementText:     lobbyText,
+		LobbyFor:               lobbyFor,
+		LobbyMot:               lobbyMot,
+		LobbyOther:             lobbyOther,
+		ReceiptRows:            receiptRows,
+		HearingSession:         hs.Session,
+		HearingCount:           thousands(hs.Hearings),
+		HearingWithSubsCount:   thousands(hs.HearingsWithSubmissions),
+		HearingSubmissionCount: thousands(hs.Submissions),
+		HearingOrgCount:        thousands(hs.DistinctOrganisations),
+		TopHearingOrgs:         hearingOrgs,
 
 		PartyCount:      len(ds.Parties),
 		SeatTotal:       data.SeatTotal(),

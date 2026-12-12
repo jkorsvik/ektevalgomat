@@ -48,6 +48,22 @@ type maktAudit struct {
 	URL        string
 }
 
+type maktHearingOrg struct {
+	Name        string
+	Hearings    int
+	Submissions int
+	BarClass    string
+}
+
+type maktCommitteeHearing struct {
+	ID                    string
+	Name                  string
+	Hearings              int
+	HearingsWithSubs      int
+	Submissions           int
+	DistinctOrganisations int
+}
+
 type maktView struct {
 	Meta           pageMeta
 	SnapshotDate   string
@@ -61,6 +77,15 @@ type maktView struct {
 	// Refusals, so a reader sees the edges of the map rather than assuming them.
 	CommitteeRefusal string
 	ArchiveRefusal   string
+
+	HearingSession         string
+	HearingCount           int
+	HearingWithSubsCount   int
+	HearingHTTP500Count    int
+	HearingSubmissionCount string
+	HearingOrgCount        string
+	TopHearingOrgs         []maktHearingOrg
+	CommitteeHearings      []maktCommitteeHearing
 }
 
 // pctStepClass rounds a percentage in 0..100 to the nearest 5% step class ("pct-0" .. "pct-100").
@@ -183,20 +208,62 @@ func buildMaktView(snapshotDate string) maktView {
 		)
 	}
 
+	hs := data.HearingsSummary()
+	topOrgs := data.TopHearingOrganisations(10)
+	maxHearings := 0
+	for _, o := range topOrgs {
+		if o.Hearings > maxHearings {
+			maxHearings = o.Hearings
+		}
+	}
+	hearingOrgs := make([]maktHearingOrg, 0, len(topOrgs))
+	for _, o := range topOrgs {
+		bar := "pct-0"
+		if maxHearings > 0 {
+			bar = pctStepClass(100 * float64(o.Hearings) / float64(maxHearings))
+		}
+		hearingOrgs = append(hearingOrgs, maktHearingOrg{
+			Name:        o.Organisation,
+			Hearings:    o.Hearings,
+			Submissions: o.Submissions,
+			BarClass:    bar,
+		})
+	}
+	commStats := data.CommitteeHearingStats()
+	committeeHearings := make([]maktCommitteeHearing, 0, len(commStats))
+	for _, cs := range commStats {
+		committeeHearings = append(committeeHearings, maktCommitteeHearing{
+			ID:                    cs.KomiteID,
+			Name:                  cs.Komite,
+			Hearings:              cs.Hearings,
+			HearingsWithSubs:      cs.HearingsWithSubmissions,
+			Submissions:           cs.Submissions,
+			DistinctOrganisations: cs.DistinctOrganisations,
+		})
+	}
+
 	return maktView{
 		Meta: meta("Makt · seter, forslag og revisjon",
 			"Hvem som har setene, hva hvert parti la på bordet, og hva Riksrevisjonen har publisert.",
 			"/makt"),
-		SnapshotDate:     snapshotDate,
-		Rows:             rows,
-		HemicycleSeats:   buildHemicycleSeats(seats, short),
-		SeatTotal:        total,
-		ProposalTotal:    len(data.Proposals()),
-		Session:          data.StortingSession(),
-		Audits:           audits,
-		AuditCount:       len(audits),
-		CommitteeRefusal: committeeRefusal,
-		ArchiveRefusal:   archiveRefusal,
+		SnapshotDate:           snapshotDate,
+		Rows:                   rows,
+		HemicycleSeats:         buildHemicycleSeats(seats, short),
+		SeatTotal:              total,
+		ProposalTotal:          len(data.Proposals()),
+		Session:                data.StortingSession(),
+		Audits:                 audits,
+		AuditCount:             len(audits),
+		CommitteeRefusal:       committeeRefusal,
+		ArchiveRefusal:         archiveRefusal,
+		HearingSession:         hs.Session,
+		HearingCount:           hs.Hearings,
+		HearingWithSubsCount:   hs.HearingsWithSubmissions,
+		HearingHTTP500Count:    hs.HearingsHTTP500NoData,
+		HearingSubmissionCount: thousands(hs.Submissions),
+		HearingOrgCount:        thousands(hs.DistinctOrganisations),
+		TopHearingOrgs:         hearingOrgs,
+		CommitteeHearings:      committeeHearings,
 	}
 }
 

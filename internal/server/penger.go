@@ -72,6 +72,15 @@ type pengerRegisterParty struct {
 	BarClass string
 }
 
+type pengerCentralDonor struct {
+	PartyID    string
+	PartyShort string
+	PartyName  string
+	DonorName  string
+	AmountKr   string
+	BarClass   string
+}
+
 type pengerView struct {
 	Meta            pageMeta
 	SnapshotDate    string
@@ -96,6 +105,12 @@ type pengerView struct {
 	RegisterURL       string
 	RegisterRetrieved string
 	RegisterNote      string
+
+	DonorTop2025   []pengerCentralDonor
+	DonorAll2025   []pengerCentralDonor
+	DonorAll2024   []pengerCentralDonor
+	DonorCount2025 int
+	DonorCount2024 int
 }
 
 // kronerMill formats kroner as millions with a Norwegian decimal comma, or "" for
@@ -263,6 +278,55 @@ func buildPengerView(ds *data.Dataset, snapshotDate string) pengerView {
 	}
 	regName, _, regURL, regRetrieved, regNote := data.RegisterSourceInfo()
 
+	var maxDonor2025 int64
+	for _, d := range data.RegisterCentralDonorsByYear("2025") {
+		if d.Amount > maxDonor2025 {
+			maxDonor2025 = d.Amount
+		}
+	}
+	var maxDonor2024 int64
+	for _, d := range data.RegisterCentralDonorsByYear("2024") {
+		if d.Amount > maxDonor2024 {
+			maxDonor2024 = d.Amount
+		}
+	}
+	const topPerParty = 5
+	var donorTop2025, donorAll2025, donorAll2024 []pengerCentralDonor
+	for _, p := range parties {
+		for idx, d := range data.RegisterCentralDonors(p.ID, "2025") {
+			bar := "pct-0"
+			if maxDonor2025 > 0 {
+				bar = pctStepClass(100 * float64(d.Amount) / float64(maxDonor2025))
+			}
+			row := pengerCentralDonor{
+				PartyID:    p.ID,
+				PartyShort: p.Short,
+				PartyName:  p.Name,
+				DonorName:  d.ContributorName,
+				AmountKr:   nok(d.Amount),
+				BarClass:   bar,
+			}
+			donorAll2025 = append(donorAll2025, row)
+			if idx < topPerParty {
+				donorTop2025 = append(donorTop2025, row)
+			}
+		}
+		for _, d := range data.RegisterCentralDonors(p.ID, "2024") {
+			bar := "pct-0"
+			if maxDonor2024 > 0 {
+				bar = pctStepClass(100 * float64(d.Amount) / float64(maxDonor2024))
+			}
+			donorAll2024 = append(donorAll2024, pengerCentralDonor{
+				PartyID:    p.ID,
+				PartyShort: p.Short,
+				PartyName:  p.Name,
+				DonorName:  d.ContributorName,
+				AmountKr:   nok(d.Amount),
+				BarClass:   bar,
+			})
+		}
+	}
+
 	table, api, human, retrieved, unit := data.FinanceSource()
 	firstYear := ""
 	if len(years) > 0 {
@@ -292,5 +356,11 @@ func buildPengerView(ds *data.Dataset, snapshotDate string) pengerView {
 		RegisterURL:       regURL,
 		RegisterRetrieved: regRetrieved,
 		RegisterNote:      regNote,
+
+		DonorTop2025:   donorTop2025,
+		DonorAll2025:   donorAll2025,
+		DonorAll2024:   donorAll2024,
+		DonorCount2025: len(donorAll2025),
+		DonorCount2024: len(donorAll2024),
 	}
 }

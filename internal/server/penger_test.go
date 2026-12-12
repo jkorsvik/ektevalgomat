@@ -177,10 +177,59 @@ func TestPengerShowsTheRegisterSeparately(t *testing.T) {
 			t.Errorf("register total for %s (%s mill) is missing", r.Year, kronerMill(&amount))
 		}
 	}
-	// And the refusal is stated, so a reader does not think the donor list was
-	// overlooked.
-	if !strings.Contains(body, "500") {
-		t.Error("page does not state why the donor-level list is absent")
+	// The obsolete 500 paragraph must be gone, replaced by the Partiloven central-party donors table.
+	if strings.Contains(body, "500 for hver parameterkombinasjon") || strings.Contains(body, "Giverlisten per bidrag er ikke med") {
+		t.Error("page still contains obsolete 500 refusal paragraph")
+	}
+	for _, want := range []string{
+		"Største registrerte givere til sentralleddet (Partiloven)",
+		"partifinansiering.no",
+		"Sentral partiorganisasjon",
+		"Lokallag og ungdomspartier",
+		"gateadresser er utelatt",
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("page does not state %q", want)
+		}
+	}
+}
+
+func TestPengerRendersCentralPartyDonorsSymmetrically(t *testing.T) {
+	raw := getPenger(t)
+	body := squash(raw)
+
+	if !strings.Contains(raw, `<h3 id="givere">Største registrerte givere til sentralleddet (Partiloven)</h3>`) {
+		t.Error(`/penger missing <h3 id="givere">Største registrerte givere til sentralleddet (Partiloven)</h3>`)
+	}
+	if strings.Contains(raw, "ContributorAddress") {
+		t.Error("/penger leaked ContributorAddress")
+	}
+
+	// All 9 parties must have their top 2025 statutory central donor displayed symmetrically.
+	for _, p := range data.Store.Parties {
+		donors2025 := data.RegisterCentralDonors(p.ID, "2025")
+		if len(donors2025) == 0 {
+			t.Fatalf("no 2025 donors for %s", p.ID)
+		}
+		top := donors2025[0]
+		if !strings.Contains(body, top.ContributorName) {
+			t.Errorf("/penger missing top 2025 donor %q for party %s", top.ContributorName, p.ID)
+		}
+		if !strings.Contains(raw, nok(top.Amount)) {
+			t.Errorf("/penger missing top 2025 donor amount %s for party %s (%s)", nok(top.Amount), p.ID, top.ContributorName)
+		}
+	}
+
+	// 2024 central donors must live inside a collapsed <details> (no `open` attribute).
+	if !strings.Contains(raw, `<details class="donor-year-details">`) {
+		t.Error("/penger missing collapsed <details class=\"donor-year-details\"> for 2024 donors")
+	}
+	if strings.Contains(raw, `<details class="donor-year-details" open`) {
+		t.Error("/penger 2024 donor <details> must be collapsed by default")
+	}
+	donors2024 := data.RegisterCentralDonors("ap", "2024")
+	if len(donors2024) == 0 || !strings.Contains(body, donors2024[0].ContributorName) {
+		t.Errorf("/penger missing 2024 central donor %q inside 2024 details", donors2024[0].ContributorName)
 	}
 }
 

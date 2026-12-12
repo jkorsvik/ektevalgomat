@@ -255,3 +255,108 @@ func TestRegisterForFindsAndMisses(t *testing.T) {
 		t.Errorf("ap 2025 = %d, %v; want a positive figure", v, ok)
 	}
 }
+
+func TestRegisterCentralDonorsCoversAllNinePartiesAndYears(t *testing.T) {
+	years := RegisterDonorYears()
+	if len(years) < 2 {
+		t.Fatalf("RegisterDonorYears() = %v, want at least 2025 and 2024", years)
+	}
+	if years[0] != "2025" {
+		t.Errorf("RegisterDonorYears()[0] = %q, want 2025 (newest first)", years[0])
+	}
+	seenYears := map[string]bool{}
+	for _, y := range years {
+		seenYears[y] = true
+	}
+	for _, wantYear := range []string{"2024", "2025"} {
+		if !seenYears[wantYear] {
+			t.Errorf("RegisterDonorYears() missing %s: %v", wantYear, years)
+		}
+	}
+
+	known := map[string]bool{}
+	for _, p := range Store.Parties {
+		known[p.ID] = true
+	}
+
+	for _, yr := range []string{"2025", "2024"} {
+		byYear := RegisterCentralDonorsByYear(yr)
+		if len(byYear) == 0 {
+			t.Fatalf("RegisterCentralDonorsByYear(%q) is empty", yr)
+		}
+		for i, d := range byYear {
+			if !known[d.PartyID] {
+				t.Errorf("%s donor %q has unknown or non-canonical party_id %q", yr, d.ContributorName, d.PartyID)
+			}
+			if d.ContributorName == "" {
+				t.Errorf("%s party %s has donor with empty name", yr, d.PartyID)
+			}
+			if d.Amount <= 0 {
+				t.Errorf("%s party %s donor %q has non-positive amount %d", yr, d.PartyID, d.ContributorName, d.Amount)
+			}
+			if d.PartyLevel != "Sentral partiorganisasjon" {
+				t.Errorf("%s donor %q has party_level %q, want Sentral partiorganisasjon", yr, d.ContributorName, d.PartyLevel)
+			}
+			if d.Year != yr {
+				t.Errorf("RegisterCentralDonorsByYear(%q) returned donor with year %q", yr, d.Year)
+			}
+			if i > 0 {
+				prev := byYear[i-1]
+				if prev.PartyID > d.PartyID ||
+					(prev.PartyID == d.PartyID && prev.Amount < d.Amount) ||
+					(prev.PartyID == d.PartyID && prev.Amount == d.Amount && prev.ContributorName > d.ContributorName) {
+					t.Errorf("%s central donors not deterministically sorted at index %d: prev=%+v cur=%+v", yr, i, prev, d)
+				}
+			}
+		}
+
+		for _, p := range Store.Parties {
+			partyDonors := RegisterCentralDonors(p.ID, yr)
+			if len(partyDonors) == 0 {
+				t.Errorf("party %s has 0 central donors in %s", p.ID, yr)
+			}
+			for i, d := range partyDonors {
+				if d.PartyID != p.ID || d.Year != yr {
+					t.Errorf("RegisterCentralDonors(%q, %q) returned %+v", p.ID, yr, d)
+				}
+				if i > 0 && partyDonors[i-1].Amount < d.Amount {
+					t.Errorf("RegisterCentralDonors(%q, %q) not sorted descending by amount", p.ID, yr)
+				}
+			}
+		}
+	}
+
+	if got := RegisterCentralDonors("finnes-ikke", "2025"); len(got) != 0 {
+		t.Errorf("RegisterCentralDonors(finnes-ikke) = %v, want empty", got)
+	}
+	if got := RegisterCentralDonors("", "2025"); len(got) != 0 {
+		t.Errorf("RegisterCentralDonors(empty) = %v, want empty", got)
+	}
+	if got := RegisterCentralDonorsByYear(""); len(got) != 0 {
+		t.Errorf("RegisterCentralDonorsByYear(empty) = %v, want empty", got)
+	}
+	if got := RegisterCentralDonorsByYear("1999"); len(got) != 0 {
+		t.Errorf("RegisterCentralDonorsByYear(1999) = %v, want empty", got)
+	}
+}
+
+func TestRegisterCentralDonorsStripsAddressesAndPrivateFields(t *testing.T) {
+	raw := string(financeIndexJSON)
+	for _, forbidden := range []string{"ContributorAddress", "contributor_address", "PostCode", "post_code"} {
+		if strings.Contains(raw, forbidden) {
+			t.Errorf("finance/index.json contains forbidden private field %q", forbidden)
+		}
+	}
+	for _, yr := range RegisterDonorYears() {
+		for _, d := range RegisterCentralDonorsByYear(yr) {
+			// Guard against accidental street address / postal code concatenation in contributor_name.
+			if strings.Contains(d.ContributorName, "\n") {
+				t.Errorf("donor %q contains newline", d.ContributorName)
+			}
+		}
+	}
+	_, _, _, _, note := RegisterSourceInfo()
+	if !strings.Contains(note, "Partiloven") || !strings.Contains(note, "Sentral partiorganisasjon") {
+		t.Errorf("register note does not explain Partiloven central-party scope: %q", note)
+	}
+}

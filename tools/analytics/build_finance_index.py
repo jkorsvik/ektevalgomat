@@ -26,12 +26,17 @@ income composition that does not add up is not usable as a denominator.
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 import datetime
 import json
 import os
 import pathlib
+import socket
 import sys
 import tempfile
+import time
+import urllib.error
+import urllib.parse
 import urllib.request
 
 API = "https://data.ssb.no/api/v0/no/table/11233"
@@ -91,6 +96,61 @@ REGISTER_PARTIES = {
     "Kristelig Folkeparti": "krf",
 }
 
+# Exact ListCode -> canonical party ID mapping for PaginatedAnnualContributions
+# (partyLevelId=4, "Sentral partiorganisasjon").
+CENTRAL_PARTY_CODES = {
+    "A": "ap",
+    "FRP": "frp",
+    "H": "h",
+    "SV": "sv",
+    "SP": "sp",
+    "RØDT": "rodt",
+    "MDG": "mdg",
+    "KRF": "krf",
+    "V": "v",
+}
+
+CENTRAL_DONOR_YEARS = ("2024", "2025")
+
+
+def _prefer_ipv4(results: list[tuple]) -> list[tuple]:
+    """Prefer AF_INET (IPv4) results to avoid intermittent IPv6 ENETUNREACH."""
+    v4 = [r for r in results if r[0] == socket.AF_INET]
+    return v4 or results
+
+
+@contextmanager
+def _ipv4_preferred():
+    orig = socket.getaddrinfo
+
+    def wrapped(*args, **kwargs):
+        return _prefer_ipv4(orig(*args, **kwargs))
+
+    socket.getaddrinfo = wrapped
+    try:
+        yield
+    finally:
+        socket.getaddrinfo = orig
+
+
+def urlopen_json(req_or_url, *, timeout: int = 60, retries: int = 4, backoff: float = 1.0):
+    last_err: Exception | None = None
+    for attempt in range(retries):
+        try:
+            with _ipv4_preferred():
+                with urllib.request.urlopen(req_or_url, timeout=timeout) as r:
+                    return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as err:
+            if err.code not in (429, 500, 502, 503, 504):
+                raise
+            last_err = err
+        except (urllib.error.URLError, TimeoutError, OSError) as err:
+            last_err = err
+        if attempt + 1 < retries:
+            time.sleep(backoff * (2 ** attempt))
+    assert last_err is not None
+    raise last_err
+
 
 def fetch(query: dict) -> dict:
     req = urllib.request.Request(
@@ -98,8 +158,7 @@ def fetch(query: dict) -> dict:
         data=json.dumps(query).encode(),
         headers={"Content-Type": "application/json", "User-Agent": "ektevalgomat-finance/1"},
     )
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read().decode())
+    return urlopen_json(req, timeout=60)
 
 
 def flatten(js: dict) -> list[dict]:
@@ -118,11 +177,97 @@ def flatten(js: dict) -> list[dict]:
 
 
 def get_json(url: str) -> object:
-    with urllib.request.urlopen(url, timeout=60) as r:
-        return json.loads(r.read().decode())
+    return urlopen_json(url, timeout=60)
 
 
-def fetch_register() -> dict:
+def post_register_page(
+    year: str,
+    central_party_list_code: str,
+    page_number: int = 1,
+    page_size: int = 100,
+) -> dict:
+    body = urllib.parse.urlencode(
+        {
+            "year": str(year),
+            "name": "",
+            "centralPartyListCode": central_party_list_code,
+            "partyLevelId": "4",
+            "countyId": "-1",
+            "municipalityId": "-1",
+            "pageNumber": str(page_number),
+            "pageSize": str(page_size),
+            "columnSort": "-5",
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        f"{REGISTER}/PaginatedAnnualContributions",
+        data=body,
+        headers={
+            "Content-Type": "application/x-www-form-urlencoded",
+            "User-Agent": "ektevalgomat-finance/1",
+        },
+    )
+    res = urlopen_json(req, timeout=60)
+    if not isinstance(res, dict):
+        raise RuntimeError(f"unexpected PaginatedAnnualContributions payload type: {type(res).__name__}")
+    return res
+
+
+def sanitize_donor_entry(entry: dict, *, party_id: str, year: str) -> dict:
+    """Keep strictly public statutory donor fields; strip ContributorAddress forever."""
+    if not party_id or party_id not in set(PARTIES.values()):
+        raise ValueError(f"non-canonical or unknown party_id: {party_id!r}")
+    contributor_name = (entry.get("ContributorName") or "").strip()
+    if not contributor_name:
+        raise ValueError(f"empty ContributorName for party={party_id} year={year}")
+    party_name = (entry.get("PartyName") or "").strip()
+    party_level = (entry.get("PartyLevel") or "").strip()
+    raw_amount = entry.get("Amount")
+    if isinstance(raw_amount, bool) or raw_amount is None:
+        raise ValueError(f"invalid Amount {raw_amount!r} for {contributor_name}")
+    amount = int(raw_amount)
+    if amount <= 0:
+        raise ValueError(f"non-positive Amount {amount} for {contributor_name}")
+    return {
+        "contributor_name": contributor_name,
+        "party_id": party_id,
+        "party_name": party_name,
+        "party_level": party_level,
+        "amount": amount,
+        "year": str(year),
+    }
+
+
+def fetch_central_donors(
+    years: tuple[str, ...] = CENTRAL_DONOR_YEARS,
+    codes: dict[str, str] = CENTRAL_PARTY_CODES,
+    post_page=None,
+) -> list[dict]:
+    """Fetch statutory central-party contributions (Sentral partiorganisasjon) across all 9 parties."""
+    if post_page is None:
+        post_page = post_register_page
+    donors: list[dict] = []
+    for year in years:
+        for list_code, party_id in codes.items():
+            first = post_page(str(year), list_code, page_number=1, page_size=100)
+            entries = list(first.get("PageEntries") or [])
+            last_page = int(first.get("LastPageNumber") or 1)
+            total_results = int(first.get("TotalResults") or len(entries))
+            for page in range(2, last_page + 1):
+                nxt = post_page(str(year), list_code, page_number=page, page_size=100)
+                entries.extend(nxt.get("PageEntries") or [])
+            if total_results > 0 and len(entries) != total_results:
+                raise RuntimeError(
+                    f"paginated donors mismatch for {list_code} {year}: "
+                    f"got {len(entries)} entries, TotalResults={total_results}"
+                )
+            for entry in entries:
+                donors.append(sanitize_donor_entry(entry, party_id=party_id, year=str(year)))
+    donors.sort(key=lambda d: (-int(d["year"]), d["party_id"], -d["amount"], d["contributor_name"]))
+    return donors
+
+
+def fetch_register(post_page=None) -> dict:
     """Per-party and total contributions per year, cross-checked against each other.
 
     The register publishes both a per-party breakdown and a yearly total. They must
@@ -165,6 +310,8 @@ def fetch_register() -> dict:
     if missing:
         print(f"scored parties absent from the register: {missing}", file=sys.stderr)
 
+    central_donors = fetch_central_donors(post_page=post_page)
+
     return {
         "source": {
             "name": "Statsforvalteren, register over bidrag etter partiloven",
@@ -173,22 +320,23 @@ def fetch_register() -> dict:
             "retrieved_at": datetime.date.today().isoformat(),
             "unit": "kroner",
             "note": (
-                "Contributions above the statutory threshold, as reported by the parties. "
+                "Statutory contributions above the threshold reported under Partiloven §§ 18–20. "
                 "Not the same measure as SSB 11233 A.3 and never added to it. "
-                "Donor-level rows are not included: the register's paginated endpoint "
-                "answers 500 for every parameter shape tried, so the site's own table "
-                "could not be reproduced; this block holds the published aggregates."
+                "register.central_donors holds individual statutory contributions to central party "
+                "organisations (Sentral partiorganisasjon, partyLevelId=4) for 2024–2025; "
+                "local/youth branches and street addresses are omitted."
             ),
         },
         "totals_by_year": [{"year": str(y), "amount": by_year[y]} for y in sorted(by_year)],
         "parties": sorted(parties, key=lambda p: p["name"]),
+        "central_donors": central_donors,
         "mismatched_years": mismatched,
         "missing_scored_parties": missing,
     }
 
 
 def main() -> int:
-    meta = json.loads(urllib.request.urlopen(API, timeout=60).read().decode())
+    meta = urlopen_json(API, timeout=60)
     title = meta["title"]
 
     query = {
@@ -305,6 +453,7 @@ def main() -> int:
     print(
         f"register: {len(reg['parties'])} parties, "
         f"{len(reg['totals_by_year'])} years, "
+        f"{len(reg['central_donors'])} central-party donors, "
         f"{len(reg['mismatched_years'])} unreconciled years, "
         f"{len(reg['missing_scored_parties'])} scored parties missing"
     )
@@ -314,6 +463,8 @@ def main() -> int:
 def _write_json_atomic(path: pathlib.Path, data: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+    if "ContributorAddress" in payload:
+        raise RuntimeError("privacy invariant violated: ContributorAddress found in output payload")
     fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
     tmp = pathlib.Path(tmp_name)
     try:

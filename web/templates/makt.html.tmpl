@@ -135,6 +135,64 @@
     </table>
   </div>
 
+  <h3 id="horinger">Hvem møter i Stortingets høringer?</h3>
+  <p class="prose-lede">
+    I sesjonen {{.HearingSession}} er {{.HearingCount}} komitéhøringer registrert i
+    Stortingets åpne data. {{.HearingWithSubsCount}} av dem har publiserte skriftlige
+    innspill ({{.HearingSubmissionCount}} innspill fra {{.HearingOrgCount}} ulike
+    organisasjoner), mens {{.HearingHTTP500Count}} høringer mangler innspillsliste hos
+    kilden (HTTP 500). Bare organisasjonsnavn og dato lagres her — fritekst fra
+    innsendte notater tas aldri med.
+  </p>
+  <div class="table-scroll">
+    <table class="data-table donor-table">
+      <thead>
+        <tr>
+          <th>Organisasjon (topp 10 etter høringer)</th>
+          <th class="num-col">Høringer</th>
+          <th class="num-col">Innspill</th>
+          <th>Omfang</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .TopHearingOrgs}}
+        <tr>
+          <th>{{.Name}}</th>
+          <td class="num-col">{{.Hearings}}</td>
+          <td class="num-col">{{.Submissions}}</td>
+          <td><span class="kart-bar" aria-hidden="true"><span class="kart-bar-fill {{.BarClass}}"></span></span></td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="prose-lede">Høringer og innspill per stortingskomité ({{.HearingSession}}):</p>
+  <div class="table-scroll">
+    <table class="data-table donor-table">
+      <thead>
+        <tr>
+          <th>Komité</th>
+          <th class="num-col">Høringer</th>
+          <th class="num-col">Med innspill</th>
+          <th class="num-col">Innspill i alt</th>
+          <th class="num-col">Ulike organisasjoner</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .CommitteeHearings}}
+        <tr>
+          <th>{{.Name}}</th>
+          <td class="num-col">{{.Hearings}}</td>
+          <td class="num-col">{{.HearingsWithSubs}}</td>
+          <td class="num-col">{{.Submissions}}</td>
+          <td class="num-col">{{.DistinctOrganisations}}</td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+
   <h3>Kanten av kartet</h3>
   <p class="prose-lede">
     To ting står ikke her, og det er kildens grense, ikke en forglemmelse.

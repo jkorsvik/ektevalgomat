@@ -4,6 +4,7 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
+	"sort"
 )
 
 // The party-finance index is generated data, not source: it is fetched from SSB
@@ -105,6 +106,18 @@ type registerMismatch struct {
 	SumOfParties int64  `json:"sum_of_parties"`
 }
 
+// RegisterDonor is one statutory central-party contribution reported under
+// Partiloven §§ 18–20 ("Sentral partiorganisasjon"). Street addresses are
+// stripped at ingestion and never stored.
+type RegisterDonor struct {
+	ContributorName string `json:"contributor_name"`
+	PartyID         string `json:"party_id"`
+	PartyName       string `json:"party_name"`
+	PartyLevel      string `json:"party_level"`
+	Amount          int64  `json:"amount"`
+	Year            string `json:"year"`
+}
+
 // registerBlock is the second money source. It is a separate block from the SSB
 // rows on purpose: SSB reports the parties' annual accounts, the register reports
 // individual contributions above the statutory threshold. Same kroner, two
@@ -114,6 +127,7 @@ type registerBlock struct {
 	Source               registerSource     `json:"source"`
 	TotalsByYear         []RegisterYear     `json:"totals_by_year"`
 	Parties              []RegisterParty    `json:"parties"`
+	CentralDonors        []RegisterDonor    `json:"central_donors"`
 	MismatchedYears      []registerMismatch `json:"mismatched_years"`
 	MissingScoredParties []string           `json:"missing_scored_parties"`
 }
@@ -146,6 +160,9 @@ func mustLoadFinance() financeIndexFile {
 	}
 	if len(idx.Register.TotalsByYear) == 0 {
 		panic("internal/data/finance/index.json has no register block; run tools/analytics/build_finance_index.py")
+	}
+	if len(idx.Register.CentralDonors) == 0 {
+		panic("internal/data/finance/index.json has no register central_donors; run tools/analytics/build_finance_index.py")
 	}
 	if len(idx.Register.MismatchedYears) > 0 {
 		// A register that does not reconcile is stored so the defect is visible,
@@ -206,4 +223,72 @@ func RegisterFor(partyID, year string) (int64, bool) {
 		}
 	}
 	return 0, false
+}
+
+func sortRegisterDonors(donors []RegisterDonor) {
+	sort.Slice(donors, func(i, j int) bool {
+		if donors[i].Year != donors[j].Year {
+			return donors[i].Year > donors[j].Year
+		}
+		if donors[i].PartyID != donors[j].PartyID {
+			return donors[i].PartyID < donors[j].PartyID
+		}
+		if donors[i].Amount != donors[j].Amount {
+			return donors[i].Amount > donors[j].Amount
+		}
+		return donors[i].ContributorName < donors[j].ContributorName
+	})
+}
+
+// RegisterCentralDonors returns statutory central-party donations for one party
+// and year (or all donor years when year is empty), ordered deterministically
+// by year descending, amount descending, and contributor name.
+func RegisterCentralDonors(partyID, year string) []RegisterDonor {
+	if partyID == "" {
+		return nil
+	}
+	var out []RegisterDonor
+	for _, d := range financeIndexDoc.Register.CentralDonors {
+		if d.PartyID != partyID {
+			continue
+		}
+		if year != "" && d.Year != year {
+			continue
+		}
+		out = append(out, d)
+	}
+	sortRegisterDonors(out)
+	return out
+}
+
+// RegisterCentralDonorsByYear returns all statutory central-party donations for
+// a given year across all parties, ordered deterministically by party id, amount
+// descending, and contributor name.
+func RegisterCentralDonorsByYear(year string) []RegisterDonor {
+	if year == "" {
+		return nil
+	}
+	var out []RegisterDonor
+	for _, d := range financeIndexDoc.Register.CentralDonors {
+		if d.Year == year {
+			out = append(out, d)
+		}
+	}
+	sortRegisterDonors(out)
+	return out
+}
+
+// RegisterDonorYears returns the years covered by statutory central-party
+// donations, newest first.
+func RegisterDonorYears() []string {
+	seen := map[string]bool{}
+	var years []string
+	for _, d := range financeIndexDoc.Register.CentralDonors {
+		if d.Year != "" && !seen[d.Year] {
+			seen[d.Year] = true
+			years = append(years, d.Year)
+		}
+	}
+	sort.Sort(sort.Reverse(sort.StringSlice(years)))
+	return years
 }

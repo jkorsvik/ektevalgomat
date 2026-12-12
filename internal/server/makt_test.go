@@ -231,6 +231,36 @@ func TestBuildHemicycleSeatsPlacesRodtLeftmost(t *testing.T) {
 	}
 }
 
+func TestMaktRendersCommitteeHearingsAndTopOrganisations(t *testing.T) {
+	raw := getMakt(t)
+	body := squash(raw)
+
+	if !strings.Contains(body, "Hvem møter i Stortingets høringer?") {
+		t.Error(`/makt missing heading "Hvem møter i Stortingets høringer?"`)
+	}
+	if strings.Contains(raw, `"tekst"`) {
+		t.Error(`/makt must never render raw "tekst" field`)
+	}
+	topOrgs := data.TopHearingOrganisations(10)
+	if len(topOrgs) != 10 {
+		t.Fatalf("TopHearingOrganisations(10) len = %d, want 10", len(topOrgs))
+	}
+	for _, org := range topOrgs {
+		if !strings.Contains(body, org.Organisation) {
+			t.Errorf("/makt missing top hearing organisation %q", org.Organisation)
+		}
+	}
+	committees := data.CommitteeHearingStats()
+	if len(committees) < 10 {
+		t.Fatalf("CommitteeHearingStats() len = %d, want >= 10", len(committees))
+	}
+	for _, c := range committees {
+		if !strings.Contains(body, c.Komite) {
+			t.Errorf("/makt missing committee %q in hearing counts", c.Komite)
+		}
+	}
+}
+
 func truncate(s string, n int) string {
 	if len(s) <= n {
 		return s

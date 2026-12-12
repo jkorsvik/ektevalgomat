@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-09",
+ "generated_at": "2026-12-12",
  "session": "2026-2027",
  "hearings": [
   {
@@ -5541,7 +5541,7 @@
    "hearing_id": 10005976,
    "komite": "Kontroll- og konstitusjonskomiteen",
    "komite_id": "KONTROLL",
-   "status": "Planlagt",
+   "status": "Avholdt",
    "start_dato": "2026-11-13",
    "sak_id": 200328,
    "sak_tittel": "Redegjørelse av forsvarsministeren om styring og kontroll i forsvarssektoren",
@@ -5751,7 +5751,7 @@
    "status": "Avholdt",
    "start_dato": "2026-10-28",
    "sak_id": 200404,
-   "sak_tittel": "Endringar i lov om medisinsk utstyr (gjennomføring av forordning (EU) 2024/568 om gebyrer og avgifter som skal betales til  Det europeiske legemiddelbyrå (EMA))",
+   "sak_tittel": "Endringar i lov om medisinsk utstyr (gjennomføring av forordning (EU) 2024/568 om gebyrer og avgifter som skal betales til Det europeiske legemiddelbyrå (EMA))",
    "n_submissions": 0,
    "organisasjoner": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
@@ -5832,7 +5832,7 @@
    "hearing_id": 10005994,
    "komite": "Kontroll- og konstitusjonskomiteen",
    "komite_id": "KONTROLL",
-   "status": "Aktiv",
+   "status": "Avholdt",
    "start_dato": "2026-11-12",
    "sak_id": 200456,
    "sak_tittel": "Representantforslag om stemmerett ved kommune- og fylkestingsvalg",
@@ -5844,7 +5844,7 @@
    "hearing_id": 10005995,
    "komite": "Kontroll- og konstitusjonskomiteen",
    "komite_id": "KONTROLL",
-   "status": "Aktiv",
+   "status": "Avholdt",
    "start_dato": "2026-11-17",
    "sak_id": 99386,
    "sak_tittel": "Grunnlovsframlegg om ny § 120 b (om norsk som nasjonalt hovudspråk)",
@@ -5856,7 +5856,7 @@
    "hearing_id": 10005996,
    "komite": "Kontroll- og konstitusjonskomiteen",
    "komite_id": "KONTROLL",
-   "status": "Aktiv",
+   "status": "Avholdt",
    "start_dato": "2026-11-17",
    "sak_id": 100019,
    "sak_tittel": "Grunnlovsforslag om ny 112 a (om viltlevende marine ressurser)",
@@ -5868,7 +5868,7 @@
    "hearing_id": 10005998,
    "komite": "Kontroll- og konstitusjonskomiteen",
    "komite_id": "KONTROLL",
-   "status": "Aktiv",
+   "status": "Avholdt",
    "start_dato": "2026-11-17",
    "sak_id": 100037,
    "sak_tittel": "Grunnlovsforslag om ny § 112 a (om at de viltlevende marine ressursene tilhører fellesskapet og skal komme kystsamfunnene til gode)",
@@ -5892,7 +5892,7 @@
    "hearing_id": 10006000,
    "komite": "Kontroll- og konstitusjonskomiteen",
    "komite_id": "KONTROLL",
-   "status": "Aktiv",
+   "status": "Avholdt",
    "start_dato": "2026-11-17",
    "sak_id": 100020,
    "sak_tittel": "Grunnlovsforslag om endring i § 96 (om uavhengig påtalemyndighet)",
@@ -5904,7 +5904,7 @@
    "hearing_id": 10006001,
    "komite": "Kontroll- og konstitusjonskomiteen",
    "komite_id": "KONTROLL",
-   "status": "Aktiv",
+   "status": "Avholdt",
    "start_dato": "2026-11-17",
    "sak_id": 100035,
    "sak_tittel": "Grunnlovsforslag om endring i § 96 (om uavhengig offentlig påtale)",
@@ -5916,7 +5916,7 @@
    "hearing_id": 10006002,
    "komite": "Kontroll- og konstitusjonskomiteen",
    "komite_id": "KONTROLL",
-   "status": "Planlagt",
+   "status": "Avholdt",
    "start_dato": "2026-11-16",
    "sak_id": 100020,
    "sak_tittel": "Grunnlovsforslag om endring i § 96 (om uavhengig påtalemyndighet)",
@@ -6019,7 +6019,7 @@
    "hearing_id": 10006008,
    "komite": "Justiskomiteen",
    "komite_id": "JUSTIS",
-   "status": "Aktiv",
+   "status": "Avholdt",
    "start_dato": "2026-11-10",
    "sak_id": 200417,
    "sak_tittel": "Endringer i utlendingsloven (overføring av driften av utlendingsinternatet fra politiet til kriminalomsorgen, restriksjoner under oppholdet mv.)",
@@ -6031,7 +6031,7 @@
    "hearing_id": 10006009,
    "komite": "Kommunal- og forvaltningskomiteen",
    "komite_id": "KOMMFORV",
-   "status": "Aktiv",
+   "status": "Avholdt",
    "start_dato": "2026-11-18",
    "sak_id": 200426,
    "sak_tittel": "Representantforslag om et midlertidig forbud mot KI-briller og andre former for kroppsbåret teknologi som muliggjør skjult overvåkning av andre",
@@ -6043,7 +6043,7 @@
    "hearing_id": 10006010,
    "komite": "Kommunal- og forvaltningskomiteen",
    "komite_id": "KOMMFORV",
-   "status": "Aktiv",
+   "status": "Avholdt",
    "start_dato": "2026-11-18",
    "sak_id": 200455,
    "sak_tittel": "Representantforslag om å gi kommunene reell vetorett ved etablering av asylmottak",
@@ -6055,7 +6055,7 @@
    "hearing_id": 10006011,
    "komite": "Samferdselskomiteen",
    "komite_id": "SAM",
-   "status": "Aktiv",
+   "status": "Avholdt",
    "start_dato": "2026-11-10",
    "sak_id": 200482,
    "sak_tittel": "Representantforslag om å gjenreise norsk jernbane",
@@ -6067,7 +6067,7 @@
    "hearing_id": 10006012,
    "komite": "Utdannings- og forskningskomiteen",
    "komite_id": "UFO",
-   "status": "Aktiv",
+   "status": "Avholdt",
    "start_dato": "2026-11-12",
    "sak_id": 200476,
    "sak_tittel": "Representantforslag om organisasjonsfrihet og arbeiderrettigheter på statsstøttede private skoler",
@@ -6079,7 +6079,7 @@
    "hearing_id": 10006013,
    "komite": "Helse- og omsorgskomiteen",
    "komite_id": "HELSEOMS",
-   "status": "Aktiv",
+   "status": "Avholdt",
    "start_dato": "2026-11-17",
    "sak_id": 200478,
    "sak_tittel": "Representantforslag om å få Luftambulansen tilbake i statlig regi ",
@@ -6091,7 +6091,7 @@
    "hearing_id": 10006014,
    "komite": "Helse- og omsorgskomiteen",
    "komite_id": "HELSEOMS",
-   "status": "Aktiv",
+   "status": "Avholdt",
    "start_dato": "2026-11-17",
    "sak_id": 200477,
    "sak_tittel": "Representantforslag om å gjennomgå og modernisere norsk alkoholpolitikk",
@@ -6103,7 +6103,7 @@
    "hearing_id": 10006015,
    "komite": "Næringskomiteen",
    "komite_id": "NÆRING",
-   "status": "Aktiv",
+   "status": "Avholdt",
    "start_dato": "2026-11-17",
    "sak_id": 200486,
    "sak_tittel": "Representantforslag om en nasjonal miljøfleksibilitetsordning",
@@ -6115,7 +6115,7 @@
    "hearing_id": 10006016,
    "komite": "Næringskomiteen",
    "komite_id": "NÆRING",
-   "status": "Aktiv",
+   "status": "Avholdt",
    "start_dato": "2026-11-17",
    "sak_id": 200488,
    "sak_tittel": "Representantforslag om en mer fremtidsrettet havbruksnæring",
@@ -6127,7 +6127,7 @@
    "hearing_id": 10006017,
    "komite": "Næringskomiteen",
    "komite_id": "NÆRING",
-   "status": "Aktiv",
+   "status": "Avholdt",
    "start_dato": "2026-11-17",
    "sak_id": 200479,
    "sak_tittel": "Representantforslag om å omklassifisere Statkraft fra kategori 1 til kategori 2 i statens eierskapsforvaltning",
@@ -6139,10 +6139,548 @@
    "hearing_id": 10006018,
    "komite": "Justiskomiteen",
    "komite_id": "JUSTIS",
-   "status": "Aktiv",
+   "status": "Avholdt",
    "start_dato": "2026-11-11",
    "sak_id": 200492,
    "sak_tittel": "Endringer i straffeprosessloven mv. (prosessuelle regler for selvstendig inndragning)",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006019,
+   "komite": "Energi- og miljøkomiteen",
+   "komite_id": "ENERGI",
+   "status": "Avholdt",
+   "start_dato": "2026-11-24",
+   "sak_id": 200424,
+   "sak_tittel": "Representantforslag om stans i datasenterutbygging og kontroll over kraft- og industripolitikken",
+   "n_submissions": 27,
+   "organisasjoner": [
+    {
+     "organisasjon": "Abelia",
+     "dato": ""
+    },
+    {
+     "organisasjon": "aiaiApp as",
+     "dato": ""
+    },
+    {
+     "organisasjon": "atNorth",
+     "dato": ""
+    },
+    {
+     "organisasjon": "Bulk Infrastructure",
+     "dato": ""
+    },
+    {
+     "organisasjon": "BW Velora AS",
+     "dato": ""
+    },
+    {
+     "organisasjon": "Dataenergy",
+     "dato": ""
+    },
+    {
+     "organisasjon": "Den Norske Turistforening (DNT)",
+     "dato": ""
+    },
+    {
+     "organisasjon": "DISTRIKTSENERGI",
+     "dato": ""
+    },
+    {
+     "organisasjon": "EdgeConneX",
+     "dato": ""
+    },
+    {
+     "organisasjon": "Forbundet Styrke",
+     "dato": ""
+    },
+    {
+     "organisasjon": "Fornybar Norge",
+     "dato": ""
+    },
+    {
+     "organisasjon": "Gapit Nordics AS",
+     "dato": ""
+    },
+    {
+     "organisasjon": "Industriaksjonen",
+     "dato": ""
+    },
+    {
+     "organisasjon": "Landsorganisasjonen i Norge, LO",
+     "dato": ""
+    },
+    {
+     "organisasjon": "Microsoft",
+     "dato": ""
+    },
+    {
+     "organisasjon": "Motvind Norge",
+     "dato": ""
+    },
+    {
+     "organisasjon": "Naturvernforbundet",
+     "dato": ""
+    },
+    {
+     "organisasjon": "Nei til EU",
+     "dato": ""
+    },
+    {
+     "organisasjon": "NHO",
+     "dato": ""
+    },
+    {
+     "organisasjon": "NHO Elektro",
+     "dato": ""
+    },
+    {
+     "organisasjon": "Norsk datasenterindustri",
+     "dato": ""
+    },
+    {
+     "organisasjon": "Ocean-Power AS",
+     "dato": ""
+    },
+    {
+     "organisasjon": "Samfunnsbedriftene Energi og IKT",
+     "dato": ""
+    },
+    {
+     "organisasjon": "Statkraft",
+     "dato": ""
+    },
+    {
+     "organisasjon": "Tek Norge",
+     "dato": ""
+    },
+    {
+     "organisasjon": "Tekna",
+     "dato": ""
+    },
+    {
+     "organisasjon": "ZERO",
+     "dato": ""
+    }
+   ]
+  },
+  {
+   "hearing_id": 10006020,
+   "komite": "Energi- og miljøkomiteen",
+   "komite_id": "ENERGI",
+   "status": "Avholdt",
+   "start_dato": "2026-11-24",
+   "sak_id": 200485,
+   "sak_tittel": "Representantforslag om å nytte vernetiltaka og handlingsrommet i EØS-avtalen for å attreise nasjonal styring over kraftpolitikken og stabile og rimelege kraftprisar i Noreg",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006021,
+   "komite": "Energi- og miljøkomiteen",
+   "komite_id": "ENERGI",
+   "status": "Avholdt",
+   "start_dato": "2026-11-24",
+   "sak_id": 200493,
+   "sak_tittel": "Samtykke til inngåelse av avtale med Kommisjonen om tilknytning til EUs avtale om felles anskaffelse av den felles sentrale plattformen for CBAM",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006022,
+   "komite": "Samferdselskomiteen",
+   "komite_id": "SAM",
+   "status": "Avholdt",
+   "start_dato": "2026-11-17",
+   "sak_id": 200497,
+   "sak_tittel": "Representantforslag om en tryggere hverdag for syklister\n",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006023,
+   "komite": "Energi- og miljøkomiteen",
+   "komite_id": "ENERGI",
+   "status": "Avholdt",
+   "start_dato": "2026-11-23",
+   "sak_id": 200424,
+   "sak_tittel": "Representantforslag om stans i datasenterutbygging og kontroll over kraft- og industripolitikken",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006024,
+   "komite": "Energi- og miljøkomiteen",
+   "komite_id": "ENERGI",
+   "status": "Avholdt",
+   "start_dato": "2026-11-23",
+   "sak_id": 200427,
+   "sak_tittel": "Representantforslag om konsesjonssystem for etablering av datasentre",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006025,
+   "komite": "Energi- og miljøkomiteen",
+   "komite_id": "ENERGI",
+   "status": "Avholdt",
+   "start_dato": "2026-11-23",
+   "sak_id": 200494,
+   "sak_tittel": "Representantforslag om midlertidig stans av økt strømforbruk til datasentre (S-delen)",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006026,
+   "komite": "Arbeids- og sosialkomiteen",
+   "komite_id": "ARBSOS",
+   "status": "Avholdt",
+   "start_dato": "2026-11-17",
+   "sak_id": 200503,
+   "sak_tittel": "Endringer i arbeidsmiljøloven (forskriftshjemmel om maskiner og annet arbeidsutstyr) og samtykke til godkjenning av EØS-komiteens beslutning nr. 171/2025 om innlemmelse i EØS-avtalen av forordning (EU) 2023/1230 om maskiner (S-delen)",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006027,
+   "komite": "Næringskomiteen",
+   "komite_id": "NÆRING",
+   "status": "Avholdt",
+   "start_dato": "2026-12-01",
+   "sak_id": 200505,
+   "sak_tittel": "Endringer i EØS-vareloven mv. (gjennomføring av markedstilsynsforordningen) og samtykke til godkjenning av EØS-komiteens beslutning nr. 317/2023 om innlemmelse i EØS-avtalen av forordning (EU) 2019/1020 om markedstilsyn og produktsamsvar (S-delen)",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006028,
+   "komite": "Næringskomiteen",
+   "komite_id": "NÆRING",
+   "status": "Avholdt",
+   "start_dato": "2026-11-26",
+   "sak_id": 200511,
+   "sak_tittel": "Representantforslag om å midlertidig stanse oppkjøp av Nussir, kobbergruva i Kvalsund",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006029,
+   "komite": "Næringskomiteen",
+   "komite_id": "NÆRING",
+   "status": "Avholdt",
+   "start_dato": "2026-12-01",
+   "sak_id": 200513,
+   "sak_tittel": "Representantforslag om å bruke offentlige anskaffelser til å fremme sosial bærekraft og arbeidsinkludering",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006030,
+   "komite": "Arbeids- og sosialkomiteen",
+   "komite_id": "ARBSOS",
+   "status": "Avholdt",
+   "start_dato": "2026-11-24",
+   "sak_id": 200517,
+   "sak_tittel": "Endringer i folketrygdloven (refusjon av forskutterte sykepenger mv.)",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006031,
+   "komite": "Helse- og omsorgskomiteen",
+   "komite_id": "HELSEOMS",
+   "status": "Avholdt",
+   "start_dato": "2026-12-01",
+   "sak_id": 200499,
+   "sak_tittel": "Representantforslag om å styrke ambulansetenesta og akuttberedskapen i heile Noreg",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006032,
+   "komite": "Familie- og kulturkomiteen",
+   "komite_id": "FAMKULT",
+   "status": "Avholdt",
+   "start_dato": "2026-12-02",
+   "sak_id": 200498,
+   "sak_tittel": "Representantforslag om ei ny retning for barnevernet sitt institusjonstilbod",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006033,
+   "komite": "Næringskomiteen",
+   "komite_id": "NÆRING",
+   "status": "Avholdt",
+   "start_dato": "2026-12-07",
+   "sak_id": 200522,
+   "sak_tittel": "Representantforslag om bedre offentlige anbudskonkurranser med lett tilgjengelig konkurransegrunnlag",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006034,
+   "komite": "Energi- og miljøkomiteen",
+   "komite_id": "ENERGI",
+   "status": "Avholdt",
+   "start_dato": "2026-12-08",
+   "sak_id": 200510,
+   "sak_tittel": "Representantforslag om strømstøtte til næringslivet",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006035,
+   "komite": "Energi- og miljøkomiteen",
+   "komite_id": "ENERGI",
+   "status": "Avholdt",
+   "start_dato": "2026-12-08",
+   "sak_id": 200529,
+   "sak_tittel": "Representantforslag om å nå og forstå Norges klimamål",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006036,
+   "komite": "Kommunal- og forvaltningskomiteen",
+   "komite_id": "KOMMFORV",
+   "status": "Aktiv",
+   "start_dato": "2026-12-15",
+   "sak_id": 200506,
+   "sak_tittel": "Representantforslag om at staten må bidra i spleiselaget for å sikre nitrogenrensing av norsk avløpsvann",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006037,
+   "komite": "Justiskomiteen",
+   "komite_id": "JUSTIS",
+   "status": "Avholdt",
+   "start_dato": "2026-12-03",
+   "sak_id": 200518,
+   "sak_tittel": "Endringer i rettsgebyrloven (nedjustering av gebyret for behandling av begjæringer om tvangssalg etter tvangsfullbyrdelsesloven)",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006038,
+   "komite": "Samferdselskomiteen",
+   "komite_id": "SAM",
+   "status": "Avholdt",
+   "start_dato": "2026-12-07",
+   "sak_id": 200521,
+   "sak_tittel": "Representantforslag om å styrke nasjonal kapasitet til å oppdage og stanse uautorisert droneaktivitet",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006039,
+   "komite": "Familie- og kulturkomiteen",
+   "komite_id": "FAMKULT",
+   "status": "Aktiv",
+   "start_dato": "2027-01-18",
+   "sak_id": 200538,
+   "sak_tittel": "Ein likestillingspolitikk i takt med tida. Likestilling for gutar og menn",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006040,
+   "komite": "Kommunal- og forvaltningskomiteen",
+   "komite_id": "KOMMFORV",
+   "status": "Aktiv",
+   "start_dato": "2026-12-18",
+   "sak_id": 200527,
+   "sak_tittel": "Representantforslag om å bygge 30 000 boliger for førstegangsetablerere",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006041,
+   "komite": "Kommunal- og forvaltningskomiteen",
+   "komite_id": "KOMMFORV",
+   "status": "Aktiv",
+   "start_dato": "2026-12-18",
+   "sak_id": 200512,
+   "sak_tittel": "Representantforslag om en slankere og mer effektiv stat",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006042,
+   "komite": "Kommunal- og forvaltningskomiteen",
+   "komite_id": "KOMMFORV",
+   "status": "Aktiv",
+   "start_dato": "2026-12-18",
+   "sak_id": 200526,
+   "sak_tittel": "Representantforslag om at Norge skal bli det sjette landet i Europas nye retursamarbeid",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006043,
+   "komite": "Arbeids- og sosialkomiteen",
+   "komite_id": "ARBSOS",
+   "status": "Aktiv",
+   "start_dato": "2026-12-16",
+   "sak_id": 200558,
+   "sak_tittel": "Endringer i arbeids- og velferdsforvaltningsloven (behandlingsansvar i arbeids- og velferdsforvaltningen)",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006044,
+   "komite": "Helse- og omsorgskomiteen",
+   "komite_id": "HELSEOMS",
+   "status": "Aktiv",
+   "start_dato": "2027-01-01",
+   "sak_id": 200532,
+   "sak_tittel": "Representantforslag om strengere regulering av kosmetiske inngrep og injeksjoner",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006045,
+   "komite": "Helse- og omsorgskomiteen",
+   "komite_id": "HELSEOMS",
+   "status": "Aktiv",
+   "start_dato": "2027-01-07",
+   "sak_id": 200531,
+   "sak_tittel": "Representantforslag om å la kommunene selv regulere konsum av alkohol på offentlig sted",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006046,
+   "komite": "Helse- og omsorgskomiteen",
+   "komite_id": "HELSEOMS",
+   "status": "Aktiv",
+   "start_dato": "2027-01-07",
+   "sak_id": 200556,
+   "sak_tittel": "Representantforslag om styrket vern, tydeligere ansvar og én vei inn for pårørende",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006047,
+   "komite": "Energi- og miljøkomiteen",
+   "komite_id": "ENERGI",
+   "status": "Aktiv",
+   "start_dato": "2026-12-22",
+   "sak_id": 200569,
+   "sak_tittel": "Endringer i vassdragsreguleringsloven og vannfallrettighetsloven (felles konsesjonskraftpris)",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006048,
+   "komite": "Samferdselskomiteen",
+   "komite_id": "SAM",
+   "status": "Aktiv",
+   "start_dato": "2027-01-05",
+   "sak_id": 200561,
+   "sak_tittel": "Representantforslag om å sikre fremtiden til Kystruten",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006049,
+   "komite": "Samferdselskomiteen",
+   "komite_id": "SAM",
+   "status": "Aktiv",
+   "start_dato": "2027-01-05",
+   "sak_id": 200562,
+   "sak_tittel": "Representantforslag om å gjenreise tilliten til jernbanen",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006050,
+   "komite": "Samferdselskomiteen",
+   "komite_id": "SAM",
+   "status": "Aktiv",
+   "start_dato": "2027-01-05",
+   "sak_id": 200564,
+   "sak_tittel": "Representantforslag om å sikre pendlerparkering ved nye Moss stasjon og ved jernbanestasjoner i hele landet",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006051,
+   "komite": "Familie- og kulturkomiteen",
+   "komite_id": "FAMKULT",
+   "status": "Planlagt",
+   "start_dato": "2027-01-12",
+   "sak_id": 200538,
+   "sak_tittel": "Ein likestillingspolitikk i takt med tida. Likestilling for gutar og menn",
+   "n_submissions": 0,
+   "organisasjoner": []
+  },
+  {
+   "hearing_id": 10006052,
+   "komite": "Kommunal- og forvaltningskomiteen",
+   "komite_id": "KOMMFORV",
+   "status": "Aktiv",
+   "start_dato": "2027-01-14",
+   "sak_id": 200542,
+   "sak_tittel": "Endringer i utlendingsloven (utvidet adgang til frihetsberøvelse mv. i saker som berører grunnleggende nasjonale interesser)",
+   "n_submissions": 0,
+   "organisasjoner": [],
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "hearing_id": 10006053,
+   "komite": "Utdannings- og forskningskomiteen",
+   "komite_id": "UFO",
+   "status": "Planlagt",
+   "start_dato": "2027-01-05",
+   "sak_id": 200528,
+   "sak_tittel": "Representantforslag om å bekjempe vold og trusler i norsk skole",
+   "n_submissions": 0,
+   "organisasjoner": []
+  },
+  {
+   "hearing_id": 10006054,
+   "komite": "Utdannings- og forskningskomiteen",
+   "komite_id": "UFO",
+   "status": "Aktiv",
+   "start_dato": "2027-01-12",
+   "sak_id": 200528,
+   "sak_tittel": "Representantforslag om å bekjempe vold og trusler i norsk skole",
    "n_submissions": 0,
    "organisasjoner": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
@@ -6150,211 +6688,1757 @@
  ],
  "top_organisasjoner": [
   {
+   "organisasjon": "Abelia",
+   "hearings": 10,
+   "submissions": 10
+  },
+  {
    "organisasjon": "Hovedorganisasjonen Virke",
-   "hearings": 10
+   "hearings": 9,
+   "submissions": 10
   },
   {
    "organisasjon": "Redd Barna",
-   "hearings": 10
-  },
-  {
-   "organisasjon": "Abelia",
-   "hearings": 9
+   "hearings": 9,
+   "submissions": 10
   },
   {
    "organisasjon": "Arbeidsgiverforeningen Spekter",
-   "hearings": 8
-  },
-  {
-   "organisasjon": "Landsorganisasjonen i Norge (LO)",
-   "hearings": 8
+   "hearings": 8,
+   "submissions": 8
   },
   {
    "organisasjon": "Forskerforbundet",
-   "hearings": 8
+   "hearings": 8,
+   "submissions": 8
+  },
+  {
+   "organisasjon": "Landsorganisasjonen i Norge (LO)",
+   "hearings": 8,
+   "submissions": 8
   },
   {
    "organisasjon": "Bygghåndverk Norge",
-   "hearings": 7
+   "hearings": 7,
+   "submissions": 7
   },
   {
    "organisasjon": "Fellesforbundet",
-   "hearings": 7
-  },
-  {
-   "organisasjon": "Kreftforeningen",
-   "hearings": 7
-  },
-  {
-   "organisasjon": "Norges Blindeforbund",
-   "hearings": 7
-  },
-  {
-   "organisasjon": "Norges Røde Kors",
-   "hearings": 7
-  },
-  {
-   "organisasjon": "Norske Kvinners Sanitetsforening",
-   "hearings": 7
+   "hearings": 7,
+   "submissions": 7
   },
   {
    "organisasjon": "Finans Norge",
-   "hearings": 7
+   "hearings": 7,
+   "submissions": 7
+  },
+  {
+   "organisasjon": "Kreftforeningen",
+   "hearings": 7,
+   "submissions": 7
+  },
+  {
+   "organisasjon": "Norges Blindeforbund",
+   "hearings": 7,
+   "submissions": 7
+  },
+  {
+   "organisasjon": "Norges Røde Kors",
+   "hearings": 7,
+   "submissions": 7
+  },
+  {
+   "organisasjon": "Norske Kvinners Sanitetsforening",
+   "hearings": 7,
+   "submissions": 7
   },
   {
    "organisasjon": "Tekna - Teknisk-naturvitenskapelig forening",
-   "hearings": 7
+   "hearings": 7,
+   "submissions": 7
   },
   {
    "organisasjon": "Barneombudet",
-   "hearings": 6
+   "hearings": 6,
+   "submissions": 6
   },
   {
    "organisasjon": "Fagforbundet",
-   "hearings": 6
-  },
-  {
-   "organisasjon": "HK Norge",
-   "hearings": 6
-  },
-  {
-   "organisasjon": "Likestillings- og diskrimineringsombudet",
-   "hearings": 6
-  },
-  {
-   "organisasjon": "NHO Byggenæringen",
-   "hearings": 6
-  },
-  {
-   "organisasjon": "Norges Handikapforbund",
-   "hearings": 6
-  },
-  {
-   "organisasjon": "Norges idrettsforbund og olympiske og paralympiske komité",
-   "hearings": 6
-  },
-  {
-   "organisasjon": "Kystrederiene",
-   "hearings": 6
-  },
-  {
-   "organisasjon": "Norges Rederiforbund",
-   "hearings": 6
-  },
-  {
-   "organisasjon": "Forskningsinstituttenes fellesarena, FFA",
-   "hearings": 6
-  },
-  {
-   "organisasjon": "Autismeforeningen i Norge",
-   "hearings": 5
-  },
-  {
-   "organisasjon": "Blå Kors",
-   "hearings": 5
+   "hearings": 6,
+   "submissions": 6
   },
   {
    "organisasjon": "Forbundet Styrke",
-   "hearings": 5
+   "hearings": 6,
+   "submissions": 6
   },
   {
-   "organisasjon": "Kirkens Bymisjon",
-   "hearings": 5
+   "organisasjon": "HK Norge",
+   "hearings": 6,
+   "submissions": 6
   },
   {
-   "organisasjon": "KS",
-   "hearings": 5
+   "organisasjon": "Kystrederiene",
+   "hearings": 6,
+   "submissions": 6
   },
   {
-   "organisasjon": "NHO Geneo",
-   "hearings": 5
-  },
-  {
-   "organisasjon": "Norges Lastebileier-forbund",
-   "hearings": 5
-  },
-  {
-   "organisasjon": "Norsk Tjenestemannslag",
-   "hearings": 5
-  },
-  {
-   "organisasjon": "Pensjonistforbundet",
-   "hearings": 5
-  },
-  {
-   "organisasjon": "Stiftelsen LESE",
-   "hearings": 5
-  },
-  {
-   "organisasjon": "Unio",
-   "hearings": 5
-  },
-  {
-   "organisasjon": "FIN - Foreningen for innovasjonsselskaper i Norge",
-   "hearings": 5
-  },
-  {
-   "organisasjon": "Framtiden i våre hender",
-   "hearings": 5
-  },
-  {
-   "organisasjon": "Huseierne",
-   "hearings": 5
-  },
-  {
-   "organisasjon": "Maritimt Forum",
-   "hearings": 5
+   "organisasjon": "Likestillings- og diskrimineringsombudet",
+   "hearings": 6,
+   "submissions": 6
   },
   {
    "organisasjon": "Naturvernforbundet",
-   "hearings": 5
+   "hearings": 6,
+   "submissions": 6
   },
   {
-   "organisasjon": "Norges Bygdeungdomslag",
-   "hearings": 5
+   "organisasjon": "Norges Handikapforbund",
+   "hearings": 6,
+   "submissions": 6
   },
   {
-   "organisasjon": "Norsk Industri",
-   "hearings": 5
+   "organisasjon": "Norges Rederiforbund",
+   "hearings": 6,
+   "submissions": 6
+  },
+  {
+   "organisasjon": "Norges idrettsforbund og olympiske og paralympiske komité",
+   "hearings": 6,
+   "submissions": 6
+  },
+  {
+   "organisasjon": "Forskningsinstituttenes fellesarena, FFA",
+   "hearings": 5,
+   "submissions": 6
+  },
+  {
+   "organisasjon": "NHO Byggenæringen",
+   "hearings": 5,
+   "submissions": 6
+  },
+  {
+   "organisasjon": "Autismeforeningen i Norge",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "Blå Kors",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "FIN - Foreningen for innovasjonsselskaper i Norge",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "Framtiden i våre hender",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "Huseierne",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "KS",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "Kirkens Bymisjon",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "Maritimt Forum",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "NHO Geneo",
+   "hearings": 5,
+   "submissions": 5
   },
   {
    "organisasjon": "NORSKOG",
-   "hearings": 5
-  },
-  {
-   "organisasjon": "Næringslivets Hovedorganisasjon (NHO)",
-   "hearings": 5
-  },
-  {
-   "organisasjon": "Syklistforeningen",
-   "hearings": 5
-  },
-  {
-   "organisasjon": "Norges forskningsråd",
-   "hearings": 5
+   "hearings": 5,
+   "submissions": 5
   },
   {
    "organisasjon": "Norges Astma- og Allergiforbund",
-   "hearings": 5
+   "hearings": 5,
+   "submissions": 5
   },
   {
-   "organisasjon": "LO",
-   "hearings": 5
+   "organisasjon": "Norges Bygdeungdomslag",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "Norges Lastebileier-forbund",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "Norges forskningsråd",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "Norsk Industri",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "Norsk Tjenestemannslag",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "Norsk datasenterindustri",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "Næringslivets Hovedorganisasjon (NHO)",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "Pensjonistforbundet",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "Stiftelsen LESE",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "Syklistforeningen",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "Unio",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "ZERO",
+   "hearings": 5,
+   "submissions": 5
   },
   {
    "organisasjon": "Akademikerne",
-   "hearings": 4
+   "hearings": 4,
+   "submissions": 4
+  }
+ ],
+ "committees": [
+  {
+   "komite_id": "ENERGI",
+   "komite": "Energi- og miljøkomiteen",
+   "hearings": 19,
+   "hearings_with_submissions": 2,
+   "submissions": 136,
+   "distinct_organisasjoner": 124,
+   "top_organisasjoner": [
+    {
+     "organisasjon": "Abelia",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Den Norske Turistforening (DNT)",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Forbundet Styrke",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Fornybar Norge",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Motvind Norge",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "NHO Elektro",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Naturvernforbundet",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Norsk datasenterindustri",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Ocean-Power AS",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Samfunnsbedriftene Energi og IKT",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Statkraft",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "ZERO",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "BW Velora AS",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bellona",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Betong Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bilimportørenes Landsforening",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Biogass Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Biomarint forum",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bulk Infrastructure",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bygghåndverk Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DISTRIKTSENERGI",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Dagligvarehandelens Miljøforum AS",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Dataenergy",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Distriktsenergi",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Drivkraft Norge",
+     "hearings": 1,
+     "submissions": 1
+    }
+   ]
   },
   {
-   "organisasjon": "Creo",
-   "hearings": 4
+   "komite_id": "HELSEOMS",
+   "komite": "Helse- og omsorgskomiteen",
+   "hearings": 15,
+   "hearings_with_submissions": 1,
+   "submissions": 173,
+   "distinct_organisasjoner": 173,
+   "top_organisasjoner": [
+    {
+     "organisasjon": "ANSA - Association of Norwegian Students Abroad",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Abelia",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Actis - Rusfeltets samarbeidsorgan",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Akan Kompetansesenter",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Aktivitetsalliansen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Akupunkturforeningen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Amathea",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Ammehjelpen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Apotekforeningen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Arbeidsgiverforeningen Spekter",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Autismeforeningen i Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Back in the Ring STI",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Barneombudet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Blodkreftforeningen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Blå Kors",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bryggeri- og drikkevareforeningen (BROD)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Camphill Landsbystiftelse i Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Cerebral parese-foreningen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Delta",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Den Nasjonale Støttegruppen etter 22.juli",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Den Norske Turistforening (DNT)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Den norske jordmorforening",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Den norske legeforening",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Den norske tannlegeforening",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Det Hjelper, bruker og pårørendeorganisasjon",
+     "hearings": 1,
+     "submissions": 1
+    }
+   ]
+  },
+  {
+   "komite_id": "KOMMFORV",
+   "komite": "Kommunal- og forvaltningskomiteen",
+   "hearings": 15,
+   "hearings_with_submissions": 1,
+   "submissions": 122,
+   "distinct_organisasjoner": 121,
+   "top_organisasjoner": [
+    {
+     "organisasjon": "Vestland fylkeskommune",
+     "hearings": 1,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "AAP-aksjonen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Abelia",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Akershus fylkeskommune",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Aktive Fredsreiser AS",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Amnesty International i Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Antirasistisk Senter",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Arbeidsgiverforeningen Spekter",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Asker kommune",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Autismeforeningen i Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Barneombudet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Betong Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Blå Kors",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bokhandlerforeningen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Buskerud Fylkeskommune",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bygghåndverk Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Caritas Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Coop Norge SA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Delta",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Econa",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FIN - Foreningen for innovasjonsselskaper i Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FN-sambandet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FO (Fellesorganisasjonen)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Fagforbundet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Fellesforbundet",
+     "hearings": 1,
+     "submissions": 1
+    }
+   ]
+  },
+  {
+   "komite_id": "SAM",
+   "komite": "Samferdselskomiteen",
+   "hearings": 15,
+   "hearings_with_submissions": 1,
+   "submissions": 78,
+   "distinct_organisasjoner": 77,
+   "top_organisasjoner": [
+    {
+     "organisasjon": "Forskningsinstituttenes fellesarena, FFA",
+     "hearings": 1,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Agder fylkeskommune",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Arbeidsgiverforeningen Spekter",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bilimportørenes Landsforening",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Biogass Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Changing Places Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Delta - en arbeidstakerorganisasjon i YS",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Delta Luftfart",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Drivkraft Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "EBA - Entreprenørforeningen Bygg og Anlegg",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Elbilforeningen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Energigass Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Fagforbundet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Forbundet Styrke",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Forskerforbundet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Godsalliansen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Grønt landtransportprogram",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Hovedorganisasjonen Virke",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Innlandet fylkeskommune",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "InterCity-nettverket",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Interkommunalt politisk råd for Ringeriksregionen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Jernbaneforum Kongsvingerbanen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Jernbaneforum Røros- og Solørbanen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "KS",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Kollektivtrafikkforeningen",
+     "hearings": 1,
+     "submissions": 1
+    }
+   ]
+  },
+  {
+   "komite_id": "NÆRING",
+   "komite": "Næringskomiteen",
+   "hearings": 13,
+   "hearings_with_submissions": 2,
+   "submissions": 120,
+   "distinct_organisasjoner": 114,
+   "top_organisasjoner": [
+    {
+     "organisasjon": "Hovedorganisasjonen Virke",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "NHO Mat og Drikke",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Norges Bondelag",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Norges Bygdekvinnelag",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Norges Bygdeungdomslag",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Norsk Bonde- og Småbrukarlag",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "4H Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Abelia",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Akademikerne",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Arbeidsgiverforeningen Spekter",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Biogass Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Biologisk-dynamisk forening",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Biomarint forum",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bondens marked",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bondens marked Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bryggeri- og drikkevareforeningen (BROD)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bygghåndverk Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Coop Norge SA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Dagligvareleverandørenes forening",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Den Norske Verftsforeningen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Den norske veterinærforening",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Drivkraft Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Dyrebeskyttelsen Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Dyrevernalliansen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FIN - Foreningen for innovasjonsselskaper i Norge",
+     "hearings": 1,
+     "submissions": 1
+    }
+   ]
+  },
+  {
+   "komite_id": "JUSTIS",
+   "komite": "Justiskomiteen",
+   "hearings": 13,
+   "hearings_with_submissions": 2,
+   "submissions": 94,
+   "distinct_organisasjoner": 88,
+   "top_organisasjoner": [
+    {
+     "organisasjon": "Jussbuss",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "ROSA",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "LO",
+     "hearings": 1,
+     "submissions": 5
+    },
+    {
+     "organisasjon": "Abelia",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Actis - Rusfeltets samarbeidsorgan",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Advokatforeningen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Aktivitetsalliansen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Amnesty International i Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Autismeforeningen i Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Back in the Ring STI",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Barneombudet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Betong Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Blå Kors",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Det Frivillige Skyttervesen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DiMe Oslo og Bergen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Fair Play Bygg Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Finans Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "For Fangers Pårørende (FFP)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Forandringsfabrikken Stiftelse",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Forskerforbundet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Fotballstiftelsen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Frelsesarmeen, Fengselsarbeidet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Funksjonshemmedes fellesorganisasjon (FFO)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Hovedorganisasjonen Virke",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Juridisk rådgivning for kvinner",
+     "hearings": 1,
+     "submissions": 1
+    }
+   ]
+  },
+  {
+   "komite_id": "FAMKULT",
+   "komite": "Familie- og kulturkomiteen",
+   "hearings": 11,
+   "hearings_with_submissions": 1,
+   "submissions": 190,
+   "distinct_organisasjoner": 187,
+   "top_organisasjoner": [
+    {
+     "organisasjon": "Arkivforbundet",
+     "hearings": 1,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Arrangørforum",
+     "hearings": 1,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Fundraising Norge",
+     "hearings": 1,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "1001-alliansen (under Landsforeningen 1001 dager)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AMEDIA AS",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Abelia",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Actis - Rusfeltets Samarbeidsorgan",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Adopsjon Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Arbeidsgiverforeningen Spekter",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Balansekunst",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Barneombudet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Barnevernspedagogene i Akademikerforbundet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Blå Kors",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bokhandlerforeningen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bygdekinoen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bygghåndverk Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "CP-foreningen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Creo",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Danseinformasjonen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "De Unges Orkesterforbund (UNOF)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Den Norske Turistforening (DNT)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Den norske Forfatterforening",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Den norske kirke",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Det Vestnorske Teateret",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Dramatikerforbundet",
+     "hearings": 1,
+     "submissions": 1
+    }
+   ]
+  },
+  {
+   "komite_id": "UFO",
+   "komite": "Utdannings- og forskningskomiteen",
+   "hearings": 9,
+   "hearings_with_submissions": 1,
+   "submissions": 110,
+   "distinct_organisasjoner": 107,
+   "top_organisasjoner": [
+    {
+     "organisasjon": "Foreldreutvalget for grunnopplæringen (FUG)",
+     "hearings": 1,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Kommunesektorens organisasjon (KS)",
+     "hearings": 1,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Redd Barna",
+     "hearings": 1,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "ANSA - Association of Norwegian Students Abroad",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Abelia",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Akademikerne",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Aktive Fredsreiser AS",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Arbeidsgiverforeningen Spekter",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Autismeforeningen i Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Barneombudet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bibliotekarforbundet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Creo",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Delta",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Den norske Forleggerforening",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Den norske legeforening",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Den norske veterinærforening",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Dysleksi Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Econa",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Elevorganisasjonen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FFO (Funksjonshemmedes fellesorganisasjon)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FIN - Foreningen for innovasjonsselskaper i Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Fagforbundet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Fellesforbundet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Fellesorganisasjonen (FO)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Finansforbundet",
+     "hearings": 1,
+     "submissions": 1
+    }
+   ]
+  },
+  {
+   "komite_id": "KONTROLL",
+   "komite": "Kontroll- og konstitusjonskomiteen",
+   "hearings": 9,
+   "hearings_with_submissions": 0,
+   "submissions": 0,
+   "distinct_organisasjoner": 0,
+   "top_organisasjoner": []
+  },
+  {
+   "komite_id": "ARBSOS",
+   "komite": "Arbeids- og sosialkomiteen",
+   "hearings": 4,
+   "hearings_with_submissions": 1,
+   "submissions": 93,
+   "distinct_organisasjoner": 92,
+   "top_organisasjoner": [
+    {
+     "organisasjon": "Hovedorganisasjonen Virke",
+     "hearings": 1,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "AAP-aksjonen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ADHD NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AVYO i Delta",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Abelia",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Akademikerne",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Akademikerne Nav",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Aktivitetsalliansen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Alopeciaforeningen Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Arbeid & Inkludering i NHO Service og Handel",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Arbeidsgiverforeningen Spekter",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Autismeforeningen i Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Barneombudet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bipolarforeningen Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Blå Kors",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bokhandlerforeningen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bygghåndverk Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "CP-foreningen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Caritas Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Creo",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Delta - en arbeidstakerorganisasjon i YS",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "EBA Entreprenørforeningen Bygg og Anlegg",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FO (Fellesorganisasjonen)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Fagforbundet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Fair Play Bygg Norge",
+     "hearings": 1,
+     "submissions": 1
+    }
+   ]
+  },
+  {
+   "komite_id": "UFK",
+   "komite": "Utenriks- og forsvarskomiteen",
+   "hearings": 3,
+   "hearings_with_submissions": 3,
+   "submissions": 96,
+   "distinct_organisasjoner": 90,
+   "top_organisasjoner": [
+    {
+     "organisasjon": "Changemaker",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Forsvars- og sikkerhetsindustriens forening",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "KONGSBERG",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Landsorganisasjonen i Norge (LO)",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Norges Røde Kors",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Norsk-ukrainsk venneforening",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "ADRA Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Afghanistankomiteen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Amnesty International i  Amnesty",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Andøy Kommune",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Atlas-alliansen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Befalets Fellesorganisasjon",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Biomarint forum",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bygghåndverk Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Caritas Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Creo",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Den norske Helsingforskomité",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Det Frivillige Skyttervesen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Digni",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "EBA Entreprenørforeningen Bygg og Anlegg",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FIN - Foreningen for innovasjonsselskaper i Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FN-sambandet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FOKUS - Forum for kvinner og utviklingsspørsmål",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FORUT",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Fattigdomsbekjemper! – Strømmestiftelsen",
+     "hearings": 1,
+     "submissions": 1
+    }
+   ]
+  },
+  {
+   "komite_id": "FINANS",
+   "komite": "Finanskomiteen",
+   "hearings": 1,
+   "hearings_with_submissions": 1,
+   "submissions": 79,
+   "distinct_organisasjoner": 78,
+   "top_organisasjoner": [
+    {
+     "organisasjon": "NHO Byggenæringen",
+     "hearings": 1,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "Abelia",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Akademikerne",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Arbeidsgiverforeningen Spekter",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bilimportørenes Landsforening",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Biogass Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Biomarint forum",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bryggeri- og drikkevareforeningen (BROD)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Bygghåndverk Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Drivkraft Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Eiendom Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Elbilforeningen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FIN - Foreningen for innovasjonsselskaper i Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Fellesforbundet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Film & Kino",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Finans Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Finansforbundet",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Fiskebåt",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Fornybar Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Forskningsinstituttenes fellesarena (FFA)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Framtiden i våre hender",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Frivillighet Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Grønn Byggallianse",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Handel og kontor Norge",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Hovedorganisasjonen Virke",
+     "hearings": 1,
+     "submissions": 1
+    }
+   ]
   }
  ],
  "summary": {
-  "hearings": 91,
-  "hearings_with_submissions": 15,
-  "hearings_http_500_no_data": 73,
-  "submissions": 1264,
-  "distinct_organisasjoner": null
+  "hearings": 127,
+  "hearings_with_submissions": 16,
+  "hearings_http_500_no_data": 106,
+  "submissions": 1291,
+  "distinct_organisasjoner": 701
  }
 }

@@ -380,3 +380,76 @@ func TestPersonerStylingUsesRomDotAndStyledRoleOrg(t *testing.T) {
 		t.Error("viz.css does not define styling for .role-org")
 	}
 }
+
+func TestPersonerLinksEveryRepresentativeToDossier(t *testing.T) {
+	body := bodyOf(t, newTestServer(), "/personer")
+	for _, p := range data.People() {
+		wantHref := `href="/person/` + url.PathEscape(p.ID) + `"`
+		if !strings.Contains(body, wantHref) {
+			t.Errorf("/personer missing dossier link %s for %s", wantHref, p.ID)
+			break
+		}
+	}
+	for _, want := range []string{`href="/person/ABIR"`, `href="/person/B%C3%85H"`} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/personer missing %s", want)
+		}
+	}
+	// Summary activity metrics should appear cleanly in representative rows.
+	if !strings.Contains(body, "forslag") || !strings.Contains(body, "spørsmål") {
+		t.Error("/personer missing proposal/question summary counts on rows")
+	}
+}
+
+func TestPersonerDiscoveryHighlightsAreFactualAndLinked(t *testing.T) {
+	body := bodyOf(t, newTestServer(), "/personer")
+	if !strings.Contains(body, `class="personer-highlights"`) {
+		t.Fatal("/personer missing .personer-highlights discovery block above the table")
+	}
+	// Highlights must appear above #representanter.
+	hlIdx := strings.Index(body, `class="personer-highlights"`)
+	tblIdx := strings.Index(body, `id="representanter"`)
+	if hlIdx < 0 || tblIdx < 0 || hlIdx > tblIdx {
+		t.Errorf("/personer highlights (idx=%d) must appear before #representanter (idx=%d)", hlIdx, tblIdx)
+	}
+
+	hlSection := body[hlIdx:tblIdx]
+	for _, want := range []string{
+		"Komitéledere",
+		"Flest avvik fra eget partis linje",
+		"Flest registrerte verv og selskapsinteresser",
+		"Flest skriftlige spørsmål",
+		`href="/person/PCF"`, // UFK chair Peter Frølich
+		`href="/person/OBT"`, // Top deviation Ove Trellevik
+		`href="/person/NA"`,  // Top verv/interests Nikolai Astrup
+		`href="/person/EW"`,  // Top written questions Erlend Wiborg
+		`href="/person/B%C3%85H"`,
+	} {
+		if !strings.Contains(hlSection, want) {
+			t.Errorf("/personer discovery highlights missing %q", want)
+		}
+	}
+
+	lowerHL := strings.ToLower(hlSection)
+	for _, banned := range []string{"lojal", "illojal", "verst", "best", "skjult", "mistenkelig"} {
+		if strings.Contains(lowerHL, banned) {
+			t.Errorf("/personer discovery highlights contain subjective word %q", banned)
+		}
+	}
+}
+
+func TestPersonerSingularPluralInflections(t *testing.T) {
+	body := bodyOf(t, newTestServer(), "/personer")
+	if !strings.Contains(body, "15 oppføringer (14 verv, 1 selskapsinteresse)") {
+		t.Error("/personer TopVerv missing singular '15 oppføringer (14 verv, 1 selskapsinteresse)' for ISABUS")
+	}
+	if !strings.Contains(body, "1 skriftlig spørsmål") {
+		t.Error("/personer missing singular '1 skriftlig spørsmål' (e.g. for ES)")
+	}
+	if strings.Contains(body, "1 selskapsinteresser") {
+		t.Error("/personer rendered ungrammatical '1 selskapsinteresser'")
+	}
+	if strings.Contains(body, "· 1 skriftlige spørsmål") {
+		t.Error("/personer rendered ungrammatical '· 1 skriftlige spørsmål'")
+	}
+}

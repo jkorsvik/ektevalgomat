@@ -41,8 +41,11 @@ function makeClassList() {
   };
 }
 
-function makeButton(fragment) {
+function makeButton(fragment, copyMessage) {
   var attrs = { "data-copy-fragment": fragment };
+  if (copyMessage !== undefined) {
+    attrs["data-copy-message"] = copyMessage;
+  }
   var btn = {
     textContent: "Kopier lenke",
     classList: makeClassList(),
@@ -312,6 +315,24 @@ async function main() {
 
   check("rejected clipboard falls back to execCommand copy", env4.execCommandCalls, ["copy"]);
   check("fallback copy still updates button label", btn4.textContent, "Lenke kopiert");
+
+  // --- 5. Custom data-copy-message and empty fallback ---
+  var env5 = createEnv({
+    origin: "https://ektevalgomat.no",
+    pathname: "/person/B%C3%85H",
+  });
+  env5.run();
+  var btnPerson = makeButton("dossier", "Lenke til representantsiden er kopiert.");
+  env5.emitDocClick(btnPerson);
+  await flushMicrotasks();
+  env5.flushTimers(50);
+  check("custom data-copy-message announces representantsiden", env5.liveRegion.textContent, "Lenke til representantsiden er kopiert.");
+
+  var btnEmptyMsg = makeButton("dossier", "");
+  env5.emitDocClick(btnEmptyMsg);
+  await flushMicrotasks();
+  env5.flushTimers(50);
+  check("empty data-copy-message falls back to default message", env5.liveRegion.textContent, "Lenke til kvitteringen er kopiert.");
 
   if (failures > 0) {
     console.error("\n" + failures + " failure(s)");

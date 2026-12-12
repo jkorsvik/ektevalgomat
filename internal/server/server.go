@@ -694,6 +694,7 @@ func New(logger *slog.Logger) http.Handler {
 		"pct":                pct,
 		"packetLabel":        packetLabel,
 		"localizePacketRefs": localizePacketRefs,
+		"urlPathEscape":      url.PathEscape,
 	}
 
 	// Every page shares partials.tmpl ({{template "head"}}, {{template
@@ -710,6 +711,7 @@ func New(logger *slog.Logger) http.Handler {
 	omTmpl := page("om.html.tmpl")
 	stemmerTmpl := page("stemmer.html.tmpl")
 	personerTmpl := page("personer.html.tmpl")
+	personTmpl := page("person.html.tmpl")
 	kartTmpl := page("kart.html.tmpl")
 	pengerTmpl := page("penger.html.tmpl")
 	eierskapTmpl := page("eierskap.html.tmpl")
@@ -767,6 +769,7 @@ func New(logger *slog.Logger) http.Handler {
 	mux.HandleFunc("GET /og/side/{file}", state.og.handleSide)
 	mux.HandleFunc("GET /og/utsagn/{file}", state.og.handleStatement)
 	mux.HandleFunc("GET /og/parti/{file}", state.og.handleParty)
+	mux.HandleFunc("GET /og/person/{file}", state.og.handlePerson)
 
 	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
 		renderNotFound(w, r)
@@ -907,6 +910,16 @@ func New(logger *slog.Logger) http.Handler {
 		q := r.URL.Query()
 		view := filterPersonerView(buildPersonerView(ds, SnapshotDate), q.Get("q"), q.Get("parti"))
 		renderHTML(w, logger, "personer", personerTmpl, view)
+	})
+
+	mux.HandleFunc("GET /person/{id}", func(w http.ResponseWriter, r *http.Request) {
+		p, ok := lookupPerson(r.PathValue("id"))
+		if !ok {
+			renderNotFound(w, r)
+			return
+		}
+		view := buildPersonDetailView(ds, p, SnapshotDate)
+		renderHTML(w, logger, "person", personTmpl, view, "person", p.ID)
 	})
 
 	mux.HandleFunc("GET /stemmer", func(w http.ResponseWriter, r *http.Request) {

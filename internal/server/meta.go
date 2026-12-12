@@ -1,6 +1,7 @@
 package server
 
 import (
+	"net/url"
 	"strconv"
 	"strings"
 	"unicode/utf8"
@@ -91,6 +92,39 @@ func partyMeta(p data.Party, points int) pageMeta {
 	m := meta(p.Name+" · partiprogram · Ekte valgomat", desc, "/parti/"+p.ID)
 	m.Image = siteBase + "/og/parti/" + p.ID + ".png"
 	m.ImageAlt = p.Name + " — stortingsvalgprogram, stemmer, budsjett og partipenger · Ekte valgomat"
+	return m
+}
+
+func personMeta(p data.Person, party data.Party, county string) pageMeta {
+	displayName := formatPersonDisplayName(p.Name)
+	escapedID := url.PathEscape(p.ID)
+	path := "/person/" + escapedID
+
+	title := displayName
+	if party.Short != "" {
+		title += " (" + party.Short + ")"
+	}
+	title += " · Ekte valgomat"
+
+	desc := displayName + ": Stortingsrepresentant"
+	if party.Name != "" {
+		desc += " for " + party.Name
+	}
+	if county != "" {
+		desc += " (" + county + ")"
+	}
+	desc += ". Verv, komiteer, stemmegivning, forslag og spørsmål med kilder."
+
+	m := meta(title, desc, path)
+	m.Image = siteBase + "/og/person/" + escapedID + ".png"
+	alt := displayName
+	if party.Name != "" {
+		alt += " (" + party.Short + ")"
+	}
+	if county != "" {
+		alt += " · " + county
+	}
+	m.ImageAlt = alt + " · Ekte valgomat"
 	return m
 }
 

@@ -289,6 +289,8 @@ func TestOGMetaTagsWiredOnEveryPublicPage(t *testing.T) {
 		{"/utsagn/52", siteBase + "/og/utsagn/52.png"},
 		{"/parti/ap", siteBase + "/og/parti/ap.png"},
 		{"/parti/rodt", siteBase + "/og/parti/rodt.png"},
+		{"/person/ABIR", siteBase + "/og/person/ABIR.png"},
+		{"/person/B%C3%85H", siteBase + "/og/person/B%C3%85H.png"},
 	}
 
 	for _, tc := range cases {
@@ -466,5 +468,89 @@ func TestReceiptCopyMarkupOnSagtOgStemtAndStatement(t *testing.T) {
 	}
 	if !regexp.MustCompile(`(?s)@media\s*\(max-width:\s*480px\)\s*\{[^}]*\.party-card\s*\{[^}]*scroll-margin-top:\s*calc\(var\(--sp-9\)\s*\+\s*var\(--sp-8\)\)`).MatchString(cssBody) {
 		t.Error("/static/css/statement.css: .party-card scroll-margin-top must use calc(var(--sp-9) + var(--sp-8)) at <= 480px")
+	}
+}
+
+func TestOGPersonCardsAndInvalid404(t *testing.T) {
+	h := New(slog.New(slog.NewTextHandler(io.Discard, nil)))
+
+	cases := []struct {
+		path       string
+		wantAccent color.RGBA
+	}{
+		{"/og/person/ABIR.png", ogPartyPalette["v"].strip},
+		{"/og/person/B%C3%85H.png", ogPartyPalette["frp"].strip},
+	}
+	seenETags := map[string]string{}
+	for _, tc := range cases {
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, httptest.NewRequest(http.MethodGet, tc.path, nil))
+		if w.Code != http.StatusOK {
+			t.Fatalf("GET %s status = %d, want 200", tc.path, w.Code)
+		}
+		if ct := w.Header().Get("Content-Type"); ct != "image/png" {
+			t.Errorf("GET %s Content-Type = %q, want image/png", tc.path, ct)
+		}
+		img := decodeAndCheckOGPNG(t, tc.path, w.Body.Bytes())
+		gotStrip := color.RGBAModel.Convert(img.At(600, 6)).(color.RGBA)
+		if gotStrip != tc.wantAccent {
+			t.Errorf("GET %s top accent strip = %+v, want %+v", tc.path, gotStrip, tc.wantAccent)
+		}
+		etag := w.Header().Get("ETag")
+		if etag == "" {
+			t.Errorf("GET %s missing ETag", tc.path)
+		}
+		if prev, dup := seenETags[etag]; dup {
+			t.Errorf("%s and %s produced identical PNG ETag", tc.path, prev)
+		}
+		seenETags[etag] = tc.path
+	}
+
+	for _, bad := range []string{
+		"/og/person/UKJENT99.png",
+		"/og/person/abir.png",
+		"/og/person/ABIR",
+		"/og/person/ABIR.svg",
+		"/og/person/.png",
+	} {
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, httptest.NewRequest(http.MethodGet, bad, nil))
+		if w.Code != http.StatusNotFound {
+			t.Errorf("GET %s status = %d, want 404", bad, w.Code)
+		}
+		if ct := w.Header().Get("Content-Type"); ct == "image/png" {
+			t.Errorf("GET %s returned image/png on 404", bad)
+		}
+	}
+}
+
+func TestOGStoreBoundedLRUCache(t *testing.T) {
+	store := newOGStoreWithCap(data.Store, 2)
+	spec := ogCardSpec{
+		Kicker:      "TEST",
+		Headline:    "Test",
+		Subtitle:    "Sub",
+		AccentStrip: ogBrandAccent,
+		AccentText:  ogBrandAccent,
+	}
+	store.getOrRender("k1", spec)
+	store.getOrRender("k2", spec)
+	// Touch k1 so k2 becomes least recently used.
+	store.getOrRender("k1", spec)
+	store.getOrRender("k3", spec)
+
+	store.mu.Lock()
+	defer store.mu.Unlock()
+	if len(store.cache) != 2 || store.lru.Len() != 2 {
+		t.Fatalf("cache len = %d (lru=%d), want 2", len(store.cache), store.lru.Len())
+	}
+	if _, ok := store.cache["k1"]; !ok {
+		t.Error("expected hot key k1 to remain in LRU cache")
+	}
+	if _, ok := store.cache["k2"]; ok {
+		t.Error("expected least-recently-used key k2 to be evicted")
+	}
+	if _, ok := store.cache["k3"]; !ok {
+		t.Error("expected newly inserted key k3 to be in LRU cache")
 	}
 }

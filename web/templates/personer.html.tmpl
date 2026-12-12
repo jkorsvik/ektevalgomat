@@ -80,7 +80,7 @@
       <tbody>
         {{range .History}}
         <tr>
-          <td>{{.Name}}</td>
+          <td>{{if .PersonID}}<a href="/person/{{urlPathEscape .PersonID}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</td>
           <td><span class="party-tag">{{if .PartyID}}<span class="rom-dot rom-dot-{{.PartyID}}" aria-hidden="true"></span>{{end}}{{.PartyShort}}</span></td>
           <td>{{.Text}}</td>
           <td class="date-cell">{{.Seen}}</td>
@@ -90,6 +90,71 @@
     </table>
   </div>
   {{end}}
+
+  <section class="personer-highlights" aria-labelledby="personer-highlights-title">
+    <h2 id="personer-highlights-title">Nøkkeltall fra åpne kilder</h2>
+    <p class="prose-lede">
+      Faktiske opptellinger fra Stortingets komitéoversikter, navngitte voteringer, vervregisteret og
+      skriftlige spørsmål. Tallene måler registrerte oppføringer og aktivitet — ikke kvalitet eller motiv.
+    </p>
+    <div class="personer-highlight-grid">
+      <article class="personer-highlight-card">
+        <h3>Komitéledere ({{len .CommitteeChairs}})</h3>
+        <p class="personer-highlight-note">Komitéledere i Stortingets gjeldende komitéoversikt (øyeblikksbilde uten dato).</p>
+        <ul class="personer-highlight-list">
+          {{range .CommitteeChairs}}
+          <li>
+            <a href="/person/{{urlPathEscape .ID}}">{{.Name}}</a>
+            <span class="party-tag"><span class="rom-dot rom-dot-{{.PartyID}}" aria-hidden="true"></span>{{.PartyShort}}</span>
+            <span class="personer-highlight-metric">{{.Metric}}</span>
+          </li>
+          {{end}}
+        </ul>
+      </article>
+
+      <article class="personer-highlight-card">
+        <h3>Flest avvik fra eget partis linje</h3>
+        <p class="personer-highlight-note">Topp 5 etter antall navngitte voteringer der representanten stemte mot partiets flertallslinje.</p>
+        <ul class="personer-highlight-list">
+          {{range .TopDeviations}}
+          <li>
+            <a href="/person/{{urlPathEscape .ID}}">{{.Name}}</a>
+            <span class="party-tag"><span class="rom-dot rom-dot-{{.PartyID}}" aria-hidden="true"></span>{{.PartyShort}}</span>
+            <span class="personer-highlight-metric">{{.Metric}}</span>
+          </li>
+          {{end}}
+        </ul>
+      </article>
+
+      <article class="personer-highlight-card">
+        <h3>Flest registrerte verv og selskapsinteresser</h3>
+        <p class="personer-highlight-note">Topp 5 etter antall registrerte oppføringer i Stortingets vervregister ({{.RegisterDate}}).</p>
+        <ul class="personer-highlight-list">
+          {{range .TopVerv}}
+          <li>
+            <a href="/person/{{urlPathEscape .ID}}">{{.Name}}</a>
+            <span class="party-tag"><span class="rom-dot rom-dot-{{.PartyID}}" aria-hidden="true"></span>{{.PartyShort}}</span>
+            <span class="personer-highlight-metric">{{.Metric}}</span>
+          </li>
+          {{end}}
+        </ul>
+      </article>
+
+      <article class="personer-highlight-card">
+        <h3>Flest skriftlige spørsmål ({{.QuestionSession}})</h3>
+        <p class="personer-highlight-note">Topp 5 etter antall innsendte skriftlige spørsmål til statsråder i sesjonen {{.QuestionSession}}.</p>
+        <ul class="personer-highlight-list">
+          {{range .TopQuestions}}
+          <li>
+            <a href="/person/{{urlPathEscape .ID}}">{{.Name}}</a>
+            <span class="party-tag"><span class="rom-dot rom-dot-{{.PartyID}}" aria-hidden="true"></span>{{.PartyShort}}</span>
+            <span class="personer-highlight-metric">{{.Metric}}</span>
+          </li>
+          {{end}}
+        </ul>
+      </article>
+    </div>
+  </section>
 
   <h2 id="representanter">Alle representanter</h2>
   {{if .VoteCoverage}}<p class="vote-note">{{.VoteCoverage}}</p>{{end}}
@@ -132,9 +197,11 @@
         <tr>
           {{if eq $i 0}}
           <td rowspan="{{len $p.Roles}}">
-            <strong>{{$p.Name}}</strong>
+            <strong><a href="/person/{{urlPathEscape $p.ID}}">{{$p.Name}}</a></strong>
+            {{if $p.County}}<br><span class="vote-note">Valgkrets: {{$p.County}}</span>{{end}}
             {{if $p.CommitteeText}}<br><span class="vote-note">{{$p.CommitteeText}}</span>{{end}}
             {{if $p.VoteText}}<br><span class="vote-note">{{$p.VoteText}}</span>{{end}}
+            <br><span class="vote-note">{{$p.ProposalsCount}} forslag · {{$p.QuestionsText}}</span>
           </td>
           <td rowspan="{{len $p.Roles}}"><span class="party-tag"><span class="rom-dot rom-dot-{{$p.PartyID}}" aria-hidden="true"></span>{{$p.PartyShort}}</span></td>
           {{end}}

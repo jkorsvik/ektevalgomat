@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{template "head" .Meta}}
+<link rel="stylesheet" href="{{asset "/static/css/prose.css"}}">
+<link rel="stylesheet" href="{{asset "/static/css/rommet.css"}}">
+<link rel="stylesheet" href="{{asset "/static/css/viz.css"}}">
+</head>
+<body>
+
+{{template "header" .}}
+
+<div class="sticky-context">
+  <a href="/personer"><span aria-hidden="true">←</span> Alle stortingsrepresentanter</a>
+  <span>{{.DisplayName}} ({{.Party.Short}})</span>
+</div>
+
+<main id="main-content">
+  <div class="person-badges">
+    <span class="snapshot-badge">Stortinget {{.Session}}</span>
+    <span class="snapshot-badge">Vervregisteret ajourført {{.RegisterDate}}</span>
+    <span class="snapshot-badge">Utsagn per {{.SnapshotDate}}</span>
+  </div>
+
+  <section class="hero person-hero" id="dossier">
+    <div class="person-hero-top">
+      <div>
+        <div class="hero-meta">
+          <span class="hero-dimension">{{.SeatBadge}}{{if .County}} · {{.County}}{{end}}</span>
+          <span class="hero-number">{{.PersonID}}</span>
+        </div>
+        <h1>{{.DisplayName}}</h1>
+        <p class="person-register-name">Registrert navn i Stortingets oversikter: {{.RegisterName}}</p>
+      </div>
+      <div class="person-share-bar">
+        <button type="button" class="receipt-copy-btn" data-copy-fragment="dossier" data-copy-message="Lenke til representantsiden er kopiert." aria-label="Kopier lenke til {{.DisplayName}}">Kopier lenke</button>
+      </div>
+    </div>
+
+    <div class="person-identity-row">
+      <a class="fp-party-chip" href="/parti/{{.Party.ID}}"><span class="rom-dot rom-dot-{{.Party.ID}}" aria-hidden="true"></span>{{.Party.Name}} ({{.Party.Short}})</a>
+      {{if .County}}<span class="person-meta-pill">Valgkrets: {{.County}}</span>{{end}}
+      <span class="person-meta-pill">{{.SeatBadge}}</span>
+      {{range .GovernmentRoles}}
+      <span class="person-meta-pill">{{if .Active}}Statsråd{{else}}Tidligere regjeringsrolle{{end}}: {{.Label}} ({{.Period}})</span>
+      {{end}}
+    </div>
+
+    <p class="person-canonical-line">Fast lenke: <code>{{.Meta.Canonical}}</code></p>
+
+    <nav class="person-jump-links" aria-label="Seksjoner på siden">
+      <a href="#forbindelser">Roller og verv</a>
+      <a href="#stemmegivning">Stemmegivning</a>
+      <a href="#forslag-og-sporsmal">Forslag og spørsmål</a>
+      <a href="#uttalelser-og-parti">Uttalelser og partikontekst</a>
+    </nav>
+
+    <div class="person-summary-grid" aria-label="Nøkkeltall fra offentlige kilder">
+      <div class="viz-stat-card">
+        <p class="viz-stat-num">{{.RoleCount}}</p>
+        <p class="viz-stat-label">Registrerte roller</p>
+        <p class="viz-stat-desc">{{.VervCount}} verv · {{.InterestText}}</p>
+      </div>
+      <div class="viz-stat-card">
+        <p class="viz-stat-num">{{.CommitteeCount}}</p>
+        <p class="viz-stat-label">Komitéplasser</p>
+        <p class="viz-stat-desc">Øyeblikksbilde uten dato</p>
+      </div>
+      <div class="viz-stat-card">
+        <p class="viz-stat-num">{{.VoteHeadline}}</p>
+        <p class="viz-stat-label">Navngitte stemmer</p>
+        <p class="viz-stat-desc">Divisjoner med navneliste</p>
+      </div>
+      <div class="viz-stat-card">
+        <p class="viz-stat-num">{{.ProposalCount}} / {{.QuestionCount}}</p>
+        <p class="viz-stat-label">Forslag / spørsmål</p>
+        <p class="viz-stat-desc">Saker {{.ProposalSession}} · spørsmål {{.QuestionSession}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="person-section" id="forbindelser" aria-labelledby="forbindelser-title">
+    <h2 id="forbindelser-title">1. Roller, verv og forbindelser</h2>
+    <p class="prose-lede">
+      Alle oppføringer er hentet fra Stortingets vervregister og regjeringens ministerlister.
+      En dato merket «registrert» er registerets øyeblikksdato, ikke startdatoen for vervet.
+      «Ikke avsluttet i registeret» betyr at registeret ikke oppgir en sluttdato — det er ikke
+      det samme som at vervet løper i dag.
+    </p>
+
+    <h3>Registrerte roller og økonomiske interesser</h3>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Rolle</th>
+            <th>Organisasjon / post</th>
+            <th>Fra</th>
+            <th>Til</th>
+            <th>Kilde</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Roles}}
+          <tr>
+            <td>{{.Label}}</td>
+            <td>
+              {{if .Post}}{{.Post}} · {{end}}{{.Organisation}}
+            </td>
+            <td class="date-cell">{{if .Snapshot}}<span class="date-snapshot" title="Registerets øyeblikksdato, ikke vervets start">registrert {{.From}}</span>{{else}}{{.From}}{{end}}</td>
+            <td>{{if .To}}<span class="date-cell">{{.To}}</span>{{else}}<span class="date-open">{{.OpenLabel}}</span>{{end}}</td>
+            <td><a href="{{.SourceURL}}" rel="nofollow noopener">kilde</a></td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+
+    {{if .HistoryFrom}}
+    <h3>Endringer i vervregisteret ({{.HistoryFrom}}–{{.HistoryTo}})</h3>
+    {{if or .HistoryEnded .HistoryNew}}
+    <p class="prose-lede">
+      Registeret oppgir sjelden når et verv startet eller ble avsluttet. Sammenligningen mellom
+      utgavene fra {{.HistoryFrom}} og {{.HistoryTo}} viser kun hva som sto oppført i den ene
+      utgaven og ikke i den andre.
+    </p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Endring</th>
+            <th>Oppføring i registeret</th>
+            <th>Dokumentert tidspunkt</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .HistoryEnded}}
+          <tr>
+            <td>Borte mellom utgaver</td>
+            <td>{{.Text}}</td>
+            <td class="date-cell">sett {{.Seen}}, borte innen {{.GoneBy}}</td>
+          </tr>
+          {{end}}
+          {{range .HistoryNew}}
+          <tr>
+            <td>Kommet til</td>
+            <td>{{.Text}}</td>
+            <td class="date-cell">ny ved {{.FirstSeen}}</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+    {{else}}
+    <p class="vote-note">Ingen endringer registrert for {{.DisplayName}} mellom utgavene {{.HistoryFrom}} og {{.HistoryTo}}.</p>
+    {{end}}
+    {{end}}
+
+    <h3>Komiteer og høringsdeltakere</h3>
+    {{if .CommitteeCoverage}}<p class="vote-note">{{.CommitteeCoverage}}</p>{{end}}
+    {{if .Committees}}
+    <p class="vote-note">{{.HearingCoverage}}</p>
+    {{range .Committees}}
+    <div class="person-committee-card">
+      <div class="person-committee-head">
+        <strong>{{.CommitteeName}}</strong>
+        <span class="person-meta-pill">{{.Role}}</span>
+      </div>
+      {{if .TopOrgs}}
+      <p class="vote-note">Organisasjoner med flest registrerte høringsinnspill til {{.CommitteeName}} i sesjonen {{$.HearingSession}}:</p>
+      <div class="table-scroll">
+        <table class="data-table donor-table">
+          <thead>
+            <tr>
+              <th>Organisasjon</th>
+              <th class="num-col">Høringer</th>
+              <th class="num-col">Innspill</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{range .TopOrgs}}
+            <tr>
+              <td>{{.Organisation}}</td>
+              <td class="num-col">{{.Hearings}}</td>
+              <td class="num-col">{{.Submissions}}</td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+      {{else}}
+      <p class="vote-note">Ingen registrerte høringsinnspill foreligger for {{.CommitteeName}} i sesjonen {{$.HearingSession}}.</p>
+      {{end}}
+    </div>
+    {{end}}
+    {{else}}
+    <div class="empty-state">
+      <p>Ingen publisert komitéplass for {{.DisplayName}} i dagens komitéoversikt.</p>
+      {{if .HasActiveGov}}<p class="vote-note">Regjeringsmedlemmer møter ikke i Stortingets fagkomiteer mens de sitter i regjering.</p>{{end}}
+    </div>
+    {{end}}
+  </section>
+
+  <section class="person-section" id="stemmegivning" aria-labelledby="stemmegivning-title">
+    <h2 id="stemmegivning-title">2. Stemmegivning i Stortinget</h2>
+    {{if .VoteCoverage}}<p class="vote-note">{{.VoteCoverage}}</p>{{end}}
+    {{if .HasVotes}}
+    <p class="prose-lede">{{.VoteSentence}}</p>
+    <div class="person-summary-grid" aria-label="Stemmeoversikt">
+      <div class="viz-stat-card">
+        <p class="viz-stat-num">{{.VotedText}}</p>
+        <p class="viz-stat-label">Avgitte stemmer</p>
+        <p class="viz-stat-desc">Av {{.DivisionsText}} navngitte divisjoner</p>
+      </div>
+      <div class="viz-stat-card">
+        <p class="viz-stat-num">{{.ForText}}</p>
+        <p class="viz-stat-label">Stemte for</p>
+        <p class="viz-stat-desc">I navngitte voteringer</p>
+      </div>
+      <div class="viz-stat-card">
+        <p class="viz-stat-num">{{.MotText}}</p>
+        <p class="viz-stat-label">Stemte mot</p>
+        <p class="viz-stat-desc">I navngitte voteringer</p>
+      </div>
+      <div class="viz-stat-card">
+        <p class="viz-stat-num">{{.DeviationText}}</p>
+        <p class="viz-stat-label">Avvik fra eget partis linje</p>
+        <p class="viz-stat-desc">Mot partiets flertallslinje i samme divisjon</p>
+      </div>
+    </div>
+    {{if .SessionsText}}<p class="vote-note">Sesjoner med registrerte stemmer: {{.SessionsText}}. Manglende rad og fravær (f.eks. permisjon, bytteordning eller regjeringssete) ser likt ut i kilden og vises derfor ikke som fraværstall.</p>{{end}}
+    {{else}}
+    <div class="empty-state">
+      <p>Ingen navngitte stemmer er registrert for {{.DisplayName}} i det innebygde voteringsgrunnlaget.</p>
+      {{if .HasActiveGov}}<p class="vote-note">Statsråder møter ikke som stortingsrepresentanter mens de sitter i regjering; vararepresentant møter i stedet.</p>{{end}}
+    </div>
+    {{end}}
+  </section>
+
+  <section class="person-section" id="forslag-og-sporsmal" aria-labelledby="forslag-title">
+    <h2 id="forslag-title">3. Forslag og skriftlige spørsmål</h2>
+
+    <h3>Representantforslag og saker ({{.ProposalCount}})</h3>
+    {{if .Proposals}}
+    <p class="vote-note">Saker i sesjonen {{.ProposalSession}} der {{.DisplayName}} står som forslagsstiller i Stortingets åpne data.</p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Referanse</th>
+            <th>Sak</th>
+            <th>Komité / tema</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Proposals}}
+          <tr>
+            <td class="date-cell">{{.Reference}}</td>
+            <td>
+              <a href="{{.URL}}" rel="noopener">{{.Title}}</a>
+              {{if gt .ProposerCount 1}}<br><span class="role-org">{{.ProposerCount}} forslagsstillere</span>{{end}}
+            </td>
+            <td>
+              {{if .Committee}}{{.Committee}}{{end}}
+              {{if .Subjects}}<br><span class="role-org">{{.Subjects}}</span>{{end}}
+            </td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+    {{else}}
+    <p class="vote-note">Ingen registrerte saker med {{.DisplayName}} som forslagsstiller i sesjonen {{.ProposalSession}}.</p>
+    {{end}}
+
+    <h3>Skriftlige spørsmål ({{.QuestionCount}})</h3>
+    {{if .QuestionsVisible}}
+    <p class="vote-note">Skriftlige spørsmål stilt av {{.DisplayName}} til statsråder i sesjonen {{.QuestionSession}}, nyeste først.</p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Dato</th>
+            <th>Til statsråd</th>
+            <th>Spørsmål</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .QuestionsVisible}}
+          <tr>
+            <td class="date-cell">{{.Date}}</td>
+            <td>{{.ToMinisterTitle}}</td>
+            <td><a href="{{.URL}}" rel="noopener">{{.Title}}</a></td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+    {{if .QuestionsExtra}}
+    <details class="disclosure person-questions-more">
+      <summary>{{.QuestionsExtraSummary}} ({{.QuestionCount}} totalt)</summary>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Dato</th>
+              <th>Til statsråd</th>
+              <th>Spørsmål</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{range .QuestionsExtra}}
+            <tr>
+              <td class="date-cell">{{.Date}}</td>
+              <td>{{.ToMinisterTitle}}</td>
+              <td><a href="{{.URL}}" rel="noopener">{{.Title}}</a></td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    {{end}}
+    {{else}}
+    <p class="vote-note">Ingen registrerte skriftlige spørsmål fra {{.DisplayName}} i sesjonen {{.QuestionSession}}.</p>
+    {{end}}
+  </section>
+
+  <section class="person-section" id="uttalelser-og-parti" aria-labelledby="uttalelser-title">
+    <h2 id="uttalelser-title">4. Dokumenterte uttalelser og partikontekst</h2>
+
+    <h3>Uttalelser og handlinger i utsagnsarkivet ({{.EvidenceCount}})</h3>
+    {{if .Evidence}}
+    <p class="prose-lede">
+      Arkiverte enkelthendelser i Ekte valgomats datasett der {{.DisplayName}} er navngitt som aktør.
+    </p>
+    <div class="person-evidence-list">
+      {{range .Evidence}}
+      <article class="person-evidence-card">
+        <p class="person-evidence-meta">
+          <span class="badge badge-{{.EvidenceClass}}">{{evidenceClassBadge .EvidenceClass}}</span>
+          <span class="grade g-{{.SourceTier}}" title="Kildegrad {{.SourceTier}}"><b>{{.SourceTier}}</b>{{sourceTierShort .SourceTier}}</span>
+          <span class="date-cell">{{.Date}}</span>
+          <span>{{.Actor}}</span>
+        </p>
+        <p class="person-evidence-summary">{{.ScanSummary}}</p>
+        {{if .VerbatimExcerpt}}
+        <blockquote class="ss-quote">«{{.VerbatimExcerpt}}»</blockquote>
+        {{end}}
+        <p class="person-evidence-links">
+          <a href="{{.StatementHref}}">Utsagn {{.StatementNumber}}: {{.StatementShort}} <span aria-hidden="true">→</span></a>
+          {{if .SourceURL}} · <a href="{{.SourceURL}}" rel="noopener">{{.SourceName}}</a>{{end}}
+        </p>
+      </article>
+      {{end}}
+    </div>
+    {{else}}
+    <p class="vote-note">Ingen enkelthendelser i utsagnsarkivet navngir {{.DisplayName}} som aktør per {{.SnapshotDate}}. Partiets dokumenterte posisjoner står på <a href="/parti/{{.Party.ID}}">partisiden for {{.Party.Name}}</a>.</p>
+    {{end}}
+
+    <h3>Partikontekst for {{.Party.Name}} ({{.Party.Short}})</h3>
+    <div class="person-party-context">
+      {{if .TopDonors2025}}
+      <p class="prose-lede">
+        Største registrerte enkeltbidrag til <strong>{{.Party.Name}}s sentralledd</strong> i 2025
+        (Partiloven §§ 18–20, partifinansiering.no). Tallene gjelder partiets sentralledd —
+        ikke direkte bidrag til enkeltrepresentanter.
+      </p>
+      <div class="table-scroll">
+        <table class="data-table donor-table">
+          <thead>
+            <tr>
+              <th>Giver (sentralleddet 2025)</th>
+              <th class="num-col">Beløp (kr)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{range .TopDonors2025}}
+            <tr>
+              <td>{{.DonorName}}</td>
+              <td class="num-col">{{.AmountKr}}</td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+      {{end}}
+      <div class="person-context-links">
+        <a class="fp-cta-secondary" href="/penger#givere">Alle givere og regnskap på /penger <span aria-hidden="true">→</span></a>
+        <a class="fp-cta-secondary" href="/parti/{{.Party.ID}}">Program og kvitteringer for {{.Party.Short}} <span aria-hidden="true">→</span></a>
+        <a class="fp-cta-secondary" href="/sagt-og-stemt?parti={{.Party.ID}}">Sagt mot stemt for {{.Party.Short}} <span aria-hidden="true">→</span></a>
+        <a class="fp-cta-secondary" href="/sammenlign?a={{.Party.ID}}&amp;b={{.ComparePartnerID}}">Sammenlign {{.Party.Short}} mot {{.ComparePartnerShort}} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <p class="sr-only visually-hidden" data-copy-status aria-live="polite" role="status"></p>
+</main>
+
+{{template "sitefooter"}}
+<script src="{{asset "/static/js/receipt-copy.js"}}"></script>
+</body>
+</html>

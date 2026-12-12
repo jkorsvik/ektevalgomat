@@ -58,6 +58,17 @@ forbidden_fields:
   - bankkonto
   - inntekt_privat
   - formue_privat
+  - gjeld
+  - debt
+  - gaver
+  - gifts
+  - utenlandsreiser
+  - reiseutgifter
+  - eiendom
+  - property
+  - foedselsdato
+  - fodselsdato
+  - doedsdato
 
 # Fields that are allowed, because they are public-office facts.
 required_for_each_role:

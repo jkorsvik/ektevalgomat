@@ -122,17 +122,30 @@ func TestRegisterSnapshotMatchesIndex(t *testing.T) {
 	}
 }
 
+var forbiddenPersonYAMLFields = []string{
+	"personnummer", "fodselsnummer", "foedselsdato", "fodselsdato", "doedsdato", "birth",
+	"privat_adresse", "private_address", "adresse",
+	"telefon", "phone", "privat_epost", "private_email",
+	"familie", "family", "ektefelle", "spouse", "barn", "children",
+	"helse", "health", "sykdom", "diagnose", "religion",
+	"seksuell_orientering", "bankkonto", "inntekt_privat", "formue_privat",
+	"gjeld", "debt", "gaver", "gifts", "utenlandsreiser", "reiseutgifter", "eiendom", "property",
+}
+
+func findForbiddenPersonYAMLFields(raw string) []string {
+	lower := strings.ToLower(raw)
+	var hits []string
+	for _, f := range forbiddenPersonYAMLFields {
+		if strings.Contains(lower, f+":") {
+			hits = append(hits, f)
+		}
+	}
+	return hits
+}
+
 // TestNoForbiddenFieldInPeopleFiles scans the raw embedded YAML, not the parsed
 // struct, so a field the struct does not model still fails the test.
 func TestNoForbiddenFieldInPeopleFiles(t *testing.T) {
-	forbidden := []string{
-		"personnummer", "fodselsnummer", "foedselsdato", "birth",
-		"privat_adresse", "private_address", "adresse",
-		"telefon", "phone", "privat_epost", "private_email",
-		"familie", "family", "ektefelle", "spouse", "barn", "children",
-		"helse", "health", "sykdom", "diagnose", "religion",
-		"seksuell_orientering", "bankkonto", "inntekt_privat", "formue_privat",
-	}
 	entries, err := contentFS.ReadDir(contentRoot + "/people")
 	if err != nil {
 		t.Fatalf("reading people: %v", err)
@@ -145,11 +158,33 @@ func TestNoForbiddenFieldInPeopleFiles(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%s: %v", e.Name(), err)
 		}
-		lower := strings.ToLower(string(b))
-		for _, f := range forbidden {
-			if strings.Contains(lower, f+":") {
-				t.Errorf("%s carries forbidden field %q", e.Name(), f)
-			}
+		for _, f := range findForbiddenPersonYAMLFields(string(b)) {
+			t.Errorf("%s carries forbidden field %q", e.Name(), f)
+		}
+	}
+}
+
+func TestNoForbiddenFieldInPeopleFilesRejectsGjeldAndAddedFields(t *testing.T) {
+	cases := []struct {
+		key  string
+		yaml string
+	}{
+		{"gjeld", "id: TEST\ngjeld: 2000000\n"},
+		{"debt", "id: TEST\ndebt: 2000000\n"},
+		{"gaver", "id: TEST\ngaver: Klokke\n"},
+		{"gifts", "id: TEST\ngifts: Watch\n"},
+		{"utenlandsreiser", "id: TEST\nutenlandsreiser: Paris\n"},
+		{"reiseutgifter", "id: TEST\nreiseutgifter: 5000\n"},
+		{"eiendom", "id: TEST\neiendom: GNR 1 BNR 2\n"},
+		{"property", "id: TEST\nproperty: Cabin\n"},
+		{"foedselsdato", "id: TEST\nfoedselsdato: 1980-01-01\n"},
+		{"fodselsdato", "id: TEST\nfodselsdato: 1980-01-01\n"},
+		{"doedsdato", "id: TEST\ndoedsdato: 2099-01-01\n"},
+	}
+	for _, tc := range cases {
+		hits := findForbiddenPersonYAMLFields(tc.yaml)
+		if len(hits) == 0 {
+			t.Errorf("expected forbidden field %q to be detected in fixture", tc.key)
 		}
 	}
 }

@@ -386,6 +386,41 @@ def test_promote_single_rolls_back_when_run_tests_raises():
             P.DEST, P.run_tests = old_dest, old_run_tests
 
 
+def test_newly_added_forbidden_fields_rejected():
+    scope = _scope()
+    newly_forbidden = (
+        ("gjeld", 2000000),
+        ("debt", 2000000),
+        ("gaver", "Klokke"),
+        ("gifts", "Watch"),
+        ("utenlandsreiser", "Paris"),
+        ("reiseutgifter", "5000"),
+        ("eiendom", "GNR 1 BNR 2"),
+        ("property", "Cabin"),
+        ("foedselsdato", "1980-01-01"),
+        ("fodselsdato", "1980-01-01"),
+        ("doedsdato", "2099-01-01"),
+    )
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        for key, val in newly_forbidden:
+            doc = {
+                "id": "TEST",
+                "name": "Test Person",
+                "scope": "representant",
+                "consent_basis": "public_office",
+                "party_id": "ap",
+                key: val,
+                "roles": [_valid_role()],
+            }
+            p = tmp / f"{key}.yaml"
+            p.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+            errs = G.validate(p, scope, "2026-12-12", False)
+            assert any("forbidden field" in e and key in e for e in errs), (
+                f"expected forbidden field failure for {key}: {errs}"
+            )
+
+
 def main() -> int:
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     bad = 0

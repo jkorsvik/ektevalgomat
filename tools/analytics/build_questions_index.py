@@ -60,7 +60,10 @@ FORBIDDEN_KEYS = {
     "private_address",
     "adresse",
     "telefon",
+    "mobil",
     "phone",
+    "epost",
+    "email",
     "privat_epost",
     "private_email",
 }

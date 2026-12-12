@@ -175,3 +175,27 @@ def test_assert_no_forbidden_keys_rejects_foedselsdato():
     bad = {"questions": [{"id": "1", "foedselsdato": "1986-08-17"}]}
     with pytest.raises(ValueError, match="foedselsdato"):
         bqi.assert_no_forbidden_keys(bad)
+
+
+def test_assert_no_forbidden_keys_rejects_contact_keys_and_allows_mobiltelefoner_in_title():
+    for key in ("epost", "email", "mobil", "telefon"):
+        bad = {"questions": [{"id": "1", key: "secret"}]}
+        with pytest.raises(ValueError, match=key):
+            bqi.assert_no_forbidden_keys(bad)
+
+    q = _raw_question(
+        qid=131700,
+        number=999,
+        datert="/Date(1796729229047+0100)/",
+        person_id="ABIR",
+        first="Abid",
+        last="Raja",
+        party_code="V",
+        party_name="Venstre",
+        title="Regulering av mobiltelefoner og epost i skolen?",
+    )
+    q["sporsmal_fra"].update({"epost": "x@y.no", "email": "x@y.no", "mobil": "12345678", "telefon": "12345678"})
+    doc = bqi.build_questions_doc({"sporsmal_liste": [q]}, retrieved_at="2026-12-12")
+    assert doc["questions"][0]["title"] == "Regulering av mobiltelefoner og epost i skolen?"
+    serialized = json.dumps(doc, ensure_ascii=False)
+    assert "x@y.no" not in serialized and "12345678" not in serialized

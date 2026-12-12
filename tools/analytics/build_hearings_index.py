@@ -60,6 +60,23 @@ SKIP_PREFIXES = (
     "tidl.",
     "tidligere ",
     "statsråd ",
+    "forsvarssjef ",
+    "generalløytnant ",
+    "generalmajor ",
+    "admiral ",
+    "kontreadmiral ",
+    "viseadmiral ",
+    "riksrevisor ",
+    "riksadvokat ",
+    "politimester ",
+    "sivilombud ",
+    "barneombud ",
+    "høyesterettsjustitiarius ",
+    "direktør ",
+    "professor ",
+    "førsteamanuensis ",
+    "dr. ",
+    "privatperson",
 )
 SKIP_EXACT = {
     "pause",
@@ -72,6 +89,10 @@ SKIP_EXACT = {
     "bisittere",
     "felles høring",
     "felles spørsmålsrunde",
+    "forsvarssjef",
+    "sivilombud",
+    "høyesterettsjustitiarius",
+    "privatperson",
 }
 SKIP_CONTAINS = (
     "har meldt forfall",
@@ -191,8 +212,13 @@ def parse_oral_organisation(tekst: str, tidsangivelse: str) -> str:
         return ""
     if any(marker in low for marker in SKIP_CONTAINS):
         return ""
-    first_word = low.split(" ", 1)[0]
-    if first_word.endswith("minister") and len(low.split()) >= 2:
+    words = low.split()
+    first_word = words[0]
+    if first_word.endswith("minister") and len(words) >= 2:
+        return ""
+    if first_word == "general" and len(words) >= 3 and not any(
+        tok in {"electric", "motors", "as", "asa", "sa", "norge"} for tok in words[1:]
+    ):
         return ""
     return org
 
@@ -247,13 +273,13 @@ def build_hearings_doc(session: str, hearings: list[dict], fetch_subs, fetch_pro
         try:
             d = fetch_subs(hid)
             for s in d.get("horingsinnspill_liste") or []:
-                org = (s.get("organisasjon") or "").strip()
+                org = " ".join((s.get("organisasjon") or "").split())
                 # Strictly store only organisasjon and dato; never store free-text `tekst`.
                 subs.append({"organisasjon": org, "dato": iso(s.get("dato") or "")})
                 if org:
                     org_subs[org] += 1
                     seen_in_hearing.add(org)
-                    all_org_keys.add(org.lower())
+                    all_org_keys.add(" ".join(org.split()).lower())
                     if komite_id:
                         comm_org_subs[komite_id][org] += 1
         except Exception as e:  # noqa: BLE001 - one hearing must not stop the run
@@ -278,7 +304,7 @@ def build_hearings_doc(session: str, hearings: list[dict], fetch_subs, fetch_pro
                         oral_orgs.append({"organisasjon": org, "dato": prog_date})
                         oral_org_counts[org] += 1
                         seen_oral_in_hearing.add(org)
-                        all_org_keys.add(org.lower())
+                        all_org_keys.add(" ".join(org.split()).lower())
                         if komite_id:
                             comm_oral_org_counts[komite_id][org] += 1
             except Exception as e:  # noqa: BLE001 - preserve written/oral error isolation

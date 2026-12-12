@@ -74,9 +74,33 @@ def test_parse_oral_organisation_skips_non_orgs_and_missing_time():
     assert bhi.parse_oral_organisation("MARITIMT FORUM - MØTER IKKE, HAR MELDT FORFALL;Navn", "12.00 - 12.10") == ""
     assert bhi.parse_oral_organisation("KRAFTFYLKA - HAR MELDT FORFALL;Navn", "12.10 - 12.20") == ""
 
-    # Individual minister / former official witnesses (not organisations) must be skipped
-    assert bhi.parse_oral_organisation("Tidl. utviklingsminister Nikolai Astrup;Bisitter:;Råd", "09.05 - 10.30") == ""
-    assert bhi.parse_oral_organisation("Utenriksminister Espen Barth Eide;Bisitter:;Råd", "17.45 - 18.55") == ""
+    # Individual minister / former official / military / academic / private witnesses must be skipped
+    for witness in (
+        "Tidl. utviklingsminister Nikolai Astrup;Bisitter:;Råd",
+        "Utenriksminister Espen Barth Eide;Bisitter:;Råd",
+        "Forsvarssjef general Eirik Johan Kristoffersen;Bisittere:;Generalmajor Anders Jernberg",
+        "General Eirik Johan Kristoffersen;Bisitter:;Geir Torset Botten",
+        "Admiral Haakon Bruun-Hanssen;Bisitter:;Råd",
+        "Riksrevisor Karl Eirik Schjøtt-Pedersen;Bisitter:;Råd",
+        "Politimester Ida Melbo Øystese;Bisitter:;Råd",
+        "Sivilombud Hanne Harlem;Bisitter:;Råd",
+        "Professor Ola Nordmann;Bisitter:;Råd",
+        "Førsteamanuensis Kari Nordmann;Bisitter:;Råd",
+        "Dr. Per Hansen;Bisitter:;Råd",
+        "Direktør Ola Nordmann;Bisitter:;Råd",
+        "Høyesterettsjustitiarius Toril Marie Øie;Bisitter:;Råd",
+        "Privatperson Ola Nordmann;Innlegg",
+    ):
+        assert bhi.parse_oral_organisation(witness, "09.05 - 10.30") == "", f"should skip witness {witness!r}"
+
+    # Genuine institutions and organisations (including institutional ombudsmen) must be preserved
+    for expected, raw in (
+        ("Riksadvokaten", "Riksadvokaten;Jørn Sigurd Maurud, riksadvokat"),
+        ("Sivilombudet", "Sivilombudet;Hanne Harlem, sivilombud"),
+        ("BARNEOMBUDET", "BARNEOMBUDET;Mina Gerhardsen, barneombud"),
+        ("General Electric", "General Electric;Ola Nordmann, direktør"),
+    ):
+        assert bhi.parse_oral_organisation(raw, "10.00 - 10.15") == expected
 
 
 def test_build_hearings_doc_separates_written_and_oral_counts_and_never_stores_tekst():
@@ -126,6 +150,7 @@ def test_build_hearings_doc_separates_written_and_oral_counts_and_never_stores_t
                             {"tidsangivelse": "", "tekst": "onsdag 14. oktober"},
                             {"tidsangivelse": "08.30 - 08.40", "tekst": "NÆRINGSLIVETS HOVEDORGANISASJON (NHO);Per Øyvind Langeland, direktør"},
                             {"tidsangivelse": "08.40 - 08.50", "tekst": "Fellesforbundet;Jørn Eggum, leder"},
+                            {"tidsangivelse": "08.50 - 09.00", "tekst": "Forsvarssjef general Eirik Johan Kristoffersen;Bisittere:;Generalmajor Anders Jernberg"},
                             {"tidsangivelse": "09.00 - 09.30", "tekst": "Felles spørsmålsrunde"},
                             {"tidsangivelse": "09.30 - 10.00", "tekst": "Pause for Stortingsmøte"},
                         ],
@@ -158,7 +183,7 @@ def test_build_hearings_doc_separates_written_and_oral_counts_and_never_stores_t
     assert s["hearings_with_oral"] == 2
     assert s["oral_appearances"] == 4
     assert s["distinct_oral_organisasjoner"] == 4
-    assert s["distinct_all_organisasjoner"] >= 4
+    assert s["distinct_all_organisasjoner"] == 5
 
     h_finans = next(h for h in doc["hearings"] if h["hearing_id"] == 10005954)
     assert h_finans["n_submissions"] == 2
@@ -173,8 +198,56 @@ def test_build_hearings_doc_separates_written_and_oral_counts_and_never_stores_t
     assert h_energi["n_oral"] == 2
 
     blob = json.dumps(doc, ensure_ascii=False)
-    for forbidden in ('"tekst"', "Hemmelig tekst", "Personnavn her", "Per Øyvind", "Langeland", "Jørn Eggum", "Truls Gulowsen", "Frederic Hauge"):
+    for forbidden in (
+        '"tekst"',
+        "Hemmelig tekst",
+        "Personnavn her",
+        "Per Øyvind",
+        "Langeland",
+        "Jørn Eggum",
+        "Truls Gulowsen",
+        "Frederic Hauge",
+        "Forsvarssjef",
+        "Eirik Johan Kristoffersen",
+    ):
         assert forbidden not in blob, f"leaked forbidden content {forbidden!r}"
+
+
+def test_build_hearings_doc_collapses_internal_whitespace_across_written_and_oral_keys():
+    hearings = [
+        {
+            "id": 10005967,
+            "komite": {"id": "UTENRIKS", "navn": "Utenriks- og forsvarskomiteen"},
+            "horing_status": "Avholdt",
+            "start_dato": "/Date(1791928800000+0200)/",
+            "horing_sak_info_liste": [{"sak_id": 200310, "sak_korttittel": "Budsjett"}],
+        }
+    ]
+
+    def fake_subs(_hid: int) -> dict:
+        return {
+            "horingsinnspill_liste": [
+                {"organisasjon": "Amnesty International i  Amnesty", "dato": "/Date(1791842400000+0200)/"},
+            ]
+        }
+
+    def fake_program(_hid: int) -> dict:
+        return {
+            "horingsprogram_liste": [
+                {
+                    "dato": "/Date(1791928800000+0200)/",
+                    "horingsprogram_element_liste": [
+                        {"tidsangivelse": "10.00 - 10.05", "tekst": "AMNESTY INTERNATIONAL I AMNESTY;John Peder Egenæs, generalsekretær"},
+                    ],
+                }
+            ]
+        }
+
+    doc = bhi.build_hearings_doc("2026-2027", hearings, fake_subs, fetch_program=fake_program)
+    assert doc["hearings"][0]["organisasjoner"][0]["organisasjon"] == "Amnesty International i Amnesty"
+    assert doc["summary"]["distinct_organisasjoner"] == 1
+    assert doc["summary"]["distinct_oral_organisasjoner"] == 1
+    assert doc["summary"]["distinct_all_organisasjoner"] == 1
 
 
 def test_write_json_atomic_rejects_tekst(tmp_path):

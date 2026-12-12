@@ -521,7 +521,7 @@ func MultiPartyDonors(years []string, includeLocalLevels bool) []MultiPartyDonor
 			if bestName == "" ||
 				vs.amount > bestAmt ||
 				(vs.amount == bestAmt && vs.count > bestCount) ||
-				(vs.amount == bestAmt && vs.count == bestCount && cand > bestName) {
+				(vs.amount == bestAmt && vs.count == bestCount && cand < bestName) {
 				bestName = cand
 				bestAmt = vs.amount
 				bestCount = vs.count

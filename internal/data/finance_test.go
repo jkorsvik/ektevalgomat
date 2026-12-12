@@ -549,4 +549,7 @@ func TestMultiPartyDonorsFindsCrossPartyGiversDeterministically(t *testing.T) {
 		t.Errorf("expected LO all-level total (%d) > central-only total (%d) due to AUF/local/fylkeslag gifts",
 			loAll.TotalAmount, loCentral.TotalAmount)
 	}
+	if gig, ok := allByNorm["gigante havbruk as"]; !ok || gig.DonorName != "Gigante Havbruk AS" {
+		t.Errorf("expected deterministic (<) tie-break on gigante havbruk as -> %q, got %+v", "Gigante Havbruk AS", gig)
+	}
 }

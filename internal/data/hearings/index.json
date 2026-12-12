@@ -9251,7 +9251,7 @@
      "dato": ""
     },
     {
-     "organisasjon": "Amnesty International i  Amnesty",
+     "organisasjon": "Amnesty International i Amnesty",
      "dato": ""
     },
     {
@@ -10764,7 +10764,7 @@
    "sak_tittel": "Redegjørelse av forsvarsministeren om styring og kontroll i forsvarssektoren",
    "n_submissions": 0,
    "organisasjoner": [],
-   "n_oral": 3,
+   "n_oral": 2,
    "oral_organisations": [
     {
      "organisasjon": "Forsvarsbygg",
@@ -10772,10 +10772,6 @@
     },
     {
      "organisasjon": "Forsvarsmateriell",
-     "dato": "2026-11-13"
-    },
-    {
-     "organisasjon": "Forsvarssjef general Eirik Johan Kristoffersen",
      "dato": "2026-11-13"
     }
    ]
@@ -14976,8 +14972,8 @@
    "submissions": 0,
    "distinct_organisasjoner": 0,
    "hearings_with_oral": 3,
-   "oral_appearances": 10,
-   "distinct_oral_organisasjoner": 10,
+   "oral_appearances": 9,
+   "distinct_oral_organisasjoner": 9,
    "top_organisasjoner": [],
    "top_oral_organisasjoner": [
     {
@@ -14992,11 +14988,6 @@
     },
     {
      "organisasjon": "Forsvarsmateriell",
-     "hearings": 1,
-     "submissions": 1
-    },
-    {
-     "organisasjon": "Forsvarssjef general Eirik Johan Kristoffersen",
      "hearings": 1,
      "submissions": 1
     },
@@ -15349,7 +15340,7 @@
      "submissions": 1
     },
     {
-     "organisasjon": "Amnesty International i  Amnesty",
+     "organisasjon": "Amnesty International i Amnesty",
      "hearings": 1,
      "submissions": 1
     },
@@ -15837,9 +15828,9 @@
   "distinct_organisasjoner": 701,
   "hearings_with_oral": 19,
   "hearings_with_any": 19,
-  "oral_appearances": 1346,
-  "distinct_oral_organisasjoner": 710,
-  "distinct_all_organisasjoner": 745,
+  "oral_appearances": 1345,
+  "distinct_oral_organisasjoner": 709,
+  "distinct_all_organisasjoner": 743,
   "oral_errors": 0
  }
 }

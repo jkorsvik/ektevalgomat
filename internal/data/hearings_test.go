@@ -197,6 +197,12 @@ func TestHearingsOralProgramsAreCapturedWithoutLeakingTekstOrNames(t *testing.T)
 	if stored.OralAppearances != s.OralAppearances {
 		t.Errorf("stored oral_appearances=%d, derived=%d", stored.OralAppearances, s.OralAppearances)
 	}
+	if stored.DistinctOralOrgs != s.OralOrgs {
+		t.Errorf("stored distinct_oral_organisasjoner=%d, derived=%d", stored.DistinctOralOrgs, s.OralOrgs)
+	}
+	if stored.DistinctAllOrgs != s.CombinedOrgs {
+		t.Errorf("stored distinct_all_organisasjoner=%d, derived=%d", stored.DistinctAllOrgs, s.CombinedOrgs)
+	}
 
 	var foundFinans bool
 	var foundNHO bool
@@ -226,20 +232,65 @@ func TestHearingsOralProgramsAreCapturedWithoutLeakingTekstOrNames(t *testing.T)
 		t.Error(`FINANS 10005954 missing oral org "NÆRINGSLIVETS HOVEDORGANISASJON (NHO)"`)
 	}
 
+	forbiddenOralSubstrings := []string{
+		"forsvarssjef",
+		"general eirik",
+		"eirik johan kristoffersen",
+		"statsråd",
+		"minister",
+		";",
+		"v/",
+		"pause",
+		"felles spørsmålsrunde",
+		"har meldt forfall",
+		"møter ikke",
+		"bisitter",
+		"tidl.",
+		"tidligere ",
+		"generalmajor",
+		"generalløytnant",
+		"admiral ",
+		"riksrevisor ",
+		"politimester ",
+		"sivilombud ",
+		"professor ",
+		"førsteamanuensis ",
+		"dr. ",
+		"privatperson",
+		"høyesterettsjustitiarius",
+	}
+	checkOralOrg := func(scope, org string) {
+		low := strings.ToLower(org)
+		if org == "" {
+			t.Errorf("%s has empty oral org", scope)
+			return
+		}
+		for _, bad := range forbiddenOralSubstrings {
+			if strings.Contains(low, bad) {
+				t.Errorf("%s oral org %q leaked forbidden token %q", scope, org, bad)
+			}
+		}
+	}
+
 	for _, h := range hearingsIndexDoc.Hearings {
 		if h.NOral != len(h.OralOrganisations) {
 			t.Errorf("hearing %d: n_oral=%d != len(oral_organisations)=%d", h.HearingID, h.NOral, len(h.OralOrganisations))
 		}
 		for _, o := range h.OralOrganisations {
-			low := strings.ToLower(o.Organisation)
-			if o.Organisation == "" || strings.Contains(o.Organisation, ";") {
-				t.Errorf("hearing %d invalid oral org %q", h.HearingID, o.Organisation)
-			}
-			for _, bad := range []string{"pause", "felles spørsmålsrunde", "har meldt forfall", "møter ikke", "bisitter"} {
-				if strings.Contains(low, bad) {
-					t.Errorf("hearing %d oral org %q should have been filtered (%q)", h.HearingID, o.Organisation, bad)
-				}
-			}
+			checkOralOrg("hearing", o.Organisation)
+		}
+	}
+	for _, o := range hearingsIndexDoc.TopOralOrganisasjoner {
+		checkOralOrg("top_oral_organisasjoner", o.Organisation)
+	}
+	for _, c := range hearingsIndexDoc.Committees {
+		for _, o := range c.TopOralOrgs {
+			checkOralOrg("committee:"+c.KomiteID, o.Organisation)
+		}
+	}
+	for _, c := range CommitteeHearingStats() {
+		for _, o := range c.TopOralOrgs {
+			checkOralOrg("CommitteeHearingStats:"+c.KomiteID, o.Organisation)
 		}
 	}
 }

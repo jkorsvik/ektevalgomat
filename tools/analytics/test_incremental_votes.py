@@ -37,7 +37,7 @@ def _rep_row(rep_id: str, party_api: str, fornavn: str, etternavn: str, code: in
     }
 
 
-def _make_division(vid: int, session: str, date: str, rows: list[dict]) -> dict:
+def _make_division(vid: int, session: str, date: str, rows: list[dict], sak_id: str = "200001") -> dict:
     doc = {
         "votering_id": vid,
         "unanimous": not rows,
@@ -47,6 +47,8 @@ def _make_division(vid: int, session: str, date: str, rows: list[dict]) -> dict:
         "coded_parties": [],
         "session": session,
         "date": date,
+        "sak_id": sak_id,
+        "sak_tittel": f"Sak {sak_id}",
     }
     um = bvi.unmapped(rows)
     if um:
@@ -280,7 +282,9 @@ class TestBuildVoteIndexIncremental(unittest.TestCase):
             fetch_calls: list[tuple[str, bool]] = []
             # 2026-10-20 -> 1792497600000 ms, 2026-12-07 -> 1796644800000 ms
             responses = {
-                bvi.SAKER.format("2026-2027"): {"saker_liste": [{"id": 90001}]},
+                bvi.SAKER.format("2026-2027"): {
+                    "saker_liste": [{"id": 90001, "korttittel": "Statsbudsjettet 2027", "tittel": "Statsbudsjettet 2027"}]
+                },
                 bvi.VOTERINGER.format(90001): {
                     "sak_votering_liste": [
                         {"votering_id": 28601, "votering_tid": "/Date(1792497600000+0200)/"},
@@ -338,6 +342,8 @@ class TestBuildVoteIndexIncremental(unittest.TestCase):
             self.assertEqual(by_vid[28601]["coded_parties"], ["ap"])
             self.assertEqual(by_vid[28601]["date"], "2026-10-20")
             self.assertEqual(by_vid[28601]["session"], "2026-2027")
+            self.assertEqual(by_vid[28601]["sak_id"], "90001")
+            self.assertEqual(by_vid[28601]["sak_tittel"], "Statsbudsjettet 2027")
 
             # Newly fetched divided and unanimous votes are accurate.
             self.assertFalse(by_vid[28829]["unanimous"])
@@ -347,9 +353,16 @@ class TestBuildVoteIndexIncremental(unittest.TestCase):
             self.assertEqual(by_vid[28829]["coded_parties"], ["sv"])
             self.assertEqual(by_vid[28829]["date"], "2026-12-07")
             self.assertEqual(by_vid[28829]["session"], "2026-2027")
+            self.assertEqual(by_vid[28829]["sak_id"], "90001")
+            self.assertEqual(by_vid[28829]["sak_tittel"], "Statsbudsjettet 2027")
 
             self.assertTrue(by_vid[28830]["unanimous"])
             self.assertEqual(by_vid[28830]["parties"], {})
+            self.assertEqual(by_vid[28830]["sak_id"], "90001")
+            self.assertEqual(by_vid[28830]["sak_tittel"], "Statsbudsjettet 2027")
+
+            # Historical 2025-2026 vote without sak_id stays compatible.
+            self.assertNotIn("sak_id", by_vid[25000])
 
     def test_incremental_refuses_to_write_on_fetch_failure(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -768,6 +781,66 @@ class TestBuildPersonVoteIndexIncremental(unittest.TestCase):
             self.assertEqual(after["persons"], before["persons"])
             self.assertEqual(after["divisions_checked"], before["divisions_checked"])
             self.assertEqual(after["representative_rows"], before["representative_rows"])
+
+    def test_incremental_with_refresh_deviations_session_matches_full_rebuild(self) -> None:
+        # Simulate upgrading an existing persons.json (built before recent_deviations existed)
+        # while adding Wave 2 2026-2027 divisions with an extra 2026-2027 deviation in Wave 1.
+        rows_by_vid = {
+            1001: [_row_pair for _row_pair in [
+                _rep_row("AP1", "A", "Anna", "Arbeider", 2),
+                _rep_row("AP2", "A", "Arne", "Arbeider", 2),
+                _rep_row("AP3", "A", "Astrid", "Arbeider", 2),
+                _rep_row("AP4", "A", "Anders", "Arbeider", 2),
+                _rep_row("AP5", "A", "Anette", "Arbeider", 3),  # Wave 1 2026-2027 deviation!
+            ]],
+            1002: [
+                _rep_row("AP1", "A", "Anna", "Arbeider", 2),
+                _rep_row("AP2", "A", "Arne", "Arbeider", 3),  # Wave 2 2026-2027 deviation!
+                _rep_row("AP3", "A", "Astrid", "Arbeider", 2),
+                _rep_row("AP4", "A", "Anders", "Arbeider", 2),
+                _rep_row("AP5", "A", "Anette", "Arbeider", 2),
+            ],
+        }
+        wave1 = [_make_division(1001, "2026-2027", "2026-11-01", rows_by_vid[1001], sak_id="200010")]
+        wave2 = wave1 + [_make_division(1002, "2026-2027", "2026-12-10", rows_by_vid[1002], sak_id="200020")]
+
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            idx1 = root / "index1.json"
+            idx2 = root / "index2.json"
+            full_out = root / "persons_full.json"
+            inc_out = root / "persons_inc.json"
+
+            idx1.write_text(json.dumps({"generated_at": "2026-12-08", "votes": wave1}))
+            idx2.write_text(json.dumps({"generated_at": "2026-12-12", "votes": wave2}))
+
+            with mock.patch.object(bpvi, "rows_for", side_effect=lambda vid: rows_by_vid[vid]):
+                self.assertEqual(bpvi.main(["--index", str(idx2), "--out", str(full_out)]), 0)
+                self.assertEqual(bpvi.main(["--index", str(idx1), "--out", str(inc_out)]), 0)
+                # Strip recent_deviations from wave1 persons.json to simulate pre-PR35 schema
+                legacy = json.loads(inc_out.read_text())
+                for rec in legacy["persons"].values():
+                    rec.pop("recent_deviations", None)
+                inc_out.write_text(json.dumps(legacy, indent=1) + "\n")
+
+                rc = bpvi.main([
+                    "--incremental",
+                    "--refresh-deviations-session",
+                    "2026-2027",
+                    "--index",
+                    str(idx2),
+                    "--prev-index",
+                    str(idx1),
+                    "--out",
+                    str(inc_out),
+                ])
+                self.assertEqual(rc, 0)
+
+            full_doc = json.loads(full_out.read_text())
+            inc_doc = json.loads(inc_out.read_text())
+            self.assertEqual(inc_doc["persons"], full_doc["persons"])
+            self.assertEqual(inc_doc["persons"]["AP5"]["recent_deviations"][0]["votering_id"], 1001)
+            self.assertEqual(inc_doc["persons"]["AP2"]["recent_deviations"][0]["votering_id"], 1002)
 
 
 if __name__ == "__main__":

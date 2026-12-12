@@ -41,6 +41,8 @@ import build_vote_index as bvi  # noqa: E402  reuse CODE, fetch, RESULTAT, role(
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PARTY_INDEX = ROOT / "internal/data/votes/index.json"
 OUT = ROOT / "internal/data/votes/persons.json"
+RECENT_DEVIATION_SESSION = "2026-2027"
+RECENT_DEVIATION_LIMIT = 20
 
 
 def rows_for(votering_id: int) -> list[dict]:
@@ -113,13 +115,22 @@ def select_incremental_delta(
 
 def _seed_people_state(
     prev_persons: dict | None,
-) -> tuple[dict[str, dict], dict[str, set[str]], dict[str, list[str]], int, int, int]:
+) -> tuple[
+    dict[str, dict],
+    dict[str, set[str]],
+    dict[str, list[str]],
+    dict[str, list[dict]],
+    int,
+    int,
+    int,
+]:
     if prev_persons is None:
-        return {}, collections.defaultdict(set), {}, 0, 0, 0
+        return {}, collections.defaultdict(set), {}, collections.defaultdict(list), 0, 0, 0
 
     people: dict[str, dict] = {}
     sessions_seen: dict[str, set[str]] = collections.defaultdict(set)
     prev_party_history: dict[str, list[str]] = {}
+    recent_deviations: dict[str, list[dict]] = collections.defaultdict(list)
     for pid, rec in (prev_persons.get("persons") or {}).items():
         party = rec.get("party", "")
         people[pid] = {
@@ -138,15 +149,73 @@ def _seed_people_state(
             prev_party_history[pid] = [party]
         else:
             prev_party_history[pid] = []
+        if isinstance(rec.get("recent_deviations"), list):
+            recent_deviations[pid] = [dict(item) for item in rec["recent_deviations"] if isinstance(item, dict)]
 
     return (
         people,
         sessions_seen,
         prev_party_history,
+        recent_deviations,
         int(prev_persons.get("divisions_checked", 0)),
         int(prev_persons.get("divisions_with_rows", 0)),
         int(prev_persons.get("representative_rows", 0)),
     )
+
+
+def _deviation_entry(division: dict, label: str, line: str) -> dict:
+    return {
+        "votering_id": int(division["votering_id"]),
+        "date": str(division.get("date") or ""),
+        "session": str(division.get("session") or ""),
+        "sak_id": str(division.get("sak_id") or ""),
+        "vote": label,
+        "party_line": line,
+        "forslag": str(division.get("forslag") or ""),
+    }
+
+
+def _collect_session_deviations(
+    divisions: list[dict],
+    rows_fn: Callable[[int], list[dict]],
+    *,
+    session: str,
+    recent_deviations: dict[str, list[dict]],
+    progress_every: int = 2000,
+) -> list[dict]:
+    """Scan all divisions for `session` to rebuild recent_deviations without double-counting totals."""
+    for pid in list(recent_deviations):
+        recent_deviations[pid] = [
+            d for d in recent_deviations[pid] if d.get("session") != session
+        ]
+    mismatches: list[dict] = []
+    target_divs = [d for d in divisions if (d.get("session") or "") == session]
+    for n, division in enumerate(target_divs, 1):
+        vid = int(division["votering_id"])
+        rows = rows_fn(vid)
+        if not rows:
+            continue
+        derived = bvi.role(rows)
+        stored = division.get("parties") or {}
+        for pid, line in stored.items():
+            if pid in derived and derived[pid] != line:
+                mismatches.append(
+                    {"votering_id": vid, "party": pid, "stored": line, "derived": derived[pid]}
+                )
+        for row in rows:
+            pid, party_api, _ = person_of(row)
+            if not pid:
+                continue
+            party = bvi.API_TO_ID.get(party_api, party_api.lower())
+            label = bvi.CODE.get(row.get("votering"))
+            if label not in ("for", "mot"):
+                continue
+            line = derived.get(party) or stored.get(party)
+            if line in ("for", "mot") and label != line:
+                recent_deviations[pid].append(_deviation_entry(division, label, line))
+        if progress_every and n % progress_every == 0:
+            print(f"  deviations scan ({session}): {n}/{len(target_divs)}", flush=True)
+    return mismatches
 
 
 def tally_divisions(
@@ -156,6 +225,7 @@ def tally_divisions(
     people: dict[str, dict] | None = None,
     sessions_seen: dict[str, set[str]] | None = None,
     party_events: dict[str, list[tuple[tuple[str, int], str]]] | None = None,
+    recent_deviations: dict[str, list[dict]] | None = None,
     checked: int = 0,
     with_rows: int = 0,
     row_total: int = 0,
@@ -168,6 +238,8 @@ def tally_divisions(
         sessions_seen = collections.defaultdict(set)
     if party_events is None:
         party_events = collections.defaultdict(list)
+    if recent_deviations is None:
+        recent_deviations = collections.defaultdict(list)
     mismatches: list[dict] = []
 
     for n, division in enumerate(divisions, 1):
@@ -230,6 +302,8 @@ def tally_divisions(
             line = derived.get(party) or stored.get(party)
             if label in ("for", "mot") and line in ("for", "mot") and label != line:
                 p["deviation"] += 1
+                if session == RECENT_DEVIATION_SESSION:
+                    recent_deviations[pid].append(_deviation_entry(division, label, line))
             if session:
                 sessions_seen[pid].add(session)
 
@@ -240,6 +314,7 @@ def tally_divisions(
         "people": people,
         "sessions_seen": sessions_seen,
         "party_events": party_events,
+        "recent_deviations": recent_deviations,
         "checked": checked,
         "with_rows": with_rows,
         "row_total": row_total,
@@ -257,6 +332,7 @@ def _finalize_person_doc(
     people = tallied["people"]
     sessions_seen = tallied["sessions_seen"]
     party_events = tallied["party_events"]
+    recent_deviations = tallied.get("recent_deviations") or {}
     for pid, p in people.items():
         history: list[str] = list((prev_party_history or {}).get(pid, ()))
         for _, pt in sorted(party_events.get(pid, ()), key=lambda item: item[0]):
@@ -267,6 +343,18 @@ def _finalize_person_doc(
         p["party_history"] = history
         p["sessions"] = sorted(sessions_seen.get(pid, ()))
         p["voted"] = p["for"] + p["mot"]
+        by_vid: dict[int, dict] = {}
+        for dev in recent_deviations.get(pid, ()):
+            by_vid[int(dev["votering_id"])] = dev
+        sorted_devs = sorted(
+            by_vid.values(),
+            key=lambda d: (str(d.get("date") or ""), int(d["votering_id"])),
+            reverse=True,
+        )[:RECENT_DEVIATION_LIMIT]
+        if sorted_devs:
+            p["recent_deviations"] = sorted_devs
+        else:
+            p.pop("recent_deviations", None)
 
     max_vid = max((int(d["votering_id"]) for d in divisions), default=0)
     total_in_index = len(divisions) if total_divisions_in_index is None else total_divisions_in_index
@@ -319,6 +407,7 @@ def build_person_index(
     prev_persons: dict | None = None,
     prev_divisions: list[dict] | None = None,
     total_divisions_in_index: int | None = None,
+    refresh_deviations_session: str = "",
     progress_every: int = 2000,
 ) -> tuple[dict | None, int, str]:
     """Build or incrementally update the persons.json document.
@@ -333,21 +422,56 @@ def build_person_index(
     else:
         to_tally = divisions
 
-    people, sessions_seen, prev_party_history, checked, with_rows, row_total = _seed_people_state(
-        prev_persons
-    )
+    (
+        people,
+        sessions_seen,
+        prev_party_history,
+        recent_deviations,
+        checked,
+        with_rows,
+        row_total,
+    ) = _seed_people_state(prev_persons)
+
     tallied = tally_divisions(
         to_tally,
         rows_fn,
         people=people,
         sessions_seen=sessions_seen,
+        recent_deviations=recent_deviations,
         checked=checked,
         with_rows=with_rows,
         row_total=row_total,
         progress_every=progress_every,
     )
 
-    mismatches = tallied["mismatches"]
+    mismatches = list(tallied["mismatches"])
+    if prev_persons is not None and refresh_deviations_session:
+        # Rebuild recent_deviations for the requested session across all its divisions
+        # (caching avoids double network work on already-fetched delta divisions).
+        to_tally_vids = {int(d["votering_id"]) for d in to_tally}
+        # Only re-scan non-delta divisions if we temporarily merge delta divisions' deviations after:
+        delta_devs_for_session = {
+            pid: [d for d in devs if d.get("session") == refresh_deviations_session]
+            for pid, devs in tallied["recent_deviations"].items()
+        }
+        non_delta_divs = [
+            d
+            for d in divisions
+            if (d.get("session") or "") == refresh_deviations_session
+            and int(d["votering_id"]) not in to_tally_vids
+        ]
+        mismatches.extend(
+            _collect_session_deviations(
+                non_delta_divs,
+                rows_fn,
+                session=refresh_deviations_session,
+                recent_deviations=tallied["recent_deviations"],
+                progress_every=progress_every,
+            )
+        )
+        for pid, devs in delta_devs_for_session.items():
+            tallied["recent_deviations"][pid].extend(devs)
+
     # A gate that cannot fail is not a gate: the party line is re-derived here
     # from rows this script read itself, and any disagreement with the stored
     # index stops the build.
@@ -410,6 +534,11 @@ def main(
         default="",
         help="path to the existing persons.json (defaults to --out)",
     )
+    ap.add_argument(
+        "--refresh-deviations-session",
+        default="",
+        help="with --incremental, rescan all divisions in this session to rebuild recent_deviations",
+    )
     args = ap.parse_args(argv)
 
     if args.limit < 0:
@@ -465,6 +594,7 @@ def main(
         prev_persons=prev_persons,
         prev_divisions=prev_divisions,
         total_divisions_in_index=len(all_divisions),
+        refresh_deviations_session=args.refresh_deviations_session,
     )
     if rc != 0 or doc is None:
         print(err, file=sys.stderr)

@@ -5,10 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 	"sort"
+	"strconv"
 )
 
-// The proposals index is generated data: every record in a Storting session that
-// carries named proposers, from data.stortinget.no, built by
+// The proposals index is generated data: every record in the tracked Storting sessions
+// that carries named proposers, from data.stortinget.no, built by
 // tools/analytics/build_proposals_index.py.
 //
 // It answers a question the dataset could not: what did each party actually put on
@@ -36,10 +37,12 @@ type Proposer struct {
 // Proposal is one record that carries proposers.
 type Proposal struct {
 	ID        string `json:"id"`
+	Session   string `json:"session"`
+	UpdatedAt string `json:"updated_at"`
 	Reference string `json:"reference"`
 	Title     string `json:"title"`
 	// StatusCode is the source's own code, not an interpretation. The values seen
-	// in this session are 1, 2 and 5; what each means is the source's business.
+	// are 1, 2, 3 and 5; what each means is the source's business.
 	StatusCode  *int       `json:"status_code"`
 	CommitteeID string     `json:"committee_id"`
 	Committee   string     `json:"committee"`
@@ -48,12 +51,13 @@ type Proposal struct {
 }
 
 type proposalsSource struct {
-	Name        string `json:"name"`
-	API         string `json:"api"`
-	HumanURL    string `json:"human_url"`
-	Session     string `json:"session"`
-	RetrievedAt string `json:"retrieved_at"`
-	Note        string `json:"note"`
+	Name        string   `json:"name"`
+	API         string   `json:"api"`
+	HumanURL    string   `json:"human_url"`
+	Session     string   `json:"session"`
+	Sessions    []string `json:"sessions,omitempty"`
+	RetrievedAt string   `json:"retrieved_at"`
+	Note        string   `json:"note"`
 }
 
 type proposalsIndexFile struct {
@@ -61,6 +65,7 @@ type proposalsIndexFile struct {
 	Parties                      map[string]string `json:"parties"`
 	Proposals                    []Proposal        `json:"proposals"`
 	ProposalsPerParty            map[string]int    `json:"proposals_per_party"`
+	ProposalsBySessionCount      map[string]int    `json:"proposals_by_session,omitempty"`
 	UnscoredParties              map[string]int    `json:"unscored_parties"`
 	ScoredPartiesWithoutProposal []string          `json:"scored_parties_without_proposals"`
 	RecordsWithoutProposers      int               `json:"records_without_proposers"`
@@ -82,11 +87,43 @@ func mustLoadProposals() proposalsIndexFile {
 	return idx
 }
 
-// Proposals returns every proposal in the session, ordered by reference.
+func compareProposalsNewestFirst(a, b Proposal) bool {
+	if a.Session != b.Session {
+		return a.Session > b.Session
+	}
+	if a.UpdatedAt != b.UpdatedAt {
+		return a.UpdatedAt > b.UpdatedAt
+	}
+	ai, aErr := strconv.Atoi(a.ID)
+	bi, bErr := strconv.Atoi(b.ID)
+	if aErr == nil && bErr == nil && ai != bi {
+		return ai > bi
+	}
+	return a.ID > b.ID
+}
+
+// Proposals returns every proposal across covered sessions, newest session and date first.
 func Proposals() []Proposal { return proposalsIndexDoc.Proposals }
 
-// ProposalSession returns the session the index covers.
+// ProposalSession returns the session label the index covers.
 func ProposalSession() string { return proposalsIndexDoc.Source.Session }
+
+// ProposalSessions returns the covered Storting sessions, newest first.
+func ProposalSessions() []string {
+	if len(proposalsIndexDoc.Source.Sessions) > 0 {
+		return append([]string(nil), proposalsIndexDoc.Source.Sessions...)
+	}
+	seen := map[string]bool{}
+	var out []string
+	for _, p := range proposalsIndexDoc.Proposals {
+		if p.Session != "" && !seen[p.Session] {
+			seen[p.Session] = true
+			out = append(out, p.Session)
+		}
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i] > out[j] })
+	return out
+}
 
 // ProposalsSourceInfo returns the provenance of the index.
 func ProposalsSourceInfo() (name, api, humanURL, retrievedAt, note string) {
@@ -98,7 +135,7 @@ func ProposalsSourceInfo() (name, api, humanURL, retrievedAt, note string) {
 // by the dataset, with how many signatures they contributed.
 func UnscoredParties() map[string]int { return proposalsIndexDoc.UnscoredParties }
 
-// RecordsWithoutProposers is how many records in the session were excluded because
+// RecordsWithoutProposers is how many records in the sessions were excluded because
 // no person was named as a proposer: committee reports, delegation reports and
 // other business. Stated so the exclusion is visible rather than implied.
 func RecordsWithoutProposers() int { return proposalsIndexDoc.RecordsWithoutProposers }
@@ -120,7 +157,40 @@ func ProposalsPerParty() map[string]int {
 	return counts
 }
 
-// ProposalsForParty returns the proposals one party signed, in reference order.
+// ProposalsForSession returns every proposal belonging to the given session,
+// ordered deterministically newest first.
+func ProposalsForSession(session string) []Proposal {
+	if session == "" {
+		return nil
+	}
+	var out []Proposal
+	for _, p := range Proposals() {
+		if p.Session == session {
+			out = append(out, p)
+		}
+	}
+	sort.SliceStable(out, func(i, j int) bool {
+		return compareProposalsNewestFirst(out[i], out[j])
+	})
+	return out
+}
+
+// ProposalsBySession groups proposals by session, each slice ordered newest first.
+func ProposalsBySession() map[string][]Proposal {
+	grouped := map[string][]Proposal{}
+	for _, p := range Proposals() {
+		grouped[p.Session] = append(grouped[p.Session], p)
+	}
+	for ses, list := range grouped {
+		sort.SliceStable(list, func(i, j int) bool {
+			return compareProposalsNewestFirst(list[i], list[j])
+		})
+		grouped[ses] = list
+	}
+	return grouped
+}
+
+// ProposalsForParty returns the proposals one party signed, newest session first.
 func ProposalsForParty(partyID string) []Proposal {
 	var out []Proposal
 	for _, p := range Proposals() {
@@ -131,11 +201,14 @@ func ProposalsForParty(partyID string) []Proposal {
 			}
 		}
 	}
+	sort.SliceStable(out, func(i, j int) bool {
+		return compareProposalsNewestFirst(out[i], out[j])
+	})
 	return out
 }
 
 // ProposalsForPerson returns every proposal where the given person ID appears as
-// a proposer, sorted deterministically by Reference (then ID).
+// a proposer, sorted deterministically newest session first, then UpdatedAt DESC, then ID DESC.
 func ProposalsForPerson(personID string) []Proposal {
 	if personID == "" {
 		return nil
@@ -150,10 +223,7 @@ func ProposalsForPerson(personID string) []Proposal {
 		}
 	}
 	sort.SliceStable(out, func(i, j int) bool {
-		if out[i].Reference != out[j].Reference {
-			return out[i].Reference < out[j].Reference
-		}
-		return out[i].ID < out[j].ID
+		return compareProposalsNewestFirst(out[i], out[j])
 	})
 	return out
 }

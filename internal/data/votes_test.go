@@ -325,3 +325,45 @@ func TestEveryVoteCarriesItsSession(t *testing.T) {
 	}
 	t.Logf("%d votes checked, %d carry a session", len(votes), labelled)
 }
+
+func TestVotesIncludeDec2026DivisionsWithSakID(t *testing.T) {
+	votes := Votes()
+	byID := make(map[int]Vote, len(votes))
+	var votes2627, dec11 int
+	for _, v := range votes {
+		byID[v.VoteringID] = v
+		if v.Session == "2026-2027" {
+			votes2627++
+			if v.SakID == "" {
+				t.Errorf("2026-2027 votering %d (%s) has empty SakID", v.VoteringID, v.Date)
+			}
+			if v.SakTitle == "" {
+				t.Errorf("2026-2027 votering %d (%s) has empty SakTitle", v.VoteringID, v.Date)
+			}
+			if v.Date == "2026-12-11" {
+				dec11++
+			}
+		}
+	}
+	if votes2627 == 0 {
+		t.Fatal("no 2026-2027 votes found")
+	}
+	if dec11 == 0 {
+		t.Fatal("votes/index.json contains no 2026-12-11 divisions; run build_vote_index.py --incremental --sessions 2026-2027")
+	}
+	v28900, ok := byID[28900]
+	if !ok {
+		t.Fatal("expected 2026-12-11 division votering_id=28900 in votes/index.json")
+	}
+	if v28900.Date != "2026-12-11" || v28900.Session != "2026-2027" || v28900.SakID == "" {
+		t.Errorf("votering 28900 unexpected metadata: %+v", v28900)
+	}
+	// Spot check Dec 10 Representantytelser (sak 200468, vid 28868).
+	v28868, ok := byID[28868]
+	if !ok {
+		t.Fatal("expected Dec 10 division votering_id=28868 (sak 200468) in votes/index.json")
+	}
+	if v28868.SakID != "200468" || v28868.Date != "2026-12-10" {
+		t.Errorf("votering 28868 metadata = %+v, want SakID=200468 Date=2026-12-10", v28868)
+	}
+}

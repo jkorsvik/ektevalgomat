@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08",
+ "generated_at": "2026-12-12",
  "votes": [
   {
    "votering_id": 1461,
@@ -6984,8 +6984,17 @@
     "v": "for",
     "sp": "mot"
    },
-   "cited_by": [],
-   "coded_parties": [],
+   "cited_by": [
+    "ev-2025-12-08-frp-tannhelse-innst11s",
+    "ev-2025-12-08-krf-tannhelse-innst11s",
+    "ev-2025-12-08-rodt-tannhelse-innst11s",
+    "ev-2023-11-27-rodt-tannhelse-innst2s"
+   ],
+   "coded_parties": [
+    "frp",
+    "krf",
+    "rodt"
+   ],
    "session": "2011-2012",
    "date": "2012-03-01"
   },
@@ -484584,7 +484593,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200418",
+   "sak_tittel": "Endringer i de faste komiteers sammensetning"
   },
   {
    "votering_id": 28541,
@@ -484604,7 +484615,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28542,
@@ -484624,7 +484637,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28543,
@@ -484644,7 +484659,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28544,
@@ -484664,7 +484681,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28545,
@@ -484684,7 +484703,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28546,
@@ -484704,7 +484725,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28547,
@@ -484724,7 +484747,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28548,
@@ -484744,7 +484769,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28549,
@@ -484764,7 +484791,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28550,
@@ -484784,7 +484813,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28551,
@@ -484804,7 +484835,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28552,
@@ -484824,7 +484857,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28553,
@@ -484844,7 +484879,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28554,
@@ -484864,7 +484901,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28555,
@@ -484884,7 +484923,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28556,
@@ -484904,7 +484945,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28557,
@@ -484924,7 +484967,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28558,
@@ -484944,7 +484989,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28559,
@@ -484964,7 +485011,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28560,
@@ -484984,7 +485033,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28561,
@@ -485004,7 +485055,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28562,
@@ -485024,7 +485077,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28563,
@@ -485044,7 +485099,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28564,
@@ -485064,7 +485121,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28565,
@@ -485084,7 +485143,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28566,
@@ -485104,7 +485165,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28567,
@@ -485124,7 +485187,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28568,
@@ -485144,7 +485209,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28569,
@@ -485164,7 +485231,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28570,
@@ -485184,7 +485253,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28571,
@@ -485204,7 +485275,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28572,
@@ -485224,7 +485297,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28573,
@@ -485244,7 +485319,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28574,
@@ -485264,7 +485341,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28575,
@@ -485284,7 +485363,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28576,
@@ -485304,7 +485385,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28577,
@@ -485324,7 +485407,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28578,
@@ -485344,7 +485429,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28579,
@@ -485364,7 +485451,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28580,
@@ -485384,7 +485473,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28581,
@@ -485404,7 +485495,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28582,
@@ -485424,7 +485517,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28583,
@@ -485444,7 +485539,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28584,
@@ -485464,7 +485561,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28585,
@@ -485484,7 +485583,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28586,
@@ -485504,7 +485605,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28587,
@@ -485524,7 +485627,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28588,
@@ -485544,7 +485649,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28589,
@@ -485564,7 +485671,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28590,
@@ -485574,7 +485683,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28591,
@@ -485594,7 +485705,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28592,
@@ -485614,7 +485727,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28593,
@@ -485634,7 +485749,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28594,
@@ -485654,7 +485771,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28595,
@@ -485674,7 +485793,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28596,
@@ -485694,7 +485815,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28597,
@@ -485714,7 +485837,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28598,
@@ -485724,7 +485849,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-06"
+   "date": "2026-10-06",
+   "sak_id": "200414",
+   "sak_tittel": "Hans Majestet Kongens tale til det 171. storting ved dets åpning og melding om Noregs rikes tilstand og styring (trontaledebatt)"
   },
   {
    "votering_id": 28603,
@@ -485734,7 +485861,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-20"
+   "date": "2026-10-20",
+   "sak_id": "200471",
+   "sak_tittel": "Innstilling fra valgkomiteen om valg av medlemmer og varamedlemmer til Nordisk råd"
   },
   {
    "votering_id": 28604,
@@ -485744,7 +485873,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-22"
+   "date": "2026-10-22",
+   "sak_id": "200463",
+   "sak_tittel": "Redegjørelse av utviklingsministeren om nordisk samarbeid"
   },
   {
    "votering_id": 28605,
@@ -485754,7 +485885,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-10-22"
+   "date": "2026-10-22",
+   "sak_id": "107200",
+   "sak_tittel": "Rapport til Stortinget fra Stortingets delegasjon til Nordisk råd 2025"
   },
   {
    "votering_id": 28606,
@@ -485774,7 +485907,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-03"
+   "date": "2026-11-03",
+   "sak_id": "100008",
+   "sak_tittel": "Grunnlovsforslag om endring i §§ 115 og 26 (om å avklare terskelen for suverenitetsavståelse)"
   },
   {
    "votering_id": 28607,
@@ -485794,7 +485929,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-03"
+   "date": "2026-11-03",
+   "sak_id": "100008",
+   "sak_tittel": "Grunnlovsforslag om endring i §§ 115 og 26 (om å avklare terskelen for suverenitetsavståelse)"
   },
   {
    "votering_id": 28608,
@@ -485814,7 +485951,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-03"
+   "date": "2026-11-03",
+   "sak_id": "100011",
+   "sak_tittel": "Grunnlovsforslag om endringer i §§ 25 og 26 (om krav om Stortingets samtykke for bruk av norske styrker i utlandet og om konsultasjoner mellom Stortinget og regjeringen i viktige utenriks- og forsvarssaker)"
   },
   {
    "votering_id": 28609,
@@ -485834,7 +485973,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-03"
+   "date": "2026-11-03",
+   "sak_id": "100011",
+   "sak_tittel": "Grunnlovsforslag om endringer i §§ 25 og 26 (om krav om Stortingets samtykke for bruk av norske styrker i utlandet og om konsultasjoner mellom Stortinget og regjeringen i viktige utenriks- og forsvarssaker)"
   },
   {
    "votering_id": 28610,
@@ -485854,7 +485995,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-03"
+   "date": "2026-11-03",
+   "sak_id": "100011",
+   "sak_tittel": "Grunnlovsforslag om endringer i §§ 25 og 26 (om krav om Stortingets samtykke for bruk av norske styrker i utlandet og om konsultasjoner mellom Stortinget og regjeringen i viktige utenriks- og forsvarssaker)"
   },
   {
    "votering_id": 28611,
@@ -485874,7 +486017,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-03"
+   "date": "2026-11-03",
+   "sak_id": "100011",
+   "sak_tittel": "Grunnlovsforslag om endringer i §§ 25 og 26 (om krav om Stortingets samtykke for bruk av norske styrker i utlandet og om konsultasjoner mellom Stortinget og regjeringen i viktige utenriks- og forsvarssaker)"
   },
   {
    "votering_id": 28612,
@@ -485894,7 +486039,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-03"
+   "date": "2026-11-03",
+   "sak_id": "100011",
+   "sak_tittel": "Grunnlovsforslag om endringer i §§ 25 og 26 (om krav om Stortingets samtykke for bruk av norske styrker i utlandet og om konsultasjoner mellom Stortinget og regjeringen i viktige utenriks- og forsvarssaker)"
   },
   {
    "votering_id": 28613,
@@ -485914,7 +486061,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-03"
+   "date": "2026-11-03",
+   "sak_id": "100011",
+   "sak_tittel": "Grunnlovsforslag om endringer i §§ 25 og 26 (om krav om Stortingets samtykke for bruk av norske styrker i utlandet og om konsultasjoner mellom Stortinget og regjeringen i viktige utenriks- og forsvarssaker)"
   },
   {
    "votering_id": 28614,
@@ -485934,7 +486083,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-03"
+   "date": "2026-11-03",
+   "sak_id": "100011",
+   "sak_tittel": "Grunnlovsforslag om endringer i §§ 25 og 26 (om krav om Stortingets samtykke for bruk av norske styrker i utlandet og om konsultasjoner mellom Stortinget og regjeringen i viktige utenriks- og forsvarssaker)"
   },
   {
    "votering_id": 28615,
@@ -485944,7 +486095,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-03"
+   "date": "2026-11-03",
+   "sak_id": "100011",
+   "sak_tittel": "Grunnlovsforslag om endringer i §§ 25 og 26 (om krav om Stortingets samtykke for bruk av norske styrker i utlandet og om konsultasjoner mellom Stortinget og regjeringen i viktige utenriks- og forsvarssaker)"
   },
   {
    "votering_id": 28616,
@@ -485964,7 +486117,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-03"
+   "date": "2026-11-03",
+   "sak_id": "100015",
+   "sak_tittel": "Grunnlovsforslag om endring i § 41 (om at tronfølgerens førstefødte kan fungere som regent etter oppnådd myndighetsalder)"
   },
   {
    "votering_id": 28617,
@@ -485984,7 +486139,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-03"
+   "date": "2026-11-03",
+   "sak_id": "100030",
+   "sak_tittel": "Grunnlovsframlegg om endring i § 25 (om forbod mot atomvåpen på norsk jord)"
   },
   {
    "votering_id": 28618,
@@ -486004,7 +486161,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-03"
+   "date": "2026-11-03",
+   "sak_id": "100030",
+   "sak_tittel": "Grunnlovsframlegg om endring i § 25 (om forbod mot atomvåpen på norsk jord)"
   },
   {
    "votering_id": 28619,
@@ -486024,7 +486183,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-03"
+   "date": "2026-11-03",
+   "sak_id": "100033",
+   "sak_tittel": "Grunnlovsforslag om endring i §§ 2, 4, 9, 16 og 44, ny § 99 og endring i tittel på kapittel B (om å fullføre skillet mellom staten og Den norske kirke)"
   },
   {
    "votering_id": 28620,
@@ -486044,7 +486205,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-03"
+   "date": "2026-11-03",
+   "sak_id": "100033",
+   "sak_tittel": "Grunnlovsforslag om endring i §§ 2, 4, 9, 16 og 44, ny § 99 og endring i tittel på kapittel B (om å fullføre skillet mellom staten og Den norske kirke)"
   },
   {
    "votering_id": 28622,
@@ -486064,7 +486227,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-10"
+   "date": "2026-11-10",
+   "sak_id": "200280",
+   "sak_tittel": "Representantforslag om en tydelig og forpliktende integreringskontrakt"
   },
   {
    "votering_id": 28623,
@@ -486084,7 +486249,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-10"
+   "date": "2026-11-10",
+   "sak_id": "200280",
+   "sak_tittel": "Representantforslag om en tydelig og forpliktende integreringskontrakt"
   },
   {
    "votering_id": 28624,
@@ -486104,7 +486271,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-10"
+   "date": "2026-11-10",
+   "sak_id": "200293",
+   "sak_tittel": "Representantforslag om egenbetaling for tolketjenester etter tre års opphold i Norge"
   },
   {
    "votering_id": 28625,
@@ -486124,7 +486293,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-10"
+   "date": "2026-11-10",
+   "sak_id": "200293",
+   "sak_tittel": "Representantforslag om egenbetaling for tolketjenester etter tre års opphold i Norge"
   },
   {
    "votering_id": 28626,
@@ -486134,7 +486305,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-12"
+   "date": "2026-11-12",
+   "sak_id": "200464",
+   "sak_tittel": "Redegjørelse av kultur- og likestillingsministeren om mediepolitikk og ytringsfrihet"
   },
   {
    "votering_id": 28627,
@@ -486154,7 +486327,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-12"
+   "date": "2026-11-12",
+   "sak_id": "200282",
+   "sak_tittel": "Representantforslag om å be regjeringa greie ut alternativet «Ny framtid for Nationaltheatret» grundigare"
   },
   {
    "votering_id": 28628,
@@ -486174,7 +486349,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-12"
+   "date": "2026-11-12",
+   "sak_id": "200282",
+   "sak_tittel": "Representantforslag om å be regjeringa greie ut alternativet «Ny framtid for Nationaltheatret» grundigare"
   },
   {
    "votering_id": 28630,
@@ -486194,7 +486371,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-17"
+   "date": "2026-11-17",
+   "sak_id": "200327",
+   "sak_tittel": "Endringer i tobakksskadeloven (endringer i gebyr- og avgiftssystemet og høyere strafferammer)"
   },
   {
    "votering_id": 28631,
@@ -486214,7 +486393,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-17"
+   "date": "2026-11-17",
+   "sak_id": "200327",
+   "sak_tittel": "Endringer i tobakksskadeloven (endringer i gebyr- og avgiftssystemet og høyere strafferammer)"
   },
   {
    "votering_id": 28632,
@@ -486224,7 +486405,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-17"
+   "date": "2026-11-17",
+   "sak_id": "200327",
+   "sak_tittel": "Endringer i tobakksskadeloven (endringer i gebyr- og avgiftssystemet og høyere strafferammer)"
   },
   {
    "votering_id": 28633,
@@ -486234,7 +486417,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-17"
+   "date": "2026-11-17",
+   "sak_id": "200327",
+   "sak_tittel": "Endringer i tobakksskadeloven (endringer i gebyr- og avgiftssystemet og høyere strafferammer)"
   },
   {
    "votering_id": 28634,
@@ -486254,7 +486439,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-17"
+   "date": "2026-11-17",
+   "sak_id": "200327",
+   "sak_tittel": "Endringer i tobakksskadeloven (endringer i gebyr- og avgiftssystemet og høyere strafferammer)"
   },
   {
    "votering_id": 28635,
@@ -486274,7 +486461,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-17"
+   "date": "2026-11-17",
+   "sak_id": "200327",
+   "sak_tittel": "Endringer i tobakksskadeloven (endringer i gebyr- og avgiftssystemet og høyere strafferammer)"
   },
   {
    "votering_id": 28636,
@@ -486294,7 +486483,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-17"
+   "date": "2026-11-17",
+   "sak_id": "200192",
+   "sak_tittel": "Representantforslag om utredning av selvbestemt livsavslutning"
   },
   {
    "votering_id": 28637,
@@ -486304,7 +486495,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-17"
+   "date": "2026-11-17",
+   "sak_id": "200192",
+   "sak_tittel": "Representantforslag om utredning av selvbestemt livsavslutning"
   },
   {
    "votering_id": 28638,
@@ -486324,7 +486517,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-17"
+   "date": "2026-11-17",
+   "sak_id": "200323",
+   "sak_tittel": "Representantforslag om en handlingsplan for å redusere antall aborter"
   },
   {
    "votering_id": 28639,
@@ -486344,7 +486539,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-17"
+   "date": "2026-11-17",
+   "sak_id": "200323",
+   "sak_tittel": "Representantforslag om en handlingsplan for å redusere antall aborter"
   },
   {
    "votering_id": 28640,
@@ -486364,7 +486561,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-17"
+   "date": "2026-11-17",
+   "sak_id": "200323",
+   "sak_tittel": "Representantforslag om en handlingsplan for å redusere antall aborter"
   },
   {
    "votering_id": 28641,
@@ -486384,7 +486583,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-17"
+   "date": "2026-11-17",
+   "sak_id": "200323",
+   "sak_tittel": "Representantforslag om en handlingsplan for å redusere antall aborter"
   },
   {
    "votering_id": 28642,
@@ -486394,7 +486595,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-19"
+   "date": "2026-11-19",
+   "sak_id": "200515",
+   "sak_tittel": "Valg av nytt medlem til Stortingets kontrollutvalg for etterretnings-, overvåkings- og sikkerhetstjeneste (EOS-utvalget)"
   },
   {
    "votering_id": 28643,
@@ -486414,7 +486617,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-19"
+   "date": "2026-11-19",
+   "sak_id": "200302",
+   "sak_tittel": "Representantforslag om forskuttering av sykepenger"
   },
   {
    "votering_id": 28644,
@@ -486434,7 +486639,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-19"
+   "date": "2026-11-19",
+   "sak_id": "200302",
+   "sak_tittel": "Representantforslag om forskuttering av sykepenger"
   },
   {
    "votering_id": 28645,
@@ -486454,7 +486661,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-19"
+   "date": "2026-11-19",
+   "sak_id": "200302",
+   "sak_tittel": "Representantforslag om forskuttering av sykepenger"
   },
   {
    "votering_id": 28646,
@@ -486474,7 +486683,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-19"
+   "date": "2026-11-19",
+   "sak_id": "200302",
+   "sak_tittel": "Representantforslag om forskuttering av sykepenger"
   },
   {
    "votering_id": 28647,
@@ -486494,7 +486705,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-19"
+   "date": "2026-11-19",
+   "sak_id": "200358",
+   "sak_tittel": "Representantforslag om likhet i folketrygden for rusbehandling, psykiatri og somatikk under innleggelse i behandlingsinstitusjoner"
   },
   {
    "votering_id": 28648,
@@ -486514,7 +486727,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-19"
+   "date": "2026-11-19",
+   "sak_id": "200358",
+   "sak_tittel": "Representantforslag om likhet i folketrygden for rusbehandling, psykiatri og somatikk under innleggelse i behandlingsinstitusjoner"
   },
   {
    "votering_id": 28649,
@@ -486534,7 +486749,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-19"
+   "date": "2026-11-19",
+   "sak_id": "200358",
+   "sak_tittel": "Representantforslag om likhet i folketrygden for rusbehandling, psykiatri og somatikk under innleggelse i behandlingsinstitusjoner"
   },
   {
    "votering_id": 28650,
@@ -486554,7 +486771,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-19"
+   "date": "2026-11-19",
+   "sak_id": "200359",
+   "sak_tittel": "Representantforslag om tiltak mot ungdomsledighet og ledighet blant nyutdannede"
   },
   {
    "votering_id": 28651,
@@ -486574,7 +486793,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-19"
+   "date": "2026-11-19",
+   "sak_id": "200359",
+   "sak_tittel": "Representantforslag om tiltak mot ungdomsledighet og ledighet blant nyutdannede"
   },
   {
    "votering_id": 28652,
@@ -486594,7 +486815,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-19"
+   "date": "2026-11-19",
+   "sak_id": "200359",
+   "sak_tittel": "Representantforslag om tiltak mot ungdomsledighet og ledighet blant nyutdannede"
   },
   {
    "votering_id": 28653,
@@ -486614,7 +486837,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-19"
+   "date": "2026-11-19",
+   "sak_id": "200359",
+   "sak_tittel": "Representantforslag om tiltak mot ungdomsledighet og ledighet blant nyutdannede"
   },
   {
    "votering_id": 28654,
@@ -486634,7 +486859,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-19"
+   "date": "2026-11-19",
+   "sak_id": "200359",
+   "sak_tittel": "Representantforslag om tiltak mot ungdomsledighet og ledighet blant nyutdannede"
   },
   {
    "votering_id": 28655,
@@ -486654,7 +486881,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-19"
+   "date": "2026-11-19",
+   "sak_id": "200359",
+   "sak_tittel": "Representantforslag om tiltak mot ungdomsledighet og ledighet blant nyutdannede"
   },
   {
    "votering_id": 28656,
@@ -486674,7 +486903,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-19"
+   "date": "2026-11-19",
+   "sak_id": "200359",
+   "sak_tittel": "Representantforslag om tiltak mot ungdomsledighet og ledighet blant nyutdannede"
   },
   {
    "votering_id": 28657,
@@ -486694,7 +486925,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-19"
+   "date": "2026-11-19",
+   "sak_id": "200359",
+   "sak_tittel": "Representantforslag om tiltak mot ungdomsledighet og ledighet blant nyutdannede"
   },
   {
    "votering_id": 28658,
@@ -486714,7 +486947,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-19"
+   "date": "2026-11-19",
+   "sak_id": "200361",
+   "sak_tittel": "Representantforslag fra stortingsrepresentantene Marian Hussein, Mirell Høyer-Berntsen, Anne Lise Gjerstad Fredlund og Sunniva Holmås Eidsvoll om styrket bruk av varig lønnstilskudd for å forebygge utstøting fra arbeidslivet"
   },
   {
    "votering_id": 28659,
@@ -486734,7 +486969,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-19"
+   "date": "2026-11-19",
+   "sak_id": "200361",
+   "sak_tittel": "Representantforslag fra stortingsrepresentantene Marian Hussein, Mirell Høyer-Berntsen, Anne Lise Gjerstad Fredlund og Sunniva Holmås Eidsvoll om styrket bruk av varig lønnstilskudd for å forebygge utstøting fra arbeidslivet"
   },
   {
    "votering_id": 28660,
@@ -486744,7 +486981,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200327",
+   "sak_tittel": "Endringer i tobakksskadeloven (endringer i gebyr- og avgiftssystemet og høyere strafferammer)"
   },
   {
    "votering_id": 28661,
@@ -486764,7 +487003,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200281",
+   "sak_tittel": "Representantforslag om obligatorisk beredskapskurs for alle i vernepliktig alder som ikke gjennomfører førstegangstjenesten"
   },
   {
    "votering_id": 28662,
@@ -486774,7 +487015,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200281",
+   "sak_tittel": "Representantforslag om obligatorisk beredskapskurs for alle i vernepliktig alder som ikke gjennomfører førstegangstjenesten"
   },
   {
    "votering_id": 28663,
@@ -486784,7 +487027,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200390",
+   "sak_tittel": "Samtykke til godkjennelse av EØS-komiteens beslutning nr. 228/2026 om innlemmelse i EØS-avtalen av forordning (EU) 2023/588 om opprettelse av EUs program for sikker konnektivitet for perioden 2023–2027 og GOVSATCOM-komponenten i forordning (EU) 2021/"
   },
   {
    "votering_id": 28664,
@@ -486794,7 +487039,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200318",
+   "sak_tittel": "Riksrevisjonens undersøkelse av norsk støtte gjennom den sivile delen av Nansen-programmet"
   },
   {
    "votering_id": 28665,
@@ -486804,7 +487051,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200320",
+   "sak_tittel": "Riksrevisjonens undersøkelse av effektiviteten i forvaltningen av den norske militære støtten til Ukraina"
   },
   {
    "votering_id": 28666,
@@ -486814,7 +487063,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200353",
+   "sak_tittel": "Riksrevisjonen si undersøking av Kunnskapsdepartementet sitt arbeid for å styrkje lese-, skrive- og rekneferdigheitene hos elevane"
   },
   {
    "votering_id": 28667,
@@ -486824,7 +487075,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200297",
+   "sak_tittel": "Riksrevisjonens undersøkelse av myndighetenes arbeid med å kartlegge naturverdier og klimaeffekter som grunnlag for beslutninger i arealforvaltningen"
   },
   {
    "votering_id": 28668,
@@ -486844,7 +487097,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200325",
+   "sak_tittel": "Representantforslag om en bedre politikk for å eie bolig og få bolig- og byggebransjen i gang"
   },
   {
    "votering_id": 28669,
@@ -486864,7 +487119,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200325",
+   "sak_tittel": "Representantforslag om en bedre politikk for å eie bolig og få bolig- og byggebransjen i gang"
   },
   {
    "votering_id": 28670,
@@ -486884,7 +487141,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200325",
+   "sak_tittel": "Representantforslag om en bedre politikk for å eie bolig og få bolig- og byggebransjen i gang"
   },
   {
    "votering_id": 28671,
@@ -486904,7 +487163,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200325",
+   "sak_tittel": "Representantforslag om en bedre politikk for å eie bolig og få bolig- og byggebransjen i gang"
   },
   {
    "votering_id": 28672,
@@ -486924,7 +487185,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200325",
+   "sak_tittel": "Representantforslag om en bedre politikk for å eie bolig og få bolig- og byggebransjen i gang"
   },
   {
    "votering_id": 28673,
@@ -486944,7 +487207,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200325",
+   "sak_tittel": "Representantforslag om en bedre politikk for å eie bolig og få bolig- og byggebransjen i gang"
   },
   {
    "votering_id": 28674,
@@ -486964,7 +487229,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200325",
+   "sak_tittel": "Representantforslag om en bedre politikk for å eie bolig og få bolig- og byggebransjen i gang"
   },
   {
    "votering_id": 28675,
@@ -486984,7 +487251,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200325",
+   "sak_tittel": "Representantforslag om en bedre politikk for å eie bolig og få bolig- og byggebransjen i gang"
   },
   {
    "votering_id": 28676,
@@ -487004,7 +487273,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200325",
+   "sak_tittel": "Representantforslag om en bedre politikk for å eie bolig og få bolig- og byggebransjen i gang"
   },
   {
    "votering_id": 28677,
@@ -487024,7 +487295,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200325",
+   "sak_tittel": "Representantforslag om en bedre politikk for å eie bolig og få bolig- og byggebransjen i gang"
   },
   {
    "votering_id": 28678,
@@ -487044,7 +487317,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200325",
+   "sak_tittel": "Representantforslag om en bedre politikk for å eie bolig og få bolig- og byggebransjen i gang"
   },
   {
    "votering_id": 28679,
@@ -487054,7 +487329,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200242",
+   "sak_tittel": "Samtykke til tiltredelse til WIPO-traktatene av 20. desember 1996 om opphavsrett (WCT) og om fremføringer og fonogrammer (WPPT)"
   },
   {
    "votering_id": 28680,
@@ -487074,7 +487351,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200197",
+   "sak_tittel": "Representantforslag om styrket vern av opphavsrett i møte med kunstig intelligens"
   },
   {
    "votering_id": 28681,
@@ -487094,7 +487373,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200197",
+   "sak_tittel": "Representantforslag om styrket vern av opphavsrett i møte med kunstig intelligens"
   },
   {
    "votering_id": 28682,
@@ -487114,7 +487395,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200197",
+   "sak_tittel": "Representantforslag om styrket vern av opphavsrett i møte med kunstig intelligens"
   },
   {
    "votering_id": 28683,
@@ -487134,7 +487417,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200197",
+   "sak_tittel": "Representantforslag om styrket vern av opphavsrett i møte med kunstig intelligens"
   },
   {
    "votering_id": 28684,
@@ -487144,7 +487429,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200197",
+   "sak_tittel": "Representantforslag om styrket vern av opphavsrett i møte med kunstig intelligens"
   },
   {
    "votering_id": 28685,
@@ -487154,7 +487441,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200197",
+   "sak_tittel": "Representantforslag om styrket vern av opphavsrett i møte med kunstig intelligens"
   },
   {
    "votering_id": 28686,
@@ -487174,7 +487463,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-24"
+   "date": "2026-11-24",
+   "sak_id": "200197",
+   "sak_tittel": "Representantforslag om styrket vern av opphavsrett i møte med kunstig intelligens"
   },
   {
    "votering_id": 28687,
@@ -487184,7 +487475,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200475",
+   "sak_tittel": "Redegjørelse av utenriksministeren om viktige EU- og EØS-saker i 2026"
   },
   {
    "votering_id": 28688,
@@ -487204,7 +487497,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200322",
+   "sak_tittel": "Representantforslag om at Norge må ta sin del av ansvaret for et fritt Palestina"
   },
   {
    "votering_id": 28689,
@@ -487224,7 +487519,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200322",
+   "sak_tittel": "Representantforslag om at Norge må ta sin del av ansvaret for et fritt Palestina"
   },
   {
    "votering_id": 28690,
@@ -487244,7 +487541,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200322",
+   "sak_tittel": "Representantforslag om at Norge må ta sin del av ansvaret for et fritt Palestina"
   },
   {
    "votering_id": 28691,
@@ -487264,7 +487563,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200322",
+   "sak_tittel": "Representantforslag om at Norge må ta sin del av ansvaret for et fritt Palestina"
   },
   {
    "votering_id": 28692,
@@ -487284,7 +487585,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200380",
+   "sak_tittel": "Representantforslag om en skole å bli nysgjerrig i"
   },
   {
    "votering_id": 28693,
@@ -487304,7 +487607,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200380",
+   "sak_tittel": "Representantforslag om en skole å bli nysgjerrig i"
   },
   {
    "votering_id": 28694,
@@ -487324,7 +487629,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200380",
+   "sak_tittel": "Representantforslag om en skole å bli nysgjerrig i"
   },
   {
    "votering_id": 28695,
@@ -487344,7 +487651,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200380",
+   "sak_tittel": "Representantforslag om en skole å bli nysgjerrig i"
   },
   {
    "votering_id": 28696,
@@ -487364,7 +487673,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200380",
+   "sak_tittel": "Representantforslag om en skole å bli nysgjerrig i"
   },
   {
    "votering_id": 28697,
@@ -487384,7 +487695,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200380",
+   "sak_tittel": "Representantforslag om en skole å bli nysgjerrig i"
   },
   {
    "votering_id": 28698,
@@ -487404,7 +487717,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200357",
+   "sak_tittel": "Representantforslag om fleksibel skolestart"
   },
   {
    "votering_id": 28699,
@@ -487424,7 +487739,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200357",
+   "sak_tittel": "Representantforslag om fleksibel skolestart"
   },
   {
    "votering_id": 28700,
@@ -487444,7 +487761,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200357",
+   "sak_tittel": "Representantforslag om fleksibel skolestart"
   },
   {
    "votering_id": 28701,
@@ -487464,7 +487783,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200357",
+   "sak_tittel": "Representantforslag om fleksibel skolestart"
   },
   {
    "votering_id": 28702,
@@ -487484,7 +487805,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200357",
+   "sak_tittel": "Representantforslag om fleksibel skolestart"
   },
   {
    "votering_id": 28703,
@@ -487494,7 +487817,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200357",
+   "sak_tittel": "Representantforslag om fleksibel skolestart"
   },
   {
    "votering_id": 28704,
@@ -487514,7 +487839,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200369",
+   "sak_tittel": "Representantforslag om å styrke private barnehagers medvirkning, klageadgang og rettssikkerhet gjennom konkrete endringer i finansieringsforskriften"
   },
   {
    "votering_id": 28705,
@@ -487534,7 +487861,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200369",
+   "sak_tittel": "Representantforslag om å styrke private barnehagers medvirkning, klageadgang og rettssikkerhet gjennom konkrete endringer i finansieringsforskriften"
   },
   {
    "votering_id": 28706,
@@ -487554,7 +487883,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200369",
+   "sak_tittel": "Representantforslag om å styrke private barnehagers medvirkning, klageadgang og rettssikkerhet gjennom konkrete endringer i finansieringsforskriften"
   },
   {
    "votering_id": 28707,
@@ -487574,7 +487905,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200369",
+   "sak_tittel": "Representantforslag om å styrke private barnehagers medvirkning, klageadgang og rettssikkerhet gjennom konkrete endringer i finansieringsforskriften"
   },
   {
    "votering_id": 28708,
@@ -487584,7 +487917,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200369",
+   "sak_tittel": "Representantforslag om å styrke private barnehagers medvirkning, klageadgang og rettssikkerhet gjennom konkrete endringer i finansieringsforskriften"
   },
   {
    "votering_id": 28709,
@@ -487604,7 +487939,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200420",
+   "sak_tittel": "Representantforslag om en mer kunnskapsorientert læreplan med en styrket lærerrolle"
   },
   {
    "votering_id": 28710,
@@ -487624,7 +487961,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-11-26"
+   "date": "2026-11-26",
+   "sak_id": "200420",
+   "sak_tittel": "Representantforslag om en mer kunnskapsorientert læreplan med en styrket lærerrolle"
   },
   {
    "votering_id": 28711,
@@ -487644,7 +487983,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200454",
+   "sak_tittel": "Representantforslag om tiltak for å motarbeide tvangsekteskap og kjønnslemlestelser"
   },
   {
    "votering_id": 28712,
@@ -487664,7 +488005,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200454",
+   "sak_tittel": "Representantforslag om tiltak for å motarbeide tvangsekteskap og kjønnslemlestelser"
   },
   {
    "votering_id": 28713,
@@ -487684,7 +488027,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200454",
+   "sak_tittel": "Representantforslag om tiltak for å motarbeide tvangsekteskap og kjønnslemlestelser"
   },
   {
    "votering_id": 28714,
@@ -487704,7 +488049,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200454",
+   "sak_tittel": "Representantforslag om tiltak for å motarbeide tvangsekteskap og kjønnslemlestelser"
   },
   {
    "votering_id": 28715,
@@ -487724,7 +488071,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200454",
+   "sak_tittel": "Representantforslag om tiltak for å motarbeide tvangsekteskap og kjønnslemlestelser"
   },
   {
    "votering_id": 28716,
@@ -487744,7 +488093,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200454",
+   "sak_tittel": "Representantforslag om tiltak for å motarbeide tvangsekteskap og kjønnslemlestelser"
   },
   {
    "votering_id": 28717,
@@ -487764,7 +488115,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200454",
+   "sak_tittel": "Representantforslag om tiltak for å motarbeide tvangsekteskap og kjønnslemlestelser"
   },
   {
    "votering_id": 28718,
@@ -487784,7 +488137,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200454",
+   "sak_tittel": "Representantforslag om tiltak for å motarbeide tvangsekteskap og kjønnslemlestelser"
   },
   {
    "votering_id": 28719,
@@ -487804,7 +488159,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200454",
+   "sak_tittel": "Representantforslag om tiltak for å motarbeide tvangsekteskap og kjønnslemlestelser"
   },
   {
    "votering_id": 28720,
@@ -487824,7 +488181,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200454",
+   "sak_tittel": "Representantforslag om tiltak for å motarbeide tvangsekteskap og kjønnslemlestelser"
   },
   {
    "votering_id": 28721,
@@ -487844,7 +488203,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200454",
+   "sak_tittel": "Representantforslag om tiltak for å motarbeide tvangsekteskap og kjønnslemlestelser"
   },
   {
    "votering_id": 28722,
@@ -487864,7 +488225,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200454",
+   "sak_tittel": "Representantforslag om tiltak for å motarbeide tvangsekteskap og kjønnslemlestelser"
   },
   {
    "votering_id": 28723,
@@ -487884,7 +488247,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200298",
+   "sak_tittel": "Representantforslag om å bekjempe voldelige og ekstremistiske digitale nettverk rettet mot barn og unge"
   },
   {
    "votering_id": 28724,
@@ -487904,7 +488269,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200298",
+   "sak_tittel": "Representantforslag om å bekjempe voldelige og ekstremistiske digitale nettverk rettet mot barn og unge"
   },
   {
    "votering_id": 28725,
@@ -487924,7 +488291,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200298",
+   "sak_tittel": "Representantforslag om å bekjempe voldelige og ekstremistiske digitale nettverk rettet mot barn og unge"
   },
   {
    "votering_id": 28726,
@@ -487944,7 +488313,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200298",
+   "sak_tittel": "Representantforslag om å bekjempe voldelige og ekstremistiske digitale nettverk rettet mot barn og unge"
   },
   {
    "votering_id": 28727,
@@ -487964,7 +488335,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200298",
+   "sak_tittel": "Representantforslag om å bekjempe voldelige og ekstremistiske digitale nettverk rettet mot barn og unge"
   },
   {
    "votering_id": 28728,
@@ -487984,7 +488357,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200298",
+   "sak_tittel": "Representantforslag om å bekjempe voldelige og ekstremistiske digitale nettverk rettet mot barn og unge"
   },
   {
    "votering_id": 28729,
@@ -487994,7 +488369,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200298",
+   "sak_tittel": "Representantforslag om å bekjempe voldelige og ekstremistiske digitale nettverk rettet mot barn og unge"
   },
   {
    "votering_id": 28730,
@@ -488014,7 +488391,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200298",
+   "sak_tittel": "Representantforslag om å bekjempe voldelige og ekstremistiske digitale nettverk rettet mot barn og unge"
   },
   {
    "votering_id": 28731,
@@ -488034,7 +488413,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200284",
+   "sak_tittel": "Representantforslag om hastetiltak for å sette politiet bedre i stand til å trygge samfunnet i en usikker tid"
   },
   {
    "votering_id": 28732,
@@ -488054,7 +488435,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200284",
+   "sak_tittel": "Representantforslag om hastetiltak for å sette politiet bedre i stand til å trygge samfunnet i en usikker tid"
   },
   {
    "votering_id": 28733,
@@ -488074,7 +488457,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200284",
+   "sak_tittel": "Representantforslag om hastetiltak for å sette politiet bedre i stand til å trygge samfunnet i en usikker tid"
   },
   {
    "votering_id": 28734,
@@ -488094,7 +488479,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200284",
+   "sak_tittel": "Representantforslag om hastetiltak for å sette politiet bedre i stand til å trygge samfunnet i en usikker tid"
   },
   {
    "votering_id": 28735,
@@ -488114,7 +488501,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200284",
+   "sak_tittel": "Representantforslag om hastetiltak for å sette politiet bedre i stand til å trygge samfunnet i en usikker tid"
   },
   {
    "votering_id": 28736,
@@ -488134,7 +488523,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200303",
+   "sak_tittel": "Representantforslag om å stoppe internettrelaterte overgrep mot barn"
   },
   {
    "votering_id": 28737,
@@ -488154,7 +488545,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200303",
+   "sak_tittel": "Representantforslag om å stoppe internettrelaterte overgrep mot barn"
   },
   {
    "votering_id": 28738,
@@ -488174,7 +488567,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200303",
+   "sak_tittel": "Representantforslag om å stoppe internettrelaterte overgrep mot barn"
   },
   {
    "votering_id": 28739,
@@ -488194,7 +488589,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200303",
+   "sak_tittel": "Representantforslag om å stoppe internettrelaterte overgrep mot barn"
   },
   {
    "votering_id": 28740,
@@ -488214,7 +488611,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200303",
+   "sak_tittel": "Representantforslag om å stoppe internettrelaterte overgrep mot barn"
   },
   {
    "votering_id": 28741,
@@ -488234,7 +488633,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200303",
+   "sak_tittel": "Representantforslag om å stoppe internettrelaterte overgrep mot barn"
   },
   {
    "votering_id": 28742,
@@ -488254,7 +488655,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200356",
+   "sak_tittel": "Representantforslag om modernisering av regelverket for offentlige søkerlister"
   },
   {
    "votering_id": 28743,
@@ -488274,7 +488677,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200356",
+   "sak_tittel": "Representantforslag om modernisering av regelverket for offentlige søkerlister"
   },
   {
    "votering_id": 28744,
@@ -488294,7 +488699,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200356",
+   "sak_tittel": "Representantforslag om modernisering av regelverket for offentlige søkerlister"
   },
   {
    "votering_id": 28745,
@@ -488304,7 +488711,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200338",
+   "sak_tittel": "Riksrevisjonen si undersøking av kommunale helse- og omsorgstenester til eldre"
   },
   {
    "votering_id": 28746,
@@ -488324,7 +488733,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200337",
+   "sak_tittel": "Riksrevisjonens undersøkelse av myndighetenes arbeid med å sikre effektiv ressursbruk i offentlig sektor"
   },
   {
    "votering_id": 28747,
@@ -488334,7 +488745,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200337",
+   "sak_tittel": "Riksrevisjonens undersøkelse av myndighetenes arbeid med å sikre effektiv ressursbruk i offentlig sektor"
   },
   {
    "votering_id": 28748,
@@ -488344,7 +488757,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200385",
+   "sak_tittel": "Riksrevisjonens undersøkelse av Program Felles IKT-tjenester for departementsfellesskapet"
   },
   {
    "votering_id": 28749,
@@ -488354,7 +488769,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200340",
+   "sak_tittel": "Riksrevisjonens årsmelding 2025"
   },
   {
    "votering_id": 28750,
@@ -488364,7 +488781,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200389",
+   "sak_tittel": "Datatilsynets og Personvernnemndas årsrapportar for 2025"
   },
   {
    "votering_id": 28751,
@@ -488384,7 +488803,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200348",
+   "sak_tittel": "Representantforslag fra stortingsrepresentantene Geir Inge Lien, Ole Herman Sveian og Bengt Fasteraune om å legge ned Jernbanedirektoratet"
   },
   {
    "votering_id": 28752,
@@ -488404,7 +488825,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200348",
+   "sak_tittel": "Representantforslag fra stortingsrepresentantene Geir Inge Lien, Ole Herman Sveian og Bengt Fasteraune om å legge ned Jernbanedirektoratet"
   },
   {
    "votering_id": 28753,
@@ -488424,7 +488847,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200348",
+   "sak_tittel": "Representantforslag fra stortingsrepresentantene Geir Inge Lien, Ole Herman Sveian og Bengt Fasteraune om å legge ned Jernbanedirektoratet"
   },
   {
    "votering_id": 28754,
@@ -488444,7 +488869,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200348",
+   "sak_tittel": "Representantforslag fra stortingsrepresentantene Geir Inge Lien, Ole Herman Sveian og Bengt Fasteraune om å legge ned Jernbanedirektoratet"
   },
   {
    "votering_id": 28755,
@@ -488464,7 +488891,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200348",
+   "sak_tittel": "Representantforslag fra stortingsrepresentantene Geir Inge Lien, Ole Herman Sveian og Bengt Fasteraune om å legge ned Jernbanedirektoratet"
   },
   {
    "votering_id": 28756,
@@ -488484,7 +488913,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200348",
+   "sak_tittel": "Representantforslag fra stortingsrepresentantene Geir Inge Lien, Ole Herman Sveian og Bengt Fasteraune om å legge ned Jernbanedirektoratet"
   },
   {
    "votering_id": 28757,
@@ -488504,7 +488935,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200348",
+   "sak_tittel": "Representantforslag fra stortingsrepresentantene Geir Inge Lien, Ole Herman Sveian og Bengt Fasteraune om å legge ned Jernbanedirektoratet"
   },
   {
    "votering_id": 28758,
@@ -488524,7 +488957,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200364",
+   "sak_tittel": "Representantforslag om rammebetingelser for entusiastkjøretøy"
   },
   {
    "votering_id": 28759,
@@ -488544,7 +488979,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200364",
+   "sak_tittel": "Representantforslag om rammebetingelser for entusiastkjøretøy"
   },
   {
    "votering_id": 28760,
@@ -488564,7 +489001,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200364",
+   "sak_tittel": "Representantforslag om rammebetingelser for entusiastkjøretøy"
   },
   {
    "votering_id": 28761,
@@ -488584,7 +489023,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200365",
+   "sak_tittel": "Representantforslag om å øke vektgrensen for førerkortklasse B"
   },
   {
    "votering_id": 28762,
@@ -488604,7 +489045,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200365",
+   "sak_tittel": "Representantforslag om å øke vektgrensen for førerkortklasse B"
   },
   {
    "votering_id": 28763,
@@ -488624,7 +489067,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200365",
+   "sak_tittel": "Representantforslag om å øke vektgrensen for førerkortklasse B"
   },
   {
    "votering_id": 28764,
@@ -488644,7 +489089,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200382",
+   "sak_tittel": "Representantforslag om et nasjonalt trafikklyssystem for trygge skoleveier"
   },
   {
    "votering_id": 28765,
@@ -488664,7 +489111,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200382",
+   "sak_tittel": "Representantforslag om et nasjonalt trafikklyssystem for trygge skoleveier"
   },
   {
    "votering_id": 28766,
@@ -488684,7 +489133,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200421",
+   "sak_tittel": "Representantforslag om å redusere bompengebelastningen på E39 Mandal-Kristiansand"
   },
   {
    "votering_id": 28767,
@@ -488704,7 +489155,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200421",
+   "sak_tittel": "Representantforslag om å redusere bompengebelastningen på E39 Mandal-Kristiansand"
   },
   {
    "votering_id": 28768,
@@ -488724,7 +489177,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200421",
+   "sak_tittel": "Representantforslag om å redusere bompengebelastningen på E39 Mandal-Kristiansand"
   },
   {
    "votering_id": 28769,
@@ -488744,7 +489199,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200421",
+   "sak_tittel": "Representantforslag om å redusere bompengebelastningen på E39 Mandal-Kristiansand"
   },
   {
    "votering_id": 28770,
@@ -488764,7 +489221,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "sak_id": "200421",
+   "sak_tittel": "Representantforslag om å redusere bompengebelastningen på E39 Mandal-Kristiansand"
   },
   {
    "votering_id": 28771,
@@ -488784,7 +489243,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200230",
+   "sak_tittel": "Endringer i vass- og avløpsanleggslova m.m. (overvannsgebyr)"
   },
   {
    "votering_id": 28772,
@@ -488804,7 +489265,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200230",
+   "sak_tittel": "Endringer i vass- og avløpsanleggslova m.m. (overvannsgebyr)"
   },
   {
    "votering_id": 28773,
@@ -488824,7 +489287,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200230",
+   "sak_tittel": "Endringer i vass- og avløpsanleggslova m.m. (overvannsgebyr)"
   },
   {
    "votering_id": 28774,
@@ -488844,7 +489309,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200230",
+   "sak_tittel": "Endringer i vass- og avløpsanleggslova m.m. (overvannsgebyr)"
   },
   {
    "votering_id": 28775,
@@ -488864,7 +489331,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200230",
+   "sak_tittel": "Endringer i vass- og avløpsanleggslova m.m. (overvannsgebyr)"
   },
   {
    "votering_id": 28776,
@@ -488884,7 +489353,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200230",
+   "sak_tittel": "Endringer i vass- og avløpsanleggslova m.m. (overvannsgebyr)"
   },
   {
    "votering_id": 28777,
@@ -488904,7 +489375,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200366",
+   "sak_tittel": "Representantforslag om å styrke ytringsfriheten for lærere"
   },
   {
    "votering_id": 28778,
@@ -488924,7 +489397,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200366",
+   "sak_tittel": "Representantforslag om å styrke ytringsfriheten for lærere"
   },
   {
    "votering_id": 28779,
@@ -488944,7 +489419,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200366",
+   "sak_tittel": "Representantforslag om å styrke ytringsfriheten for lærere"
   },
   {
    "votering_id": 28780,
@@ -488964,7 +489441,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200366",
+   "sak_tittel": "Representantforslag om å styrke ytringsfriheten for lærere"
   },
   {
    "votering_id": 28781,
@@ -488984,7 +489463,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200366",
+   "sak_tittel": "Representantforslag om å styrke ytringsfriheten for lærere"
   },
   {
    "votering_id": 28782,
@@ -489004,7 +489485,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200339",
+   "sak_tittel": "Representantforslag om innføring av makspris på egenandeler knyttet til praktisk bistand"
   },
   {
    "votering_id": 28783,
@@ -489024,7 +489507,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200339",
+   "sak_tittel": "Representantforslag om innføring av makspris på egenandeler knyttet til praktisk bistand"
   },
   {
    "votering_id": 28784,
@@ -489044,7 +489529,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200339",
+   "sak_tittel": "Representantforslag om innføring av makspris på egenandeler knyttet til praktisk bistand"
   },
   {
    "votering_id": 28785,
@@ -489064,7 +489551,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200339",
+   "sak_tittel": "Representantforslag om innføring av makspris på egenandeler knyttet til praktisk bistand"
   },
   {
    "votering_id": 28786,
@@ -489084,7 +489573,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200339",
+   "sak_tittel": "Representantforslag om innføring av makspris på egenandeler knyttet til praktisk bistand"
   },
   {
    "votering_id": 28787,
@@ -489104,7 +489595,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200344",
+   "sak_tittel": "Representantforslag om å avvise innstramminger i regulering av snus"
   },
   {
    "votering_id": 28788,
@@ -489124,7 +489617,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200344",
+   "sak_tittel": "Representantforslag om å avvise innstramminger i regulering av snus"
   },
   {
    "votering_id": 28789,
@@ -489144,7 +489639,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200370",
+   "sak_tittel": "Endringer i utlendingsloven (familiegjenforening med barn m.m.)"
   },
   {
    "votering_id": 28790,
@@ -489164,7 +489661,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200370",
+   "sak_tittel": "Endringer i utlendingsloven (familiegjenforening med barn m.m.)"
   },
   {
    "votering_id": 28791,
@@ -489184,7 +489683,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200370",
+   "sak_tittel": "Endringer i utlendingsloven (familiegjenforening med barn m.m.)"
   },
   {
    "votering_id": 28792,
@@ -489204,7 +489705,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200370",
+   "sak_tittel": "Endringer i utlendingsloven (familiegjenforening med barn m.m.)"
   },
   {
    "votering_id": 28793,
@@ -489224,7 +489727,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200326",
+   "sak_tittel": "Representantforslag om å sikre videre drift av gasskraftverket i Hammerfest"
   },
   {
    "votering_id": 28794,
@@ -489244,7 +489749,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200326",
+   "sak_tittel": "Representantforslag om å sikre videre drift av gasskraftverket i Hammerfest"
   },
   {
    "votering_id": 28795,
@@ -489264,7 +489771,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200326",
+   "sak_tittel": "Representantforslag om å sikre videre drift av gasskraftverket i Hammerfest"
   },
   {
    "votering_id": 28796,
@@ -489284,7 +489793,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200326",
+   "sak_tittel": "Representantforslag om å sikre videre drift av gasskraftverket i Hammerfest"
   },
   {
    "votering_id": 28797,
@@ -489304,7 +489815,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200326",
+   "sak_tittel": "Representantforslag om å sikre videre drift av gasskraftverket i Hammerfest"
   },
   {
    "votering_id": 28798,
@@ -489324,7 +489837,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200326",
+   "sak_tittel": "Representantforslag om å sikre videre drift av gasskraftverket i Hammerfest"
   },
   {
    "votering_id": 28799,
@@ -489344,7 +489859,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200326",
+   "sak_tittel": "Representantforslag om å sikre videre drift av gasskraftverket i Hammerfest"
   },
   {
    "votering_id": 28800,
@@ -489364,7 +489881,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200343",
+   "sak_tittel": "Representantforslag om likebehandling av husholdningsforbruk i kommunale boliger i ordningene for Norgespris og strømstøtte"
   },
   {
    "votering_id": 28801,
@@ -489384,7 +489903,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200343",
+   "sak_tittel": "Representantforslag om likebehandling av husholdningsforbruk i kommunale boliger i ordningene for Norgespris og strømstøtte"
   },
   {
    "votering_id": 28802,
@@ -489404,7 +489925,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200349",
+   "sak_tittel": "Endringer i verdipapirfondloven (adgang til å inngå inntektsdelingsavtaler)"
   },
   {
    "votering_id": 28803,
@@ -489414,7 +489937,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200349",
+   "sak_tittel": "Endringer i verdipapirfondloven (adgang til å inngå inntektsdelingsavtaler)"
   },
   {
    "votering_id": 28804,
@@ -489424,7 +489949,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200349",
+   "sak_tittel": "Endringer i verdipapirfondloven (adgang til å inngå inntektsdelingsavtaler)"
   },
   {
    "votering_id": 28805,
@@ -489444,7 +489971,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200349",
+   "sak_tittel": "Endringer i verdipapirfondloven (adgang til å inngå inntektsdelingsavtaler)"
   },
   {
    "votering_id": 28806,
@@ -489464,7 +489993,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200373",
+   "sak_tittel": "Endringer i regnskapsloven mv. (forenkling)"
   },
   {
    "votering_id": 28807,
@@ -489474,7 +490005,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200373",
+   "sak_tittel": "Endringer i regnskapsloven mv. (forenkling)"
   },
   {
    "votering_id": 28808,
@@ -489484,7 +490017,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200373",
+   "sak_tittel": "Endringer i regnskapsloven mv. (forenkling)"
   },
   {
    "votering_id": 28809,
@@ -489504,7 +490039,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200292",
+   "sak_tittel": "Representantforslag om en kjønnsnøytral likestillings- og diskrimineringslov"
   },
   {
    "votering_id": 28810,
@@ -489524,7 +490061,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200292",
+   "sak_tittel": "Representantforslag om en kjønnsnøytral likestillings- og diskrimineringslov"
   },
   {
    "votering_id": 28811,
@@ -489544,7 +490083,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200292",
+   "sak_tittel": "Representantforslag om en kjønnsnøytral likestillings- og diskrimineringslov"
   },
   {
    "votering_id": 28812,
@@ -489564,7 +490105,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200332",
+   "sak_tittel": "Representantforslag regulering av prediksjonsmarkeder og styrket tilsyn"
   },
   {
    "votering_id": 28813,
@@ -489584,7 +490127,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "sak_id": "200332",
+   "sak_tittel": "Representantforslag regulering av prediksjonsmarkeder og styrket tilsyn"
   },
   {
    "votering_id": 28814,
@@ -489594,7 +490139,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200415",
+   "sak_tittel": "Finansministerens redegjørelse om regjeringens forslag til statsbudsjett og om nasjonalbudsjettet for 2027"
   },
   {
    "votering_id": 28815,
@@ -489614,7 +490161,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200449",
+   "sak_tittel": "Finansinnstillingen - nasjonalbudsjettet og statsbudsjettet 2027"
   },
   {
    "votering_id": 28816,
@@ -489634,7 +490183,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200449",
+   "sak_tittel": "Finansinnstillingen - nasjonalbudsjettet og statsbudsjettet 2027"
   },
   {
    "votering_id": 28817,
@@ -489654,7 +490205,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200449",
+   "sak_tittel": "Finansinnstillingen - nasjonalbudsjettet og statsbudsjettet 2027"
   },
   {
    "votering_id": 28818,
@@ -489674,7 +490227,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200449",
+   "sak_tittel": "Finansinnstillingen - nasjonalbudsjettet og statsbudsjettet 2027"
   },
   {
    "votering_id": 28819,
@@ -489694,7 +490249,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200449",
+   "sak_tittel": "Finansinnstillingen - nasjonalbudsjettet og statsbudsjettet 2027"
   },
   {
    "votering_id": 28820,
@@ -489714,7 +490271,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200449",
+   "sak_tittel": "Finansinnstillingen - nasjonalbudsjettet og statsbudsjettet 2027"
   },
   {
    "votering_id": 28821,
@@ -489734,7 +490293,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200449",
+   "sak_tittel": "Finansinnstillingen - nasjonalbudsjettet og statsbudsjettet 2027"
   },
   {
    "votering_id": 28822,
@@ -489754,7 +490315,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200449",
+   "sak_tittel": "Finansinnstillingen - nasjonalbudsjettet og statsbudsjettet 2027"
   },
   {
    "votering_id": 28823,
@@ -489774,7 +490337,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200449",
+   "sak_tittel": "Finansinnstillingen - nasjonalbudsjettet og statsbudsjettet 2027"
   },
   {
    "votering_id": 28824,
@@ -489794,7 +490359,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200449",
+   "sak_tittel": "Finansinnstillingen - nasjonalbudsjettet og statsbudsjettet 2027"
   },
   {
    "votering_id": 28825,
@@ -489814,7 +490381,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200449",
+   "sak_tittel": "Finansinnstillingen - nasjonalbudsjettet og statsbudsjettet 2027"
   },
   {
    "votering_id": 28826,
@@ -489834,7 +490403,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200449",
+   "sak_tittel": "Finansinnstillingen - nasjonalbudsjettet og statsbudsjettet 2027"
   },
   {
    "votering_id": 28827,
@@ -489854,7 +490425,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200449",
+   "sak_tittel": "Finansinnstillingen - nasjonalbudsjettet og statsbudsjettet 2027"
   },
   {
    "votering_id": 28828,
@@ -489874,7 +490447,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200449",
+   "sak_tittel": "Finansinnstillingen - nasjonalbudsjettet og statsbudsjettet 2027"
   },
   {
    "votering_id": 28829,
@@ -489894,7 +490469,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200449",
+   "sak_tittel": "Finansinnstillingen - nasjonalbudsjettet og statsbudsjettet 2027"
   },
   {
    "votering_id": 28830,
@@ -489904,7 +490481,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200449",
+   "sak_tittel": "Finansinnstillingen - nasjonalbudsjettet og statsbudsjettet 2027"
   },
   {
    "votering_id": 28831,
@@ -489924,7 +490503,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200360",
+   "sak_tittel": "Representantforslag om å styrke kvinners tilgang på medikamentell abort utenfor sykehus"
   },
   {
    "votering_id": 28832,
@@ -489944,7 +490525,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200360",
+   "sak_tittel": "Representantforslag om å styrke kvinners tilgang på medikamentell abort utenfor sykehus"
   },
   {
    "votering_id": 28833,
@@ -489964,7 +490547,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200360",
+   "sak_tittel": "Representantforslag om å styrke kvinners tilgang på medikamentell abort utenfor sykehus"
   },
   {
    "votering_id": 28834,
@@ -489984,7 +490569,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200360",
+   "sak_tittel": "Representantforslag om å styrke kvinners tilgang på medikamentell abort utenfor sykehus"
   },
   {
    "votering_id": 28835,
@@ -490004,7 +490591,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200360",
+   "sak_tittel": "Representantforslag om å styrke kvinners tilgang på medikamentell abort utenfor sykehus"
   },
   {
    "votering_id": 28836,
@@ -490014,7 +490603,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200388",
+   "sak_tittel": "Endringer i statsbudsjettet 2026 under Helse- og omsorgsdepartementet (utvidet bestillingsfullmakt)"
   },
   {
    "votering_id": 28837,
@@ -490024,7 +490615,9 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200386",
+   "sak_tittel": "Riksrevisjonens undersøkelse av Bane NORs eiendomsvirksomhet"
   },
   {
    "votering_id": 28838,
@@ -490034,7 +490627,2179 @@
    "cited_by": [],
    "coded_parties": [],
    "session": "2026-2027",
-   "date": "2026-12-07"
+   "date": "2026-12-07",
+   "sak_id": "200354",
+   "sak_tittel": "Meddelelse fra stortingsrepresentant Marthe Hammer i Stortingets møte 16. juni 2026 om at hun trekker tilbake forslag fra Kirsti Bergstø og seg selv om å nedsette en forskjellskommisjon, jf. Dokument 8:279 S (2025-2026)"
+  },
+  {
+   "votering_id": 28840,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen følge opp gjennomføringen av Listing Act med en redegjørelse for hvordan myndighetsoverføringen til EFTAs overvåkingsorgan praktiseres, herunder omfanget av eventuelle bindende vedtak overfor norske finansmarkedsaktører, og hvordan hensynet til nasjonal tilsynskompetanse, forholdsmessighet og rettssikkerhet ivaretas.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200375",
+   "sak_tittel": "Endringer i verdipapirhandelloven mv. (lettelser i prospekt- og verdipapirregelverket) og samtykke til deltakelse i en beslutning i EØS-komiteen om innlemmelse i EØS-avtalen av forordning (EU) 2024/2809 (S-delen)"
+  },
+  {
+   "votering_id": 28841,
+   "unanimous": false,
+   "forslag": "Stortinget samtykker til deltagelse i en beslutning i EØS-komiteen om innlemmelse i EØS-avtalen av forordning (EU) 2024/2809.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200375",
+   "sak_tittel": "Endringer i verdipapirhandelloven mv. (lettelser i prospekt- og verdipapirregelverket) og samtykke til deltakelse i en beslutning i EØS-komiteen om innlemmelse i EØS-avtalen av forordning (EU) 2024/2809 (S-delen)"
+  },
+  {
+   "votering_id": 28842,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen evaluere effekten av gjennomføringen av Listing Act i norsk rett, herunder om endringene har bidratt til reduserte administrative kostnader, raskere kapitalinnhenting og bedre tilgang til kapital for små og mellomstore bedrifter, og redegjøre for resultatene i den årlige finansmarkedsmeldingen.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200376",
+   "sak_tittel": "Endringer i verdipapirhandelloven mv. (lettelser i prospekt- og verdipapirregelverket) og samtykke til deltakelse i en beslutning i EØS-komiteen om innlemmelse i EØS-avtalen av forordning (EU) 2024/2809 (L-delen)"
+  },
+  {
+   "votering_id": 28843,
+   "unanimous": false,
+   "forslag": "om endringer i verdipapirhandelloven mv. (lettelser i prospekt- og verdipapirregelverket) I I lov 29. juni 2007 nr. 75 om verdipapirhandel gjøres følgende endringer: § 3-1 første ledd skal lyde: (1) Forordning (EU) nr. 596/2014 om markedsmisbruk (markedsmisbruksforordningen), som inntatt i EØS-avtalen vedlegg IX nr. 29a, gjelder som lov. Forordningen gjelder med tilpasningene som følger av vedlegg IX, protokoll 1 til avtalen og avtalen for øvrig, og med endringene som følger av: forordning (EU) 2016/1011 forordning (EU) 2019/2115 forordning (EU) 2023/2869 forordning (EU) 2024/2809 § 7-1 første",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200376",
+   "sak_tittel": "Endringer i verdipapirhandelloven mv. (lettelser i prospekt- og verdipapirregelverket) og samtykke til deltakelse i en beslutning i EØS-komiteen om innlemmelse i EØS-avtalen av forordning (EU) 2024/2809 (L-delen)"
+  },
+  {
+   "votering_id": 28844,
+   "unanimous": false,
+   "forslag": "om endringer i verdipapirhandelloven mv. (lettelser i prospekt- og verdipapirregelverket) I I lov 29. juni 2007 nr. 75 om verdipapirhandel gjøres følgende endringer: § 3-1 første ledd skal lyde: (1) Forordning (EU) nr. 596/2014 om markedsmisbruk (markedsmisbruksforordningen), som inntatt i EØS-avtalen vedlegg IX nr. 29a, gjelder som lov. Forordningen gjelder med tilpasningene som følger av vedlegg IX, protokoll 1 til avtalen og avtalen for øvrig, og med endringene som følger av: forordning (EU) 2016/1011 forordning (EU) 2019/2115 forordning (EU) 2023/2869 forordning (EU) 2024/2809 § 7-1 første",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200376",
+   "sak_tittel": "Endringer i verdipapirhandelloven mv. (lettelser i prospekt- og verdipapirregelverket) og samtykke til deltakelse i en beslutning i EØS-komiteen om innlemmelse i EØS-avtalen av forordning (EU) 2024/2809 (L-delen)"
+  },
+  {
+   "votering_id": 28845,
+   "unanimous": false,
+   "forslag": "Stortinget samtykker til godkjenning av EØS-komiteens beslutning nr. 243/2025 om innlemmelse i EØS-avtalen av forordning (EU) 2023/2631.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200371",
+   "sak_tittel": "Endringer i verdipapirhandelloven (europeiske grønne obligasjoner) og samtykke til godkjenning av EØS-komiteens beslutning nr. 243/2025 om innlemmelse i EØS-avtalen av forordning (EU) 2023/2631 (S-delen)"
+  },
+  {
+   "votering_id": 28846,
+   "unanimous": false,
+   "forslag": "om endringer i verdipapirhandelloven (europeiske grønne obligasjoner) I I lov 29. juni 2007 nr. 75 om verdipapirhandel gjøres følgende endringer: Kapittel 7 avsnitt III skal lyde: III. Europeiske grønne obligasjoner § 7-11 a Forordning (EU) 2023/2631 om europeiske grønne obligasjoner (1) Forordning (EU) 2023/2631 om europeiske grønne obligasjoner, som inntatt i EØS-avtalen vedlegg IX nr. 29be, gjelder som lov. Forordningen gjelder med tilpasningene som følger av vedlegg IX, protokoll 1 til avtalen og avtalen for øvrig, og med endringene som følger av forordning (EU) 2023/2869. (2) Når det i lo",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200372",
+   "sak_tittel": "Endringer i verdipapirhandelloven (europeiske grønne obligasjoner) og samtykke til godkjenning av EØS-komiteens beslutning nr. 243/2025 om innlemmelse i EØS-avtalen av forordning (EU) 2023/2631 (L-delen)"
+  },
+  {
+   "votering_id": 28847,
+   "unanimous": false,
+   "forslag": "om endringer i verdipapirhandelloven (europeiske grønne obligasjoner) I I lov 29. juni 2007 nr. 75 om verdipapirhandel gjøres følgende endringer: Kapittel 7 avsnitt III skal lyde: III. Europeiske grønne obligasjoner § 7-11 a Forordning (EU) 2023/2631 om europeiske grønne obligasjoner (1) Forordning (EU) 2023/2631 om europeiske grønne obligasjoner, som inntatt i EØS-avtalen vedlegg IX nr. 29be, gjelder som lov. Forordningen gjelder med tilpasningene som følger av vedlegg IX, protokoll 1 til avtalen og avtalen for øvrig, og med endringene som følger av forordning (EU) 2023/2869. (2) Når det i lo",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200372",
+   "sak_tittel": "Endringer i verdipapirhandelloven (europeiske grønne obligasjoner) og samtykke til godkjenning av EØS-komiteens beslutning nr. 243/2025 om innlemmelse i EØS-avtalen av forordning (EU) 2023/2631 (L-delen)"
+  },
+  {
+   "votering_id": 28848,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen gjennomføre en samlet analyse av de økonomiske og administrative konsekvensene av etableringen av felles europeisk informasjonsportal/tilgangspunkt for selskapsinformasjon (European Single Access Point – ESAP) for norske foretak, finansmarkedsaktører og offentlige myndigheter. Analysen skal omfatte direkte og indirekte etterlevelseskostnader, investeringer i tekniske løsninger, løpende driftskostnader og konsekvenser for små og mellomstore foretak. Analysen skal også synliggjøre forventede samfunnsøkonomiske gevinster og legges frem for Stortinget. | Stortinget ber r",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200377",
+   "sak_tittel": "Endringer i finansmarkedslovgivningen (etablering av felles europeisk tilgangspunkt) og samtykke til godkjenning av EØS-komiteens beslutninger nr. 303/2025, 304/2025 og 305/2025 (S-delen)"
+  },
+  {
+   "votering_id": 28849,
+   "unanimous": true,
+   "forslag": "Stortinget samtykker til godkjenning av EØS-komiteens beslutning nr. 303/2025 om innlemmelse i EØS-avtalen av Europaparlaments- og rådsforordning (EU) 2023/2859 av 13. desember 2023 om opprettelse av et felles europeisk tilgangspunkt som gir sentralisert tilgang til offentlig tilgjengelig informasjon med relevans for finansielle tjenester, kapitalmarkeder og bærekraft. | Stortinget samtykker til godkjenning av EØS-komiteens beslutning nr. 304/2025 om innlemmelse i EØS-avtalen av Europaparlaments- og rådsdirektiv (EU) 2023/2864 av 13. desember 2023 om endring av visse direktiver med hensyn til ",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200377",
+   "sak_tittel": "Endringer i finansmarkedslovgivningen (etablering av felles europeisk tilgangspunkt) og samtykke til godkjenning av EØS-komiteens beslutninger nr. 303/2025, 304/2025 og 305/2025 (S-delen)"
+  },
+  {
+   "votering_id": 28850,
+   "unanimous": true,
+   "forslag": "om endringer i finansmarkedslovgivningen (etablering av felles europeisk tilgangspunkt) I I lov 13. juni 1997 nr. 45 om allmennaksjeselskaper gjøres følgende endringer: Ny § 3-20 skal lyde: § 3-20 Tilgjengeliggjøring gjennom European Single Access Point (ESAP) (1) Informasjon som gis i samsvar med § 3-15 annet ledd og § 3-19 femte ledd, skal sendes det regulerte markedet der selskapets aksjer er tatt opp til handel, eller Finanstilsynet. Informasjonen skal gis i et datauttrekkbart eller maskinlesbart format. Det regulerte markedet eller Finanstilsynet skal sørge for tilgjengeliggjøring av info",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200378",
+   "sak_tittel": "Endringer i finansmarkedslovgivningen (etablering av felles europeisk tilgangspunkt) og samtykke til godkjenning av EØS-komiteens beslutninger nr. 303/2025, 304/2025 og 305/2025 (L-delen)"
+  },
+  {
+   "votering_id": 28851,
+   "unanimous": true,
+   "forslag": "om endringer i finansmarkedslovgivningen (etablering av felles europeisk tilgangspunkt) I I lov 13. juni 1997 nr. 45 om allmennaksjeselskaper gjøres følgende endringer: Ny § 3-20 skal lyde: § 3-20 Tilgjengeliggjøring gjennom European Single Access Point (ESAP) (1) Informasjon som gis i samsvar med § 3-15 annet ledd og § 3-19 femte ledd, skal sendes det regulerte markedet der selskapets aksjer er tatt opp til handel, eller Finanstilsynet. Informasjonen skal gis i et datauttrekkbart eller maskinlesbart format. Det regulerte markedet eller Finanstilsynet skal sørge for tilgjengeliggjøring av info",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200378",
+   "sak_tittel": "Endringer i finansmarkedslovgivningen (etablering av felles europeisk tilgangspunkt) og samtykke til godkjenning av EØS-komiteens beslutninger nr. 303/2025, 304/2025 og 305/2025 (L-delen)"
+  },
+  {
+   "votering_id": 28852,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre at departementet følger opp Skatteforsk sine høringsinnspill til den lovtekniske revisjonen av petroleumsskattelovgivningen om informasjonsgrunnlag, skjønnsfastsetting og mulig overskuddsflytting i et separat arbeid, og komme tilbake til Stortinget med dette.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200473",
+   "sak_tittel": "Petroleumsskattelovgivningen – teknisk revisjon (L-delen)"
+  },
+  {
+   "votering_id": 28853,
+   "unanimous": true,
+   "forslag": "A. om endringer i skatteloven I I lov 26. mars 1999 nr. 14 om skatt av formue og inntekt gjøres følgende endringer: § 1-1 første ledd skal lyde: (1) Denne lov gjelder a. formuesskatt til stat og kommune b. inntektsskatt til stat, fylkeskommune og kommune c. grunnrenteskatt til staten og naturressursskatt til fylkeskommune og kommune d. særskatt til staten e. tonnasjeskatt til staten § 2-3 første ledd h nr. 3 annet punktum skal lyde: Skatteplikten gjelder heller ikke for person som er skattepliktig etter første ledd k, l, m, n eller o. § 2-3 første ledd ny bokstav o skal lyde: o. formue knyttet",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200473",
+   "sak_tittel": "Petroleumsskattelovgivningen – teknisk revisjon (L-delen)"
+  },
+  {
+   "votering_id": 28854,
+   "unanimous": true,
+   "forslag": "A. om endringer i skatteloven I I lov 26. mars 1999 nr. 14 om skatt av formue og inntekt gjøres følgende endringer: § 1-1 første ledd skal lyde: (1) Denne lov gjelder a. formuesskatt til stat og kommune b. inntektsskatt til stat, fylkeskommune og kommune c. grunnrenteskatt til staten og naturressursskatt til fylkeskommune og kommune d. særskatt til staten e. tonnasjeskatt til staten § 2-3 første ledd h nr. 3 annet punktum skal lyde: Skatteplikten gjelder heller ikke for person som er skattepliktig etter første ledd k, l, m, n eller o. § 2-3 første ledd ny bokstav o skal lyde: o. formue knyttet",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200473",
+   "sak_tittel": "Petroleumsskattelovgivningen – teknisk revisjon (L-delen)"
+  },
+  {
+   "votering_id": 28855,
+   "unanimous": false,
+   "forslag": "Dokument 8:18 S (2026–2027) – Representantforslag fra stortingsrepresentantene Tom Staahle, Hilde Grande, Martin Virkesdal Jonsterhaug og Hans Andreas Limi om å styrke den finansielle robustheten til Statens pensjonsfond utland gjennom å vurdere økt diversifisering og alternative reserveaktiva – vedlegges protokollen.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200465",
+   "sak_tittel": "Representantforslag om å styrke den finansielle robustheten til Statens pensjonsfond utland gjennom å vurdere økt diversifisering og alternative reserveaktiva"
+  },
+  {
+   "votering_id": 28856,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede om Statens pensjonsfond utland bør få adgang til å investere i gull som et strategisk diversifiserings- og reserveaktivum, og vurdere en øvre ramme for en eventuell investering.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200465",
+   "sak_tittel": "Representantforslag om å styrke den finansielle robustheten til Statens pensjonsfond utland gjennom å vurdere økt diversifisering og alternative reserveaktiva"
+  },
+  {
+   "votering_id": 28857,
+   "unanimous": false,
+   "forslag": "Dokument 8:316 S (2025–2026) – Representantforslag fra stortingsrepresentantene Silje Hjemdal, Liv Gustavsen og Morgan Langfeldt om å tillate digitale lotterier for frivillige organisasjoner og idrettslag – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200367",
+   "sak_tittel": "Representantforslag om å tillate digitale lotterier for frivillige organisasjoner og idrettslag"
+  },
+  {
+   "votering_id": 28858,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen gjennomføre nødvendige forskriftsendringer samt legge frem lovforslag for Stortinget, slik at lotterier med begrenset omsetning, herunder smålotterier med omsetning inntil 200 000 kroner, kan gjennomføres digitalt av frivillige lag og organisasjoner. | Stortinget ber regjeringen gjennomføre nødvendige forskriftsendringer samt legge frem lovforslag for Stortinget, slik at nasjonale lotterier til inntekt for breddeidrett og frivillig virksomhet kan gjennomføres ved bruk av digitale løsninger. | Stortinget ber regjeringen sikre at digitale lotterier innrettes på en måte",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200367",
+   "sak_tittel": "Representantforslag om å tillate digitale lotterier for frivillige organisasjoner og idrettslag"
+  },
+  {
+   "votering_id": 28859,
+   "unanimous": false,
+   "forslag": "Dokument 8:311 S (2025–2026) – Representantforslag fra stortingsrepresentantene Abid Raja, Guri Melby og Grunde Almeland om å gi stortingsrepresentanter og regjeringsmedlemmer vigselsrett – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200362",
+   "sak_tittel": "Representantforslag om å gi stortingsrepresentanter og regjeringsmedlemmer vigselsrett"
+  },
+  {
+   "votering_id": 28860,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag om endring i ekteskapsloven § 12, slik at stortingsrepresentanter og medlemmer av statsrådet gis vigselsrett på lik linje med ordførere, varaordførere og andre kommunalt vigselsansvarlige.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200362",
+   "sak_tittel": "Representantforslag om å gi stortingsrepresentanter og regjeringsmedlemmer vigselsrett"
+  },
+  {
+   "votering_id": 28861,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen legge frem forslag om å oppheve den lovbestemte taushetsplikten i trossamfunn. Tros- og livssynssamfunn skal fortsatt kunne fastsette egne regler om fortrolighet innenfor rammene av alminnelig lovgivning. | Stortinget ber regjeringen legge frem forslag til endring i trossamfunnsloven der det går frem at ansatte og frivillige i tros- og livssynssamfunn har plikt til å melde fra til barnevernstjenesten i situasjoner som nevnt i barnevernloven § 13-2 første ledd bokstav a til e, og til å dele opplysningene med andre så langt det er nødvendig for å unngå fare for liv ell",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200351",
+   "sak_tittel": "Endringer i trossamfunnsloven mv. (taushetsplikt)"
+  },
+  {
+   "votering_id": 28862,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre at endringene i trossamfunnsloven om taushetsplikt og dens formål evalueres. Evalueringen skal påse om man treffer ønsket og hensiktsmessig personkrets i bredden av tros- og livssynssamfunnene og bør gjennomføres etter at loven har fått virke i to år. Stortinget ber regjeringen orientere Stortinget om evalueringen på egnet måte.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200351",
+   "sak_tittel": "Endringer i trossamfunnsloven mv. (taushetsplikt)"
+  },
+  {
+   "votering_id": 28863,
+   "unanimous": true,
+   "forslag": "om endringer i trossamfunnsloven mv. (taushetsplikt) I I lov 24. april 2020 nr. 31 om tros- og livssynssamfunn gjøres følgende endringer: Ny § 20 a skal lyde: § 20 a Taushetsplikt Prester i Den norske kirke, prester og religiøse ledere i registrerte trossamfunn og personer med tilsvarende funksjoner i registrerte livssynssamfunn har taushetsplikt om opplysninger som er betrodd dem i deres stilling, og som ikke er alminnelig kjent eller alminnelig tilgjengelige. Taushetsplikten gjelder tilsvarende for medhjelpere som i sin stilling har fått kunnskap om betroelser etter første ledd. Den som har ",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200351",
+   "sak_tittel": "Endringer i trossamfunnsloven mv. (taushetsplikt)"
+  },
+  {
+   "votering_id": 28864,
+   "unanimous": true,
+   "forslag": "om endringer i trossamfunnsloven mv. (taushetsplikt) I I lov 24. april 2020 nr. 31 om tros- og livssynssamfunn gjøres følgende endringer: Ny § 20 a skal lyde: § 20 a Taushetsplikt Prester i Den norske kirke, prester og religiøse ledere i registrerte trossamfunn og personer med tilsvarende funksjoner i registrerte livssynssamfunn har taushetsplikt om opplysninger som er betrodd dem i deres stilling, og som ikke er alminnelig kjent eller alminnelig tilgjengelige. Taushetsplikten gjelder tilsvarende for medhjelpere som i sin stilling har fått kunnskap om betroelser etter første ledd. Den som har ",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200351",
+   "sak_tittel": "Endringer i trossamfunnsloven mv. (taushetsplikt)"
+  },
+  {
+   "votering_id": 28865,
+   "unanimous": false,
+   "forslag": "Stortinget samtykker til godkjenning av EØS-komiteens beslutning nr. 229/2026 om innlemmelse i EØS-avtalen av forordning (EU) 2025/2643 om opprettelse av programmet for europeisk forsvarsindustri og en tiltaksramme for å sikre rettidig tilgjengelighet og forsyning av forsvarsprodukter («EDIP-forordningen»).",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200490",
+   "sak_tittel": "Samtykke til godkjenning av EØS-komiteens beslutning nr. 229/2026 om innlemmelse i EØS-avtalen av forordning (EU) 2025/2643 om opprettelse av programmet for europeisk forsvarsindustri og en tiltaksramme for å sikre rettidig tilgjengelighet og forsyni"
+  },
+  {
+   "votering_id": 28866,
+   "unanimous": false,
+   "forslag": "om rettidig tilgjengelighet og forsyning av forsvarsprodukter (forsvarsforsyningsloven) § 1 EDIP-forordningen Forordning (EU) 2025/2643 om opprettelse av programmet for europeisk forsvarsindustri og en tiltaksramme for å sikre rettidig tilgjengelighet og forsyning av forsvarsprodukter (EDIP-forordningen), som inntatt i EØS-avtalen protokoll 31 artikkel 7 nr. 17, gjelder som lov. Forordningen gjelder med tilpasningene som følger av protokoll 31 og avtalen for øvrig. § 2 Forskrifter om gjennomføring av delegerte rettsakter og gjennomføringsrettsakter Departementet kan gi forskrift om gjennomføri",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200491",
+   "sak_tittel": "Lov om rettidig tilgjengelighet og forsyning av forsvarsprodukter (forsvarsforsyningsloven) (L-delen)"
+  },
+  {
+   "votering_id": 28867,
+   "unanimous": false,
+   "forslag": "om rettidig tilgjengelighet og forsyning av forsvarsprodukter (forsvarsforsyningsloven) § 1 EDIP-forordningen Forordning (EU) 2025/2643 om opprettelse av programmet for europeisk forsvarsindustri og en tiltaksramme for å sikre rettidig tilgjengelighet og forsyning av forsvarsprodukter (EDIP-forordningen), som inntatt i EØS-avtalen protokoll 31 artikkel 7 nr. 17, gjelder som lov. Forordningen gjelder med tilpasningene som følger av protokoll 31 og avtalen for øvrig. § 2 Forskrifter om gjennomføring av delegerte rettsakter og gjennomføringsrettsakter Departementet kan gi forskrift om gjennomføri",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-08",
+   "sak_id": "200491",
+   "sak_tittel": "Lov om rettidig tilgjengelighet og forsyning av forsvarsprodukter (forsvarsforsyningsloven) (L-delen)"
+  },
+  {
+   "votering_id": 28868,
+   "unanimous": false,
+   "forslag": "Dokument 8:20 S (2026–2027) – Representantforslag fra stortingsrepresentantene Hege Bae Nyholt, Marie Sneve Martinussen, Seher Aydar og Mímir Kristjánsson om å avskaffe urimelige representantytelser – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-10",
+   "sak_id": "200468",
+   "sak_tittel": "Representantforslag om å avskaffe urimelige representantytelser"
+  },
+  {
+   "votering_id": 28869,
+   "unanimous": false,
+   "forslag": "Stortinget ber presidentskapet fremme forslag til lovendringer som reduserer nivået på godtgjøringen for stortingsrepresentanter ved langtidssykefravær over ett år, tilsvarende hvordan langtidssykemeldte i samfunnet ellers får sykepenger i maksimalt 52 uker. | Stortinget ber presidentskapet fremme forslag til lovendringer som avskaffer omstillingsytelsen for stortingsrepresentanter som etter valg ikke fortsetter på Stortinget, slik at disse ved behov for videre oppfølging etter å ha mottatt fratredelsesytelse i tre måneder henvises til Nav på samme vilkår som befolkningen for øvrig.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-10",
+   "sak_id": "200468",
+   "sak_tittel": "Representantforslag om å avskaffe urimelige representantytelser"
+  },
+  {
+   "votering_id": 28870,
+   "unanimous": true,
+   "forslag": "Avdelingssjef Birthe Aspehaug Buset ved Sivilombudets kontor oppnevnes som vikar for sivilombud Hanne Harlem frem til nytt sivilombud tiltrer.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-10",
+   "sak_id": "200565",
+   "sak_tittel": "Oppnevning av vikar for Sivilombudet"
+  },
+  {
+   "votering_id": 28871,
+   "unanimous": true,
+   "forslag": "Som medlemmer av riksvalgstyret for perioden 1. januar 2027 til 31. desember 2030 velges Jette F. Christensen, Helge Fossum, Lars Magnus Bergh, Lisa Elin Rosendahl Bech og Åsne Julsrud. | Som varamedlemmer for Jette F. Christensen og Helge Fossum for perioden 1. januar 2027 til 31. desember 2030 velges Svein Harberg og Marianne Borgen. | Som varamedlemmer for Lars Magnus Bergh, Lisa Elin Rosendahl Bech og Åsne Julsrud for perioden 1. januar 2027 til 31. desember 2030 velges Stig Åkenes Johnsen, Anne Cathrine Haug-Hustad og Gro Berge. | Som leder av riksvalgstyret for perioden 1. januar 2027 ti",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-10",
+   "sak_id": "200566",
+   "sak_tittel": "Oppnevning av riksvalgstyre for perioden 1. januar 2027 til 31. desember 2030"
+  },
+  {
+   "votering_id": 28872,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen evaluere overføringen av utlendingsinternatene fra politiet til kriminalomsorgen innen 2030.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-10",
+   "sak_id": "200417",
+   "sak_tittel": "Endringer i utlendingsloven (overføring av driften av utlendingsinternatet fra politiet til kriminalomsorgen, restriksjoner under oppholdet mv.)"
+  },
+  {
+   "votering_id": 28873,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen påse at overføringen av ansvaret for driften av utlendingsinternatet (internatet på Trandum og familieenheten på Haraldvangen) fra politiet til kriminalomsorgen fra 1. januar 2027 ikke påfører lokalt politi merutgifter. Dersom slike merutgifter oppstår, skal disse kompenseres i sin helhet.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-10",
+   "sak_id": "200417",
+   "sak_tittel": "Endringer i utlendingsloven (overføring av driften av utlendingsinternatet fra politiet til kriminalomsorgen, restriksjoner under oppholdet mv.)"
+  },
+  {
+   "votering_id": 28874,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre internerte en uforbeholden rett til å møte sin advokat og ha advokat med på møter i utlendingsinternatet som klienten anser som relevante.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-10",
+   "sak_id": "200417",
+   "sak_tittel": "Endringer i utlendingsloven (overføring av driften av utlendingsinternatet fra politiet til kriminalomsorgen, restriksjoner under oppholdet mv.)"
+  },
+  {
+   "votering_id": 28875,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre at bruken av innlåsing og isolasjon på utlendingsinternatene reduseres betraktelig sammenlignet med tidligere nivåer, og rapportere til Stortinget om resultatene av dette arbeidet ved fremleggelse av budsjettforslag for 2028. | Stortinget ber regjeringen snarest, og senest i forbindelse med gjennomføringen av EUs nye returforordning, sikre utlendingens rett til advokat ved fremstilling for hjemlandets myndigheter og rett til fritt rettsråd uten behovsprøving.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-10",
+   "sak_id": "200417",
+   "sak_tittel": "Endringer i utlendingsloven (overføring av driften av utlendingsinternatet fra politiet til kriminalomsorgen, restriksjoner under oppholdet mv.)"
+  },
+  {
+   "votering_id": 28876,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre at all forekomst av eventuell bruk av innlåsing utenfor nattestid og isolasjon på utlendingsinternatene dokumenteres og rapporteres om årlig. | Stortinget ber regjeringen komme tilbake til Stortinget med forslag til endring av utlendingsloven § 107 d slik at det fastsettes en øvre tidsgrense for utelukkelse fra fellesskap, og at det fremgår av loven at utelukkelse bare skal brukes eksepsjonelt, som siste utvei og for et kortest mulig tidsrom. | Stortinget ber regjeringen sikre at fasilitetene på Trandum og Haraldvangen er godt nok utrustet for å huse mennesker ",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-10",
+   "sak_id": "200417",
+   "sak_tittel": "Endringer i utlendingsloven (overføring av driften av utlendingsinternatet fra politiet til kriminalomsorgen, restriksjoner under oppholdet mv.)"
+  },
+  {
+   "votering_id": 28877,
+   "unanimous": false,
+   "forslag": "A. om endringer i utlendingsloven (overføring av driften av utlendingsinternatet fra politiet til kriminalomsorgen, restriksjoner under oppholdet mv.) I I lov 15. mai 2008 nr. 35 om utlendingers adgang til riket og deres opphold her gjøres følgende endringer: § 84 første ledd ny bokstav l skal lyde: l. kriminalomsorgen Ny § 84 c skal lyde: § 84 c Opplysningsplikt og unntak fra taushetsplikt for opplysninger om utlendinger i utlendingsinternat Kriminalomsorgen skal etter anmodning gi politiet opplysninger om en utlending i utlendingsinternat til bruk i sak etter loven her, herunder om forhold a",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-10",
+   "sak_id": "200417",
+   "sak_tittel": "Endringer i utlendingsloven (overføring av driften av utlendingsinternatet fra politiet til kriminalomsorgen, restriksjoner under oppholdet mv.)"
+  },
+  {
+   "votering_id": 28878,
+   "unanimous": false,
+   "forslag": "A. om endringer i utlendingsloven (overføring av driften av utlendingsinternatet fra politiet til kriminalomsorgen, restriksjoner under oppholdet mv.) I I lov 15. mai 2008 nr. 35 om utlendingers adgang til riket og deres opphold her gjøres følgende endringer: § 84 første ledd ny bokstav l skal lyde: l. kriminalomsorgen Ny § 84 c skal lyde: § 84 c Opplysningsplikt og unntak fra taushetsplikt for opplysninger om utlendinger i utlendingsinternat Kriminalomsorgen skal etter anmodning gi politiet opplysninger om en utlending i utlendingsinternat til bruk i sak etter loven her, herunder om forhold a",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-10",
+   "sak_id": "200417",
+   "sak_tittel": "Endringer i utlendingsloven (overføring av driften av utlendingsinternatet fra politiet til kriminalomsorgen, restriksjoner under oppholdet mv.)"
+  },
+  {
+   "votering_id": 28879,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre at politiets arbeid med identitetsavklaring og retur av utlendinger ikke vanskeliggjøres som følge av overføringen av driftsansvaret for utlendingsinternatet til kriminalomsorgen. Regjeringen bes komme tilbake til Stortinget på egnet måte. | Stortinget ber regjeringen utrede og fremme forslag som sikrer at kriminalomsorgen kan gjennomføre alle politiets beslutninger etter forslag til utlendingsloven § 107 i, slik Politiets utlendingsenhet har tatt til orde for i sitt høringssvar.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-10",
+   "sak_id": "200417",
+   "sak_tittel": "Endringer i utlendingsloven (overføring av driften av utlendingsinternatet fra politiet til kriminalomsorgen, restriksjoner under oppholdet mv.)"
+  },
+  {
+   "votering_id": 28880,
+   "unanimous": false,
+   "forslag": "Straffeprosessloven ny § 404 fjerde ledd skal lyde: Reglene i annet og tredje ledd gjelder ved krav om inndragning av et bestemt formuesgode. Et varsel som nevnt i annet og tredje ledd skal opplyse om hva saken gjelder, at personer som er eller kan antas å være eier, har adgang til å utøve partsrettigheter, og at inndragningskravet uansett kan bli avgjort med bindende virkning for vedkommende. | Stortinget ber regjeringen utrede og fremme de nødvendige prosessuelle reglene for å sette i kraft regler om sivilrettslig inndragning av formuesgoder med omvendt bevisbyrde, parallelt med oppfølgingen",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "split",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-10",
+   "sak_id": "200492",
+   "sak_tittel": "Endringer i straffeprosessloven mv. (prosessuelle regler for selvstendig inndragning)"
+  },
+  {
+   "votering_id": 28881,
+   "unanimous": false,
+   "forslag": "om endringer i straffeprosessloven mv. (prosessuelle regler for selvstendig inndragning) I I lov 22. mai 1981 nr. 25 om rettergangsmåten i straffesaker gjøres følgende endringer: § 216 i første ledd tredje punktum bokstav l og ny bokstav m skal lyde: l. til testing og utvikling av informasjonssystemer som skal brukes innenfor politiregisterlovens virkeområde, m. som ledd i etterforskningen av sak om selvstendig inndragning eller som bevis for krav om selvstendig inndragning, såfremt slik bruk etter sakens art og forholdene ellers ikke vil være et uforholdsmessig inngrep, og oppklaring av saken",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-10",
+   "sak_id": "200492",
+   "sak_tittel": "Endringer i straffeprosessloven mv. (prosessuelle regler for selvstendig inndragning)"
+  },
+  {
+   "votering_id": 28882,
+   "unanimous": true,
+   "forslag": "om endringer i straffeprosessloven mv. (prosessuelle regler for selvstendig inndragning) I I lov 22. mai 1981 nr. 25 om rettergangsmåten i straffesaker gjøres følgende endringer: § 216 i første ledd tredje punktum bokstav l og ny bokstav m skal lyde: l. til testing og utvikling av informasjonssystemer som skal brukes innenfor politiregisterlovens virkeområde, m. som ledd i etterforskningen av sak om selvstendig inndragning eller som bevis for krav om selvstendig inndragning, såfremt slik bruk etter sakens art og forholdene ellers ikke vil være et uforholdsmessig inngrep, og oppklaring av saken",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-10",
+   "sak_id": "200492",
+   "sak_tittel": "Endringer i straffeprosessloven mv. (prosessuelle regler for selvstendig inndragning)"
+  },
+  {
+   "votering_id": 28883,
+   "unanimous": true,
+   "forslag": "om endringer i straffeprosessloven mv. (prosessuelle regler for selvstendig inndragning) I I lov 22. mai 1981 nr. 25 om rettergangsmåten i straffesaker gjøres følgende endringer: § 216 i første ledd tredje punktum bokstav l og ny bokstav m skal lyde: l. til testing og utvikling av informasjonssystemer som skal brukes innenfor politiregisterlovens virkeområde, m. som ledd i etterforskningen av sak om selvstendig inndragning eller som bevis for krav om selvstendig inndragning, såfremt slik bruk etter sakens art og forholdene ellers ikke vil være et uforholdsmessig inngrep, og oppklaring av saken",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-10",
+   "sak_id": "200492",
+   "sak_tittel": "Endringer i straffeprosessloven mv. (prosessuelle regler for selvstendig inndragning)"
+  },
+  {
+   "votering_id": 28884,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringa komme tilbake med forslag om hvordan statsstøtte til privatskoler som er i streik kan avkortes forholdsmessig basert på antall årsverk som er tatt ut i streik.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200476",
+   "sak_tittel": "Representantforslag om organisasjonsfrihet og arbeiderrettigheter på statsstøttede private skoler"
+  },
+  {
+   "votering_id": 28885,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringa komme tilbake med forslag til endringer i privatskolelova § 4-4 som sikrer at skoleansattes krav om tariffavtale skal omfattes av denne paragrafen.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200476",
+   "sak_tittel": "Representantforslag om organisasjonsfrihet og arbeiderrettigheter på statsstøttede private skoler"
+  },
+  {
+   "votering_id": 28886,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen klargjøre hva bestemmelsen i privatskolelova §4-4 innebærer, og hvordan myndighetene skal følge opp at skoler som mottar statstilskudd, etterlever den.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200476",
+   "sak_tittel": "Representantforslag om organisasjonsfrihet og arbeiderrettigheter på statsstøttede private skoler"
+  },
+  {
+   "votering_id": 28887,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede endringer i privatskolelova som presiserer at statsstøtte forutsetter at organisasjonsfrihet og grunnleggende rettigheter i arbeidslivet er lagt til grunn samt at det er tilrettelagt for tariffavtale der de ansatte krever dette.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200476",
+   "sak_tittel": "Representantforslag om organisasjonsfrihet og arbeiderrettigheter på statsstøttede private skoler"
+  },
+  {
+   "votering_id": 28888,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sørge for at det fremgår eksplisitt av regelverket for private skoler at de skal respektere den ansattes organisasjonsfrihet og retten til lovlig arbeidskamp.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200476",
+   "sak_tittel": "Representantforslag om organisasjonsfrihet og arbeiderrettigheter på statsstøttede private skoler"
+  },
+  {
+   "votering_id": 28889,
+   "unanimous": false,
+   "forslag": "Dokument 8:22 S (2026–2027) – Representantforslag fra stortingsrepresentantene Hege Bae Nyholt, Marie Sneve Martinussen og Terje Kollbotn om organisasjonsfrihet og arbeiderrettigheter på statsstøttede private skoler – vedtas ikke.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200476",
+   "sak_tittel": "Representantforslag om organisasjonsfrihet og arbeiderrettigheter på statsstøttede private skoler"
+  },
+  {
+   "votering_id": 28890,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sørge for at Statnett og nettselskapene i løpet av våren 2027 gjennomgår både reservasjons- og kapasitetskøen og fjerner prosjekter som ikke er reelle eller tilstrekkelig modne for nettilknytning.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200427",
+   "sak_tittel": "Representantforslag om konsesjonssystem for etablering av datasentre"
+  },
+  {
+   "votering_id": 28891,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag om å avvikle førstemann til mølla-prinsippet for nettilknytning og innføre et prioriteringssystem som sikrer at husholdninger, forsvar, beredskap og eksisterende industri gis tilgang til nødvendig kraft og nettkapasitet.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200427",
+   "sak_tittel": "Representantforslag om konsesjonssystem for etablering av datasentre"
+  },
+  {
+   "votering_id": 28892,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede et norsk eller nordisk innkjøpsprogram for regnekraft, og hvordan datasentre som tildeles store kraftvolumer, kan forpliktes til å stille en avgrenset andel av kapasiteten til disposisjon for forskning, offentlige virksomheter og norsk næringsliv på definerte vilkår.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200427",
+   "sak_tittel": "Representantforslag om konsesjonssystem for etablering av datasentre"
+  },
+  {
+   "votering_id": 28893,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen, som en del av en ny politikk for datasenternæringen og annen kraftkrevende industri, fremme forslag om at alle nye prosjekter med et forventet effektuttak på 25 MW eller mer skal forelegges Stortinget før endelig tildeling av strøm- og nettkapasitet, etter modell av reglene for stortingsbehandling av investeringer innen petroleumsindustrien.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200427",
+   "sak_tittel": "Representantforslag om konsesjonssystem for etablering av datasentre"
+  },
+  {
+   "votering_id": 28894,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag til endringer som skjerper kravene i energiloven slik at nye datasentre må utrede utnyttelse av overskuddsvarme ved valg av lokalisering, legge fram plan for utnyttelse, og levere overskuddsvarme der det er teknisk og økonomisk mulig, samt utrede modeller for at næringen bidrar til infrastrukturen som trengs for å utnytte varmen.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200427",
+   "sak_tittel": "Representantforslag om konsesjonssystem for etablering av datasentre"
+  },
+  {
+   "votering_id": 28895,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede en konsesjonsordning for datasentre, med krav om medfinansiering av ny kraftproduksjon eller lokalisering i områder med tilstrekkelig kraftproduksjon og tilgjengelig nettkapasitet. | Stortinget ber regjeringen utrede modeller for hvordan vertskommuner og lokalsamfunn kan sikres en rimelig og varig andel av verdiskapingen fra datasentre. | Stortinget ber regjeringen utarbeide forslag til en panikklov etter modell av panikkloven av 1906 hvor man setter etableringen av nye datasentre på vent fram til man får en helhetlig regulering av næringen.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200427",
+   "sak_tittel": "Representantforslag om konsesjonssystem for etablering av datasentre"
+  },
+  {
+   "votering_id": 28896,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen, som en del av en ny politikk for datasenternæringen og annen kraftkrevende industri, komme med forslag om at alle nye prosjekter med et forventet effektuttak over et visst nivå skal forelegges Stortinget før endelig tildeling av strøm- og nettkapasitet, etter modell av reglene for stortingsbehandling av investeringer innen petroleumsindustrien. | Stortinget ber regjeringen utrede etablering av et statlig datasenterselskap, herunder ulike modeller for helt eller delvis statlig eierskap i strategisk viktig datasenterinfrastruktur, med sikte på å styrke nasjonal kontro",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200427",
+   "sak_tittel": "Representantforslag om konsesjonssystem for etablering av datasentre"
+  },
+  {
+   "votering_id": 28897,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen endre regelverket for tilknytning og reservasjon av nettkapasitet slik at det innføres tidsfrister, krav om dokumentert fremdrift og sikkerhetsstillelse per MW for reservasjoner, og slik at modenhetsvurderingen suppleres med en nyttevurdering der samfunnskritiske funksjoner, bidrag til ny kraftproduksjon, grønn omstilling og samlokalisering med annen industri vektlegges. | Stortinget ber regjeringen utarbeide statlige planretningslinjer for etablering av datasentre og annen arealkrevende kraftforbrukende næring, med arealnøytralitet som styrende prinsipp, føringer fo",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200427",
+   "sak_tittel": "Representantforslag om konsesjonssystem for etablering av datasentre"
+  },
+  {
+   "votering_id": 28898,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utarbeide nye regler for datasenternæringen og annet større kraftforbruk. Disse må inkludere et nasjonalt konsesjonssystem for store nye forbrukere av kraft, og nye generelle kriterier for nettilknytning som tar utgangspunkt i samfunnsnytte, og som inkluderer hensynet til natur, klima, arbeidsplasser og nasjonal kontroll over kritisk infrastruktur. | Stortinget ber regjeringen utarbeide en oppdatert digitaliseringsstrategi som blant annet vurderer behovet for nasjonal kontroll over digital infrastruktur, datalagring, kunstig intelligens og skytjenester. | Stortinget ",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200427",
+   "sak_tittel": "Representantforslag om konsesjonssystem for etablering av datasentre"
+  },
+  {
+   "votering_id": 28899,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen kartlegge hvilke norske data og hvilke samfunnskritiske funksjoner som i dag er underlagt utenlandsk jurisdiksjon gjennom eierskapet til infrastrukturen, herunder virkningen av den amerikanske CLOUD Act (The Clarifying Lawful Overseas Use of Data Act), og legge resultatet frem for Stortinget innen utgangen av 2027.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200427",
+   "sak_tittel": "Representantforslag om konsesjonssystem for etablering av datasentre"
+  },
+  {
+   "votering_id": 28900,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen vurdere om datasentre skal omfattes av sikkerhetsloven, herunder reglene om eierskapskontroll, og legge saken frem for Stortinget.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200427",
+   "sak_tittel": "Representantforslag om konsesjonssystem for etablering av datasentre"
+  },
+  {
+   "votering_id": 28901,
+   "unanimous": true,
+   "forslag": "Stortinget ber regjeringen, innen opphevelsen av Statnetts stans av tilknytning for nye datasentre, sørge for nødvendig tiltak og/eller regelverk som sikrer forsvarlig tilknytning av datasentre til nettet, og holder kontroll på utviklingen. | Stortinget ber regjeringen legge fram en stortingsmelding med en nasjonal plan for datasenterindustrien og digital suverenitet og verdiskaping så snart som mulig. | Stortinget ber regjeringen utrede hvordan store nye kraftforbrukere, herunder datasentre, skal dekke en større andel av kostnadene de påfører kraftsystemet ved nettutbygging, for å skjerme eks",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200427",
+   "sak_tittel": "Representantforslag om konsesjonssystem for etablering av datasentre"
+  },
+  {
+   "votering_id": 28902,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede en nasjonal konsesjonsordning for datasentre som skal bidra til kontrollert vekst og samfunnsnyttige datasentre, og innhente erfaringer fra andre land som har jobbet med ulike reguleringsinnretninger, herunder den finske ordningen. Regjeringen bes legge fram hovedtrekkene i den nye reguleringen og nødvendige lovendringer så snart som mulig.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200427",
+   "sak_tittel": "Representantforslag om konsesjonssystem for etablering av datasentre"
+  },
+  {
+   "votering_id": 28903,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede, med sikte på å innføre, hvordan datasentre selv skal bygge, finansiere eller frigjøre ny kraftproduksjon i annen virksomhet for å dekke sitt økte kraftbehov, med sikte på innføring i løpet av 2027. | Stortinget ber regjeringen utrede hvordan det ved tildeling av ny nettkapasitet til særskilt store kraftuttak bør stilles vilkår om at kraftforbrukeren selv dekker deler av kraftbehovet gjennom ny kraftproduksjon, så snart som mulig og seinest i løpet av 2027. | Stortinget ber regjeringen vurdere hvordan kommuner som sier ja til nytt stort forbruk, herunder datas",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200427",
+   "sak_tittel": "Representantforslag om konsesjonssystem for etablering av datasentre"
+  },
+  {
+   "votering_id": 28904,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede hvilke krav som skal stilles til datasentre for å sikre trygg tilknytning til nettet, bidra med fleksibilitet og redusere systemkostnadene, med sikte på innføring innen 1. august 2027.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200427",
+   "sak_tittel": "Representantforslag om konsesjonssystem for etablering av datasentre"
+  },
+  {
+   "votering_id": 28905,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre at utbygginger av datasentre der endelig investeringsbeslutning ble fattet før 6. mai 2026, fortsatt skal regnes som alminnelig forsyning i konsesjonskraftordningen. Stortinget forutsetter at overgangsordningen regjeringen har varslet, gjennomføres.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200427",
+   "sak_tittel": "Representantforslag om konsesjonssystem for etablering av datasentre"
+  },
+  {
+   "votering_id": 28906,
+   "unanimous": true,
+   "forslag": "Stortinget ber regjeringen utrede og fremme forslag til skjerpede åpenhetskrav for datasentre, herunder hvilke rapporteringskrav som er nødvendige for å gi relevante myndigheter oversikt over underleverandører, reelt eierskap, kunder og hva regnekraften brukes til. | Stortinget ber regjeringen vurdere hvordan eksisterende virkemidler, herunder sikkerhetsloven og ekomloven, kan brukes for å ivareta nasjonal kontroll med datasentre av betydning for samfunnskritiske funksjoner, og foreslå nødvendige endringer. | Stortinget ber regjeringen utrede hvordan nasjonal sikkerhet og kritiske tjenester ka",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200427",
+   "sak_tittel": "Representantforslag om konsesjonssystem for etablering av datasentre"
+  },
+  {
+   "votering_id": 28907,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringa leggje fram forslag om å gjeninnføre eigedomsskatten på produksjonsutstyr og installasjonar i verk og bruk («maskinskatten»), anten generelt eller særskilt for datasenter, slik at vertskommunane kan få inntekter frå anlegga.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200381",
+   "sak_tittel": "Representantforslag om en nasjonal strategi for datasenterindustrien"
+  },
+  {
+   "votering_id": 28908,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringa føreslå å lovfeste konsesjonsplikt for større datasenter, med krav som skal fastsettjast av Stortinget. Plikta skal gjelde nye og eksisterande anlegg, prosjekt i kø, utviding, eigarskifte og bruksendring, og styresmaktene skal kunne seie nei. | Stortinget ber regjeringa sørgje for at datasenter berre får konsesjon når eigarskap, kontroll og jurisdiksjon er dokumentert, og at anlegg der utanlandsk lov kan krevje utlevering av data eller stans i tenester, kan nektast konsesjon. Alle konsesjonar skal ha vilkår om at anlegget kan påleggjast å prioritere norske behov i ei ",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200381",
+   "sak_tittel": "Representantforslag om en nasjonal strategi for datasenterindustrien"
+  },
+  {
+   "votering_id": 28909,
+   "unanimous": true,
+   "forslag": "Dokument 8:321 S (2025–2026) – Representantforslag fra stortingsrepresentantene Kari Sofie Bjørnsen, Mahmoud Farahmand, Bård Ludvig Thorheim, Mudassar Kapur, Tage Pettersen og Aleksander Stokkebø om en nasjonal strategi for datasenterindustrien – vert lagt ved møteboka.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200381",
+   "sak_tittel": "Representantforslag om en nasjonal strategi for datasenterindustrien"
+  },
+  {
+   "votering_id": 28910,
+   "unanimous": false,
+   "forslag": "Lov om god handelsskikk i dagligvarekjeden ny § 6 c skal lyde: § 6 c Forbud mot å gjennomføre visse betalinger Det er forbudt å kreve betalinger som ikke har en direkte sammenheng med salget av en dagligvare eller en annen ytelse.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200405",
+   "sak_tittel": "Endringer i lov om god handelsskikk i dagligvarekjeden mv. (presiseringer i god handelsskikk-standarden mv.)"
+  },
+  {
+   "votering_id": 28911,
+   "unanimous": false,
+   "forslag": "Lov om god handelsskikk i dagligvarekjeden ny § 6 d skal lyde: § 6 d Likebehandling av merkevarer Dagligvarekjeder skal ikke gjennom påslag, kalkyler, sortiment, hylleplassering eller annen behandling i grossistleddet eller butikkleddet gi egne merkevarer usaklige eller uforholdsmessige fordeler overfor konkurrerende uavhengige merkevarer. Forskjellsbehandling skal bygge på objektive og dokumenterbare forhold. Dagligvarekjeder skal ikke stille som vilkår for å ta inn eller beholde en leverandørs produkter at leverandøren også produserer eller leverer egne merkevarer for kjeden.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200405",
+   "sak_tittel": "Endringer i lov om god handelsskikk i dagligvarekjeden mv. (presiseringer i god handelsskikk-standarden mv.)"
+  },
+  {
+   "votering_id": 28912,
+   "unanimous": false,
+   "forslag": "Lov om god handelsskikk i dagligvarekjeden § 9 skal lyde: § 9 Vern mot etterligninger Næringsdrivende i dagligvarebransjen må ikke anvende etterlignende kjennetegn, produkter, kataloger, reklamemidler eller andre frambringelser i strid med markedsføringsloven §§ 25 og 30.»",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200405",
+   "sak_tittel": "Endringer i lov om god handelsskikk i dagligvarekjeden mv. (presiseringer i god handelsskikk-standarden mv.)"
+  },
+  {
+   "votering_id": 28913,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede konsekvensene av en regulering som foreslått i § 6 a i lov om god handelsskikk, herunder konsekvensene for forbrukerpriser, konkurransen og avtaleforhandlingene i dagligvaremarkedet, bestemmelsens håndhevbarhet samt virkninger for små og store leverandører. Regjeringen bes komme tilbake til Stortinget på egnet måte før en slik regulering eventuelt innføres.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200405",
+   "sak_tittel": "Endringer i lov om god handelsskikk i dagligvarekjeden mv. (presiseringer i god handelsskikk-standarden mv.)"
+  },
+  {
+   "votering_id": 28914,
+   "unanimous": false,
+   "forslag": "om endringer i lov om god handelsskikk i dagligvarekjeden mv. (presiseringer i god handelsskikk-standarden mv.) I I lov 17. april 2020 nr. 29 om god handelsskikk i dagligvarekjeden gjøres følgende endringer: Lovens tittel skal lyde: Lov om god handelsskikk i dagligvarebransjen § 2 første ledd bokstav b skal lyde: b. for salg til storhusholdning, kiosk, bensinstasjoner og servicehandel. Ny § 6 a skal lyde: § 6 a Rimelig forhold mellom betalinger og tjenesteleveranser Betalinger og rabatter for tjenesteleveranser skal stå i et rimelig forhold til verdien av leveransen og i størst mulig grad følg",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200405",
+   "sak_tittel": "Endringer i lov om god handelsskikk i dagligvarekjeden mv. (presiseringer i god handelsskikk-standarden mv.)"
+  },
+  {
+   "votering_id": 28915,
+   "unanimous": false,
+   "forslag": "om endringer i lov om god handelsskikk i dagligvarekjeden mv. (presiseringer i god handelsskikk-standarden mv.) I I lov 17. april 2020 nr. 29 om god handelsskikk i dagligvarekjeden gjøres følgende endringer: Lovens tittel skal lyde: Lov om god handelsskikk i dagligvarebransjen § 2 første ledd bokstav b skal lyde: b. for salg til storhusholdning, kiosk, bensinstasjoner og servicehandel. Ny § 6 a skal lyde: § 6 a Rimelig forhold mellom betalinger og tjenesteleveranser Betalinger og rabatter for tjenesteleveranser skal stå i et rimelig forhold til verdien av leveransen og i størst mulig grad følg",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200405",
+   "sak_tittel": "Endringer i lov om god handelsskikk i dagligvarekjeden mv. (presiseringer i god handelsskikk-standarden mv.)"
+  },
+  {
+   "votering_id": 28916,
+   "unanimous": true,
+   "forslag": "om endringer i lov om god handelsskikk i dagligvarekjeden mv. (presiseringer i god handelsskikk-standarden mv.) I I lov 17. april 2020 nr. 29 om god handelsskikk i dagligvarekjeden gjøres følgende endringer: Lovens tittel skal lyde: Lov om god handelsskikk i dagligvarebransjen § 2 første ledd bokstav b skal lyde: b. for salg til storhusholdning, kiosk, bensinstasjoner og servicehandel. Ny § 6 a skal lyde: § 6 a Rimelig forhold mellom betalinger og tjenesteleveranser Betalinger og rabatter for tjenesteleveranser skal stå i et rimelig forhold til verdien av leveransen og i størst mulig grad følg",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200405",
+   "sak_tittel": "Endringer i lov om god handelsskikk i dagligvarekjeden mv. (presiseringer i god handelsskikk-standarden mv.)"
+  },
+  {
+   "votering_id": 28917,
+   "unanimous": true,
+   "forslag": "om endringer i lov om god handelsskikk i dagligvarekjeden mv. (presiseringer i god handelsskikk-standarden mv.) I I lov 17. april 2020 nr. 29 om god handelsskikk i dagligvarekjeden gjøres følgende endringer: Lovens tittel skal lyde: Lov om god handelsskikk i dagligvarebransjen § 2 første ledd bokstav b skal lyde: b. for salg til storhusholdning, kiosk, bensinstasjoner og servicehandel. Ny § 6 a skal lyde: § 6 a Rimelig forhold mellom betalinger og tjenesteleveranser Betalinger og rabatter for tjenesteleveranser skal stå i et rimelig forhold til verdien av leveransen og i størst mulig grad følg",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200405",
+   "sak_tittel": "Endringer i lov om god handelsskikk i dagligvarekjeden mv. (presiseringer i god handelsskikk-standarden mv.)"
+  },
+  {
+   "votering_id": 28918,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag om en ordning som sikrer at også lokale tillitsvalgte blir hørt før en arbeidskonflikt blir stanset på grunn av fare for liv og helse.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200519",
+   "sak_tittel": "Lov om lønnsnemndbehandling av arbeidstvisten mellom Fagforbundet/LO og NHO Geneo/NHO i forbindelse med tariffrevisjonen 2026 av Overenskomst 453 – Blindeforbundet, barnevern, asylmottak, kino, m.fl."
+  },
+  {
+   "votering_id": 28919,
+   "unanimous": true,
+   "forslag": "om lønnsnemndbehandling av arbeidstvisten mellom Fagforbundet/LO og NHO Geneo / NHO i forbindelse med tariffrevisjonen 2026 av Overenskomst 453 – Blindeforbundet, barnevern, asylmottak, kino, m.fl. § 1 Tvisten mellom Fagforbundet/LO og NHO Geneo / NHO i forbindelse med tariffrevisjonen 2026 av Overenskomst 453 – Blindeforbundet, barnevern, asylmottak, kino, m.fl. skal avgjøres av Rikslønnsnemnda. § 2 Det er forbudt å iverksette eller opprettholde arbeidsstans, jf. lov 27. januar 2012 nr. 9 om arbeidstvister (arbeidstvistloven) § 1 bokstav f og g, for å løse tvisten. Reglene i lov 27. januar 20",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200519",
+   "sak_tittel": "Lov om lønnsnemndbehandling av arbeidstvisten mellom Fagforbundet/LO og NHO Geneo/NHO i forbindelse med tariffrevisjonen 2026 av Overenskomst 453 – Blindeforbundet, barnevern, asylmottak, kino, m.fl."
+  },
+  {
+   "votering_id": 28920,
+   "unanimous": true,
+   "forslag": "om lønnsnemndbehandling av arbeidstvisten mellom Fagforbundet/LO og NHO Geneo / NHO i forbindelse med tariffrevisjonen 2026 av Overenskomst 453 – Blindeforbundet, barnevern, asylmottak, kino, m.fl. § 1 Tvisten mellom Fagforbundet/LO og NHO Geneo / NHO i forbindelse med tariffrevisjonen 2026 av Overenskomst 453 – Blindeforbundet, barnevern, asylmottak, kino, m.fl. skal avgjøres av Rikslønnsnemnda. § 2 Det er forbudt å iverksette eller opprettholde arbeidsstans, jf. lov 27. januar 2012 nr. 9 om arbeidstvister (arbeidstvistloven) § 1 bokstav f og g, for å løse tvisten. Reglene i lov 27. januar 20",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200519",
+   "sak_tittel": "Lov om lønnsnemndbehandling av arbeidstvisten mellom Fagforbundet/LO og NHO Geneo/NHO i forbindelse med tariffrevisjonen 2026 av Overenskomst 453 – Blindeforbundet, barnevern, asylmottak, kino, m.fl."
+  },
+  {
+   "votering_id": 28921,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre at nye straffebestemmelser mot negativ sosial kontroll skiller tydelig mellom straffbare handlinger og lovlig religiøs oppdragelse, og ivaretar foreldreretten, religionsfriheten og retten til trosopplæring.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200425",
+   "sak_tittel": "Representantforslag om å forby koranskoler med overnatting og innføre nytt straffebud mot negativ sosial kontroll"
+  },
+  {
+   "votering_id": 28922,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen legge frem forslag som gir statsforvalteren rett og plikt til å drive tilsyn med alle sider av trossamfunns virksomhet, også fysiske kontroller og spesielt med hensyn til tilbud og ordninger som involverer barn og unge.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200425",
+   "sak_tittel": "Representantforslag om å forby koranskoler med overnatting og innføre nytt straffebud mot negativ sosial kontroll"
+  },
+  {
+   "votering_id": 28923,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag om nye og innskjerpede straffebestemmelser for å motvirke alvorlig negativ sosial kontroll, herunder tvang, trusler og praksiser som innebærer reell frihetsberøvelse av barn og unge i lukkede trossamfunn. Lovforslagene skal særskilt inneholde: a. Straffebud som gjelder bl.a. tvang, trusler, mishandling og frihetsberøvelse i nære relasjoner, og som treffer systematiske kontrollmønstre i kollektive miljøer som i dag ikke fanges opp av straffeloven som enkelthendelser. b. Presisering av kvalifiserende omstendigheter når handlingene rammer mindreårige, bes",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200425",
+   "sak_tittel": "Representantforslag om å forby koranskoler med overnatting og innføre nytt straffebud mot negativ sosial kontroll"
+  },
+  {
+   "votering_id": 28924,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen fremme forslag til nødvendige lovendringer med sikte på å forby faste etter-skole-tilbud med overnatting over lengre tid for å forhindre segregering, parallellsamfunn, negativ sosial kontroll eller radikalisering. | Stortinget ber regjeringen sikre at kommunene og statsforvalteren har hjemmel til både å føre fysiske tilsyn og dokumenttilsyn med og å stanse virksomheter og fritidsaktiviteter rettet mot barn og unge, som anses å ha en klart integreringshemmende effekt, innenfor rammen av tros- og forsamlingsfriheten.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200425",
+   "sak_tittel": "Representantforslag om å forby koranskoler med overnatting og innføre nytt straffebud mot negativ sosial kontroll"
+  },
+  {
+   "votering_id": 28925,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen invitere partene i arbeidslivet til en prosess for å diskutere og vurdere mulighetene for å inngå avtaler om turnusordninger med langvakter, rammer for arbeidstid og løsninger for helgevakter i tråd med lovverkets krav til forsvarlig arbeidsmiljø og en helsefremmende arbeidssituasjon. Dersom partene ikke kommer frem til en slik enighet innen oktober 2027, skal regjeringen gå gjennom bestemmelsene i arbeidsmiljøloven om arbeidstid og komme tilbake til Stortinget på egnet måte. | Stortinget ber regjeringen ha som mål at alle nye stillinger i helse- og omsorgssektoren b",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200350",
+   "sak_tittel": "Helsepersonellplan 2040"
+  },
+  {
+   "votering_id": 28926,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen styrke karrieremulighetene til helsepersonell gjennom å la private og ideelle aktører få bidra mer, både med utdanning, praksisplasser og karriereveier. | Stortinget ber regjeringen innføre flere helsetjenester i apotek og utrede og innføre en norsk versjon av Pharmacy First etter modell fra Storbritannia. Stortinget ber regjeringen legge frem en slik utredning i løpet av høsten 2027. | Stortinget ber regjeringen sette i gang et større nasjonalt prosjekt for å få til mer og bedre oppgavedeling i helse- og omsorgstjenesten og invitere inn alle relevante aktører for å ",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200350",
+   "sak_tittel": "Helsepersonellplan 2040"
+  },
+  {
+   "votering_id": 28927,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen kartlegge språkferdighetene til ansatte i primær- og spesialisthelsetjenesten og etter kartleggingen tilby norskopplæring til ansatte som viser seg å ha for svake norskkunnskaper, samt i etterkant av opplæringen stille krav om at norsktest må være bestått senest innen 1. juli 2029 for å ha en stilling med pasientkontakt. | Stortinget ber regjeringen redusere saksbehandlingstiden for autorisasjon av helsepersonell utdannet utenfor EØS, slik at denne normalt ikke overstiger seks måneder, men samtidig ivareta behovet for tilstrekkelig kvalitetssikret autorisasjon. | Sto",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200350",
+   "sak_tittel": "Helsepersonellplan 2040"
+  },
+  {
+   "votering_id": 28928,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sørge for at private og ideelle aktører får bidra med praksisplasser i utdanningen av helsepersonell. | Stortinget ber regjeringen innen 2028 åpne for synsundersøkelser hos optiker for barn etter henvisning fra fastlege eller helsesykepleier og innføre begrenset rekvireringsrett for optikere der det er faglig forsvarlig. | Stortinget ber regjeringen i løpet av 2027 innføre helsetjenester i apotek der det er faglig forsvarlig og gir bærekraftig bruk av personell, samt arbeide videre med å innføre Pharamacy First etter modell fra Storbritannia.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "split",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200350",
+   "sak_tittel": "Helsepersonellplan 2040"
+  },
+  {
+   "votering_id": 28929,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen legge frem forslag til Stortinget om å lovfeste kravet om å ha bestått norsktest på minimum B1-nivå for å ha pasientkontakt i helsevesenet og bestått norsktest på B2-nivå for stillinger som krever høyere utdanning. Lovendringen skal senest tre i kraft 1. juli 2028 med en overgangsperiode frem til 1. juli 2029. | Stortinget ber regjeringen gjeninnføre karakterkravet med gjennomsnittskarakter på 3 eller bedre i matematikk og norsk for opptak til sykepleierutdanningen fra og med studieåret 2027/2028. | Stortinget ber regjeringen sørge for at det ikke innføres kjønnskvot",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "mot",
+    "h": "for",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200350",
+   "sak_tittel": "Helsepersonellplan 2040"
+  },
+  {
+   "votering_id": 28930,
+   "unanimous": true,
+   "forslag": "Stortinget ber regjeringen i løpet av 2027 forberede grunnlaget for en opptrapping av utdanning innen helseyrker av nasjonal betydning der man i dag utdanner mange i utlandet, som farmasøyter, psykologer og tannleger, og komme tilbake til Stortinget på egnet måte. | Stortinget ber regjeringen videreføre en opptrapping av utdanningsplasser innen medisin i Norge, og legger til grunn at andelen nasjonalt utdannede medisinstudenter blir 80 pst., og ber regjeringen komme tilbake med oppdaterte anslag for det totale behovet i årlig melding. | Stortinget ber regjeringen i løpet av 2027 kartlegge og s",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200350",
+   "sak_tittel": "Helsepersonellplan 2040"
+  },
+  {
+   "votering_id": 28931,
+   "unanimous": true,
+   "forslag": "Stortinget ber regjeringen ta initiativ til at alle kommuner kartlegger hva som er helsefaglige og ikke-helsefaglige oppgaver i helse- og omsorgstjenestene, for å legge til rette for riktig ansvars- og oppgavedeling og rekruttering til helse- og omsorgstjenestene. | Stortinget ber regjeringen sørge for at det etableres mentorordninger og strukturerte introduksjonsprogram for nyutdannet og nyansatt helsepersonell i helseforetakene, og at omstillingstilskuddet kan benyttes til dette i kommunene. | Stortinget ber regjeringen etablere en nasjonal modell for å ta dokumenterte personellbesparende lø",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200350",
+   "sak_tittel": "Helsepersonellplan 2040"
+  },
+  {
+   "votering_id": 28932,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sørge for at modeller for økt grunnbemanning i helse- og omsorgssektoren beregnes med forventet fravær, der en også kan flytte midler fra vikarbudsjett til faste stillinger. Videre at alternative arbeidstidsordninger som ønsketurnus og hele stillinger etableres i alle helseforetak og på alle sykehus i løpet av 2027. I tillegg skal omstillingstilskuddet kunne benyttes til å sette i verk slike modeller for økt grunnbemanning i kommunene.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200350",
+   "sak_tittel": "Helsepersonellplan 2040"
+  },
+  {
+   "votering_id": 28933,
+   "unanimous": true,
+   "forslag": "Stortinget ber regjeringen sette ned en tverrsektoriell arbeidsgruppe som i løpet av 2027 skal vurdere kvalitet og kapasitet i praksis i grunnutdanningene i helse- og omsorgssektoren. Arbeidsgruppen skal blant annet se på mer spredning av praksis gjennom året og vurdere forslag til finansiering av praksis i både sykehus og kommuner og hvordan gjennomføringen av praksisen kan bedres og frafallet reduseres. | Stortinget ber regjeringen innen 2029 åpne for synsundersøkelser med trygderefusjon hos optiker for barn etter henvisning fra fastlege eller helsesykepleier, såfremt dette er faglig forsvar",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200350",
+   "sak_tittel": "Helsepersonellplan 2040"
+  },
+  {
+   "votering_id": 28934,
+   "unanimous": true,
+   "forslag": "Stortinget ber regjeringen måle brukervennlighet gjennom en nasjonal indikator, og utarbeide anbefalinger til helsevirksomhetene om brukertesting. | Stortinget ber regjeringen utvide veilednings- og godkjenningsordningen for helseteknologi til å aktivt bistå virksomhetene i sektoren med kvalitetssikret evaluering av brukervennlighet og effektivitet.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200350",
+   "sak_tittel": "Helsepersonellplan 2040"
+  },
+  {
+   "votering_id": 28935,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen legge fram en årlig sak for Stortinget for oppfølging av helsepersonellplan 2040, som bygger på arbeidet til den nasjonale partssammensatte styringsgruppen, den årlige statusrapporten og enigheten i Stortinget mellom Arbeiderpartiet, Sosialistisk Venstreparti, Senterpartiet, Rødt, Miljøpartiet De Grønne, Kristelig Folkeparti og Venstre ved behandlingen av planen. | Stortinget ber regjeringen om at det med bakgrunn i kartleggingen av behov for språkopplæring i helse- og omsorgssektoren skal tilrettelegges for at det tilbys norskopplæring og opplæring i norsk helseterm",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200350",
+   "sak_tittel": "Helsepersonellplan 2040"
+  },
+  {
+   "votering_id": 28936,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen ta et initiativ for at partene i helse- og omsorgssektoren setter i gang en prosess for å diskutere og vurdere mulighetene for blant annet å inngå avtaler om turnusordninger med langvakter, rammer for arbeidstid og løsninger for helgevakter, som samtidig er i tråd med lovverkets krav til forsvarlig arbeidsmiljø og en helsefremmende arbeidssituasjon. Arbeidsgiversiden og arbeidstakersiden må vurdere hva som er tilstrekkelig kompensasjon for ulempe, og dersom partene ikke kommer frem til en slik enighet, skal regjeringen komme tilbake til Stortinget på egnet måte med e",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200350",
+   "sak_tittel": "Helsepersonellplan 2040"
+  },
+  {
+   "votering_id": 28937,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utarbeide en tiltaksplan innen utløpet av 2027 som gjør det forsvarlig med avvikling av unntaket fra innleiereglene for helse- og omsorgssektoren, slik at endringene er gjennomført senest innen 2028, og komme tilbake til Stortinget på egnet vis.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200350",
+   "sak_tittel": "Helsepersonellplan 2040"
+  },
+  {
+   "votering_id": 28938,
+   "unanimous": true,
+   "forslag": "Meld. St. 11 (2025–2026) – Helsepersonellplan 2040 – vedlegges protokollen.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200350",
+   "sak_tittel": "Helsepersonellplan 2040"
+  },
+  {
+   "votering_id": 28939,
+   "unanimous": true,
+   "forslag": "Stortinget ber regjeringen i videreutviklingen av helseledelse i Norge følge opp en trinnvis implementering av hovedlinjene i Magnet-modellen og Pathway to Excellence, der en i 2027 inviterer utvalgte helseforetak og kommuner til full implementering av metodikken.",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200350",
+   "sak_tittel": "Helsepersonellplan 2040"
+  },
+  {
+   "votering_id": 28940,
+   "unanimous": false,
+   "forslag": "om endringar i lov om medisinsk utstyr (gjennomføring av forordning (EU) 2024/568 om gebyrer og avgifter som skal betales til Det europeiske legemiddelbyrå (EMA)) I I lov 7. mai 2020 nr. 37 om medisinsk utstyr skal § 1 første ledd lyde: Forordning (EU) 2017/745 om medisinsk utstyr, som inntatt i EØS-avtalen vedlegg II, kapittel XXX nr. 11, gjelder som lov. Forordningen gjelder med tilpasninger som følger av vedlegg II, protokoll 1 til avtalen og avtalen for øvrig, og med endringene som følger av forordning (EU) 2020/561 forordning (EU) 2023/502 forordning (EU) 2023/607 forordning (EU) 2023/219",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200404",
+   "sak_tittel": "Endringar i lov om medisinsk utstyr (gjennomføring av forordning (EU) 2024/568 om gebyrer og avgifter som skal betales til Det europeiske legemiddelbyrå (EMA))"
+  },
+  {
+   "votering_id": 28941,
+   "unanimous": false,
+   "forslag": "om endringar i lov om medisinsk utstyr (gjennomføring av forordning (EU) 2024/568 om gebyrer og avgifter som skal betales til Det europeiske legemiddelbyrå (EMA)) I I lov 7. mai 2020 nr. 37 om medisinsk utstyr skal § 1 første ledd lyde: Forordning (EU) 2017/745 om medisinsk utstyr, som inntatt i EØS-avtalen vedlegg II, kapittel XXX nr. 11, gjelder som lov. Forordningen gjelder med tilpasninger som følger av vedlegg II, protokoll 1 til avtalen og avtalen for øvrig, og med endringene som følger av forordning (EU) 2020/561 forordning (EU) 2023/502 forordning (EU) 2023/607 forordning (EU) 2023/219",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200404",
+   "sak_tittel": "Endringar i lov om medisinsk utstyr (gjennomføring av forordning (EU) 2024/568 om gebyrer og avgifter som skal betales til Det europeiske legemiddelbyrå (EMA))"
+  },
+  {
+   "votering_id": 28942,
+   "unanimous": false,
+   "forslag": "Stortinget samtykker til godkjenning av EØS-komiteen si avgjerd nr. 70/2026 om innlemming i EØS-avtalen av forordning (EU) 2024/568.",
+   "parties": {
+    "ap": "for",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200403",
+   "sak_tittel": "Samtykke til godkjenning av EØS-komiteen si avgjerd nr. 70/2026 om innlemming av forordninga i EØS-avtalen (S-delen)"
+  },
+  {
+   "votering_id": 28943,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede hvordan beredskapshensyn, jurisdiksjon over data og avhengighet av utenlandske skytjenester ivaretas i den videre utviklingen av nasjonale e-helseløsninger, og legge fram en nasjonal strategi for å styrke digital suverenitet og nasjonal kontroll over kritisk digital infrastruktur i helse- og omsorgstjenesten innen våren 2027. | Stortinget ber regjeringen prioritere arbeidet med en nasjonal skytjeneste innen utgangen av 2027 og sikre at helsetjenesten er en del av dette arbeidet. Datalagring skal være under nasjonal kontroll og programvare under norsk jurisdiks",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "mot",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200368",
+   "sak_tittel": "Representantforslag om digital suverenitet og nasjonal kontroll over digital helseinfrastruktur"
+  },
+  {
+   "votering_id": 28944,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre at fagorganisasjonene, kommunesektoren og pasientorganisasjoner gis en sentral rolle i utviklingen av framtidens digitale helsetjenester, særlig felles og sektorovergripende elektroniske pasientjournalsystemer.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "mot",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200368",
+   "sak_tittel": "Representantforslag om digital suverenitet og nasjonal kontroll over digital helseinfrastruktur"
+  },
+  {
+   "votering_id": 28945,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen sikre at helse- og omsorgssektorens behov inngår i Digitaliserings- og forvaltningsdepartementets arbeid med politikk for åpen kildekode, åpne standarder og interoperabilitet i offentlig sektor, og legge vekt på tiltak som motvirker leverandørlåsing.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200368",
+   "sak_tittel": "Representantforslag om digital suverenitet og nasjonal kontroll over digital helseinfrastruktur"
+  },
+  {
+   "votering_id": 28946,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen vurdere hvordan den, sammen med helse- og omsorgssektoren, og innenfor rammene av den nasjonale nærings-, innovasjons- og digitaliseringspolitikken, kan bidra til å styrke norske leverandørmiljøer og norsk verdiskaping innen helseteknologi.",
+   "parties": {
+    "ap": "for",
+    "frp": "mot",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "for",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200368",
+   "sak_tittel": "Representantforslag om digital suverenitet og nasjonal kontroll over digital helseinfrastruktur"
+  },
+  {
+   "votering_id": 28947,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen utrede hvordan det kan etableres en nasjonal løsning for raskt å identifisere og kontakte personer som rammes av terror, katastrofer og større kriser, slik at de kan tilbys informasjon og behovsbasert psykososial oppfølging både tidlig og over tid. Løsningen skal ivareta hensynet til personvern og den enkeltes samtykke. | Stortinget ber regjeringen sørge for en uavhengig og samlet gjennomgang av den langsiktige offentlige oppfølgingen av overlevende og etterlatte etter terrorangrepene 22. juli 2011. Gjennomgangen skal blant annet vurdere ansvarsfordelingen mellom sta",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "mot",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200383",
+   "sak_tittel": "Representantforslag om bedre oppfølging av overlevende og etterlatte etter katastrofer"
+  },
+  {
+   "votering_id": 28948,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen følge opp anbefalingene fra 25. juni-studien og vurdere behovet for ytterligere kunnskap om konsekvensene av terrorangrepet for skeive som ikke var direkte til stede under angrepet, herunder konsekvenser for trygghet, psykisk helse og behov for oppfølging.",
+   "parties": {
+    "ap": "mot",
+    "frp": "mot",
+    "v": "for",
+    "h": "mot",
+    "krf": "mot",
+    "rodt": "for",
+    "mdg": "for",
+    "sp": "mot",
+    "sv": "for"
+   },
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200383",
+   "sak_tittel": "Representantforslag om bedre oppfølging av overlevende og etterlatte etter katastrofer"
+  },
+  {
+   "votering_id": 28949,
+   "unanimous": true,
+   "forslag": "Stortinget ber regjeringen gjennom revisjon av den nasjonale veilederen for psykososiale tiltak ved kriser, ulykker og katastrofer bidra til mer likeverdig, proaktiv og langsiktig psykososial oppfølging etter katastrofer, kriser, terrorangrep og ulykker, uavhengig av bosted. | Stortinget ber regjeringen vurdere hvordan de regionale kompetansesentrene (RVTS-ene) kan gis en mer koordinerende rolle i krisesituasjoner for å hjelpe kommuner til å gi riktig hjelpetilbud til de berørte, både tidlig og over tid. | Stortinget ber regjeringen evaluere RVTS-enes los-ordning for å sikre at den virker ette",
+   "parties": {},
+   "cited_by": [],
+   "coded_parties": [],
+   "session": "2026-2027",
+   "date": "2026-12-11",
+   "sak_id": "200383",
+   "sak_tittel": "Representantforslag om bedre oppfølging av overlevende og etterlatte etter katastrofer"
   }
  ]
 }

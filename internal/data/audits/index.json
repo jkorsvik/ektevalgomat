@@ -1,17 +1,226 @@
 {
  "source": {
-  "name": "Riksrevisjonen, rapporter",
+  "name": "Riksrevisjonen og Stortinget (Dokument 3)",
   "url": "https://www.riksrevisjonen.no/rapporter/",
-  "retrieved_at": "2026-10-27",
-  "note": "The listing page's most recent reports. This is not the whole archive: the site exposes no sitemap and no working pagination, so older reports cannot be enumerated. Ten recent reports are collected; the limit is recorded under not_collectable rather than left for a reader to discover."
+  "retrieved_at": "2026-12-12",
+  "note": "The listing page's ten most recent reports from riksrevisjonen.no merged with Stortinget's 2026-2027 Dokument 3 audit cases (deduplicated by report title). This is not the whole archive: riksrevisjonen.no exposes no sitemap and no working pagination, so older reports outside the current Stortinget session cannot be enumerated; the limit is recorded under not_collectable rather than left for a reader to discover."
  },
  "reports": [
   {
-   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2026-2027/myndighetenes-arbeid-med-energieffektivisering/",
+   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2026-2027/understottelse-av-militare-donasjoner-til-ukraina/",
    "session": "no-2026-2027",
-   "published": "2026-10-20",
-   "title": "Myndighetenes arbeid med energieffektivisering",
-   "summary": "Norge har store muligheter for energieffektivisering og Stortinget har satt klare mål. Om vi ikke når målene, kan det bidra til at strømprisene blir høyere og at det blir bygget ut mer kraftproduksjon...",
+   "published": "2026-12-08",
+   "title": "Understøttelse av militære donasjoner til Ukraina",
+   "summary": "Leveransen av F-16 og tre andre våpensystemer til Ukraina har vært i tråd med Ukrainas behov og ønsker.",
+   "categories": [
+    "Forsvar",
+    "sikkerhet",
+    "beredskap"
+   ]
+  },
+  {
+   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2026-2027/dei-naringsretta-innovasjonsverkemidla-til-innovasjon-noreg-og-noregs-forskingsrad/",
+   "session": "no-2026-2027",
+   "published": "2026-12-08",
+   "title": "Dei næringsretta innovasjonsverkemidla til Innovasjon Noreg og Noregs forskingsråd",
+   "summary": "Innovasjon Noreg finansierer prosjekt utan å dokumentere prosjektets potensial for vekst- og lønsemd i over halvparten av sakene Riksrevisjonen har gjennomgått.",
+   "categories": [
+    "Utdanning",
+    "forskning"
+   ]
+  },
+  {
+   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2026-2027/okonomistyring-og-effektiv-ressursbruk-i-spesialisthelsetjenesten/",
+   "session": "no-2026-2027",
+   "published": "2026-11-26",
+   "title": "Økonomistyring og effektiv ressursbruk i spesialisthelsetjenesten",
+   "summary": "Effektiviteten i sykehusene har falt i perioden 2017-2025. Samtidig har økonomien i helseforetakene blitt mer presset, med svekkede økonomiske resultater.",
+   "categories": [
+    "Helse"
+   ]
+  },
+  {
+   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2026-2027/forventet-mangel-pa-helsepersonell-fram-mot-2040/",
+   "session": "no-2026-2027",
+   "published": "2026-11-26",
+   "title": "Forventet mangel på helsepersonell fram mot 2040",
+   "summary": "Framskrivninger fra Statistisk sentralbyrå (SSB) viser at Norge kan mangle om lag 42 400 årsverk utført av helsepersonell i 2040. Det vil være størst mangel på helsefagarbeidere og sykepleiere. Mange ...",
+   "categories": [
+    "Helse"
+   ]
+  },
+  {
+   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=200386",
+   "session": "no-2026-2027",
+   "published": "2026-11-24",
+   "title": "Riksrevisjonens undersøkelse av Bane NORs eiendomsvirksomhet",
+   "summary": "Dokument 3:19 (2025–2026), Innst. 61 S (2026-2027) — Kontroll- og konstitusjonskomiteen",
+   "categories": [
+    "Kontroll- og konstitusjonskomiteen",
+    "Riksrevisjonen",
+    "Priser og konkurranseforhold",
+    "Jernbaner",
+    "Statlig eierskap"
+   ]
+  },
+  {
+   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2026-2027/arlig-rapport-om-revisjon-av-statens-eierstyring-2026/",
+   "session": "no-2026-2027",
+   "published": "2026-11-24",
+   "title": "Årlig rapport om revisjon av statens eierstyring 2026",
+   "summary": "Eierdepartementene har i stor grad en systematisk oppfølging av selskapenes arbeid.",
+   "categories": [
+    "Statens eierstyring"
+   ]
+  },
+  {
+   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2026-2027/rapportering-til-sametinget-for-2025/",
+   "session": "no-2026-2027",
+   "published": "2026-11-19",
+   "title": "Rapportering til Sametinget for 2025",
+   "summary": "Sametingets årsregnskap for 2025 er i all vesentlighet er riktig.",
+   "categories": [
+    "Offentlig forvaltning"
+   ]
+  },
+  {
+   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=200385",
+   "session": "no-2026-2027",
+   "published": "2026-11-17",
+   "title": "Riksrevisjonens undersøkelse av Program Felles IKT-tjenester for departementsfellesskapet",
+   "summary": "Dokument 3:18 (2025–2026), Innst. 42 S (2026-2027) — Kontroll- og konstitusjonskomiteen",
+   "categories": [
+    "Kontroll- og konstitusjonskomiteen",
+    "Riksrevisjonen",
+    "Departementer",
+    "Kommunikasjonsteknologi"
+   ]
+  },
+  {
+   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=200353",
+   "session": "no-2026-2027",
+   "published": "2026-11-17",
+   "title": "Riksrevisjonen si undersøking av Kunnskapsdepartementet sitt arbeid for å styrkje lese-, skrive- og rekneferdigheitene hos elevane",
+   "summary": "Dokument 3:17 (2025–2026), Innst. 46 S (2026-2027) — Kontroll- og konstitusjonskomiteen",
+   "categories": [
+    "Kontroll- og konstitusjonskomiteen",
+    "Riksrevisjonen",
+    "Skoler",
+    "Grunnskole"
+   ]
+  },
+  {
+   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=200338",
+   "session": "no-2026-2027",
+   "published": "2026-11-17",
+   "title": "Riksrevisjonen si undersøking av kommunale helse- og omsorgstenester til eldre",
+   "summary": "Dokument 3:16 (2025-2026), Innst. 54 S (2026-2027) — Kontroll- og konstitusjonskomiteen",
+   "categories": [
+    "Kontroll- og konstitusjonskomiteen",
+    "Riksrevisjonen",
+    "Omsorgstjenester",
+    "Kommuner",
+    "Helsevesen"
+   ]
+  },
+  {
+   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=200337",
+   "session": "no-2026-2027",
+   "published": "2026-11-17",
+   "title": "Riksrevisjonens undersøkelse av myndighetenes arbeid med å sikre effektiv ressursbruk i offentlig sektor",
+   "summary": "Dokument 3:15 (2025-2026), Innst. 53 S (2026-2027) — Kontroll- og konstitusjonskomiteen",
+   "categories": [
+    "Kontroll- og konstitusjonskomiteen",
+    "Riksrevisjonen",
+    "Departementer",
+    "Statsforvaltning",
+    "Kommunikasjonsteknologi",
+    "Lokalforvaltning"
+   ]
+  },
+  {
+   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=200320",
+   "session": "no-2026-2027",
+   "published": "2026-11-17",
+   "title": "Riksrevisjonens undersøkelse av effektiviteten i forvaltningen av den norske militære støtten til Ukraina",
+   "summary": "Dokument 3:14 (2025-2026), Innst. 51 S (2026-2027) — Kontroll- og konstitusjonskomiteen",
+   "categories": [
+    "Kontroll- og konstitusjonskomiteen",
+    "Riksrevisjonen",
+    "Departementer",
+    "Forsvarsmateriell",
+    "Utenrikssaker"
+   ]
+  },
+  {
+   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=200319",
+   "session": "no-2026-2027",
+   "published": "2026-11-17",
+   "title": "Riksrevisjonens undersøkelse av Forsvarsdepartementets forvaltning av tilskudd til militær støtte gjennom Nansen-programmet",
+   "summary": "Dokument 3:13 (2025-2026), Innst. 51 S (2026-2027) — Kontroll- og konstitusjonskomiteen",
+   "categories": [
+    "Kontroll- og konstitusjonskomiteen",
+    "Riksrevisjonen",
+    "Departementer",
+    "Forsvarsmateriell",
+    "Utenrikssaker"
+   ]
+  },
+  {
+   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=200318",
+   "session": "no-2026-2027",
+   "published": "2026-11-17",
+   "title": "Riksrevisjonens undersøkelse av norsk støtte gjennom den sivile delen av Nansen-programmet",
+   "summary": "Dokument 3:12 (2025-2026), Innst. 49 S (2026-2027) — Kontroll- og konstitusjonskomiteen",
+   "categories": [
+    "Kontroll- og konstitusjonskomiteen",
+    "Riksrevisjonen",
+    "Utenrikssaker",
+    "Utviklingssamarbeid"
+   ]
+  },
+  {
+   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=200317",
+   "session": "no-2026-2027",
+   "published": "2026-11-17",
+   "title": "Riksrevisjonens undersøkelse av Norads kontroll og oppfølging av tilskudd til sivil støtte gjennom Nansen-programmet",
+   "summary": "Dokument 3:11 (2025-2026), Innst. 49 S (2026-2027) — Kontroll- og konstitusjonskomiteen",
+   "categories": [
+    "Kontroll- og konstitusjonskomiteen",
+    "Riksrevisjonen",
+    "Statsforvaltning",
+    "Utenrikssaker",
+    "Utviklingssamarbeid"
+   ]
+  },
+  {
+   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2026-2027/oppfolging-av-forvaltningsrevisjoner-2026/",
+   "session": "no-2026-2027",
+   "published": "2026-11-10",
+   "title": "Oppfølging av forvaltningsrevisjoner 2026",
+   "summary": "Vi følger tre undersøkelser videre; Myndighetenes innsats mot vold i nære relasjoner, klagesaksbehandlingen på skatteområdet og helse-, opplærings- og velferdstjenester til innsatte i fengsel. Samtid...",
+   "categories": [
+    "Forsvar",
+    "sikkerhet",
+    "beredskap"
+   ]
+  },
+  {
+   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2026-2027/navs-tilgangskontroller-og-logging/",
+   "session": "no-2026-2027",
+   "published": "2026-11-10",
+   "title": "Navs tilgangskontroller og logging",
+   "summary": "Nav regnskapsførte 703 milliarder kroner i sentrale stønader og tilskudd i 2025. Vi kan ikke uttale oss om Navs regnskap.",
+   "categories": [
+    "Arbeidsliv"
+   ]
+  },
+  {
+   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2026-2027/forvaltning-av-forurensning-fra-nedlagte-gruver/",
+   "session": "no-2026-2027",
+   "published": "2026-11-10",
+   "title": "Forvaltning av forurensning fra nedlagte gruver",
+   "summary": "Tungmetaller fra nedlagte gruver er en vesentlig kilde til forurensning av norske vassdrag. Nærings- og fiskeridepartementet følger fortsatt ikke forurensingslovens krav.",
    "categories": [
     "Energi",
     "klima",
@@ -19,101 +228,46 @@
    ]
   },
   {
-   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2025-2026/bane-nors-eiendomsvirksomhet/",
-   "session": "no-2025-2026",
-   "published": "2026-06-25",
-   "title": "Bane NORs eiendomsvirksomhet",
-   "summary": "Bane NOR-konsernet utvikler boliger, hoteller og næringsbygg i stort omfang. Men mye av dette skjer utenfor normal gangavstand til togstasjonene, og bidrar i liten grad til å understøtte jernbanen.",
-   "categories": [
-    "Samferdsel ·"
-   ]
-  },
-  {
-   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2025-2026/program-felles-ikt-tjenester-for-departementsfellesskapet/",
-   "session": "no-2025-2026",
-   "published": "2026-06-23",
-   "title": "Program Felles IKT-tjenester for departementsfellesskapet",
-   "summary": "Riksrevisjonen retter kritikk mot arbeidet med IKT-sikkerhet i Program Felles IKT-tjenester for departementsfellesskapet. Et hovedmål med å opprette programmet i 2021 var å styrke IKT-sikkerheten.",
-   "categories": [
-    "Digitalisering",
-    "ikt ·"
-   ]
-  },
-  {
-   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2025-2026/kunnskapsdepartementet-sitt-arbeid-for-a-styrkje-lese-skrive-og-rekneferdigheitene-hos-elevane/",
-   "session": "no-2025-2026",
-   "published": "2026-06-16",
-   "title": "Kunnskapsdepartementet sitt arbeid for å styrkje lese-, skrive- og rekneferdigheitene hos elevane",
-   "summary": "Trass i ei langvarig satsing og høg prioritet frå Stortinget, har svært mange elevar svake grunnleggjande ferdigheiter etter grunnskulen.",
-   "categories": [
-    "Utdanning",
-    "forskning"
-   ]
-  },
-  {
-   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2025-2026/myndighetenes-arbeid-med-a-sikre-effektiv-ressursbruk-i-offentlig-sektor/",
-   "session": "no-2025-2026",
-   "published": "2026-06-10",
-   "title": "Myndighetenes arbeid med å sikre effektiv ressursbruk i offentlig sektor",
-   "summary": "Nesten to tredjedeler av statlige virksomheter oppgir at de i liten grad har insentiver til å fremme innsparings- og kuttforslag i budsjettprosessen.",
+   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2026-2027/arlig-rapport-til-stortinget-om-regnskapsrevisjon-2025/",
+   "session": "no-2026-2027",
+   "published": "2026-11-10",
+   "title": "Årlig rapport til Stortinget om regnskapsrevisjon 2025",
+   "summary": "Vesentlige svakheter i internkontrollen for sentrale IT-systemer hos Nav, Forsvarsbygg og Skatteetaten skaper usikkerhet om beløp i statens regnskaper.",
    "categories": [
     "Offentlig forvaltning"
    ]
   },
   {
-   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2025-2026/undersoking-av-kommunale-helse--og-omsorgstenester-til-eldre/",
-   "session": "no-2025-2026",
-   "published": "2026-06-09",
-   "title": "Kommunale helse- og omsorgstenester til eldre",
-   "summary": "Det er allereie mange fleire eldre i samfunnet, men enno er norske kommunar langt i frå førebudde, viser undersøkinga.",
+   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=200297",
+   "session": "no-2026-2027",
+   "published": "2026-11-03",
+   "title": "Riksrevisjonens undersøkelse av myndighetenes arbeid med å kartlegge naturverdier og klimaeffekter som grunnlag for beslutninger i arealforvaltningen",
+   "summary": "Dokument 3:9 (2025-2026), Innst. 26 S (2026-2027) — Kontroll- og konstitusjonskomiteen",
    "categories": [
-    "Helse ·"
+    "Kontroll- og konstitusjonskomiteen",
+    "Forurensning",
+    "Naturvern",
+    "Riksrevisjonen",
+    "Kommuner",
+    "Miljøvern",
+    "Traktater",
+    "Fn",
+    "Lokalforvaltning",
+    "Skogbruk"
    ]
   },
   {
-   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2025-2026/formalet-med-ukraina-stotten-oppfylt/",
-   "session": "no-2025-2026",
-   "published": "2026-05-19",
-   "title": "Formålet med Ukraina-støtten oppfylt",
-   "summary": "De overordnede formålene for støtten til Ukraina er oppfylt: Den har støttet landets behov og kommet raskt frem. Samtidig er det svakheter i forvaltningen og kontrollen av midlene.",
+   "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=200474",
+   "session": "no-2026-2027",
+   "published": "2026-10-20",
+   "title": "Riksrevisjonens undersøkelse av myndighetenes arbeid med energieffektivisering",
+   "summary": "Dokument 3:3 (2026–2027) — Kontroll- og konstitusjonskomiteen",
    "categories": [
-    "Ukraina",
-    "Nansen"
-   ]
-  },
-  {
-   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2025-2026/forsvarsdepartementets-forvaltning-av-tilskudd-til-militar-stotte-gjennom-nansen-programmet/",
-   "session": "no-2025-2026",
-   "published": "2026-05-19",
-   "title": "Forsvarsdepartementets forvaltning av tilskudd til militær støtte gjennom Nansen-programmet",
-   "summary": "Det ikke er tilfredsstillende at Forsvarsdepartementet etter flere år fremdeles ikke har ferdigstilt et system for internkontroll som sikrer tilstrekkelig oppfølging og kontroll av tilskuddsmidlene i ...",
-   "categories": [
-    "Forsvar",
-    "sikkerhet",
-    "beredskap ·"
-   ]
-  },
-  {
-   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2025-2026/effektiviteten-i-forvaltningen-av-den-norske-militare-stotten-til-ukraina/",
-   "session": "no-2025-2026",
-   "published": "2026-05-19",
-   "title": "Effektiviteten i forvaltningen av den norske militære støtten til Ukraina",
-   "summary": "Forsvarsdepartementet og etatene i sektoren har lagt til rette for at den militære støtten har blitt gitt raskt, og at den har vært i tråd med Ukrainas behov.",
-   "categories": [
-    "Forsvar",
-    "sikkerhet",
-    "beredskap ·"
-   ]
-  },
-  {
-   "url": "https://www.riksrevisjonen.no/rapporter-mappe/no-2025-2026/norsk-stotte-gjennom-den-sivile-delen-av-nansen-programmet/",
-   "session": "no-2025-2026",
-   "published": "2026-05-19",
-   "title": "Norsk støtte gjennom den sivile delen av Nansen-programmet",
-   "summary": "Det er ikke tilfredsstillende at bistandsforvaltningen i flere tilfeller ikke har vurdert risiko for - og/eller risikoreduserende tiltak mot - korrupsjon, og at Utenriksdepartementet ikke har etablert...",
-   "categories": [
-    "Bistand",
-    "utenriks ·"
+    "Kontroll- og konstitusjonskomiteen",
+    "Energi",
+    "Riksrevisjonen",
+    "Næringsliv",
+    "Bygningsvesen"
    ]
   }
  ],

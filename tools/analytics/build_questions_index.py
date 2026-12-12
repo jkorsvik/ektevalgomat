@@ -17,13 +17,18 @@ from __future__ import annotations
 
 import argparse
 import collections
+from contextlib import contextmanager
 import datetime as dt
+import http.client
 import json
 import os
 import pathlib
 import re
+import socket
 import sys
 import tempfile
+import time
+import urllib.error
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -69,6 +74,26 @@ FORBIDDEN_KEYS = {
 }
 
 _DATE_RE = re.compile(r"Date\((-?\d+)([+-]\d{4})?\)")
+
+
+def _prefer_ipv4(results: list[tuple]) -> list[tuple]:
+    """Prefer AF_INET (IPv4) results to avoid intermittent IPv6 ENETUNREACH."""
+    v4 = [r for r in results if r[0] == socket.AF_INET]
+    return v4 or results
+
+
+@contextmanager
+def _ipv4_preferred():
+    orig = socket.getaddrinfo
+
+    def wrapped(*args, **kwargs):
+        return _prefer_ipv4(orig(*args, **kwargs))
+
+    socket.getaddrinfo = wrapped
+    try:
+        yield
+    finally:
+        socket.getaddrinfo = orig
 
 
 def parse_stortinget_date(raw: str | None) -> str:
@@ -214,11 +239,31 @@ def build_questions_doc(
     return doc
 
 
-def fetch_questions(session: str) -> dict:
+def fetch_questions(
+    session: str,
+    *,
+    retries: int = 4,
+    backoff: float = 1.5,
+    timeout: int = 45,
+) -> dict:
     url = f"{API}/skriftligesporsmal?sesjonid={session}&format=json"
-    req = urllib.request.Request(url, headers={"User-Agent": "ektevalgomat-questions/1"})
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    last_err: Exception | None = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "ektevalgomat-questions/1"})
+            with _ipv4_preferred():
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                    return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as err:
+            if err.code not in (429, 500, 502, 503, 504):
+                raise
+            last_err = err
+        except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as err:
+            last_err = err
+        if attempt + 1 < retries:
+            time.sleep(min(backoff * (2 ** attempt), 15.0))
+    assert last_err is not None
+    raise last_err
 
 
 def _write_json_atomic(path: pathlib.Path, data: dict) -> None:

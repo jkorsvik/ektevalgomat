@@ -20,18 +20,31 @@ import (
 //go:embed votes/persons.json
 var personVotesJSON []byte
 
+// PersonVoteDeviation is one 2026-2027 roll-call division where a representative
+// cast a "for" or "mot" vote opposite their own party's majority line.
+type PersonVoteDeviation struct {
+	VoteringID int    `json:"votering_id"`
+	Date       string `json:"date"`
+	Session    string `json:"session"`
+	SakID      string `json:"sak_id"`
+	Vote       string `json:"vote"`
+	PartyLine  string `json:"party_line"`
+	Forslag    string `json:"forslag"`
+}
+
 // PersonVoteRecord is one representative's tally across every division where the
 // source published per-representative rows.
 type PersonVoteRecord struct {
-	Name      string   `json:"name"`
-	Party     string   `json:"party"`
-	For       int      `json:"for"`
-	Mot       int      `json:"mot"`
-	Absent    int      `json:"absent"`
-	Voted     int      `json:"voted"`
-	Deviation int      `json:"deviation"`
-	Divisions int      `json:"divisions"`
-	Sessions  []string `json:"sessions"`
+	Name             string                `json:"name"`
+	Party            string                `json:"party"`
+	For              int                   `json:"for"`
+	Mot              int                   `json:"mot"`
+	Absent           int                   `json:"absent"`
+	Voted            int                   `json:"voted"`
+	Deviation        int                   `json:"deviation"`
+	Divisions        int                   `json:"divisions"`
+	Sessions         []string              `json:"sessions"`
+	RecentDeviations []PersonVoteDeviation `json:"recent_deviations,omitempty"`
 }
 
 // PersonVotes is the whole artefact plus the provenance a reader needs to judge
@@ -66,7 +79,14 @@ func mustLoadPersonVotes() PersonVotes {
 // recorded", never render a row of zeros as if the person never turned up.
 func PersonVotesFor(id string) (PersonVoteRecord, bool) {
 	r, ok := personVotes.Persons[id]
-	return r, ok
+	if !ok {
+		return PersonVoteRecord{}, false
+	}
+	r.Sessions = append([]string(nil), r.Sessions...)
+	if len(r.RecentDeviations) > 0 {
+		r.RecentDeviations = append([]PersonVoteDeviation(nil), r.RecentDeviations...)
+	}
+	return r, true
 }
 
 // PersonVoteSummary exposes the artefact's own coverage numbers.

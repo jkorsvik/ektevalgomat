@@ -21,17 +21,17 @@ roles:
   retrieved_at: '2026-11-09'
 - role: verv
   organisation: Oslo Arbeiderparti
-  from: '2026-10-30'
+  from: '2026-12-12'
   to: ''
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
   source_tier: A
-  retrieved_at: '2026-11-09'
-  source_note: register snapshot 2026-10-30, not a role start
+  retrieved_at: '2026-12-12'
+  source_note: register snapshot 2026-12-12, not a role start
 - role: verv
   organisation: Stiftelsen Vålerenga Fotball Samfunn
-  from: '2026-10-30'
+  from: '2026-12-12'
   to: ''
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
   source_tier: A
-  retrieved_at: '2026-11-09'
-  source_note: register snapshot 2026-10-30, not a role start
+  retrieved_at: '2026-12-12'
+  source_note: register snapshot 2026-12-12, not a role start

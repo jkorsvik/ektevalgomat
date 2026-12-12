@@ -13,65 +13,69 @@ roles:
   retrieved_at: '2026-11-09'
 - role: verv
   organisation: Sandnes Havn KF
-  from: '2026-10-30'
+  from: '2026-12-12'
   to: ''
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
   source_tier: A
-  retrieved_at: '2026-11-09'
-  source_note: register snapshot 2026-10-30, not a role start
-- role: verv
-  organisation: Freeman AS
-  from: '2026-10-30'
-  to: ''
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
-  source_tier: A
-  retrieved_at: '2026-11-09'
-  source_note: register snapshot 2026-10-30, not a role start
-- role: verv
-  organisation: Fryd Forvaltning 8
-  from: '2026-10-30'
-  to: ''
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
-  source_tier: A
-  retrieved_at: '2026-11-09'
-  source_note: register snapshot 2026-10-30, not a role start
+  retrieved_at: '2026-12-12'
+  source_note: register snapshot 2026-12-12, not a role start
 - role: verv
   organisation: Forus Næringspark
-  from: '2026-10-30'
+  from: '2026-12-12'
   to: ''
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
   source_tier: A
-  retrieved_at: '2026-11-09'
-  source_note: register snapshot 2026-10-30, not a role start
+  retrieved_at: '2026-12-12'
+  source_note: register snapshot 2026-12-12, not a role start
 - role: verv
-  organisation: SMB Norge avd. Stavanger
-  from: '2026-10-30'
+  organisation: Sandnes kommunestyre
+  from: '2023'
   to: ''
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
   source_tier: A
-  retrieved_at: '2026-11-09'
-  source_note: register snapshot 2026-10-30, not a role start
+  retrieved_at: '2026-12-12'
+- role: verv
+  organisation: Sandnes formannskap
+  from: '2023'
+  to: ''
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
+  source_tier: A
+  retrieved_at: '2026-12-12'
+- role: verv
+  organisation: Sandnes kommuneutvalg
+  from: '2023'
+  to: ''
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
+  source_tier: A
+  retrieved_at: '2026-12-12'
+- role: verv
+  organisation: Rogaland fylkesting
+  from: '2023'
+  to: ''
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
+  source_tier: A
+  retrieved_at: '2026-12-12'
+- role: verv
+  organisation: Forstanderskapet, Rogaland Sparebank
+  from: '2026-12-12'
+  to: ''
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
+  source_tier: A
+  retrieved_at: '2026-12-12'
+  source_note: register snapshot 2026-12-12, not a role start
 - role: selskapsinteresse
-  organisation: Freeman AS 1000 aksjer
-  from: '2026-10-30'
+  organisation: HÖEGH Autoliners ASA
+  from: '2026-12-12'
   to: ''
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
   source_tier: A
-  retrieved_at: '2026-11-09'
-  source_note: register snapshot 2026-10-30; declared company interest, amounts and share counts not stored
+  retrieved_at: '2026-12-12'
+  source_note: register snapshot 2026-12-12; declared company interest, amounts and share counts not stored
 - role: selskapsinteresse
-  organisation: HÖEGH Autoliners ASA 2855 aksjer
-  from: '2026-10-30'
+  organisation: Autostore AS
+  from: '2026-12-12'
   to: ''
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
   source_tier: A
-  retrieved_at: '2026-11-09'
-  source_note: register snapshot 2026-10-30; declared company interest, amounts and share counts not stored
-- role: selskapsinteresse
-  organisation: Autostore AS 1312 aksjer
-  from: '2026-10-30'
-  to: ''
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
-  source_tier: A
-  retrieved_at: '2026-11-09'
-  source_note: register snapshot 2026-10-30; declared company interest, amounts and share counts not stored
+  retrieved_at: '2026-12-12'
+  source_note: register snapshot 2026-12-12; declared company interest, amounts and share counts not stored

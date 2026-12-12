@@ -1,30 +1,32 @@
 {
-  "generated_at": "2026-11-09T13:37:30+00:00",
-  "snapshot_date": "2026-10-30",
-  "source_url": "https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf",
-  "source_sha256": "ded620b4f02d7eb9e197ddf32c7ede42813665dc7c1dc67fdd629317356cdf6a",
+  "generated_at": "2026-12-12T17:27:44+00:00",
+  "snapshot_date": "2026-12-12",
+  "source_url": "https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf",
+  "source_sha256": "a6a0252807580fe4a22289d709d12a84088163fd4f88dcb3f6d415ad9a6f4a30",
   "not_stored": [
     "andre_forhold",
     "eiendom",
     "framtidig_arbeidsgiver",
     "gaver",
+    "gjeld",
     "okonomisk_stotte",
     "tidligere_arbeidsgiver",
     "utenlandsreiser"
   ],
   "retained_note": "Section text is the register's own wording. Section 9 keeps company names only; share counts and kroner amounts are stripped. Compensation percentages in section 2 describe the office, not the person's wealth.",
   "counts": {
-    "people": 267,
-    "with_roles": 201,
-    "roles": 371,
+    "people": 273,
+    "with_roles": 210,
+    "roles": 392,
     "dropped_sections": {
-      "utenlandsreiser": 23,
-      "tidligere_arbeidsgiver": 66,
+      "utenlandsreiser": 24,
+      "tidligere_arbeidsgiver": 65,
       "framtidig_arbeidsgiver": 11,
       "eiendom": 14,
-      "gaver": 31,
-      "andre_forhold": 12,
-      "okonomisk_stotte": 4
+      "gaver": 32,
+      "andre_forhold": 13,
+      "okonomisk_stotte": 3,
+      "gjeld": 2
     }
   },
   "people": [
@@ -41,7 +43,7 @@
         {
           "section": 4,
           "kind": "lonnet_stilling",
-          "text": "Jeg er pensjonist og mottar pensjon fra KLP\nAjourført pr. 30. oktober 2026 75"
+          "text": "Jeg er pensjonist og mottar pensjon fra KLP"
         }
       ]
     },
@@ -53,7 +55,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Tiltredende styret i Horten Arbeiderparti - ikke honorar.\nTiltredene styret Vestfold Arbeiderparti - ikke honorar.\nMedlem fagligpolitisk samarbeidskomite, Vestfold Arbeiderparti -\nikke honorar."
+          "text": "Tiltredende styret i Horten Arbeiderparti - ikke honorar.\nTiltredene styret Vestfold Arbeiderparti - ikke honorar.\nMedlem fagligpolitisk samarbeidskomite, Vestfold Arbeiderparti\nikke honorar."
         }
       ]
     },
@@ -89,7 +91,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Askøy kommune:\nMedlem av kommunestyret godtgjøres 1% av ordførers godtgjørelse (\nOrdfører har 95% av Stortingsrepresentants godtgjørelse) Ble\ninnvilget fritak fra dette vervet 23.10.2025\nLeder av utvalg for oppvekst og levekår godtgjøres 40% av ordførers\ngodtgjørelse ( Ordfører har 95% av Stortingsrepresentants\ngodtgjørelse) Ble innvilget fritak fra dette vervet 23.10.2025"
+          "text": "Askøy kommune:\nMedlem av kommunestyret godtgjøres 1% av ordførers godtgjørelse (\nOrdfører har 95% av Stortingsrepresentants godtgjørelse) Ble\ninnvilget fritak fra dette vervet 23.10.2025\nLeder av utvalg for oppvekst og levekår godtgjøres 40% av ordførers\ngodtgjørelse (Ordfører har 95% av Stortingsrepresentants\ngodtgjørelse) Ble innvilget fritak fra dette vervet 23.10.2025"
         },
         {
           "section": 3,
@@ -107,6 +109,16 @@
           "section": 2,
           "kind": "verv",
           "text": "Godtgjørelse/lønn kommunestyrerepresentant i Stord kommune\nGodtgjørelse/lønn medlem av rehabilitering, helse og omsorgsutvalet\nStord kommune\nGodtgjørelse/lønn ved møte, 4. vararepresentant formannskapet i\nStord kommune.\nUlønnet styremedlem i LO i Sunnhordland"
+        },
+        {
+          "section": 3,
+          "kind": "naering",
+          "text": "Hovudtalar human-etisk konfirmasjon på Stord 25.04.26 og 26.04.26\nog på Bømlo 09.05.26"
+        },
+        {
+          "section": 4,
+          "kind": "lonnet_stilling",
+          "text": "Tilkallingsvikar Wang Toppidrett Oslo\nFeriesjef på ferieopphold for voksne med utviklingshemming ved\nBømlo Folkehøgskule sommaren 2026"
         }
       ]
     },
@@ -141,7 +153,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Fylkestingsrepresentant Telemark fylkesting, godtgjort (permisjon\nuten lønn mens jeg møter på stortinget).\nMedlem av utvalg for utdanning, folkehelse og tannhelse Telemark\nfylkeskommune, godtgjort (permisjon uten lønn mens jeg møter på\nStortinget).\nVara fylkesutvalget i Telemark fylkeskommune, godtgjort (permisjon\nuten lønn mens jeg møter på Stortinget).\nVara til Partssammensatt utvalg i Telemark fylkeskommune, godtgjort\n(permisjon uten lønn mens jeg møter på Stortinget).\nLeder av ungdomsutvalget Fagforbundet Telemark, godtgjort\n(permisjon uten lønn mens jeg møter på Stortinget).\nVara OKOS Telemark, honorar (permisjon uten lønn mens jeg møter\npå Stortinget).\nAjourført pr. 30. oktober 2026 5\nStyremedlem Fagforbundet Telemark, godtgjort (permisjon uten lønn\nmens jeg møter på Stortinget).\nMedlem av LOs ungdomsutvalg i Telemark, ikke godtgjort (permisjon\nuten lønn mens jeg møter på Stortinget)"
+          "text": "Fylkestingsrepresentant Telemark fylkesting, godtgjort (permisjon\nuten lønn mens jeg møter på stortinget).\nMedlem av utvalg for utdanning, folkehelse og tannhelse Telemark\nfylkeskommune, godtgjort (permisjon uten lønn mens jeg møter på\nStortinget).\nVara fylkesutvalget i Telemark fylkeskommune, godtgjort (permisjon\nuten lønn mens jeg møter på Stortinget).\nVara til Partssammensatt utvalg i Telemark fylkeskommune, godtgjort\n(permisjon uten lønn mens jeg møter på Stortinget).\nLeder av ungdomsutvalget Fagforbundet Telemark, godtgjort\n(permisjon uten lønn mens jeg møter på Stortinget).\nVara OKOS Telemark, honorar (permisjon uten lønn mens jeg møter\npå Stortinget).\nStyremedlem Fagforbundet Telemark, godtgjort (permisjon uten lønn\nmens jeg møter på Stortinget).\nMedlem av LOs ungdomsutvalg i Telemark, ikke godtgjort (permisjon\nuten lønn mens jeg møter på Stortinget)"
         },
         {
           "section": 4,
@@ -169,7 +181,7 @@
         {
           "section": 3,
           "kind": "naering",
-          "text": "50% eier av Egeland & Andersen Holding AS sammen med kona\nNina Bø Egeland"
+          "text": "50% eier av Egeland & Andersen Holding AS"
         },
         {
           "section": 9,
@@ -208,7 +220,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "REC Silicon ASA 1373 aksjer kjøpt år 2022 nåverdi 521,-\nT1 Energy Inc 268 akjer kjøpt år 2022 nåverdi 20.467,-"
+          "text": "REC Silicon ASA kjøpt år 2022\nT1 Energy Inc kjøpt år 2022"
         }
       ]
     },
@@ -220,7 +232,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Styreleder Fellesforbundet avd. 16 Midtnorsk\nTransportarbeiderforening (lønnet).\nStyremedlem Industriaksjonen ( ulønnet).\nVaramedlem styret i LO Trondheim og omegn (ulønnet).\nMedlem i LO Trøndelag regionråd (ulønnet).\nMedlem i representantskapet i Fellesforbundet fram til 2027 (ulønnet)."
+          "text": "Styreleder Fellesforbundet avd. 16 Midtnorsk\nTransportarbeiderforening (lønnet).\nStyremedlem Industriaksjonen (ulønnet).\nVaramedlem styret i LO Trondheim og omegn (ulønnet).\nMedlem i LO Trøndelag regionråd (ulønnet).\nMedlem i representantskapet i Fellesforbundet fram til 2027 (ulønnet)."
         },
         {
           "section": 4,
@@ -242,7 +254,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Pactum Epsilon AS (). Selskapet investerer i fond. Ingen\nregistreringspliktige investeringer i henhold til § 9.\nStorehorn AS ( sammen med nærstående). Selskapet er et\nholdingselskap som eier  av aksjene i\nfamilievirksomheten Pactum AS. Justert for Pactum AS egne aksjer er\neiersatsen .\nPactum Beta AS ().\nPactum Beta AS eier  av aksjene i familievirksomheten\nPactum AS. Justert for Pactum AS egne aksjer er eiersatsen . I\ntillegg eier selskapet aksjer i\nfølgende selskap (per 30.09.2026):\nEden Research PLC, 47500 aksjer ()\nPactum AS er morselskap i en konsernstruktur med de heleide\ndatterselskapene Pactum Eiendom AS og Pactum Vekst AS. I tillegg\neier Pactum AS  av selskapet Seabulk AS og  av\naksjefondet Pactum Capital AS. Konsernet investerer i aksjer og andre\nverdipapirer, shipping og næringseiendom. Porteføljen oppgis i\nhenhold til § 9\nher (per 30.09.2026):\nAksjer:\nAFRY AB, 90 000 aksjer ()\nAlna Big Box AS, 2475 aksjer ()\nAnchorman AS, 850 aksjer ()\nArctic Fish Holding AS, 157 701 aksjer ()\nBakkafrost P/F, 19 000 aksjer ()\nBonheur ASA, 15 003 aksjer ()\nCytovation ASA, 3631 aksjer ()\nCytovation ASA - 8"
+          "text": "Pactum Epsilon AS. Selskapet investerer i fond. Ingen\nregistreringspliktige investeringer i henhold til § 9.\nStorehorn AS (sammen med nærstående). Selskapet er et\nholdingselskap som eier\nfamilievirksomheten Pactum AS.\nPactum Beta AS.\nPactum Beta AS eier familievirksomheten\nPactum AS. I\ntillegg\nfølgende selskap (per 30.11.2026):\nEden Research PLC,\nPactum AS er morselskap i en konsernstruktur med de heleide\ndatterselskapene Pactum Eiendom AS og Pactum Vekst AS. I tillegg\neier Pactum AS Seabulk AS og\naksjefondet Pactum Capital AS. Konsernet, shipping og næringseiendom. Porteføljen oppgis i\nhenhold til § 9\nher (per 30.11.2026):\nAFRY AB,\nAlna Big Box AS,\nAnchorman AS,\nArctic Fish Holding AS,\nBakkafrost P/F,\nBonheur ASA,\nCetus Maritime Holdings Limited,\nCytovation ASA,\nCytovation ASA\nDriva Aquaculture AS,\nElkem ASA,\nElliptic Laboratories ASA,\nEntra ASA,\nEuromedica Norge AS,\nFastighets AB Balder,\nFolkebad Holding AS,\nFukuoka Stainless AS,\nGaia Salmon Holding AS,\nHaslevangen Bolig AS,\nHaslevangen 14 F-G AS,\nHelsebygg Invest AS,\nHelsfyr Utvikling AS,\nHemnet Group AB,\nHexatronic Group AB,\nHitecvision AS,\nIcelandic Salmon ASA,\nKinnevik AB,\nKongsberg Maritime ASA,\nK8 og K9 Holding AS,"
         }
       ]
     },
@@ -259,7 +271,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Selskap: 991 356 568 Furutangen Aktivitetssenter AS\nSelskapsform: Aksjeselskap\nAntall aksjer: 3\nFormueverdi: 5.217"
+          "text": "Selskap: 991 356 568 Furutangen Aktivitetssenter AS\nSelskapsform: Aksjeselskap"
         }
       ]
     },
@@ -299,7 +311,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Eier  av aksjene i Gyllen AS, et lite familieselskap, hvor min\nsønn eier resterende ."
+          "text": "Eier Gyllen AS, et lite familieselskap."
         }
       ]
     },
@@ -341,7 +353,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Leder i Sosialistisk Venstreparti (ikke lønnet)\nAjourført pr. 30. oktober 2026 9"
+          "text": "Leder i Sosialistisk Venstreparti (ikke lønnet)"
         }
       ]
     },
@@ -405,12 +417,12 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Styrets leder Sandnes Havn KF (fast godtgjørelse )\nStyrets leder Freeman AS ( lønnet t.o.m 01.10.2025 )\nStyrets leder Fryd Forvaltning 8 (ingen godtgjørelse )\nVaramedlem Forus Næringspark ( godtgjørelse ved innkalling og\nmøtedeltakelse)\nSMB Norge avd. Stavanger, leder, (ingen godtgjørelse)"
+          "text": "Medlem av kommunestyret i Sandnes (2023 til 2027) godtgjørelse pr\nmøte / frikjøp\nMedlem formannskapet i Sandnes (2023 til 2027) fast godtgjørelse\nLeder av kommuneutvalg i Sandnes (2023 til 2027) fast godtgjørelse\nFylkestingsmedlem Rogaland (2023 - 2027) ingen godtgjørelse,\npartigruppen har ordning for dekning av kostnader til kontorrekvisita.\nStyrets leder Sandnes Havn KF (fast godtgjørelse)\nVaramedlem Forus Næringspark (godtgjørelse ved innkalling og\nmøtedeltakelse)\nMedlem av Forstanderskapet (Aksjonærvalgt) Rogaland Sparebank,\nmøtegodtgjørelse"
         },
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Freeman AS 1000 aksjer\nHÖEGH Autoliners ASA 2855 aksjer\nRogaland Sparebank 4486 aksjer\nSunation Energy Inc 20 aksjer\nWallenius Wilhelmsen 585 aksjer\nAutostore AS 1312 aksjer"
+          "text": "HÖEGH Autoliners ASA\nRogaland Sparebank\nSunation Energy Inc\nWallenius Wilhelmsen\nAutostore AS"
         }
       ]
     },
@@ -463,7 +475,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Styremedlem nasjonalparkstyret for Forollhogna (utgående. Mottar\nmøtegodtgjørelse).\nStyremedlem i Sør-Trøndelag interkommunalt politisk råd (utgående.\nVervet følger ordfører-vervet. Mottar ikke godtgjørelse).\nFylkesstyremedlem KS Trøndelag (utgående. Møtegodtgjørelse).\nVara til hovedstyret i KS (utgående. Møtegodtgjørelse).\nLeder av valgkomiteen for Verket Røros AS (utgående, mottar ikke\ngodtgjørelse).\nStyreleder i Peder Hiorts Stiftelse (utgående. Vervet følger ordfører-\nvervet. Mottar ikke godtgjørelse).\nLeder av Verdensarvrådet for Røros bergstad og circumferensen\n(utgående. Vervet følger ordfører-vervet. Mottar ikke godtgjørelse).\nLeder av Norges Verdensarvs politiske råd (utgående. Mottar ikke\ngodtgjørelse).\nKommunal repr. årsmøte Revisjon Midt-Norge (utgående. Mottar ikke\ngodtgjørelse).\nKommunal repr. oppgavefellesskap Helseplattformen (utgående.\nMottar ikke godtgjørelse).\nKommunal repr. helsefelleskap for St. Olav (utgående. Mottar ikke\ngodtgjørelse).\nRepr. Skoleutvalg Røros VGS (utgående. Mottar ikke godtgjørelse).\nVaramedlem Kil, Kommunenes Interesseforening For Lokalsykehus\n(utgående, aldri møtt, mottar ikke godtgjørelse)\nVarmedlem KS Holding AS (utgående, aldri møtt, mot"
+          "text": "Styremedlem nasjonalparkstyret for Forollhogna (utgående. Mottar\nmøtegodtgjørelse).\nStyremedlem i Sør-Trøndelag interkommunalt politisk råd (utgående.\nVervet følger ordfører-vervet. Mottar ikke godtgjørelse).\nFylkesstyremedlem KS Trøndelag (utgående. Møtegodtgjørelse).\nVara til hovedstyret i KS (utgående. Møtegodtgjørelse).\nLeder av valgkomiteen for Verket Røros AS (utgående, mottar ikke\ngodtgjørelse).\nStyreleder i Peder Hiorts Stiftelse (utgående. Vervet følger ordfører-\nvervet. Mottar ikke godtgjørelse).\nLeder av Verdensarvrådet for Røros bergstad og circumferensen\n(utgående. Vervet følger ordfører-vervet. Mottar ikke godtgjørelse).\nLeder av Norges Verdensarvs politiske råd (utgående. Mottar ikke\ngodtgjørelse).\nKommunal repr. årsmøte Revisjon Midt-Norge (utgående. Mottar ikke\ngodtgjørelse).\nKommunal repr. oppgavefellesskap Helseplattformen (utgående.\nMottar ikke godtgjørelse).\nKommunal repr. helsefelleskap for St. Olav (utgående. Mottar ikke\ngodtgjørelse).\nRepr. Skoleutvalg Røros VGS (utgående. Mottar ikke godtgjørelse).\nVaramedlem Kil, Kommunenes Interesseforening For Lokalsykehus\n(utgående, aldri møtt, mottar ikke godtgjørelse)"
         },
         {
           "section": 3,
@@ -473,7 +485,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Fjell-Ljom AS, 2 aksjer. Total eierandel:"
+          "text": "Fjell-Ljom AS."
         }
       ]
     },
@@ -513,15 +525,9 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Jeg har 350 aksjer i Gjensidige forsikring"
+          "text": "Jeg har Gjensidige forsikring"
         }
       ]
-    },
-    {
-      "name": "Danielsen, Hilde Marie Gaebpie",
-      "party": "SV",
-      "county": "Sør-Trøndelag",
-      "roles": []
     },
     {
       "name": "Dons-Hansen, Nina",
@@ -564,7 +570,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Equinor ASA (ASA) – 172 aksjer\nNorsk Hydro ASA (ASA) – 200 aksjer\nYara International ASA (ASA) – 20 aksjer"
+          "text": "Equinor ASA (ASA)\nNorsk Hydro ASA (ASA)\nYara International ASA (ASA)"
         }
       ]
     },
@@ -603,7 +609,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "En eierandel i Solgården SA/ Solgården ferie- og helsesenter."
+          "text": "En i Solgården SA/ Solgården ferie- og helsesenter."
         }
       ]
     },
@@ -654,9 +660,14 @@
       "county": "Rogaland",
       "roles": [
         {
+          "section": 2,
+          "kind": "verv",
+          "text": "Parlamentarisk nestleder, Arbeiderpartiets stortingsgruppe (lønnet)."
+        },
+        {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "2 aksjer i BrewDog, Public Limited Company."
+          "text": "BrewDog, Public Limited Company."
         }
       ]
     },
@@ -701,7 +712,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "L. K .Eskeland AS,  eigar\nPaladio AS,  eigar gjennom L. K. Eskeland AS. (Saman med\nHalleraker AS som eig )\nPaladio AS eig i følgjande selskap:\n- Sethaugen AS -  eigar\n- Dyrskar AS -  eigar\n- Rimsvarde AS  eigar\n- Skrog Eigedom AS  eigar\n- Totland Utvikling AS  eigar\n- Tysnes Sparebank 3738 aksjer (Slås sammen med Haugesund\nSparebank ila 2024)\nSparebanken Øst 1000 aksjer"
+          "text": "L. K.Eskeland AS,\nPaladio AS, gjennom L. K. Eskeland AS. (Saman med\nHalleraker AS som eig)\nPaladio AS eig i følgjande selskap:\n- Sethaugen AS\n- Dyrskar AS\n- Rimsvarde AS\n- Skrog Eigedom AS\n- Totland Utvikling AS\n- Tysnes Sparebank (Slås sammen med Haugesund\nSparebank ila 2024)\nSparebanken Øst"
         }
       ]
     },
@@ -731,7 +742,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Bystyremedlem i Porsgrunn kommune\nStyremedlem Betanien Skien"
+          "text": "Bystyremedlem i Porsgrunn kommune, honoreres for møter\nStyremedlem Betanien Skien, honorert."
         },
         {
           "section": 3,
@@ -741,7 +752,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Aksjeposter på under en prosent i flere norske selskaper.\n- Aker Horizons\n- Odfjell\n- DNO\n- Frontline\n- MPC\n- Shelf\n- Borr\n- Desert Controll\n- HydrogenPro\n- Odfjell Tech\n- Hoegh Autoliners\n- Siem Offshore\n- Cadeler\n- DOF group\n- Standard Supply\nDiverse fond"
+          "text": "Aksjeposter i flere norske selskaper.\n- DNO,\n- Borr,\n- Odfjell Tech,\n- Dolphin Drilling AS,\n- Kongsberg Gruppen,\n- Kongsberg Maritim,\n- Sea1 offshore,\n- Solstad maritim,\n- Panoro Energy,\n- Ventura offshore holding,\n- Telenor"
         }
       ]
     },
@@ -761,7 +772,13 @@
       "name": "Fiksdal, Anne Marie",
       "party": "FrP",
       "county": "Møre og Romsdal",
-      "roles": []
+      "roles": [
+        {
+          "section": 2,
+          "kind": "verv",
+          "text": "Fylkesvaraordfører Møre og Romsdal Fylkeskommune\nRepresentant Fylkesutvalget Møre og Romsdal Fylkeskommune\nRepresentant Byggenemda Møre og Romsdal Fylkeskommune\nRepresentant Møre og Romsdal Fylkesting\nLeder lønnspolitisk nemd Møre og Romsdal Fylkeskommune\nRepresentant Vestlandsrådet for Møre og Romsdal Fylkeskommune\nKommunestyrerepresentant Vestnes Kommune\nFormannskaps medlem Vestnes Kommune\n1. Vara Roviltnemda region 6.\nStyremedlem Møreforskning AS\nStyreleder Sørsida Eiendom 2 AS\nVara for Fylkesordfører i interkommunale selskap, IKS og AS"
+        }
+      ]
     },
     {
       "name": "Fiskaa, Ingrid",
@@ -776,7 +793,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "5 aksjar i Klassekampen AS. 1 aksje i Dag og Tid AS."
+          "text": "Klassekampen AS. Dag og Tid AS."
         }
       ]
     },
@@ -788,12 +805,12 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Styreleder Gammelgårdshaugvegen Skogsveivedlikeholdsforening,\nulønnet\nStyreleder i dansekompaniet Kartellet AS, ulønnet\nStyremedlem i Midtre Målselv Bestandsplanområde, ulønnet\nStyremedlem Villaksen i Målselvvassdraget, ulønnet\nLeder Troms Arbeiderparti, ulønnet"
+          "text": "Styreleder Gammelgårdshaugvegen Skogsveivedlikeholdsforening,\nulønnet\nStyreleder i dansekompaniet Kartellet AS, ulønnet\nStyremedlem i Midtre Målselv Bestandsplanområde, ulønnet\nStyremedlem i Den norske Atlanterhavskomiteen, ulønnet\nLeder Troms Arbeiderparti, ulønnet"
         },
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Eier  av aksjene i dansekompaniet Kartellet AS"
+          "text": "Eier dansekompaniet Kartellet AS"
         }
       ]
     },
@@ -840,9 +857,15 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Aksjer i:\nAnthope AS, 33 pst. - 132 av 400 aksjer (B-aksjer uten stemmerett på\ngeneralforsamling), som eier aksjer i følgende selskaper:\nSPAREBANK 1 SMN, 1440 aksjer.\nSparebanken Møre, 2560 aksjer.\nAjourført pr. 30. oktober 2026 15\nRogaland Sparebank, 1900 aksjer.\nSpareBank 1 Sør-Norge, 1475 aksjer.\nSPAREBANKEN NORGE, 1500 aksjer.\nSPAREBANKEN ØST, 3460 aksjer.\nDI Norge II (aksjefond) 21,5584 andeler.\nFond (for mine to barn):\nDNB Barnefond A\nUtenlandske aksjer:\nSafetyWing (amerikansk unotert selskap som formidler forsikringer til\nfreelancere). Antall aksjer: 2 093 873 (verdsatt av Carta Valuations\nLLC til 0.04$ per aksje, per 31.12.25)\nFond (for mine to barn):\nDNB Barnefond A\nUtenlandske aksjer:\nSafetyWing (amerikansk unotert selskap som formidler forsikringer til\nfreelancere). Antall aksjer: 2 093 873 (verdsatt av Carta Valuations\nLLC til 0.04$ per aksje, per 31.12.25)\nNote 1:\nAnthope gjorde ila 2026 salg av følgende aksjer (listes her siden\nskjemaet for enkelttransaksjoner ikke ser ut til å ha direkte relevans):\nEquinor ASA, 2931 aksjer.\nNorsk Hydro ASA, 4551 aksjer.\nYara International ASA, 680 aksjer.\nNote 2:\nJeg ble tvangsinnløst som aksjonær i REC Silicon sommeren 2026\n(Antall:"
+          "text": "Anthope AS. følgende selskaper:\nSPAREBANK 1 SMN.\nSparebanken Møre.\nRogaland Sparebank.\nSpareBank 1 Sør-Norge.\nSPAREBANKEN NORGE.\nSPAREBANKEN ØST.\nDI Norge II (aksjefond).\nFond:\nDNB Barnefond A\nSafetyWing (amerikansk unotert selskap som formidler forsikringer til\nfreelancere).\nFond:\nDNB Barnefond A\nSafetyWing (amerikansk unotert selskap som formidler forsikringer til\nfreelancere).\nNote 1:\nAnthope gjorde ila 2026 salg av følgende (listes her siden\nskjemaet for enkelttransaksjoner ikke ser ut til å ha direkte relevans):\nEquinor ASA.\nNorsk Hydro ASA.\nYara International ASA.\nNote 2:\nJeg ble tvangsinnløst som aksjonær i REC Silicon sommeren 2026\nListes opp her da skjemaet for\nstandard enkelttransaksjoner ikke er direkte anvendelig."
         }
       ]
+    },
+    {
+      "name": "Gaebpie, Hilde Marie",
+      "party": "SV",
+      "county": "Sør-Trøndelag",
+      "roles": []
     },
     {
       "name": "Gharahkhani, Masud",
@@ -857,7 +880,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Orkla ASA (Eierandel 100 aksjer)"
+          "text": "Orkla ASA"
         }
       ]
     },
@@ -926,12 +949,12 @@
         {
           "section": 3,
           "kind": "naering",
-          "text": "Gårdbruker Steinkjer kommune (GNR 189, BNR 2)."
+          "text": "Gårdbruker Steinkjer kommune."
         },
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "31 aksjer i AS Nord-Trøndelag\n3 aksjer i AS Bøndernes Hus\nAjourført pr. 30. oktober 2026 17\nMedlem/Andelseier i Felleskjøpet, Allskog, og Steinkjer kornsilo i\nforbindelse med gårdsdrifta (ulønnet)."
+          "text": "AS Nord-Trøndelag\nAS Bøndernes Hus\nMedlem/Andelseier i Felleskjøpet, Allskog, og Steinkjer kornsilo i\nforbindelse med gårdsdrifta (ulønnet)."
         }
       ]
     },
@@ -972,7 +995,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Jeg eier  av aksjene i My Nordic Travel AS."
+          "text": "Jeg eier My Nordic Travel AS."
         }
       ]
     },
@@ -994,7 +1017,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Kongsberg gruppen -17 798 - 55 stk\nAker Horizons -  - 68 stk\nEquinor - 1254 - 5 stk\nmowi -  . 1 stk"
+          "text": "Kongsberg gruppen\nAker Horizons -\nEquinor\nmowi -."
         }
       ]
     },
@@ -1035,7 +1058,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Kommunestyrerepresentant FrP 2015-2027, Nes Kommune Akershus\n(møtegodtgjørelse).\nMedlem av Kontrollutvalget 2023-2027, Nes Kommune Akershus\n(møtegodtgjørelse).\nStyreleder Årnes Vannverk, 2023- Årlig godtgjørelse 50.000,-. +\nmøtegodtgjørelse 2000,- per møte (ca. 10 møter per år)."
+          "text": "Kommunestyrerepresentant FrP 2015-2027, Nes Kommune Akershus\n(møtegodtgjørelse).\nMedlem av Kontrollutvalget 2023-2027, Nes Kommune Akershus\n(møtegodtgjørelse).\nStyreleder Årnes Vannverk, 2023- Årlig godtgjørelse. +\nmøtegodtgjørelse per møte (ca. 10 møter per år)."
         },
         {
           "section": 3,
@@ -1058,7 +1081,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Ca  eiendeler i Hedmark Alkemiske Destilleri AS"
+          "text": "eiendeler i Hedmark Alkemiske Destilleri AS"
         }
       ]
     },
@@ -1086,7 +1109,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "10 aksjer i Klima2020"
+          "text": "Klima2020"
         }
       ]
     },
@@ -1103,7 +1126,29 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "KLASSEKAMPEN AS - 925 350 605 - 1 aksje til verdi av kr 1\n215,72\nPALESTINABUTIKKEN I BERGEN AS - 919 672 137 2 aksjer til\nen verdi av kr 5 479,48"
+          "text": "KLASSEKAMPEN AS\nPALESTINABUTIKKEN I BERGEN AS"
+        }
+      ]
+    },
+    {
+      "name": "Hansen, Terje",
+      "party": "FrP",
+      "county": "Finnmark",
+      "roles": [
+        {
+          "section": 2,
+          "kind": "verv",
+          "text": "985 483 345 Marine Nord AS Styreleder\n914 675 391 BBT Holding AS Daglig leder.\n981 657 985 Øst-Invest AS Styreleder.\n986 342 028 Life Finnmark AS Styremedlem.\n984 653 913 Arbeidergata Eiendom AS.\n923 186 379 Scanvest AS Styreleder.\n920 541 097 Finotech AS Styremedlem.\n919 430 788 Mitas Styremedlem.\n971 102 837 Scanvulk AS Daglig leder.\n916 108 254 Tr.Holding AS, styremedlem.\n916 108 362 Tr.Invest AS, styremedlem.\n919 424 710 Cb Partner Group AS, styremedlem.\n916 161 581 Cb Partner Tromsø, styremedlem.\n920 682 731 Cb Parner Kirkenes, styremedlem.\n920 961 703 Cb Partner Harstad, styremedlem.\n997 928 784 Tcb Marine AS, varamedlem.\nSvanvik Folkehøyskole, styremedlem."
+        },
+        {
+          "section": 4,
+          "kind": "lonnet_stilling",
+          "text": "Har for inntektsåret 2021 mottatt lønn fra Scanvulk AS,\nLønn fra Styreverv i Svanvik Folkehøyskole"
+        },
+        {
+          "section": 9,
+          "kind": "selskapsinteresse",
+          "text": "985 483 345 Marine Nord AS Styreleder, eier\n914 675 391 BBT Holding AS Daglig leder, har eierpost via Marine\nNord AS.\n981 657 985 Øst-Invest AS Styreleder, eierskap via Marine\nNord AS.\n986 342 028 Life Finnmark AS Styremedlem, eierskap via\nMarine Nord AS.\n984 653 913 Arbeidergata Eiendom AS, EID av BBT Holding\nAS\n923 186 379 Scanvest AS Styreleder, har eierpost på i\nselskapet.\n920 541 097 Finotech AS Styremedlem, har eierskap via\nScanvest AS.\n919 430 788 Mitas Styremedlem, har eierskap.\n971 102 837 Scanvulk AS Daglig leder, eierskap via Mitas AS.\n916 108 254 Tr.Holding AS, styremedlem, eierskap via BBT\nHolding AS\n916 108 362 Tr.Invest AS, styremedlem, eierskap via Tr.Holding AS.\n919 424 710 Cb Partner Group AS, styremedlem, eierskap via\nTr.Holding AS.\n916 161 581 Cb Partner Tromsø, styremedlem, eierskap via Cb\nPartner Group.\n920 682 731 Cb Parner Kirkenes, styremedlem, eierskap via Cb\nPartner Group.\n920 961 703 Cb Partner Harstad, styremedlem, eierskap via Cb\nPartner Group."
         }
       ]
     },
@@ -1137,28 +1182,6 @@
       ]
     },
     {
-      "name": "Haug, Kristoffer Robin",
-      "party": "MDG",
-      "county": "Akershus",
-      "roles": [
-        {
-          "section": 3,
-          "kind": "naering",
-          "text": "Enkeltpersonforetak: Konsulent Kristoffer Robin Haug"
-        },
-        {
-          "section": 4,
-          "kind": "lonnet_stilling",
-          "text": "Rådgiver i Norges forskningsråd"
-        },
-        {
-          "section": 9,
-          "kind": "selskapsinteresse",
-          "text": "IPS-sparing i Storebrand"
-        }
-      ]
-    },
-    {
       "name": "Haugen, Line Marlene",
       "party": "FrP",
       "county": "Telemark",
@@ -1188,7 +1211,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Norsk Hydro ASA, 66 aksjer."
+          "text": "Norsk Hydro ASA."
         }
       ]
     },
@@ -1196,7 +1219,23 @@
       "name": "Heggem, Guri",
       "party": "Sp",
       "county": "Sør-Trøndelag",
-      "roles": []
+      "roles": [
+        {
+          "section": 2,
+          "kind": "verv",
+          "text": "Styremedlem Orkladal Ysteri AS, 7300 Orkanger lønnet verv\nStyremedlem REN Røros AS, 7374 Røros lønnet verv\nNestleder i styret, Fellesrådet (grensekomiteen for Trøndelag og\nJämtland) lønnet verv\nStyreleder Fellesrådet Utvikling BA (svensk foretak) lønnet verv\nForretningsfører Heggem & Klykken AS ulønnet verv\nStyreleder Vauldalen Vannverk SA ulønnet verv\nStyreleder Heggem Holding AS ulønnet verv\nStyremedlem Vauldalen Fjellhotell AS ulønnet verv\nMedlem fylkestinget og fylkesutvalget Trøndelag fylkeskommune"
+        },
+        {
+          "section": 4,
+          "kind": "lonnet_stilling",
+          "text": "Har permisjon fra Rørosregionen Næringshage for å være\nfylkestingspolitiker"
+        },
+        {
+          "section": 9,
+          "kind": "selskapsinteresse",
+          "text": "Eier selskapet Heggem Holding AS orgnr 923 450 971"
+        }
+      ]
     },
     {
       "name": "Helleland, Trond",
@@ -1211,7 +1250,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Sundrevegen 86 as, 3570 Ål\nStyreleder og aksjonær () (forretningsbygg arvet av min mor)"
+          "text": "Sundrevegen 86 as, 3570 Ål\nStyreleder og aksjonær"
         }
       ]
     },
@@ -1281,12 +1320,12 @@
         {
           "section": 4,
           "kind": "lonnet_stilling",
-          "text": "Vært sommer hjelper på Trosby Underbar (Trosby superen AS\nBamble) hjulpet til i sommer og har mottatt 13 930 kr i lønn\n(selvangivelsen 2025). Av dette er så langt 5000kr overført til Mental\nHelse Bamble i September 2025."
+          "text": "Vært sommer hjelper på Trosby Underbar (Trosby superen AS\nBamble) hjulpet til i sommer og har mottatt i lønn\n(selvangivelsen 2025). Av dette er så langt overført til Mental\nHelse Bamble i September 2025."
         },
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Aksjer i Skagerrak Sparebank 202 andeler (EK-Bevis)\nAksjefond Danske Bank Di Horisont,(månedlig sparing)\nAksjefond Danske Bank (Flexifond (måndlig sparing)"
+          "text": "Skagerrak Sparebank\nAksjefond Danske Bank Di Horisont,(månedlig sparing)\nAksjefond Danske Bank (Flexifond (måndlig sparing)"
         }
       ]
     },
@@ -1303,7 +1342,7 @@
         {
           "section": 4,
           "kind": "lonnet_stilling",
-          "text": "Daglig leder, arbeidsgiver Norges Blindeforbund (100 % stilling)\nFunksjonsassistent på tilkalling, Ecura\nAjourført pr. 30. oktober 2026 61"
+          "text": "Daglig leder, arbeidsgiver Norges Blindeforbund (100 % stilling)\nFunksjonsassistent på tilkalling, Ecura"
         }
       ]
     },
@@ -1375,7 +1414,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Navn\nRemarkable Employee Share Holding i AS\nOrg nr 924 463 120\nAksjetype: B-aksjer\nAnt aksjer 129\nAndel:"
+          "text": "Navn\nRemarkable Employee Share Holding i AS\nOrg nr 924 463 120"
         }
       ]
     },
@@ -1404,7 +1443,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Hageveien Invest AS - org.nr. 920 135 560. Selskapet eies  av\nTorgeir Micaelsen. Micaelsen er også styrets leder. Selskapets\ntilgjengelige midler er plassert som bankinnskudd, rentefond og\nrenteplasseringer med forhåndsavtalt rente.\nSelskapet eier videre aksjer i følgende unoterte aksjeselskaper:\nNap Norway Invest 1 AS - org.nr. 921 222 483. Antall aksjer: 18, som\ntilsvarer  av totalt antall aksjer i selskapet.\nHotelonline AS - org.nr. 889 615 702. Antall aksjer: 4 388, som\ntilsvarer  av totalt antall aksjer i selskapet.\nNyby AS - org.nr. 916 333 994. Antall aksjer: 527, som tilsvarer\n av totalt antall aksjer i selskapet.\nCxs Growth AS - org.nr. 917 635 293. Antall aksjer: 1 159, som\ntilsvarer  av totalt antall aksjer i selskapet."
+          "text": "Hageveien Invest AS - org.nr. 920 135 560. Selskapet eies av\nTorgeir Micaelsen. Micaelsen er også styrets leder. Selskapets\ntilgjengelige midler er plassert som bankinnskudd, rentefond og\nrenteplasseringer med forhåndsavtalt rente.\nfølgende unoterte aksjeselskaper:\nNap Norway Invest 1 AS - org.nr. 921 222 483.\nHotelonline AS - org.nr. 889 615 702.\nNyby AS - org.nr. 916 333 994.\nCxs Growth AS - org.nr. 917 635 293."
         }
       ]
     },
@@ -1428,7 +1467,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Aksjer i Global Infrastruktur AS, Danefjellveien 1 og i US\nOpportunities\nHafjell Helse- og Handelsbygg"
+          "text": "Global Infrastruktur AS, Danefjellveien 1 og i US\nOpportunities\nHafjell Helse- og Handelsbygg"
         }
       ]
     },
@@ -1445,7 +1484,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Torghatten Aqua AS: 300 aksjer\nStack By Me AS: 4 500 aksjer\nBagid AS: 500 aksjer\nLildog AS: 50 000 aksjer\nNordic Semiconductor: 4000 aksjer"
+          "text": "Torghatten Aqua AS\nStack By Me AS\nBagid AS\nLildog AS\nNordic Semiconductor"
         }
       ]
     },
@@ -1474,7 +1513,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Feddie Ocean Distillery AS 25 000 aksjer"
+          "text": "Feddie Ocean Distillery AS"
         }
       ]
     },
@@ -1503,7 +1542,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Medlem av Harstad Kommunestyre, Formannskapet og\npartssammensatt utvalg i Harstad Kommune - Ulønnet, mottar\nmøtegodtgjørelse i henhold til reglement:\nhttps://www.harstad.kommune.no/politisk-reglement.4880506-\n177640.html\nIkke tiltrådt medlem av Troms Fylkesting - Fritak / Permisjon som\nfølge av innkalling til Stortinget. Ikke lønnet.\nVara til styret - Hålogaland Ressursselskap IKS - ORG.NR.\nAjourført pr. 30. oktober 2026 25\n959019126 - møtegodtgjørelse\nMedlem av valgkomite - Hålogaland Kraft Holding AS - 925756563 -\nUlønnet"
+          "text": "Medlem av Harstad Kommunestyre, Formannskapet og\npartssammensatt utvalg i Harstad Kommune - Ulønnet, mottar\nmøtegodtgjørelse i henhold til reglement:\nhttps://www.harstad.kommune.no/politisk-reglement.4880506-\n177640.html\nIkke tiltrådt medlem av Troms Fylkesting - Fritak / Permisjon som\nfølge av innkalling til Stortinget. Ikke lønnet.\nVara til styret - Hålogaland Ressursselskap IKS - ORG.NR.\n959019126 - møtegodtgjørelse\nMedlem av valgkomite - Hålogaland Kraft Holding AS - 925756563\nUlønnet"
         },
         {
           "section": 4,
@@ -1520,14 +1559,20 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Er til daglig frikjøpt politiker på heltid i Trøndelag fylkesting.\nStyremedlem Vangslia Alpinklubb. Årlig godtgjørelse på 5000 kroner.\nStyremedlem Vitensenteret i Trondheim. Årlig godtgjørelse på 5000\nkroner.\nMedlem Sparebankstiftelsen SMN sin generalforsamling. Årlig\ngodtgjørelse på 5000 kroner.\nStyremedlem Ungt Entreprenørskap Trøndelag. Ingen godtgjørelse."
+          "text": "Er til daglig frikjøpt politiker på heltid i Trøndelag fylkesting.\nStyremedlem Vangslia Alpinklubb. Årlig godtgjørelse.\nStyremedlem Vitensenteret i Trondheim. Årlig godtgjørelse.\nMedlem Sparebankstiftelsen SMN sin generalforsamling. Årlig\ngodtgjørelse.\nStyremedlem Ungt Entreprenørskap Trøndelag. Ingen godtgjørelse."
         },
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Nordic Semiconductor 1045 aksjer\nDNB Bank 61 aksjer\nMPC Container Ships 1604 aksjer\nMowi 101 aksjer\nSubsea 7 93 aksjer\nLogistea B 513 aksjer\nLogistea A 38 aksjer\nLerøy Seafood Group 400 aksjer\nPioneer Property Group 100 aksjer\nCavendish Hydrogen 9 aksjer\nAker BP 23 aksjer\n5th Planet Games 4000 aksjer\nKMC Properties 10 aksjer\nNEL 425 aksjer\nOKEA 550 aksjer\nSalMar 126 aksjer\nTelenor 75 aksjer\nNVIDIA 182 aksjer\nMeta Platforms A 20 aksjer\nCardinal Health 20 aksjer\nFrontline 220 aksjer\nJohnson & Johnson 14 aksjer\nCoinbase Global A 4 aksjer\nSportradar Group 100 aksjer\nApple 1 aksje\nGameStop 92 aksjer\nTesla 3 aksjer\nAirbnb A 2 aksjer\nRana Gruber 150 aksjer\nMåsøval 232 aksjer\nNorse Atlantic 2100 aksjer\nNovavax 9 aksjer\nBlueye Robotics AS 500 aksjer"
+          "text": "Nordic Semiconductor\nDNB Bank\nMPC Container Ships\nMowi\nSubsea 7\nLogistea B\nLogistea A\nLerøy Seafood Group\nPioneer Property Group\nCavendish Hydrogen\nAker BP\n5th Planet Games\nKMC Properties\nNEL\nOKEA\nSalMar\nTelenor\nNVIDIA\nMeta Platforms A\nCardinal Health\nFrontline\nJohnson & Johnson\nCoinbase Global A\nSportradar Group\nApple\nGameStop\nTesla\nAirbnb A\nRana Gruber\nMåsøval\nNorse Atlantic\nNovavax\nBlueye Robotics AS"
         }
       ]
+    },
+    {
+      "name": "Kittelsrud, Jul Tore",
+      "party": "FrP",
+      "county": "Oppland",
+      "roles": []
     },
     {
       "name": "Kjølmoen, Per Vidar",
@@ -1537,7 +1582,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "250 aksjer i DOF ASA\n89 aksjer i Protector forsikring\n862 grunnfondsbevis i Sunndal sparebank\n200 aksjer i Storebrand ASA\n123 aksjer i BYDDY\n600 aksjer i Odfjell ser. A\n630 aksjer i Atrium Ljungberg AB ser. B\n73 aksjer i Salmar ASA\n1500 aksjer i Public Property Invest ASA\n250 aksjer i Fabege AB\n300 aksjer i Diös fastigheter AB\n1190 aksjer i Aurora Eiendom AS\n75 aksjer i Hemnet AB\n182 aksjer i Envipco Holding N.V\n40 aksjer i Novo Nordisk B\n90 aksjer i Medistim\n50 aksjer i Golar LNG\n137 Borregaard ASA\nDeler av dette er bundet pensjonssparing"
+          "text": "DOF ASA\nProtector forsikring\nSunndal sparebank\nStorebrand ASA\nBYDDY\nOdfjell ser. A\nAtrium Ljungberg AB ser. B\nSalmar ASA\nPublic Property Invest ASA\nFabege AB\nDiös fastigheter AB\nAurora Eiendom AS\nHemnet AB\nEnvipco Holding N.V\nNovo Nordisk B\nMedistim\nGolar LNG\nBorregaard ASA\nMultikonsult\nSentia\nSparebank1 Nordmøre\nDeler av dette er bundet pensjonssparing"
         }
       ]
     },
@@ -1567,7 +1612,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Ullensvang kommune, kommunestyre- og formannskapsmedlem.\nMøtegodtgjørelse.\nVestland Fylke, fylkestingsrepresentant og utvalgsmedlem.\nAjourført pr. 30. oktober 2026 63\nMøtegodtgjørelse.\nStyremedlem LO Indre Hardanger. Møtegodtgjørelse.\nStyremedlem Raudt. Møtegodtgjørelse."
+          "text": "Ullensvang kommune, kommunestyre- og formannskapsmedlem.\nMøtegodtgjørelse.\nVestland Fylke, fylkestingsrepresentant og utvalgsmedlem.\nMøtegodtgjørelse.\nStyremedlem LO Indre Hardanger. Møtegodtgjørelse.\nStyremedlem Raudt. Møtegodtgjørelse."
         },
         {
           "section": 4,
@@ -1599,7 +1644,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Fynboer AS ()\nNorse Atlantic ASA (mindre enn )\nAgdir Drift AS (mindre enn )\nWilhelm Wilhelmsen Holding ASA (mindre enn )\nNorske Skog ASA (mindre enn )\nArendals Fossekompani (mindre enn )"
+          "text": "Fynboer AS\nNorse Atlantic ASA\nAgdir Drift AS\nWilhelm Wilhelmsen Holding ASA\nNorske Skog ASA\nArendals Fossekompani"
         }
       ]
     },
@@ -1616,7 +1661,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Ticker Oslo Børs: NRC. Selskapsnavn: NRC Group ASA. Antall\naksjer 1200\nTicker Oslo Børs: SB1NO. Selskapsnavn: SpareBank1 Sør Norge AS.\nAntall aksjer 1631.\nTicker Oslo Børs: SBNOR. Selskapsnavn: Sparebanken Norge. Antall\naksjer 133\nSelskapsnavn: Scatec ASA. Antall aksjer 70 (min 16 år gamle sønn\nsom eier de via hans ASK som står i mitt navn)"
+          "text": "Ticker Oslo Børs: NRC. Selskapsnavn: NRC Group ASA.\nTicker Oslo Børs: SB1NO. Selskapsnavn: SpareBank1 Sør Norge AS.\nTicker Oslo Børs: SBNOR. Selskapsnavn: Sparebanken Norge.\nSelskapsnavn: Scatec ASA."
         }
       ]
     },
@@ -1628,17 +1673,17 @@
         {
           "section": 3,
           "kind": "naering",
-          "text": "Innehaver, enkeltmannsforetaket Mímir Kristjánsson,\norganisasjonsnummer 896 218 972.\nAjourført pr. 30. oktober 2026 27\nOppdrag under 50.000 kroner:\nEn rekke mindre oppdrag innenfor litteraturformidling, deltakelse i\nulike programmer, podkast og skribentvirksomhet, samtlige honorert\nunder 50.000 kroner. Pengene betales inn i partiskatt til Rødt.\nOppdrag over 50.000 kroner:\nOppdrag samlet hos Norsk Forfattersentrum overstiger 50.000 kroner i\n2021, 2022, 2023 og 2024. Det dreier seg om en rekke mindre\noppdrag innenfor litteraturformidling hos ulike oppdragsgivere som\nbibliotek og litteraturfestivaler - men fakturert gjennom Norsk\nForfattersentrum. Mottar i forbindelse med slike bokoppdrag Norsk\nForfattersentrums minstesats. Pengene betales inn i partiskatt til Rødt,\nmen ikke for oppdrag i forbindelse med boka \"Pabbi\".\nBokutgivelse: «Jon Michelet. En folkets helt», Kagge Forlag, 2021.\nRoyalties overstiger 50 000 kroner. Boka ble skrevet før jeg kom inn\npå Stortinget, men utgitt etter valget i 2021.\nBokutgivelse: \"Mamma er trygda\", Kagge forlag, 2019. Boka ble\nplukket opp av Hele Rogaland Leser, som utløste en royalties-\nutbetaling våren 2023 på 50.000 kroner eller mer. I tillegg kom en"
+          "text": "Innehaver, enkeltmannsforetaket Mímir Kristjánsson,\norganisasjonsnummer 896 218 972.\nOppdrag:\nEn rekke mindre oppdrag innenfor litteraturformidling, deltakelse i\nulike programmer, podkast og skribentvirksomhet, samtlige honorert\nPengene betales inn i partiskatt til Rødt.\nOppdrag:\nOppdrag samlet hos Norsk Forfattersentrum i\n2021, 2022, 2023 og 2024. Det dreier seg om en rekke mindre\noppdrag innenfor litteraturformidling hos ulike oppdragsgivere som\nbibliotek og litteraturfestivaler - men fakturert gjennom Norsk\nForfattersentrum. Mottar i forbindelse med slike bokoppdrag Norsk\nForfattersentrums minstesats. Pengene betales inn i partiskatt til Rødt,\nmen ikke for oppdrag i forbindelse med boka \"Pabbi\".\nBokutgivelse: «Jon Michelet. En folkets helt», Kagge Forlag, 2021.\nRoyalties. Boka ble skrevet før jeg kom inn\npå Stortinget, men utgitt etter valget i 2021.\nBokutgivelse: \"Mamma er trygda\", Kagge forlag, 2019. Boka ble\nplukket opp av Hele Rogaland Leser, som utløste en royalties-\nutbetaling våren 2023 eller mer. I tillegg kom en\nrekke litteraturoppdrag i Rogaland, pengene ble gitt videre til AAP-\naksjonen.\nBokutgivelse: \"Hjelp, de drar til Sveits!\", Forlaget Manifest, våren"
         },
         {
           "section": 4,
           "kind": "lonnet_stilling",
-          "text": "Deltakelse i Sommer i P2, utbetalt som lønn fra NRK. 12.000 kroner\nbrutto, pengene etter skatt betales videre som partiskatt til Rødt.\nFast gjest i podkasten \"Mørch og VM\" under verdensmesterskapet i\nfotball. Honorar: 30.000 kroner, som blir donert videre til\norganisasjonen Blå Kors."
+          "text": "Deltakelse i Sommer i P2, utbetalt som lønn fra NRK. pengene etter skatt betales videre som partiskatt til Rødt.\nFast gjest i podkasten \"Mørch og VM\" under verdensmesterskapet i\nfotball. Honorar: som blir donert videre til\norganisasjonen Blå Kors."
         },
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Eier 1 aksje i foreningen Klassekampens venner (Klassekampen AS).\nEier 1 aksje i foreningen Vikings venner AS."
+          "text": "Eier foreningen Klassekampens venner (Klassekampen AS).\nEier foreningen Vikings venner AS."
         }
       ]
     },
@@ -1650,7 +1695,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "International Consolidated Airlines Group SA. 2200 aksjer. Notert på\nbørsen i London."
+          "text": "International Consolidated Airlines Group SA. Notert på\nbørsen i London."
         }
       ]
     },
@@ -1672,7 +1717,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Citybox AS 120 aksjer"
+          "text": "Citybox AS"
         }
       ]
     },
@@ -1701,7 +1746,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Bystyremedlem Fredrikstad kommune, møtegodtgjørelse.\nStyremedlem Ytre Hvaler nasjonalpark, møtegodtgjørelse.\nAjourført pr. 30. oktober 2026 31"
+          "text": "Bystyremedlem Fredrikstad kommune, møtegodtgjørelse.\nStyremedlem Ytre Hvaler nasjonalpark, møtegodtgjørelse."
         }
       ]
     },
@@ -1763,7 +1808,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "E-forlag, 100 pst.\nFrontline 416 aksjer\nKongsberg Automotive 100 aksjer\nKOG 100 aksjer\nKongsberg Maritime 100 aksjer (som følge av oppsplitting av KOG)\nAjourført pr. 30. oktober 2026 29\nNorske Skogindustri 7000 aksjer (vet ikke hvorfor den dukket opp,\nhar ikke kjøpt)\nNorwegian Air Shutle 5 aksjer\nOtello Corporation 820 aksjer\nSolstad maritime 508\nTechstep 110 aksjer\nTelenor 150 aksjer\nVestfold flyplassinvest 12 aksjer"
+          "text": "E-forlag.\nFrontline\nKongsberg Automotive\nKOG\nKongsberg Maritime (som følge av oppsplitting av KOG)\nNorske Skogindustri (vet ikke hvorfor den dukket opp,\nhar ikke kjøpt)\nNorwegian Air Shutle\nOtello Corporation\nSolstad maritime\nTechstep\nTelenor\nVestfold flyplassinvest"
         }
       ]
     },
@@ -1785,7 +1830,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Eier 15 aksjer i Norsk Hydro"
+          "text": "Eier Norsk Hydro"
         }
       ]
     },
@@ -1832,7 +1877,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "EC-Play AS 223000 aksjer\nRec Silicon ASA 31 aksjer"
+          "text": "EC-Play AS\nRec Silicon ASA"
         }
       ]
     },
@@ -1852,7 +1897,13 @@
       "name": "Linnes, Cathrine",
       "party": "FrP",
       "county": "Østfold",
-      "roles": []
+      "roles": [
+        {
+          "section": 4,
+          "kind": "lonnet_stilling",
+          "text": "Ansatt ved Høyskolen i Østfold"
+        }
+      ]
     },
     {
       "name": "Linnestad, Anne Kristine",
@@ -1913,12 +1964,12 @@
         {
           "section": 3,
           "kind": "naering",
-          "text": "Har registrert enkeltpersonsforetak, uten omsetning de siste år.\nHovedsakelig foredrag og konferansier-oppdrag. Ikke hatt oppdrag fra\nsamme oppdragsgiver på mer enn 50 000 kr innenfor et kalenderår."
+          "text": "Har registrert enkeltpersonsforetak, uten omsetning de siste år.\nHovedsakelig foredrag og konferansier-oppdrag. Ikke hatt oppdrag fra\nsamme oppdragsgiver på innenfor et kalenderår."
         },
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Eier 41 aksjer i Kitron."
+          "text": "Eier Kitron."
         }
       ]
     },
@@ -1942,7 +1993,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Aksjonær i Lønseth Eiendom AS, (25 aksjer)."
+          "text": "Aksjonær i Lønseth Eiendom AS."
         }
       ]
     },
@@ -1993,7 +2044,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "1 aksje i Klassekampen AS"
+          "text": "Klassekampen AS"
         }
       ]
     },
@@ -2022,7 +2073,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Registrert enkeltpersonforetak Emilie Mehl\nKahoot AS (under 1 pst.)\nBergen Carbon Solutions AS (under 1 pst.)"
+          "text": "Registrert enkeltpersonforetak Emilie Mehl\nKahoot AS\nBergen Carbon Solutions AS"
         }
       ]
     },
@@ -2068,7 +2119,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Det er 3000 aksjer i Rumasi Holding AS (Org nr918 613 323) og\nRune Midtun eier  av disse."
+          "text": "Det er Rumasi Holding AS (Org nr918 613 323) og\nRune Midtun eier av disse."
         }
       ]
     },
@@ -2097,7 +2148,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "132 aksjer i Telenor ASA."
+          "text": "Telenor ASA."
         }
       ]
     },
@@ -2114,7 +2165,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Aksjer i REC Silicon 22 204 stk"
+          "text": "REC Silicon"
         }
       ]
     },
@@ -2153,7 +2204,7 @@
         {
           "section": 4,
           "kind": "lonnet_stilling",
-          "text": "Timebasert hos Vino Bar AS med arbeid som sommelier, med vinkurs\nog arbeid som servitør.\nAjourført pr. 30. oktober 2026 33"
+          "text": "Timebasert hos Vino Bar AS med arbeid som sommelier, med vinkurs\nog arbeid som servitør."
         }
       ]
     },
@@ -2177,7 +2228,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Klassekampen A/S. Eier 1 aksje"
+          "text": "Klassekampen A/S. Eier"
         }
       ]
     },
@@ -2213,7 +2264,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Jeg deltar politisk i Sarpsborg Høyre og får betalt for møter og\nkompensasjon for tapt arbeidsinntekt. Mine verv er representant i :\nBystyret, Utvalg for velferd og folkehelse, og Partssammensatt utvalg."
+          "text": "Jeg deltar politisk i Sarpsborg Høyre og får betalt for møter og\nkompensasjon for tapt arbeidsinntekt. Mine verv er representant i:\nBystyret, Utvalg for velferd og folkehelse, og Partssammensatt utvalg."
         },
         {
           "section": 3,
@@ -2240,7 +2291,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Aksjer i Norconsult (86 stk)"
+          "text": "Norconsult"
         }
       ]
     },
@@ -2252,12 +2303,12 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Styremedlem i Nielsenkaia AS organisasjonsnummer 982 956 625,\nstyrevervet er lønnet."
+          "text": "Styremedlem i Nielsenkaia AS organisasjonsnummer 982 956 625,\nlønnet.\nTidligere verv før jeg ble fast vara på Stortinget 1.10.2025 med\nbakgrunn i ordførervervet. Marint vern av Lopphavet medlem lønnet,\nLeder verdensarven for Bergkunst ulønnet, nestleder Struves\nmeridianbue ulønnet, Norges verdensarv politiske råd ulønnet, Vest\nFinnmark regionråd ulønnet, Representantskapsleder Vefas IKS\navfallsselskap ulønnet, Norske kjernekraftkommuner ulønnet, KS\nFinnmark nestleder lønnet, KS hovedstyre lønnet. Samt mindre\nulønnende representasjoner som valgt fylkesrepresentant til KLP\ngeneralforsamling og fylkesmøtet KS. Dersom vervet som fast vara på\nStortinget opphører før ny kommunestyreperiode, gjenopptar jeg\nordførervervet og verv som følger det."
         },
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Nielsenkaia AS\nOrganisasjonsnummer 982 956 625\nBossekopveien 51\n9513 Alta\nAksjeselskap\nNæringskode 68.200 Utleie av een eller leid fast eiendom.\nInstitusjonell sektorkode 2100 Private akjeselskap mv.\nSelskapet eier areal og leier ut areal- lager.\nJeg eier 95 aksjer i selskapet, aksjetype B, som utgjør ca  av\nselskapets aksjer.\nMin far Finn Diedrik Nielsen eier 938 aksjer i selskapet aksjetype A,\nsom utgjør ca.  av selskapets aksjer.\nMin far eier også 748 B aksjer i selskapet aksjetype B, som utgjør\nca av selskapets aksjer.\nMin søster Marianne Nielsen eier 95 aksjer, akjsetype B, som utgjør\nca av selskapets aksjer.\nØvrige aksjer i selskapet eies av min fars søskeebarn, mitt søskeebarn\nog et firma eiet av et annet av mine søskenbarn.\nNielsenkaia AS eier 30 stk aksjer i Orinor AS, organisasjonsnummer\n983 251 463, dette utgjør ca,  av selskapets aksjer,"
+          "text": "Nielsenkaia AS\nOrganisasjonsnummer 982 956 625\nAksjeselskap\nNæringskode 68.200 Utleie av een eller leid fast eiendom.\nInstitusjonell sektorkode 2100 Private akjeselskap mv.\nSelskapet eier areal og leier ut areal- lager.\nNielsenkaia AS Orinor AS, organisasjonsnummer\n983 251 463"
         }
       ]
     },
@@ -2291,7 +2342,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Eier selskapet Smite AS \nEier privat aksjer i:\nVend Marketplaces\nAutostore\nHubso Group - Delistet/konkurs\nKongsberg Gruppen\nKongsberg Maritime - Fisjonert ut fra Kongsberg Gruppen aksjen\nFrontline\nEquinor\nTGS\nrt\nCarriers\nAjourført pr. 30. oktober 2026 35"
+          "text": "Eier selskapet Smite AS\nHubso Group - Delistet/konkurs\nKongsberg Gruppen\nFrontline\nEquinor\nTGS\nThor Medical\nrt\nCarriers"
         }
       ]
     },
@@ -2320,7 +2371,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Aksjer i Austevoll Seafood ASA. Eierandel: 1159 aksjer\nAksjer i DOF Group ASA . Eierandel: 339 aksjer\nAksjer i Grieg Seafood. Eierandel: 500 aksjer\nAksjer i Endur. Eierandel: 8 aksjer\nAksjer i Aker Solutions. Eierandel: 550 aksjer\nAksjer i TietoEvry. Eierandel:7 aksjer\nAksjer i Questerre Energy Corporation. Eierandel: 100 aksjer\nAksjer i Axactor. Eierandel: 1807 aksjer\nAksjer i Mowi. Eierandel: 136 aksjer\nAksjer i Norsk Hydro. Eierandel: 100 aksjer\nAksjer i Panoro Energy. Eierandel: 300 aksjer\nAksjer i Petronor E&P ASA. Eierandel: 26 aksjer\nAksjer i Salmar. Eierandel: 3 aksjer\nAksjer i Sparebank1 SMN. Eierandel: 35 aksjer\nAksjer i Noise Control Systems AS. Eierandel: 2000 aksjer\nAskjer i SAS. Eierandel: 400 aksjer\nAksjer i Norwegian Air Shuttle ASA. Eierandel: 20 aksjer\nAksjer i Pareto Bank. Eierandel: 151 aksjer\nAksjer i Equinor. Eierandel: 785 aksjer\nAksjer i Sparebanken Vest: Eierandel: 366 aksjer\nAksjer i VINO PIEMONTE AS, 2000 aksjer"
+          "text": "Austevoll Seafood ASA.\nDOF Group ASA.\nGrieg Seafood.\nEndur.\nAker Solutions.\nTietoEvry.\nQuesterre Energy Corporation.\nAxactor.\nMowi.\nNorsk Hydro.\nPanoro Energy.\nPetronor E&P ASA.\nSalmar.\nSparebank1 SMN.\nNoise Control Systems AS.\nSAS.\nNorwegian Air Shuttle ASA.\nPareto Bank.\nEquinor.\nSparebanken Vest:\nVINO PIEMONTE AS"
         }
       ]
     },
@@ -2332,12 +2383,12 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Bystyrerepresentant og leder for helse- og omsorgsutvalget for\nArbeiderpartiet i Arendal kommune. Frikjøpt 24,9% av\narbeidsforhold, lønnes med tilsvarende prosent fra ordførers sats. ."
+          "text": "Bystyrerepresentant og leder for helse- og omsorgsutvalget for\nArbeiderpartiet i Arendal kommune. Frikjøpt 24,9% av\narbeidsforhold, lønnes med tilsvarende prosent fra ordførers sats."
         },
         {
           "section": 4,
           "kind": "lonnet_stilling",
-          "text": "Sykepleier i fast 100% stilling hos avdeling 2C på Sørlandet sykehus\nArendal\nAjourført pr. 30. oktober 2026 67"
+          "text": "Sykepleier i fast 100% stilling hos avdeling 2C på Sørlandet sykehus\nArendal"
         }
       ]
     },
@@ -2372,7 +2423,24 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "1 aksje i Klassekampen AS"
+          "text": "Klassekampen AS"
+        }
+      ]
+    },
+    {
+      "name": "Nyvoll, Hilde Anita",
+      "party": "A",
+      "county": "Troms",
+      "roles": [
+        {
+          "section": 2,
+          "kind": "verv",
+          "text": "Nordreisa kommune, formannskap, medlem (møtegodtgjørelse)\nSametingets plenumsledelse, medlem (møtegodtgjørelse)\nReisa Nasjonalparkstyre, styreleder (møtegodtgjørelse)\nNordreisa scooter- og båtforening, sekretær (årsgodtgjørelse)\nSenter for nordlige folk, styremedlem\nNordreisa idrettslag, aldersbestemt styre, styremedlem\nTroms Arbeiderparti, styremedlem\nNordreisa Arbeiderparti, styreleder"
+        },
+        {
+          "section": 4,
+          "kind": "lonnet_stilling",
+          "text": "Prosjektmedarbeider i Halti Næringshage as"
         }
       ]
     },
@@ -2399,7 +2467,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Oda Eiendom AS Eier \nNæss Frisør AS  eierandel\nGjerpen utvikling AS  eierandel"
+          "text": "Oda Eiendom AS Eier\nNæss Frisør AS\nGjerpen utvikling AS"
         }
       ]
     },
@@ -2417,7 +2485,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Legat til utdanning - Hjartdal kommune. Styreleder, ulønnet\nHaukelivegen as - vararepresentant til styret. Honorar pr møte man\ndeltar i\nLandsstyret Landssammenslutningen for vannkraftkommuner (LVK) -\nvararepresentant til styret - Honorar pr. møte man deltar i\nStiftelsen Notodden Bluesfestival - styremedlem - ulønnet\nSauland bygdelag - nestleder - ulønnet"
+          "text": "Legat til utdanning - Hjartdal kommune. Styreleder, ulønnet\nHaukelivegen as - vararepresentant til styret. Honorar pr møte man\ndeltar i\nLandsstyret Landssammenslutningen for vannkraftkommuner (LVK)\nvararepresentant til styret - Honorar pr. møte man deltar i\nStiftelsen Notodden Bluesfestival - styremedlem - ulønnet\nSauland bygdelag - nestleder - ulønnet"
         },
         {
           "section": 4,
@@ -2445,7 +2513,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "50 pst. av aksjene i Losen Eiendomsdrift A/S"
+          "text": "Losen Eiendomsdrift A/S"
         }
       ]
     },
@@ -2532,7 +2600,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Raet raad AS ( eierandel, 45 aksjer)."
+          "text": "Raet raad AS."
         }
       ]
     },
@@ -2568,12 +2636,12 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Styreleder IPPFORB.com (fra høsten 2022, ulønnet)\nAmbassadør for Aktiv mot kreft (ulønnet, se punkt 11 Gaver).\nRedd Barna Næringslivsråd (fra høsten 23 - høsten 25 ulønnet)\nSOS-barnebyer (fra høsten 23 - høsten 25, ulønnet)\nStyremedlem DSD Explore fra januar 2024 - juni 2025, (honorert\nstyreverv hvor hele styrehonoraret for hele perioden - mer enn 50.000\n- gis direkte fra DSD uavkortet til Redd Barna)"
+          "text": "Styreleder IPPFORB.com (fra høsten 2022, ulønnet)\nAmbassadør for Aktiv mot kreft (ulønnet, se punkt 11 Gaver).\nRedd Barna Næringslivsråd (fra høsten 23 - høsten 25 ulønnet)\nSOS-barnebyer (fra høsten 23 - høsten 25, ulønnet)\nStyremedlem DSD Explore fra januar 2024 - juni 2025, (honorert\nstyreverv hvor hele styrehonoraret for hele perioden\n- gis direkte fra DSD uavkortet til Redd Barna)"
         },
         {
           "section": 3,
           "kind": "naering",
-          "text": "Registrert forfatter/foredragsvirksomhet (org.nr.) (to anledninger)\nHonorerte foredragsserier/bokbad for Cappelen Damm, samlet mer\nenn 50.000 kr\nDiverse ulike bokforedrag for Athenas samlet mer enn 50.000 kr\nDiverse ulike bokforedrag for Plan-B samlet mer enn 50.000 kr\nHonorert sponset podkast Plan-B med Apotek 1 samlet mer enn\n50.000\nHonorert under 50.000 oppdrag som stipendkomitemedlem NFF\nHonorert under 50.000 for TV-serie for NRK\nHonorar under 50.000 fra Fritt-Ord for debatt\nHonorert foredrag Skedsmo kommune under 50.000\nHonorert for TV-program TVNorge over 50.000 (2009)\nHonorert foredrag for Confex under 50.000\nHonorert bokforedrag for Z-event tilsammen over 50.000\nHonorert foredrag for Choice under 50.000\nRoyalty for bøker, mer enn 50.000 kr for samtlige fire bøker, hver for\nseg mer enn 50.000 kr (Talsmann 2008, Dialog 2010, Min Skyld\n2021, Vår Ære og Vår Frykt 2024)\nStipend fra Fritt-Ord for boken Vår Ære og Vår frykt, mer enn 50.000\nHonorert bokforedrag Molde Seilet motivasjon under 50.000\nHonorert foredrag for Nordic Choice under 50.000\nHonorert foredrag ATV Oslo under 50.000\nHonorar mer enn 50.000 fra Maskorama gitt direkte fra arrangør til\nRedd Barna\nHonorar under 50.000"
+          "text": "Registrert forfatter/foredragsvirksomhet (org.nr.) (to anledninger)\nHonorerte foredragsserier/bokbad for Cappelen Damm,\nDiverse ulike bokforedrag for Athenas\nDiverse ulike bokforedrag for Plan-B\nHonorert sponset podkast Plan-B med Apotek 1\nHonorert oppdrag som stipendkomitemedlem NFF\nHonorert for TV-serie for NRK\nHonorar fra Fritt-Ord for debatt\nHonorert foredrag Skedsmo kommune\nHonorert for TV-program TVNorge (2009)\nHonorert foredrag for Confex\nHonorert bokforedrag for Z-event\nHonorert foredrag for Choice\nRoyalty for bøker, for samtlige fire bøker, hver for\nseg (Talsmann 2008, Dialog 2010, Min Skyld\n2021, Vår Ære og Vår Frykt 2024)\nStipend fra Fritt-Ord for boken Vår Ære og Vår frykt,\nHonorert bokforedrag Molde Seilet motivasjon\nHonorert foredrag for Nordic Choice\nHonorert foredrag ATV Oslo\nHonorar fra Maskorama gitt direkte fra arrangør til\nRedd Barna\nHonorar for deltagelse podcast, gitt direkte videre til\nRedd Barna\nHonorar fra \"Verdens beste venner\" gitt direkte fra\narrangør til Redd Barna\nHonorerte foredrag 2 x for Atikko\nBillettert/honorert foredrag Festiviteten Haugesund, Bærum, og rekke\nandre kulturhus, hver for seg ingen\nHonorert foredrag for KomonStageway"
         },
         {
           "section": 9,
@@ -2586,7 +2654,23 @@
       "name": "Rajala, Kristin",
       "party": "A",
       "county": "Finnmark",
-      "roles": []
+      "roles": [
+        {
+          "section": 2,
+          "kind": "verv",
+          "text": "Medlem av fylkestinget i Finnmark og fylkesutvalget i Finnmark\nfylkeskommune (betalt verv, fast godtgjøring).\nVaramedlem til Varangerhalvøya nasjonalparkstyre (møtegodtgjørelse\nper møte).\nHar også inntil nylig vært medlem av styret til Varanger Kraft, men\ntrådte ut av styret i juni 2026, men det har tatt tid å få dette registrert,\nså er usikker på om det er i orden per 17. november 2026. (Fikk\nutbetalt siste styrehonorar i juli 2026, men vil ikke få flere\nutbetalinger.)"
+        },
+        {
+          "section": 3,
+          "kind": "naering",
+          "text": "Enkeltmannsforetak, Vinveiviseren Rajala, som holder vinkurs,\nhjelper restaurantbransjen med opplæring og vinmeny og skriver fast\nvinspalte for iFinnmark."
+        },
+        {
+          "section": 4,
+          "kind": "lonnet_stilling",
+          "text": "Til 30.11.26: Ansatt i Øst-Finnmark Kunnskapssenter, som er\nunderlagt Sør-Varanger Utvikling.\nFra 1.12.26: Berlevåg kommune, der jeg skal lede et interkommunalt\nsamarbeid mellom Tana, Nesseby, Båtsfjord og Berlevåg, kalt Vestre\nVaranger."
+        }
+      ]
     },
     {
       "name": "Refseth, Anniken",
@@ -2630,6 +2714,23 @@
       "roles": []
     },
     {
+      "name": "Rørvik, Steinar",
+      "party": "FrP",
+      "county": "Aust-Agder",
+      "roles": [
+        {
+          "section": 2,
+          "kind": "verv",
+          "text": "Nestleder Froland Kontrollutvalg- Lønnet ved møter"
+        },
+        {
+          "section": 4,
+          "kind": "lonnet_stilling",
+          "text": "Mechanical Technician - Neptune Energy A/S"
+        }
+      ]
+    },
+    {
       "name": "Røse, Ida Lindtveit",
       "party": "KrF",
       "county": "Akershus",
@@ -2643,7 +2744,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "- Bystyret, Skien Kommune, medlem, godtgjøring\n- Gruppeleder Skien Høyre, godtgjøring\n- Formannskapet, Skien Kommune, medlem, godtgjøring\n- Utvalg for teknisk sektor, Skien kommune, vararepresentant,\ngodtgjøring ved oppmøte\nAjourført pr. 30. oktober 2026 69\n- Partssammensatt utvalg, Skien kommune, medlem, godtgjøring\n- Klagenemnda, Skien kommune, varamedlem, godtgjøring ved\noppmøte\n- Valgstyret, Skien kommune, medlem, godtgjøring via\ngruppelederfunksjonen\n- Utvalg for inkludering, frivillighet og kultur, Skien kommune,\nvararepresentant, godtgjøring ved oppmøte\n- Utvalg for oppvekst, Skien kommune, vararepresentant, godtgjøring\nved oppmøte\n- Klagenemnda for eiendomsskattesaker, Skien kommune,\nvararepresentant, godtgjøring ved oppmøte\n-Arbeidsgruppe for etiske retningslinjer, nestleder, Skien kommune,\ngodtgjøring via gruppelederfunksjon\n- Arbeidsgruppe for godtgjøringsreglement til folkevalgte, medlem,\nSkien kommune, godtgjøring via gruppelederfunksjon\n- Arbeidsgruppe for eierskapsmelding, Skien kommune, medlem,\ngodtgjøring via gruppelederfunksjon\n- Skien næringsfond AS, styremedlem, styrehonorar\n- Skien Dalen skipsselskap, medlem av valgkomiteen, ingen\ngodtgjøring\n- Skien Høyre, sty"
+          "text": "- Bystyret, Skien Kommune, medlem, godtgjøring\n- Gruppeleder Skien Høyre, godtgjøring\n- Formannskapet, Skien Kommune, medlem, godtgjøring\n- Utvalg for teknisk sektor, Skien kommune, vararepresentant,\ngodtgjøring ved oppmøte\n- Partssammensatt utvalg, Skien kommune, medlem, godtgjøring\n- Klagenemnda, Skien kommune, varamedlem, godtgjøring ved\noppmøte\n- Valgstyret, Skien kommune, medlem, godtgjøring via\ngruppelederfunksjonen\n- Utvalg for inkludering, frivillighet og kultur, Skien kommune,\nvararepresentant, godtgjøring ved oppmøte\n- Utvalg for oppvekst, Skien kommune, vararepresentant, godtgjøring\nved oppmøte\n- Klagenemnda for eiendomsskattesaker, Skien kommune,\nvararepresentant, godtgjøring ved oppmøte\n-Arbeidsgruppe for etiske retningslinjer, nestleder, Skien kommune,\ngodtgjøring via gruppelederfunksjon\n- Arbeidsgruppe for godtgjøringsreglement til folkevalgte, medlem,\nSkien kommune, godtgjøring via gruppelederfunksjon\n- Arbeidsgruppe for eierskapsmelding, Skien kommune, medlem,\ngodtgjøring via gruppelederfunksjon\n- Skien næringsfond AS, styremedlem, styrehonorar\n- Skien Dalen skipsselskap, medlem av valgkomiteen, ingen\ngodtgjøring"
         },
         {
           "section": 4,
@@ -2718,7 +2819,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Odfjell Technology Ltd, 24 av 39,5 mill aksjer, mindre enn 1 pst\nOdfjell Drilling Ltd, 145 av 239 mill aksjer, mindre enn 1 pst\nAwilco LNG ASA, 150 av 132 mill aksjer, mindre enn 1 pst"
+          "text": "Odfjell Technology Ltd,\nOdfjell Drilling Ltd,\nAwilco LNG ASA"
         }
       ]
     },
@@ -2770,7 +2871,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Take-Two Interactive Software. 78 aksjer\nBayerische Motoren Werke AG. 1 aksje.\nTekna Holding ASA. 3 aksjer.\nAker Horizons ASA. 14 aksjer.\nEquinor ASA. 44 Aksjer.\nSoftware"
+          "text": "Take-Two Interactive Software.\nBayerische Motoren Werke AG.\nTekna Holding ASA.\nAker Horizons ASA.\nEquinor ASA.\nSoftware"
         }
       ]
     },
@@ -2809,7 +2910,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "5 aksjer i Aldersund Allaktivitetshus AS. Selskapet har 2353 aksjer,\nslik at min eierandel er . Min ektefelle Line Skjæran har også 5\naksjer, det vil si samme eierandel.\n2.000.000,-. Lånet er sikret med pant i fast eiendom Gnr 29 Bnr 2 i\nLurøy og løsøre knyttet til landbruksvirksomheten."
+          "text": "Aldersund Allaktivitetshus AS. Selskapet har"
         },
         {
           "section": 2,
@@ -2829,7 +2930,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Tinkern AS (Org. nr. 933 589 811). Eier . Selskap som ble\nopprettet forut for regjeringsutnevnelsen med den hensikt å fasilitere\ntaleoppdrag."
+          "text": "Tinkern AS (Org. nr. 933 589 811). Eier. Selskap som ble\nopprettet forut for regjeringsutnevnelsen med den hensikt å fasilitere\ntaleoppdrag."
         }
       ]
     },
@@ -2858,7 +2959,7 @@
         {
           "section": 3,
           "kind": "naering",
-          "text": "Bokutgivelse \"Veien videre\", Kagge Forlag. Mars 2023.\nBokutgivelse \"Mennesker, ikke milliarder\", Cappelen Damm 2011.\nHar avtale med Kagge Forlag om å skrive memoarer, når tiden for det\nkommer. Boken kommer i november 2026 - forskudd utbetalt i 2026\n950.000,-"
+          "text": "Bokutgivelse \"Veien videre\", Kagge Forlag. Mars 2023.\nBokutgivelse \"Mennesker, ikke milliarder\", Cappelen Damm 2011.\nHar avtale med Kagge Forlag om å skrive memoarer, når tiden for det\nkommer. Boken kommer i november 2026 - forskudd utbetalt i 2026"
         }
       ]
     },
@@ -2894,7 +2995,13 @@
       "name": "Sollie, Anita",
       "party": "H",
       "county": "Nordland",
-      "roles": []
+      "roles": [
+        {
+          "section": 2,
+          "kind": "verv",
+          "text": "Varaordfører i Rana kommune på 7.ende året. 100% stilling\n(godtgjørelse). Har søkt om permisjon for perioden jeg skal være vara\npå Stortinget og skal ikke ha godtgjørelse fra kommunen i denne\nperioden (3.11-18.12.26).\nKS leder i Nordland og i hovedstyret i KS. Årlig godtgjørelse. Har\nsøkt om permisjon derfra i denne perioden (3.11-18.12.26).\nEr (2026) nyvalgt inn i Landssamanslutninga av Vasskraftkommunar\n(LVK) sitt landsstyre og i AU (godtgjørelse).\nEr fylkestingrepresentant i Nordland (møtegodtgjørelse). Jeg har\nmeldt forfall til det fylkestinget som er i denne perioden (desember\n2026)."
+        }
+      ]
     },
     {
       "name": "Spets, Rikard",
@@ -2909,7 +3016,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Lea Bank AB, 1135 aksjer\nThor Medical ASA, 465 aksjer"
+          "text": "Lea Bank AB,\nThor Medical ASA"
         }
       ]
     },
@@ -2992,7 +3099,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Innvalgt som medlem i Alta kommunestyre 2023-2025.\nMedlem av Formannsskapet i Alta kommune\nOrdinær møtegodtgjørelser etter kommunale satser.\nAjourført pr. 30. oktober 2026 45"
+          "text": "Innvalgt som medlem i Alta kommunestyre 2023-2025.\nMedlem av Formannsskapet i Alta kommune\nOrdinær møtegodtgjørelser etter kommunale satser."
         }
       ]
     },
@@ -3026,7 +3133,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Femstø AS (100 pst. eierandel)\nAksje i Sauda Folkets Hus AS (1 aksje)\nAjourført pr. 30. oktober 2026 55"
+          "text": "Femstø AS\nSauda Folkets Hus AS"
         }
       ]
     },
@@ -3062,7 +3169,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Styremedlem i Sparebankstiftelsen Sparebanken Norge. Vervet er\nhonorert.\nAjourført pr. 30. oktober 2026 71"
+          "text": "Styremedlem i Sparebankstiftelsen Sparebanken Norge. Vervet er\nhonorert."
         }
       ]
     },
@@ -3086,7 +3193,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Styremedlem Stiftelsen Rørosmuseet (møtegodtgjørelse).\nStyremedlem Stiftelsen Stiklestad museum (ikke godtgjørelse).\nMedlem av Representantskapet i Sparebank 1 SMN,\n(møtegodtgjørelse).\nMedlem av Generalforsamling i Sparebankstiftelsen SMN,\n(møtegodtgjørelse).\nFylkesleder Trøndelag Senterparti, (årsgodgjøring).\nGruppelder Fylkestingsgruppa Trøndelag Senterparti, permisjon i\ntiden jeg møter på Stortinget.\nVaramedlem til styret i TK Midt (møtegodtgjørelse).\nVaramedlem KS-Holding AS (møtegodtgjørelse).\nRevisor Hommelvik Musikkorps (ikke godtgjørelse).\nRevisor Malvik Senterparti (ikke godtgjørelse)."
+          "text": "Styremedlem Stiftelsen Rørosmuseet (møtegodtgjørelse).\nStyremedlem Stiftelsen Stiklestad museum (ikke godtgjørelse).\nMedlem av Representantskapet i Sparebank 1 SMN,\n(møtegodtgjørelse).\nMedlem av Generalforsamling i Sparebankstiftelsen SMN,\n(møtegodtgjørelse).\nFylkesleder Trøndelag Senterparti, (årsgodgjøring).\nGruppelder Fylkestingsgruppa Trøndelag Senterparti, permisjon i\ntiden jeg møter på Stortinget.\nStyremedlem til styret i TK Midt (møtegodtgjørelse).\nVaramedlem KS-Holding AS (møtegodtgjørelse).\nRevisor Hommelvik Musikkorps (ikke godtgjørelse).\nRevisor Malvik Senterparti (ikke godtgjørelse)."
         },
         {
           "section": 3,
@@ -3096,7 +3203,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Frostachips AS, Org. nr: 824 923 892, 500 aksjer, eierandel \nAgdir Drift AS, Org. nr: 921 893 639, 850 aksjer, eierandel \nImmuvera Therapautics AS, Org. nr: 926 109 553, 376 aksjer,\neierandel \nHavkraft AS, Org. nr: 994 795 864, 25 aksjer, eierandel"
+          "text": "Frostachips AS, Org. nr: 824 923 892,\nAgdir Drift AS, Org. nr: 921 893 639,\nImmuvera Therapautics AS, Org. nr: 926 109 553,\nHavkraft AS, Org. nr: 994 795 864"
         }
       ]
     },
@@ -3116,6 +3223,29 @@
       "name": "Svenneby, Ola",
       "party": "H",
       "county": "Oslo",
+      "roles": []
+    },
+    {
+      "name": "Svensbråten, Knut Andre",
+      "party": "FrP",
+      "county": "Buskerud",
+      "roles": [
+        {
+          "section": 2,
+          "kind": "verv",
+          "text": "Nestleder Ål Røde kors (ikke betalt)\nLeder Hjelpekorpset (Ål Røde Kors) (ikke betalt)\nBuskerud Fylkeskommune (fylkestingsrepresentant med utvalg)\n(betalt)"
+        },
+        {
+          "section": 4,
+          "kind": "lonnet_stilling",
+          "text": "Destinasjonssjef Topcamp AS avdeling Hallingdal\nDriftsleder Ål Skisenter"
+        }
+      ]
+    },
+    {
+      "name": "Syversen, Jeanette Onarheim",
+      "party": "R",
+      "county": "Hordaland",
       "roles": []
     },
     {
@@ -3204,7 +3334,7 @@
         {
           "section": 4,
           "kind": "lonnet_stilling",
-          "text": "Fungerende seksjonssjef for HR i Digitaliseringsdirektoratet (Digdir)\nAjourført pr. 30. oktober 2026 47"
+          "text": "Fungerende seksjonssjef for HR i Digitaliseringsdirektoratet (Digdir)"
         }
       ]
     },
@@ -3221,7 +3351,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Gjensidige Forsikring - 15 aksjer\nProtector Forsikring - 21 aksjer\nSparebank 1 Nordmøre - 58 aksjer\nSparebank 1 SMN - 49 aksjer\nØre Vilt SA - 1 andel"
+          "text": "Gjensidige Forsikring\nProtector Forsikring\nSparebank 1 Nordmøre\nSparebank 1 SMN\nØre Vilt SA"
         }
       ]
     },
@@ -3266,7 +3396,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Som tidligere rapportert var jeg  eier av Thor AS. Det var et\ntomt AS uten verdier. Sent i 2024 overdro jeg selskapet til en annen\neier og er dermed ikke lenger eier av noe AS eller noe annet selskap."
+          "text": "Som tidligere rapportert var jeg eier av Thor AS. Det var et\ntomt AS uten verdier. Sent i 2024 overdro jeg selskapet til en annen\neier og er dermed ikke lenger eier av noe AS eller noe annet selskap."
         }
       ]
     },
@@ -3284,7 +3414,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "44 aksjer i Equinor ASA.\n400 aksjer i Aker BP\n25200 aksjer i Okea"
+          "text": "Equinor ASA.\nAker BP\nOkea"
         }
       ]
     },
@@ -3301,7 +3431,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Aksje i Raumnes AS (Eierandel: mindre enn )"
+          "text": "Raumnes AS"
         }
       ]
     },
@@ -3336,7 +3466,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Styremedlem Schleppegrells Gate 22 Boligsameie. Årlig godtgjørelse\n5000,-"
+          "text": "Styremedlem Schleppegrells Gate 22 Boligsameie. Årlig godtgjørelse"
         }
       ]
     },
@@ -3348,7 +3478,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "- Styremedlem Brisk AS (styrehonorar pr møte jeg deltar på).\n- Styreleder Sunnmøre Begravelsebyrå AS (ulønnet).\n- Styreleder Valderhaug Holding AS (ulønnet).\n- Styreleder Møre Forsikring AS (ulønnet) (lønnet for arbeid fram til\nokt 2025).\n- Styremedlem Magda Sævik Stiftelse (ulønnet).\n- Medlem Fylkestinget KrF, Møre og Romsdal fylkeskommune -\nGodtgjørelse pr. møte og grunngodtgjørelse etter 15.oktober 2025 -\ndatoen for fylkestingsvedtak om fritak for alle verv utenom medlem i\nfylkestinget.\n- Medlem i kommunestyret KrF, Giske kommune - Godtgjørelse pr.\nmøte etter 23.oktober 2025 - datoen for k-styre sitt vedtak om fritak\nfra varaordførar-verv.\n- 2. varamedlem Attvin AS - pr. okt 2025. Lønnet styrehonorar pr.\nstyremøte jeg møter som vararepr."
+          "text": "- Styremedlem Brisk AS (styrehonorar pr møte jeg deltar på).\n- Styreleder Sunnmøre Begravelsebyrå AS (ulønnet).\n- Styreleder Valderhaug Holding AS (ulønnet).\n- Styreleder Møre Forsikring AS (ulønnet) (lønnet for arbeid fram til\nokt 2025).\n- Styremedlem Magda Sævik Stiftelse (ulønnet).\n- Medlem Fylkestinget KrF, Møre og Romsdal fylkeskommune\nGodtgjørelse pr. møte og grunngodtgjørelse etter 15.oktober 2025\ndatoen for fylkestingsvedtak om fritak for alle verv utenom medlem i\nfylkestinget.\n- Medlem i kommunestyret KrF, Giske kommune - Godtgjørelse pr.\nmøte etter 23.oktober 2025 - datoen for k-styre sitt vedtak om fritak\nfra varaordførar-verv.\n- 2. varamedlem Attvin AS - pr. okt 2025. Lønnet styrehonorar pr.\nstyremøte jeg møter som vararepr."
         },
         {
           "section": 4,
@@ -3358,7 +3488,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Valderhaug Holding AS ,  aksjeeier\nMøre Forsikring AS ,  aksjeeier gjennom selskapet Valderhaug\nHolding AS"
+          "text": "Valderhaug Holding AS,\nMøre Forsikring AS, gjennom selskapet Valderhaug\nHolding AS"
         }
       ]
     },
@@ -3380,7 +3510,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Eier  av TheHe AS - som igjen eier  av Krydder\nKommunikasjon AS\n450 aksjer i Norwegian Air Shuttle\n350 aksjer i Spenn Technology A/S (notert på Københavnbørsen)"
+          "text": "Eier av TheHe AS - Krydder\nKommunikasjon AS\nNorwegian Air Shuttle\nSpenn Technology A/S (notert på Københavnbørsen)"
         }
       ]
     },
@@ -3392,7 +3522,7 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Byråd for miljø og samferdsel i Oslo kommune (i permisjon for å\nmøte på Stortinget 7. januar 2026 - 23. januar 2026). Rollen er lønnet.\nSentralstyremedlem i Venstre. Rollen er ikke lønnet.\nJeg mottar kun godtgjørelse fra ett politisk organ av gangen. Det betyr\nat jeg har frasagt meg godtgjørelse fra Stortinget mens jeg har vært\nAjourført pr. 30. oktober 2026 73\nbyråd. Under permisjon fra byråd mottar jeg godtgjørelse fra\nStortinget."
+          "text": "Byråd for miljø og samferdsel i Oslo kommune (i permisjon for å\nmøte på Stortinget 7. januar 2026 - 23. januar 2026). Rollen er lønnet.\nSentralstyremedlem i Venstre. Rollen er ikke lønnet.\nJeg mottar kun godtgjørelse fra ett politisk organ av gangen. Det betyr\nat jeg har frasagt meg godtgjørelse fra Stortinget mens jeg har vært\nbyråd. Under permisjon fra byråd mottar jeg godtgjørelse fra\nStortinget."
         },
         {
           "section": 3,
@@ -3424,7 +3554,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "(1) aksje i Atna Øl AS (992 851 724)"
+          "text": "Atna Øl AS (992 851 724)"
         }
       ]
     },
@@ -3453,17 +3583,17 @@
         {
           "section": 2,
           "kind": "verv",
-          "text": "Har fram til 1. oktober 2021 vore folkevald i Vestland\nFylkeskommune, med dei verv som har fulgt med i den rolla. Desse er\nno avslutta.\nI oktober 2021 har eg fått refundert utlegg for reisevirksomhet frå LO,\nGloppen Kommune og Vestland Arbeiderparti.\nEg har vore med i ein stiftelse som heiter REKOMP: Stiftinga til\nFremje av Rekruttering og Kompetanseutvikling i Sogn og Fjordane -\nRekomp. - ingen godtgjørelse."
+          "text": "Har fram til 1. oktober 2021 vore folkevald i Vestland\nFylkeskommune, med dei verv som har fulgt med i den rolla. Desse er\nno avslutta.\nI oktober 2021 har eg fått refundert utlegg for reisevirksomhet frå LO,\nGloppen Kommune og Vestland Arbeiderparti.\nEg har vore med i ein stiftelse som heiter REKOMP: Stiftinga til\nFremje av Rekruttering og Kompetanseutvikling i Sogn og Fjordane\nRekomp. - ingen godtgjørelse."
         },
         {
           "section": 3,
           "kind": "naering",
-          "text": "Småbruker: Har ikkje inntekt på bruket. Pakter bort graset til naboen\nuten vederlag.\nI tilknytning til småbruket vil eg få ein delpost av eit småkraftverk der\ndet ved byggeslutt vert eit eingangsbeløp på 200 000 i vederlag, og\nderetter ei fast inntekt mellom 50 000-60 000 pr år. Desse beløpa er\nikkje fastsett pr dags dato ettersom kontrakta ikkje er underteikna\nendå."
+          "text": "Småbruker: Har ikkje inntekt på bruket. Pakter bort graset til naboen\nuten vederlag.\nI tilknytning til småbruket vil eg få ein delpost av eit småkraftverk der\ndet ved byggeslutt vert eit eingangsbeløp i vederlag, og\nderetter ei fast inntekt pr år. Desse beløpa er\nikkje fastsett pr dags dato ettersom kontrakta ikkje er underteikna\nendå."
         },
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Eg har vore styremedlem i Finnmark ishavsreker som er drifta av\nbroren min. Er meldt ut av dette no. Har ingen interesser der.\nHar hatt eit enkeltmannsforetak. Dette har ikkje hatt drift på mange år."
+          "text": "Eg har vore styremedlem i Finnmark ishavsreker. Er meldt ut av dette no. Har ingen interesser der.\nHar hatt eit enkeltmannsforetak. Dette har ikkje hatt drift på mange år."
         }
       ]
     },
@@ -3487,7 +3617,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Vestre AS Eierandel: .\nVestre AS eier  av aksjene i følgende selskaper:\nThe Plus AS (No), Vestre Produksjon AS (No), Vestre Sverige AB\n(Se), Vestre Production AB (Se), Vestre GMBH (De), Vestre INC.\n(USA), Vestre Ltd. (UK)."
+          "text": "Vestre AS.\nVestre AS eier følgende selskaper:\nThe Plus AS (No), Vestre Produksjon AS (No), Vestre Sverige AB\n(Se), Vestre Production AB (Se), Vestre GMBH (De), Vestre INC.\n(USA), Vestre Ltd. (UK)."
         }
       ]
     },
@@ -3568,7 +3698,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Vaara AS: Eies 100 pst. av Tor Mikkel Wara. Selskapet eier 10000\naksjer i Himalaya Shipping Ltd, HSHP, 1000 aksjer i Frontline og\n5000 aksjer i Borr drilling\nKing Kenny as eies 100 pst av Vaara AS. Selskapet har ingen\neierinteresser"
+          "text": "Vaara AS: Eies. av Tor Mikkel Wara. Selskapet eier Nordic Semiconductor, Aker og\nBorr drilling og i Nykode Therapeutics. King Kenny as eies\nav Vaara AS. Selskapet har ingen eierinteresser"
         }
       ]
     },
@@ -3597,7 +3727,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "av aksjene i Ewib holding AS"
+          "text": "Ewib holding AS"
         }
       ]
     },
@@ -3648,7 +3778,29 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "Proximar Seafood AS - 61 aksjer\nNVIDIA - 0,28 aksjer\nRheinmetall AG - 0,02 aksjer"
+          "text": "Proximar Seafood AS\nNVIDIA\nRheinmetall AG"
+        }
+      ]
+    },
+    {
+      "name": "Østeberg, Karsten",
+      "party": "A",
+      "county": "Hedmark",
+      "roles": [
+        {
+          "section": 2,
+          "kind": "verv",
+          "text": "Styreleder Fellesforbundet Avd 647 Glåmdal Fagforening (lønnet)\nStyremedlem Våler Kommunes Legat (ulønnet)\nVaramedlem Midt-Hedmark Brann og Redningsvesen IKS (ulønnet)"
+        },
+        {
+          "section": 3,
+          "kind": "naering",
+          "text": "ENK: Karsten Østeberg (02.100 Skogskjøtsel og andre\nskogbruksaktiviteter)"
+        },
+        {
+          "section": 4,
+          "kind": "lonnet_stilling",
+          "text": "Avdelingsleder – Fellesforbundet Avd 647 Glåmdal Fagforening\nSkogsarbeider – Nortømmer Skogservice AS"
         }
       ]
     },
@@ -3682,7 +3834,7 @@
         {
           "section": 9,
           "kind": "selskapsinteresse",
-          "text": "775 aksjer i Equinor ASA"
+          "text": "Equinor ASA"
         }
       ]
     }

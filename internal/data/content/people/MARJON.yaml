@@ -13,33 +13,33 @@ roles:
   retrieved_at: '2026-11-09'
 - role: verv
   organisation: Stiftelsen Seilskipet Statsraad Lehmkuhl
-  from: '2026-10-30'
+  from: '2026-12-12'
   to: ''
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
   source_tier: A
-  retrieved_at: '2026-11-09'
-  source_note: register snapshot 2026-10-30, not a role start
+  retrieved_at: '2026-12-12'
+  source_note: register snapshot 2026-12-12, not a role start
 - role: selskapsinteresse
-  organisation: 'Torghatten Aqua AS: 300 aksjer'
-  from: '2026-10-30'
+  organisation: Torghatten Aqua AS
+  from: '2026-12-12'
   to: ''
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
   source_tier: A
-  retrieved_at: '2026-11-09'
-  source_note: register snapshot 2026-10-30; declared company interest, amounts and share counts not stored
+  retrieved_at: '2026-12-12'
+  source_note: register snapshot 2026-12-12; declared company interest, amounts and share counts not stored
 - role: selskapsinteresse
-  organisation: 'Bagid AS: 500 aksjer'
-  from: '2026-10-30'
+  organisation: Bagid AS
+  from: '2026-12-12'
   to: ''
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
   source_tier: A
-  retrieved_at: '2026-11-09'
-  source_note: register snapshot 2026-10-30; declared company interest, amounts and share counts not stored
+  retrieved_at: '2026-12-12'
+  source_note: register snapshot 2026-12-12; declared company interest, amounts and share counts not stored
 - role: selskapsinteresse
-  organisation: 'Lildog AS: 50 000 aksjer'
-  from: '2026-10-30'
+  organisation: Lildog AS
+  from: '2026-12-12'
   to: ''
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
   source_tier: A
-  retrieved_at: '2026-11-09'
-  source_note: register snapshot 2026-10-30; declared company interest, amounts and share counts not stored
+  retrieved_at: '2026-12-12'
+  source_note: register snapshot 2026-12-12; declared company interest, amounts and share counts not stored

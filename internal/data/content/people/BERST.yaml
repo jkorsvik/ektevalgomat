@@ -15,13 +15,13 @@ roles:
   organisation: Alta kommune
   from: '2023'
   to: '2025'
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
   source_tier: A
-  retrieved_at: '2026-11-09'
+  retrieved_at: '2026-12-12'
 - role: verv
   organisation: Alta kommune
   from: '2023'
   to: '2025'
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
   source_tier: A
-  retrieved_at: '2026-11-09'
+  retrieved_at: '2026-12-12'

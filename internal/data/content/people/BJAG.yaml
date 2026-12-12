@@ -13,12 +13,12 @@ roles:
   retrieved_at: '2026-11-09'
 - role: verv
   organisation: Senterpartiet
-  from: '2026-10-30'
+  from: '2026-12-12'
   to: ''
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
   source_tier: A
-  retrieved_at: '2026-11-09'
-  source_note: register snapshot 2026-10-30, not a role start
+  retrieved_at: '2026-12-12'
+  source_note: register snapshot 2026-12-12, not a role start
 - role: statsrad
   organisation: Kommunal- og moderniseringsdepartementet
   from: '2021-10-14'
@@ -44,18 +44,18 @@ roles:
   retrieved_at: '2026-11-09'
   post: Forsvarsminister
 - role: selskapsinteresse
-  organisation: 31 aksjer i AS Nord-Trøndelag
-  from: '2026-10-30'
+  organisation: AS Nord-Trøndelag
+  from: '2026-12-12'
   to: ''
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
   source_tier: A
-  retrieved_at: '2026-11-09'
-  source_note: register snapshot 2026-10-30; declared company interest, amounts and share counts not stored
+  retrieved_at: '2026-12-12'
+  source_note: register snapshot 2026-12-12; declared company interest, amounts and share counts not stored
 - role: selskapsinteresse
-  organisation: 3 aksjer i AS Bøndernes Hus
-  from: '2026-10-30'
+  organisation: AS Bøndernes Hus
+  from: '2026-12-12'
   to: ''
-  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-30-oktober-2026.pdf
+  source_url: https://www.stortinget.no/globalassets/pdf/verv-og-okonomiske-interesser/arkiv_2026-2027/pr-12-desember-2026.pdf
   source_tier: A
-  retrieved_at: '2026-11-09'
-  source_note: register snapshot 2026-10-30; declared company interest, amounts and share counts not stored
+  retrieved_at: '2026-12-12'
+  source_note: register snapshot 2026-12-12; declared company interest, amounts and share counts not stored

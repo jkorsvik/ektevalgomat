@@ -1,0 +1,32 @@
+id: ev-2026-12-07-h-skatteniva-plenum
+statement_id: utsagn-55
+party_id: "h"
+actor: "Høyre (Nikolai Astrup)"
+date: "2026-12-07"
+evidence_type: plenumsinnlegg
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Nikolai Astrup (H) slo i finansdebatten 7. desember 2026 fast at Høyre i
+  sitt alternative statsbudsjett for 2027 senker skatter og avgifter med
+  nesten 26 milliarder kroner netto.
+claim_action: >
+  Hovedinnlegg fra Høyres finanspolitiske talsperson i Stortingets
+  finansdebatt om Innst. 2 S (2026–2027), 7. desember 2026.
+verbatim_excerpt: >
+  I Høyres budsjettforslag for 2027 setter vi en tydelig ny kurs for Norge,
+  der folk har større frihet og mer ansvar i eget liv, og der vi svarer på
+  disse grunnleggende utfordringene for Norge. Det gjør vi bl.a. ved å la
+  folk og bedrifter få lov å beholde mer av sine egne penger. Vi senker
+  skatter og avgifter med nesten 26 mrd. kr netto.
+status: uttalt
+position: 2
+source_tier: A
+evidensstyrke_cap: moderat
+source_name: "Stortingsreferat 07.12.2026 (Finansdebatten, Innst. 2 S)"
+source_url: "https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202627-12-07"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +2: utsagnet gjelder det samlede skatte- og avgiftsnivået, og Høyres
+  finanspolitiske talsperson angir uttrykkelig en netto skatte- og
+  avgiftsreduksjon på nesten 26 mrd. kroner i partiets budsjettforslag.
+retrieved_at: "2026-12-12"

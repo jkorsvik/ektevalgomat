@@ -1,0 +1,28 @@
+id: ev-2026-12-07-sp-dorterskel-pressemelding
+statement_id: utsagn-29
+party_id: "sp"
+actor: "Senterpartiet (Trygve Slagsvold Vedum)"
+date: "2026-12-07"
+evidence_type: pressemelding
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Senterpartiet trakk 7. desember 2026 fram landsdekkende dørterskeltjeneste
+  gjennom Posten som et av partiets store gjennomslag i budsjettenigheten
+  for 2027.
+claim_action: >
+  Offisiell pressemelding fra Senterpartiet om flertallet for statsbudsjettet
+  for 2027, publisert 7. desember 2026.
+verbatim_excerpt: >
+  Lørdagslevering av aviser og landsdekkende dørterskeltjeneste gjennom
+  Posten.
+status: uttalt
+position: 2
+source_tier: C
+source_name: "Senterpartiet — pressemelding 07.12.2026 (Flertall for statsbudsjettet 2027)"
+source_url: "https://www.senterpartiet.no/aktuelt/flertall-for-statsbudsjettet-2027-senterpartiet-sikrer-store-loft-for-hele-landet"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +2: partiets egen budsjettpressemelding fremhever landsdekkende
+  dørterskeltjeneste gjennom Posten som et sentralt gjennomslag, i direkte
+  samsvar med partiets stortingsforslag i mai 2026 (+2).
+retrieved_at: "2026-12-12"

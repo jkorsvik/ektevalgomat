@@ -1,0 +1,33 @@
+id: ev-2026-12-07-rodt-hoy-inntekt-skatt-plenum
+statement_id: utsagn-53
+party_id: "rodt"
+actor: "Rødt (Mímir Kristjánsson)"
+date: "2026-12-07"
+evidence_type: plenumsinnlegg
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Mímir Kristjánsson (R) uttalte i finansdebatten 7. desember 2026 at Rødts
+  skatteopplegg gir skattekutt for over åtte av ti nordmenn mens de aller
+  rikeste skal betale mye mer i skatt.
+claim_action: >
+  Replikk fra Rødts finanspolitiske talsperson i Stortingets finansdebatt om
+  Innst. 2 S (2026–2027), 7. desember 2026.
+verbatim_excerpt: >
+  Rødts skatteopplegg innebærer skattekutt for over åtte av ti nordmenn.
+  Rødts skatteopplegg innebærer at alle med nesten opp til 1 mill. kr i
+  inntekt får beholde mer av pengene sine. […] Det som er riktig, er at de
+  aller rikeste vil betale mye mer i skatt med Rødt og mye mindre i skatt
+  med Fremskrittspartiet.
+status: uttalt
+position: 2
+source_tier: A
+evidensstyrke_cap: moderat
+source_name: "Stortingsreferat 07.12.2026 (Finansdebatten, Innst. 2 S)"
+source_url: "https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202627-12-07"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +2: talspersonen for Rødt fastslår uttrykkelig at de aller rikeste
+  skal betale mye mer i skatt under Rødts skatteopplegg mens vanlige og
+  lave inntekter får skattekutt, slik at høy inntekt og stor formue bærer
+  en større andel av skatten.
+retrieved_at: "2026-12-12"

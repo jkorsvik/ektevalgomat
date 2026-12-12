@@ -1,0 +1,30 @@
+id: ev-2026-12-07-frp-bolig-formuesskatt-plenum
+statement_id: utsagn-54
+party_id: "frp"
+actor: "Fremskrittspartiet (Hans Andreas Limi)"
+date: "2026-12-07"
+evidence_type: plenumsinnlegg
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Hans Andreas Limi (FrP) varslet i finansdebatten 7. desember 2026 at FrP
+  vil gjennomføre det største kuttet i formuesskatten, blant annet ved å
+  redusere verdsettelsene på folks hjem.
+claim_action: >
+  Hovedinnlegg fra Fremskrittspartiets finanspolitiske talsperson i
+  Stortingets finansdebatt om Innst. 2 S (2026–2027), 7. desember 2026.
+verbatim_excerpt: >
+  Vi gjennomfører også det største kuttet i formuesskatten av alle partiene
+  ved å redusere satsen, øke bunnfradraget og redusere verdsettelsene på
+  folks hjem.
+status: uttalt
+position: 2
+source_tier: A
+evidensstyrke_cap: moderat
+source_name: "Stortingsreferat 07.12.2026 (Finansdebatten, Innst. 2 S)"
+source_url: "https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202627-12-07"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +2: FrPs hovedtalsperson i finansdebatten foreslår eksplisitt å
+  redusere verdsettelsene på folks hjem i formuesskatten som del av partiets
+  alternative budsjett for 2027.
+retrieved_at: "2026-12-12"

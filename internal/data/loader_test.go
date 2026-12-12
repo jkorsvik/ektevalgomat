@@ -298,8 +298,16 @@ func TestStoreLoadsExpectedCounts(t *testing.T) {
 	// parties (8 on utsagn-13 from refs-202526-05-21 + Venstre on
 	// utsagn-01 from refs-202526-04-14) and 3 official pressemeldinger
 	// across left/center/right (SV utsagn-25, Sp utsagn-11, FrP utsagn-55).
-	if got := len(Store.Evidence); got != 742 {
-		t.Errorf("Evidence = %d, want 742", got)
+	//
+	// 2026-12-12 (PR-34 Dec 2026 Finansdebatten & press releases): +15
+	// archived verbatim evidence files, 884-898 — 9 plenumsinnlegg across
+	// all 9 parties (7 from Finansdebatten 2026-12-07 refs-202627-12-07,
+	// Sp from 2026-12-03 refs-202627-12-03 on utsagn-27, KrF from
+	// 2026-12-11 refs-202627-12-11 on utsagn-11) and 6 official
+	// pressemeldinger from November–December 2026 across left/center/right
+	// (MDG/Ap/V/H on utsagn-11, FrP on utsagn-58, Sp on utsagn-29).
+	if got := len(Store.Evidence); got != 757 {
+		t.Errorf("Evidence = %d, want 757", got)
 	}
 }
 

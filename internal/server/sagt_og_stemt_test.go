@@ -735,3 +735,121 @@ func TestSagtStemtIncludesArchivedPlenumsinnleggAndPressemelding(t *testing.T) {
 		}
 	}
 }
+
+func TestSagtStemtCoversDecember2026FinansdebattenAndPressSymmetrically(t *testing.T) {
+	if SnapshotDate < "2026-12-12" {
+		t.Errorf("SnapshotDate = %q, want >= 2026-12-12", SnapshotDate)
+	}
+
+	// 1. All 9 canonical parties must have an archived December 2026 plenumsinnlegg
+	// with a coded position, verbatim excerpt, source URL, and source window,
+	// with >= 7 directly from the 2026-12-07 Finansdebatten (refs-202627-12-07).
+	decPlenumByParty := map[string]data.Evidence{}
+	finansdebattenParties := map[string]bool{}
+	for _, e := range data.Store.Evidence {
+		if e.EvidenceType != "plenumsinnlegg" || !strings.HasPrefix(e.Date, "2026-12-") {
+			continue
+		}
+		if e.PartyID == "" || e.Position == nil {
+			continue
+		}
+		if strings.TrimSpace(e.VerbatimExcerpt) == "" || strings.TrimSpace(e.SourceURL) == "" {
+			t.Errorf("%s (%s): Dec 2026 plenumsinnlegg missing verbatim excerpt or source_url", e.ID, e.PartyID)
+			continue
+		}
+		w, hasWin := data.SourceWindowFor(e.ID)
+		if !hasWin || w.WindowChars == 0 {
+			t.Errorf("%s (%s): Dec 2026 plenumsinnlegg missing archived source window", e.ID, e.PartyID)
+			continue
+		}
+		decPlenumByParty[e.PartyID] = e
+		if e.Date == "2026-12-07" && strings.Contains(e.SourceURL, "refs-202627-12-07") {
+			finansdebattenParties[e.PartyID] = true
+		}
+	}
+	for _, p := range data.Store.Parties {
+		if _, ok := decPlenumByParty[p.ID]; !ok {
+			t.Errorf("party %s (%s) missing archived December 2026 plenumsinnlegg", p.ID, p.Short)
+		}
+	}
+	if len(finansdebattenParties) < 7 {
+		t.Errorf("only %d/9 parties have 2026-12-07 Finansdebatten (refs-202627-12-07) plenumsinnlegg (%v), want >= 7",
+			len(finansdebattenParties), finansdebattenParties)
+	}
+
+	// 2. /sagt-og-stemt must surface fresh Dec 2026 floor/press evidence across
+	// parties and fresh Nov/Dec 2026 Pressemelding rows across left, center, and right,
+	// with zero self-comparison bugs.
+	vm := buildSagtStemtView(data.Store, SnapshotDate)
+	decSagtStemtParties := map[string]bool{}
+	novDecPressParties := map[string]bool{}
+	for _, r := range vm.Rows {
+		isFloorOrPress := r.WordSourceKind == "Plenumsinnlegg i Stortinget" || r.WordSourceKind == "Pressemelding"
+		if !isFloorOrPress {
+			continue
+		}
+		// Self-comparison guard on live rows.
+		if isWordEvidence(data.Evidence{EvidenceType: r.ActionType, SourceTier: "A"}) ||
+			r.ActionType == r.WordSourceKind || r.ActionType == "Stortingshandling" {
+			t.Errorf("%s/%s: ActionType %q must never be a word evidence type", r.StatementID, r.PartyID, r.ActionType)
+		}
+		if r.WordSourceName == r.ActionSourceName {
+			t.Errorf("%s/%s: self-comparison against identical source %q", r.StatementID, r.PartyID, r.WordSourceName)
+		}
+		if !r.WordIsVerbatim || strings.TrimSpace(r.WordQuote) == "" || strings.TrimSpace(r.WordSourceURL) == "" {
+			t.Errorf("%s/%s: floor/press row missing verbatim quote or source URL", r.StatementID, r.PartyID)
+		}
+		if strings.HasSuffix(r.WordWhere, ".12.2026") {
+			decSagtStemtParties[r.PartyID] = true
+		}
+		if r.WordSourceKind == "Pressemelding" && (strings.HasSuffix(r.WordWhere, ".11.2026") || strings.HasSuffix(r.WordWhere, ".12.2026")) {
+			novDecPressParties[r.PartyID] = true
+		}
+	}
+	if len(decSagtStemtParties) < 8 {
+		t.Errorf("/sagt-og-stemt shows Dec 2026 floor/press rows for %d parties (%v), want >= 8",
+			len(decSagtStemtParties), decSagtStemtParties)
+	}
+	leftPress := novDecPressParties["ap"] || novDecPressParties["sv"] || novDecPressParties["rodt"] || novDecPressParties["mdg"]
+	centerPress := novDecPressParties["sp"] || novDecPressParties["v"] || novDecPressParties["krf"]
+	rightPress := novDecPressParties["h"] || novDecPressParties["frp"]
+	if len(novDecPressParties) < 5 || !leftPress || !centerPress || !rightPress {
+		t.Errorf("/sagt-og-stemt Nov/Dec 2026 Pressemelding parties = %v (left=%v center=%v right=%v), want >= 5 spanning all blocs",
+			novDecPressParties, leftPress, centerPress, rightPress)
+	}
+
+	// 3. Rendered /sagt-og-stemt and statement detail pages render Dec 2026 entries cleanly
+	// without raw evidence ID leaks in visible text or double-quoted guillemets.
+	srv := newTestServer()
+	ssBody := bodyOf(t, srv, "/sagt-og-stemt")
+	if m := regexp.MustCompile(`\bev-\d{4}-`).FindString(ssBody); m != "" {
+		t.Errorf("/sagt-og-stemt leaked raw evidence ID prefix %q", m)
+	}
+	if !strings.Contains(ssBody, "07.12.2026") {
+		t.Error("/sagt-og-stemt HTML missing formatted 07.12.2026 Finansdebatten date")
+	}
+	for _, bad := range []string{`«"`, `"»`, `«&#34;`, `&#34;»`, `««`, `»»`} {
+		if strings.Contains(ssBody, bad) {
+			t.Errorf("/sagt-og-stemt contains double-quoted guillemet sequence %q", bad)
+		}
+	}
+	for _, stmtPath := range []string{"/utsagn/53", "/utsagn/55"} {
+		stmtBody := bodyOf(t, srv, stmtPath)
+		// Strip prefilled GitHub issueURL hrefs before checking for raw ID leaks in visible prose.
+		stripped := regexp.MustCompile(`href='https://github\.com[^']*'`).ReplaceAllString(stmtBody, "")
+		if m := regexp.MustCompile(`\bev-\d{4}-`).FindString(stripped); m != "" {
+			t.Errorf("%s leaked raw evidence ID prefix %q outside issue report URL", stmtPath, m)
+		}
+		for _, bad := range []string{`«"`, `"»`, `«&#34;`, `&#34;»`, `««`, `»»`} {
+			if strings.Contains(stmtBody, bad) {
+				t.Errorf("%s contains double-quoted guillemet sequence %q", stmtPath, bad)
+			}
+		}
+		if !strings.Contains(stmtBody, "Stortingsreferat 07.12.2026") {
+			t.Errorf("%s missing Stortingsreferat 07.12.2026", stmtPath)
+		}
+		if !strings.Contains(stmtBody, `class="source-window-text"`) {
+			t.Errorf("%s missing archived source-window-text block", stmtPath)
+		}
+	}
+}

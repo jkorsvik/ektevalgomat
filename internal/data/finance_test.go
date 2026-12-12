@@ -360,3 +360,193 @@ func TestRegisterCentralDonorsStripsAddressesAndPrivateFields(t *testing.T) {
 		t.Errorf("register note does not explain Partiloven central-party scope: %q", note)
 	}
 }
+
+func TestSSBContributionSubtypesReconcilesWithContributions(t *testing.T) {
+	if _, ok := SSBContributionSubtypes("", "2025"); ok {
+		t.Error("SSBContributionSubtypes empty party should return false")
+	}
+	if _, ok := SSBContributionSubtypes("ap", ""); ok {
+		t.Error("SSBContributionSubtypes empty year should return false")
+	}
+	if _, ok := SSBContributionSubtypes("finnes-ikke", "2025"); ok {
+		t.Error("SSBContributionSubtypes unknown party should return false")
+	}
+
+	// Absent SSB cells stay nil (never fabricated as zero).
+	sv2016, ok := SSBContributionSubtypes("sv", "2016")
+	if !ok {
+		t.Fatal("SSBContributionSubtypes(sv, 2016) missing")
+	}
+	if sv2016.FromCompanies != nil {
+		t.Errorf("sv 2016 FromCompanies = %d, want nil (absent in SSB)", *sv2016.FromCompanies)
+	}
+
+	for _, yr := range []string{"2024", "2025"} {
+		for _, p := range Store.Parties {
+			b, ok := SSBContributionSubtypes(p.ID, yr)
+			if !ok {
+				t.Fatalf("SSBContributionSubtypes(%q, %q) missing", p.ID, yr)
+			}
+			f, fOK := FinanceFor(p.ID, yr)
+			if !fOK || f.Contributions == nil || b.ContributionsTotal == nil {
+				t.Fatalf("missing Contributions for %s %s", p.ID, yr)
+			}
+			if *b.ContributionsTotal != *f.Contributions {
+				t.Errorf("%s %s ContributionsTotal = %d, want %d", p.ID, yr, *b.ContributionsTotal, *f.Contributions)
+			}
+			if b.FromPrivatePersons == nil || b.FromCompanies == nil || b.FromWorkerOrgs == nil || b.FromOtherOrgs == nil || b.FromUncategorised == nil {
+				t.Fatalf("%s %s unexpectedly nil subtype: %+v", p.ID, yr, b)
+			}
+			sum := *b.FromPrivatePersons + *b.FromCompanies + *b.FromWorkerOrgs + *b.FromOtherOrgs + *b.FromUncategorised
+			if diff := sum - *b.ContributionsTotal; diff > 10 || diff < -10 {
+				t.Errorf("%s %s subtype sum = %d, ContributionsTotal = %d", p.ID, yr, sum, *b.ContributionsTotal)
+			}
+		}
+	}
+}
+
+func TestRegisterAllLevelDonorsAndLevelTotalsReconcile(t *testing.T) {
+	if got := RegisterAllLevelDonors("", "2025"); len(got) != 0 {
+		t.Errorf("RegisterAllLevelDonors(empty) = %v, want empty", got)
+	}
+	if got := RegisterAllLevelDonors("finnes-ikke", "2025"); len(got) != 0 {
+		t.Errorf("RegisterAllLevelDonors(unknown) = %v, want empty", got)
+	}
+	if got := RegisterLevelTotals(""); len(got) != 0 {
+		t.Errorf("RegisterLevelTotals(empty) = %v, want empty", got)
+	}
+	if got := RegisterLevelTotals("1999"); len(got) != 0 {
+		t.Errorf("RegisterLevelTotals(1999) = %v, want empty", got)
+	}
+
+	seenLevels := map[string]bool{}
+	for _, yr := range []string{"2025", "2024"} {
+		totals := RegisterLevelTotals(yr)
+		if len(totals) != len(Store.Parties) {
+			t.Fatalf("RegisterLevelTotals(%q) len = %d, want %d", yr, len(totals), len(Store.Parties))
+		}
+		for i, lt := range totals {
+			if lt.CentralTotal+lt.RegionalLocalTotal != lt.AllLevelTotal {
+				t.Errorf("%s %s: Central(%d) + RegionalLocal(%d) != AllLevel(%d)",
+					yr, lt.PartyID, lt.CentralTotal, lt.RegionalLocalTotal, lt.AllLevelTotal)
+			}
+			regAmt, ok := RegisterFor(lt.PartyID, yr)
+			if !ok {
+				t.Fatalf("RegisterFor(%q, %q) missing", lt.PartyID, yr)
+			}
+			if lt.AllLevelTotal != regAmt {
+				t.Errorf("%s %s: AllLevelTotal=%d != RegisterFor=%d", yr, lt.PartyID, lt.AllLevelTotal, regAmt)
+			}
+			central := RegisterCentralDonors(lt.PartyID, yr)
+			var centralSum int64
+			for _, d := range central {
+				centralSum += d.Amount
+			}
+			if lt.CentralTotal != centralSum {
+				t.Errorf("%s %s: CentralTotal=%d != sum(RegisterCentralDonors)=%d", yr, lt.PartyID, lt.CentralTotal, centralSum)
+			}
+
+			all := RegisterAllLevelDonors(lt.PartyID, yr)
+			if lt.DonorCount != len(all) {
+				t.Errorf("%s %s: DonorCount=%d != len(all)=%d", yr, lt.PartyID, lt.DonorCount, len(all))
+			}
+			if len(all) < len(central) {
+				t.Errorf("%s %s: all-level count %d < central count %d", yr, lt.PartyID, len(all), len(central))
+			}
+			var allSum int64
+			for _, d := range all {
+				allSum += d.Amount
+				seenLevels[d.PartyLevel] = true
+			}
+			if allSum != lt.AllLevelTotal {
+				t.Errorf("%s %s: sum(all)=%d != AllLevelTotal=%d", yr, lt.PartyID, allSum, lt.AllLevelTotal)
+			}
+			if i > 0 {
+				prev := totals[i-1]
+				if prev.AllLevelTotal < lt.AllLevelTotal ||
+					(prev.AllLevelTotal == lt.AllLevelTotal && prev.PartyID > lt.PartyID) {
+					t.Errorf("%s RegisterLevelTotals not sorted at %d: prev=%+v cur=%+v", yr, i, prev, lt)
+				}
+			}
+		}
+	}
+
+	for _, wantLevel := range []string{
+		"Sentral partiorganisasjon",
+		"Sentral ungdomsorganisasjon",
+		"Fylkesparti",
+		"Kommuneparti",
+	} {
+		if !seenLevels[wantLevel] {
+			t.Errorf("all-level donors missing party level %q (got %v)", wantLevel, seenLevels)
+		}
+	}
+}
+
+func TestMultiPartyDonorsFindsCrossPartyGiversDeterministically(t *testing.T) {
+	if got := MultiPartyDonors([]string{"1999"}, true); len(got) != 0 {
+		t.Errorf("MultiPartyDonors([1999]) = %v, want empty", got)
+	}
+
+	centralMulti := MultiPartyDonors([]string{"2024", "2025"}, false)
+	if len(centralMulti) < 10 {
+		t.Fatalf("MultiPartyDonors(central) len = %d, want >= 10", len(centralMulti))
+	}
+
+	byNorm := map[string]MultiPartyDonor{}
+	for i, d := range centralMulti {
+		if d.PartyCount < 2 || len(d.PartyTotals) != d.PartyCount {
+			t.Errorf("multi-party donor %q has PartyCount=%d len(PartyTotals)=%d", d.DonorName, d.PartyCount, len(d.PartyTotals))
+		}
+		var sum int64
+		for _, amt := range d.PartyTotals {
+			if amt <= 0 {
+				t.Errorf("donor %q has non-positive party amount %d", d.DonorName, amt)
+			}
+			sum += amt
+		}
+		if sum != d.TotalAmount {
+			t.Errorf("donor %q TotalAmount=%d != sum(PartyTotals)=%d", d.DonorName, d.TotalAmount, sum)
+		}
+		if i > 0 {
+			prev := centralMulti[i-1]
+			if prev.TotalAmount < d.TotalAmount ||
+				(prev.TotalAmount == d.TotalAmount && prev.PartyCount < d.PartyCount) ||
+				(prev.TotalAmount == d.TotalAmount && prev.PartyCount == d.PartyCount && prev.DonorName > d.DonorName) {
+				t.Errorf("MultiPartyDonors not sorted at %d: prev=%+v cur=%+v", i, prev, d)
+			}
+		}
+		byNorm[d.NormalizedName] = d
+	}
+
+	for _, wantName := range []string{
+		"kistefos as",
+		"canica as",
+		"sundt as",
+		"landsorganisasjonen i norge",
+	} {
+		d, ok := byNorm[wantName]
+		if !ok {
+			t.Errorf("MultiPartyDonors(central) missing %q", wantName)
+			continue
+		}
+		if d.PartyCount < 2 {
+			t.Errorf("donor %q PartyCount=%d, want >= 2", wantName, d.PartyCount)
+		}
+	}
+
+	allMulti := MultiPartyDonors(nil, true)
+	if len(allMulti) < len(centralMulti) {
+		t.Errorf("MultiPartyDonors(all levels) len=%d < central len=%d", len(allMulti), len(centralMulti))
+	}
+	allByNorm := map[string]MultiPartyDonor{}
+	for _, d := range allMulti {
+		allByNorm[d.NormalizedName] = d
+	}
+	loCentral := byNorm["landsorganisasjonen i norge"]
+	loAll := allByNorm["landsorganisasjonen i norge"]
+	if loAll.TotalAmount <= loCentral.TotalAmount {
+		t.Errorf("expected LO all-level total (%d) > central-only total (%d) due to AUF/local/fylkeslag gifts",
+			loAll.TotalAmount, loCentral.TotalAmount)
+	}
+}

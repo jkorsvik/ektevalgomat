@@ -12,6 +12,8 @@
    "sak_tittel": "Representantforslag om en tydelig og forpliktende integreringskontrakt",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -24,6 +26,8 @@
    "sak_tittel": "Representantforslag om egenbetaling for tolketjenester etter tre års opphold i Norge",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -36,6 +40,8 @@
    "sak_tittel": "Representantforslag om en bedre politikk for å eie bolig og få bolig- og byggebransjen i gang",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -48,6 +54,8 @@
    "sak_tittel": "Representantforslag regulering av prediksjonsmarkeder og styrket tilsyn",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -60,6 +68,8 @@
    "sak_tittel": "Representantforslag om tiltak mot kjønnslemlestelse",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -72,6 +82,8 @@
    "sak_tittel": "Representantforslag om hastetiltak for å sette politiet bedre i stand til å trygge samfunnet i en usikker tid",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -84,6 +96,8 @@
    "sak_tittel": "Representantforslag om å bekjempe voldelige og ekstremistiske digitale nettverk rettet mot barn og unge",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -96,6 +110,8 @@
    "sak_tittel": "Representantforslag om å stoppe internettrelaterte overgrep mot barn",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -107,7 +123,14 @@
    "sak_id": 107272,
    "sak_tittel": "Kontroll og kultur i utenrikstjenesten",
    "n_submissions": 0,
-   "organisasjoner": []
+   "organisasjoner": [],
+   "n_oral": 1,
+   "oral_organisations": [
+    {
+     "organisasjon": "Norad",
+     "dato": "2026-10-01"
+    }
+   ]
   },
   {
    "hearing_id": 10005934,
@@ -119,6 +142,8 @@
    "sak_tittel": "Representantforslag om innføring av makspris på egenandeler knyttet til praktisk bistand",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -131,6 +156,8 @@
    "sak_tittel": "Representantforslag om å avvise innstramminger i regulering av snus",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -143,6 +170,8 @@
    "sak_tittel": "Representantforslag om å styrke kvinners tilgang på medikamentell abort utenfor sykehus",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -155,6 +184,8 @@
    "sak_tittel": "Representantforslag om å sikre videre drift av gasskraftverket i Hammerfest",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -167,6 +198,8 @@
    "sak_tittel": "Representantforslag om likebehandling av husholdningsforbruk i kommunale boliger i ordningene for Norgespris og strømstøtte",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -179,6 +212,8 @@
    "sak_tittel": "Representantforslag om raskere og skånsom utbygging av solenergi",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -191,6 +226,8 @@
    "sak_tittel": "Representantforslag om likere strømpriser og et sterkere forbrukervern",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -203,6 +240,8 @@
    "sak_tittel": "Representantforslag fra stortingsrepresentantene Remi Sølvberg, Mímir Kristjánsson og Marie Sneve Martinussen om å si opp trafikkavtalen med Go-Ahead Norge på Sørlandsbanen",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -215,6 +254,8 @@
    "sak_tittel": "Representantforslag fra stortingsrepresentantene Geir Inge Lien og Bengt Fasteraune om forenkling og avbyråkratisering i jernbanesektoren",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -227,6 +268,8 @@
    "sak_tittel": "Representantforslag fra stortingsrepresentantene Geir Inge Lien, Ole Herman Sveian og Bengt Fasteraune om å legge ned Jernbanedirektoratet",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -239,6 +282,8 @@
    "sak_tittel": "Representantforslag om rammebetingelser for entusiastkjøretøy",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -251,6 +296,8 @@
    "sak_tittel": "Representantforslag om å øke vektgrensen for førerkortklasse B",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -263,6 +310,8 @@
    "sak_tittel": "Representantforslag om et nasjonalt trafikklyssystem for trygge skoleveier",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -275,6 +324,8 @@
    "sak_tittel": "Samtykke til godkjennelse av EØS-komiteens beslutning nr. 228/2026 om innlemmelse i EØS-avtalen av forordning (EU) 2023/588 om opprettelse av EUs program for sikker konnektivitet for perioden 2023–2027 og GOVSATCOM-komponenten i forordning (EU) 2021/",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -287,6 +338,8 @@
    "sak_tittel": "Representantforslag om fleksibel skolestart",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -299,6 +352,8 @@
    "sak_tittel": "Representantforslag om å styrke private barnehagers medvirkning, klageadgang og rettssikkerhet gjennom konkrete endringer i finansieringsforskriften",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -311,6 +366,8 @@
    "sak_tittel": "Representantforslag om en skole å bli nysgjerrig i",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -323,6 +380,8 @@
    "sak_tittel": "Endringer i trossamfunnsloven mv. (taushetsplikt)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -335,6 +394,8 @@
    "sak_tittel": "Representantforslag om å styrke ytringsfriheten for lærere",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -719,6 +780,369 @@
      "organisasjon": "AAP-aksjonen",
      "dato": ""
     }
+   ],
+   "n_oral": 90,
+   "oral_organisations": [
+    {
+     "organisasjon": "NHO",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "LANDSORGANISASJONEN I NORGE (LO)",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "KS",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "HOVEDORGANISASJONEN VIRKE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "ARBEIDSGIVERFORENINGEN SPEKTER",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NHO GENEO",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NHO SERVICE OG HANDEL",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "ABELIA",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NHO REISELIV",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "UNIO",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "YRKESORGANISASJONENES SENTRALFORBUND - YS",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "AKADEMIKERNE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "JURISTFORBUNDET",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NORSK SYKEPLEIERFORBUND",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NITO - NORGES INGENIØR- OG TEKNOLOGORGANISASJON",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "FUNKSJONSHEMMEDES FELLESORGANISASJON",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NORGES HANDIKAPFORBUND",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "UNGE FUNKSJONSHEMMEDE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "SAMARBEIDSFORUMET AV FUNKSJONSHEMMEDES ORGANISASJONER - SAFO",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NORSK FORBUND FOR UTVIKLINGSHEMMEDE (NFU)",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "ULOBA INDEPENDENT LIVING NORGE SA",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "URO UTVIKLINGSHEMMING - RUS - OPPLYSNING",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "LIKESTILLINGS- OG DISKRIMINERINGSOMBUDET",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "SUNNAASSTIFTELSEN",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NORGES IDRETTSFORBUND OG OLYMPISKE OG PARALYMPISKE KOMITÉ",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "LANDSFORENINGEN FOR SKEIVE FUNKISER",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "FAGFORBUNDET",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "FELLESFORBUNDET",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "FORBUNDET STYRKE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NORSK TJENESTEMANNSLAG",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "FO (FELLESORGANISASJONEN)",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "UNIO I NAV",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "AKADEMIKERNE NAV",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "PARAT NAV",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "AVYO I DELTA",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "SAMFUNNSVITERNE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "STIFTELSEN RETTFERD",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "AAP-AKSJONEN",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "IARBEID",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "ARBEID & INKLUDERING I NHO SERVICE OG HANDEL",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "BLÅ KORS",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "AUTISMEFORENINGEN I NORGE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "FONTENEHUS NORGE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "STIFTELSEN BACK IN THE RING",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NORGES DØVEFORBUND",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORGES BLINDEFORBUND",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "FORENINGEN NORGES DØVBLINDE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "MS-FORBUNDET",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "CP-FORENINGEN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORGES PARKINSONFORBUND",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "PSORIASIS OG EKSEMFORBUNDET",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORSK CØLIAKIFORENING",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "ALOPECIAFORENINGEN NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "ADHD NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "KREFTFORENINGEN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "PÅRØRENDEALLIANSEN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORSK FOSTERHJEMSFORENING",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "KIRKENS BYMISJON",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "FOTBALLSTIFTELSEN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "MENTAL HELSE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "PREVENTIO",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "BIPOLARFORENINGEN NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "HÅNDVERKSFORUM",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "BYGGHÅNDVERK NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "FAIR PLAY BYGG NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "YRKESTRAFIKKFORBUNDET",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORGES LASTEBILEIER-FORBUND",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "CARITAS NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "JUSSBUSS",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NHO BYGGENÆRINGEN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "EBA ENTREPRENØRFORENINGEN BYGG OG ANLEGG",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORGES RØDE KORS",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "SAMFUNNSBEDRIFTENE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "KFUK-KFUM NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "HK NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORSK MANUELLTERAPEUTFORENING",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORSK KIROPRAKTORFORENING",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "AKTIVITETSALLIANSEN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "BARNEOMBUDET",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "REDD BARNA",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "OPTIKERBRANSJEN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "CREO",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NOPA NORSK FORENING FOR KOMPONISTER OG TEKSTFORFATTER",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORSKE DANSEKUNSTNERE, FORBUND",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORSK BONDE- OG SMÅBRUKERLAG",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORSKE KVINNERS SANITETSFORENING",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "PENSJONISTFORBUNDET",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "SPILLAVHENGIGHET-NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "DELTA - EN ARBEIDSTAKERORGANISASJON I YS",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "HOVEDORGANISASJONEN VIRKE",
+     "dato": "2026-10-15"
+    }
    ]
   },
   {
@@ -1046,6 +1470,341 @@
     {
      "organisasjon": "ZERO",
      "dato": ""
+    }
+   ],
+   "n_oral": 83,
+   "oral_organisations": [
+    {
+     "organisasjon": "NÆRINGSLIVETS HOVEDORGANISASJON (NHO)",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "LANDSORGANISASJONEN I NORGE (LO)",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "KOMMUNESEKTORENS ORGANISASJON (KS)",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "HOVEDORGANISASJONEN VIRKE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "SMB NORGE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NORGES REDERIFORBUND",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NORSK INDUSTRI",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "FINANS NORGE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NORSK SJØOFFISERSFORBUND",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "FELLESFORBUNDET",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "HANDEL OG KONTOR NORGE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "ARBEIDSGIVERFORENINGEN SPEKTER",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NORSK TJENESTEMANNSLAG (NTL)",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "YRKESORGANISASJONENES SENTRALFORBUND",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "UNIO",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "AKADEMIKERNE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "ECONA",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "SAMFUNNSBEDRIFTENE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "VERDIPAPIRFONDENES FORENING",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NITO - NORGES INGENIØR- OG TEKNOLOGORGANISASJON",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "PENSJONISTFORBUNDET",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "FORSKNINGSINSTITUTTENES FELLESARENA (FFA)",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "MASKINENTREPRENØRENES FORBUND (MEF)",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "FINANSFORBUNDET",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "BYGGHÅNDVERK NORGE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NORSK EIENDOM",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NORSKE BOLIGBYGGELAGS LANDSFORBUND (NBBL)",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "GRØNN BYGGALLIANSE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "EIENDOM NORGE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "HUSEIERNE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NHO BYGGENÆRINGEN",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NORGES EIENDOMSMEGLERFORBUND",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "KIRKENS NØDHJELP",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NORGES IDRETTSFORBUND OG OLYMPISKE OG PARALYMPISKE KOMITÉ",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NORGES BLINDEFORBUND",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NORGES RØDE KORS",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "FRIVILLIGHET NORGE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "TAX JUSTICE NORGE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NATURVERNFORBUNDET",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "ZERO",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "FRAMTIDEN I VÅRE HENDER",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "WWF VERDENS NATURFOND",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "FORNYBAR NORGE",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NATUR OG UNGDOM",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "BELLONA",
+     "dato": "2026-10-14"
+    },
+    {
+     "organisasjon": "NORSKOG",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "BRYGGERI- OG DRIKKEVAREFORENINGEN (BROD)",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "KRAFTFYLKA",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORGES BONDELAG",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORSK GARTNERFORBUND",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORSK BONDE- OG SMÅBRUKARLAG",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORGES BYGDEUNGDOMSLAG",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "SJØMATBEDRIFTENE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "KYSTREDERIENE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "FISKEBÅT",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "BIOMARINT FORUM",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "MARITIMT FORUM",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORGES FISKARLAG",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "SJØMAT NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NHO REISELIV",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "FILM & KINO",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "MEDIEBEDRIFTENES LANDSFORENING",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NCD-ALLIANSEN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "KREFTFORENINGEN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "BIOGASS NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "SAMFUNNSBEDRIFTENE AVFALL OG RESSURS",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "DRIVKRAFT NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "ENERGIGASS NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NHO LUFTFART",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORSK HYDROGENFORUM",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORSK FJERNVARME OG OVERSKUDDSENERGI",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORSK BIOENERGIFORENING",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORSK VARMEPUMPEFORENING",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "ABELIA",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "FIN - FORENINGEN FOR INNOVASJONSSELSKAPER I NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORGES AUTOMOBIL-FORBUND (NAF)",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "SYKLISTFORENINGEN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "OPPLYSNINGSRÅDET FOR VEITRAFIKKEN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "ELBILFORENINGEN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORGES LASTEBILEIER-FORBUND",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "KONGELIG NORSK AUTOMOBILKLUB (KNA)",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORGES BILBRANSJEFORBUND (NBF)",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "BILIMPORTØRENES LANDSFORENING",
+     "dato": "2026-10-15"
     }
    ]
   },
@@ -1499,6 +2258,389 @@
      "organisasjon": "Yrkesorganisasjonenes sentralforbund",
      "dato": ""
     }
+   ],
+   "n_oral": 95,
+   "oral_organisations": [
+    {
+     "organisasjon": "HØY - INTERESSEORGANISASJONEN FOR OFFENTLIGE FAGSKOLER",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FORUM FOR FAGSKOLER",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSKE FAG- OG FRISKOLERS LANDSFORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES FAGSKOLESTUDENTER",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "KOMPETANSEFORBUNDET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "VOKSENOPPLÆRINGSFORBUNDET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FLEKSIBEL UTDANNING NORGE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "SAMFUNNSBEDRIFTENE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FOLKEHØGSKOLERÅDET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NASJONALT ELEVOMBUD FOR FOLKEHØYSKOLELEVENE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "KULTURSKOLERÅDET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSK MUSIKKRÅD",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NYNORSK FORUM",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "AKADEMIKERNE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "LEKTORLAGET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "SAMFUNNSVITERNE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "DEN NORSKE LEGEFORENING",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSK PSYKOLOGFORENING",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "DEN NORSKE VETERINÆRFORENING",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES FARMACEUTISKE FORENING",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "ECONA",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES FORSKNINGSRÅD",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "KOMMUNESEKTORENS ORGANISASJON (KS)",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "ORGANISASJONEN FERSKE FORSKERE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FORSKERFORBUNDET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FORSKNINGSINSTITUTTENES FELLESARENA, FFA",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FIN - FORENINGEN FOR INNOVASJONSSELSKAPER I NORGE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSK KVANTEKLYNGE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NIFRO - NORSK INDUSTRIFORUM FOR ROMVIRKSOMHET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "SAMARBEIDSFORUMET AV FUNKSJONSHEMMEDES ORGANISASJONER - SAFO",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES HANDIKAPFORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSK FORBUND FOR UTVIKLINGSHEMMEDE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FFO (FUNKSJONSHEMMEDES FELLESORGANISASJON)",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "DYSLEKSI NORGE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "HJERNESVULSTFORENINGEN",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES DØVEFORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "YRKESORGANISASJONENES SENTRALFORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "SKOLELEDERFORBUNDET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "DELTA",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "LIKESTILLINGS- OG DISKRIMINERINGSOMBUDET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "SEX OG POLITIKK",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "SRHR UNG-NETTVERKET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FLYTE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "TVERGA",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES IDRETTSFORBUND OG OLYMPISKE OG PARALYMPISKE KOMITÉ",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NÆRINGSLIVETS HOVEDORGANISASJON (NHO)",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NHO REISELIV",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NHO GENEO",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "ABELIA",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSK INDUSTRI",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NHO BYGGENÆRINGEN",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NHO SJØFART",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FINANSFORBUNDET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES REDERIFORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "HOVEDORGANISASJONEN VIRKE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "VIRKE HELSE OG VELFERD",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "ARBEIDSGIVERFORENINGEN SPEKTER",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "PBL (PRIVATE BARNEHAGERS LANDSFORBUND)",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "KOMMUNESEKTORENS ORGANISASJON (KS)",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "BARNEOMBUDET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "REDD BARNA",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FORELDREUTVALGET FOR GRUNNOPPLÆRINGEN (FUG)",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "HOVEDORGANISASJONEN KA",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FORELDREUTVALGET FOR GRUNNOPPLÆRINGEN (FUG)",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "ELEVORGANISASJONEN",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FRISKOLENES KONTAKTFORUM",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "UNGT ENTREPRENØRSKAP NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK LEIRSKOLEFORENING",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "OPPLÆRINGSKONTORENES LANDSFORENING",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "STØTTEGRUPPEN ETTER 22. JULI",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "BIBLIOTEKARFORBUNDET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "STORE NORSKE LEKSIKON",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "UNIO",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK LOGOPEDFORBUND",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK BIBLIOTEKFORENING",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "STIFTELSEN LESE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK FAGLITTERÆR FORFATTER- OG OVERSETTERFORENING",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "UNIVERSITETS- OG HØGSKOLERÅDET (UHR)",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "SAMSKIPNADSRÅDET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "INTERNATIONAL COUNCIL FOR OPEN AND DISTANCE EDUCATION - ICDE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK STUDENTORGANISASJON (NSO)",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "ANSA - ASSOCIATION OF NORWEGIAN STUDENTS ABROAD",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORGES BYGDEUNGDOMSLAG",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "LANDSORGANISASJONEN I NORGE (LO)",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "SKOLENES LANDSFORBUND",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FELLESORGANISASJONEN (FO)",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FAGFORBUNDET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK TJENESTEMANNSLAG",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "HK NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FELLESFORBUNDET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FORBUNDET STYRKE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "CREO",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK MANUELLTERAPEUTFORENING",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORGES BLINDEFORBUND",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "AUTISMEFORENINGEN I NORGE",
+     "dato": "2026-10-20"
+    }
    ]
   },
   {
@@ -1511,6 +2653,8 @@
    "sak_tittel": "Statsbudsjettet 2027 (kapitler fordelt til familie- og kulturkomiteen)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -1927,6 +3071,385 @@
      "organisasjon": "Økologisk Norge",
      "dato": ""
     }
+   ],
+   "n_oral": 94,
+   "oral_organisations": [
+    {
+     "organisasjon": "NÆRINGSLIVETS HOVEDORGANISASJON (NHO)",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NHO MAT OG DRIKKE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NHO REISELIV",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "ABELIA",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK INDUSTRI",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "ARBEIDSGIVERFORENINGEN SPEKTER",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "HOVEDORGANISASJONEN VIRKE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "VIRKE REISELIV",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "LO NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "STYRKE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FELLESFORBUNDET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK TJENESTEMANNSLAG",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "AKADEMIKERNE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "TEKNA - TEKNISK-NATURVITENSKAPELIG FORENING",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "KS",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "SAMFUNNSBEDRIFTENE AVFALL OG RESSURS",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES LASTEBILEIER-FORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "SMB NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES FORSKNINGSRÅD",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FORSKNINGSINSTITUTTENES FELLESARENA, FFA",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FORSKERFORBUNDET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FIN - FORENINGEN FOR INNOVASJONSSELSKAPER I NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES REDERIFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "MARITIMT FORUM",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK SJØOFFISERSFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK SJØMANNSFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "KYSTREDERIENE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES FISKARLAG",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FISKEBÅT",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES KYSTFISKARLAG",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "REDNINGSSELSKAPET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSKE MARITIME EKSPORTØRER (NME)",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "SJØMAT NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "SJØMATBEDRIFTENE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "BIOMARINT FORUM",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES JEGER- OG FISKERFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSKE LAKSEELVER",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES BONDELAG",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK BONDE- OG SMÅBRUKARLAG",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES BYGDEKVINNELAG",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES BYGDEUNGDOMSLAG",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "BONDENS MARKED",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "BIOLOGISK-DYNAMISK FORENING",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NIFRO - NORSK INDUSTRIFORUM FOR ROMVIRKSOMHET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK DATASENTERINDUSTRI",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "EIENDOM NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FINANS NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "LEGEMIDDELINDUSTRIEN (LMI)",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "KREFTFORENINGEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK CØLIAKIFORENING",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES ASTMA- OG ALLERGIFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES SKOGEIERFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSKOG",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "SKOGNÆRINGA KYST SA",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "TINE SA",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "MATSENTRALEN NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "GEITMYRA MATKULTURSENTER FOR BARN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "MILJØSTIFTELSEN BELLONA",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "WWF VERDENS NATURFOND",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "FRAMTIDEN I VÅRE HENDER",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NATURVERNFORBUNDET",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "ZERO",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "MILJØMERKING NORGE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "STIFTELSEN MILJØFYRTÅRN",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "ØKOLOGISK NORGE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK SENTER FOR ØKOLOGISK LANDBRUK (NORSØK)",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "REGENERATIVT NORGE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "4H NORGE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NÆRINGSHAGENE I NORGE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK GARDSOST",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NÆRINGSORGANISASJONEN HANEN",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORGES VEL",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK GARTNERFORBUND",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "GMO-NETTVERKET",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "BRYGGERI- OG DRIKKEVAREFORENINGEN (BROD)",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "BIOGASS NORGE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "ENERGIGASS NORGE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK HYDROGENFORUM",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "DYREBESKYTTELSEN NORGE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "DYREVERNALLIANSEN",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK KENNEL KLUB",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NOAH",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "DEN NORSKE VETERINÆRFORENING",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "HÅNDVERKSFORUM",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "BYGGHÅNDVERK NORGE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK.DESIGN - FORENINGEN FOR NORSK DESIGNNÆRING",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSKE FORMGIVERE (NF)",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "GRAFILL",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORWEGIAN ALLIANCE FOR STARTUPS & TECH (NAST)",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "UNGT ENTREPRENØRSKAP NORGE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK REISELIV / NORWEGIAN TOURISM PARTNERS",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "TAX JUSTICE NORGE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK JOURNALISTLAG (NJ)",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "FLYTE",
+     "dato": "2026-10-22"
+    }
    ]
   },
   {
@@ -2291,6 +3814,385 @@
      "organisasjon": "YS Stat",
      "dato": ""
     }
+   ],
+   "n_oral": 94,
+   "oral_organisations": [
+    {
+     "organisasjon": "LO",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK REDAKTØRFORENING",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK JOURNALISTLAG (NJ)",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK PRESSEFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "DET FRIVILLIGE SKYTTERVESEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES SKISKYTTERFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES SPORTSSKYTTERFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES JEGER- OG FISKERFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "AKTIVITETSALLIANSEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES IDRETTSFORBUND OG OLYMPISKE OG PARALYMPISKE KOMITÉ",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "KFUK-KFUM NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FOTBALLSTIFTELSEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "BACK IN THE RING STI",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "TILSYNSRÅDET FOR KRIMINALOMSORGEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FRELSESARMEEN, FENGSELSARBEIDET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FOR FANGERS PÅRØRENDE (FFP)",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "WAYBACK, STIFTELSEN LIVET ETTER SONIN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "STIFTELSEN CRUX",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "PREVENTIO",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "BLÅ KORS",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "ACTIS - RUSFELTETS SAMARBEIDSORGAN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "RIO - EN LANDSDEKKENDE BRUKERORGANISASJON PÅ RUSFELTET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "SPILLAVHENGIGHET NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "PROFESJONELLE VERGERS INTERESSEORGANISASJON",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "RÅDET FOR PSYKISK HELSE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "AUTISMEFORENINGEN I NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "BARNEOMBUDET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "REDD BARNA",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "UNGDOM OG FRITID",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "STINE SOFIES STIFTELSE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FORANDRINGSFABRIKKEN STIFTELSE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FUNKSJONSHEMMEDES FELLESORGANISASJON (FFO)",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK FORBUND FOR UTVIKLINGSHEMMEDE (NFU)",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "DIME OSLO OG BERGEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "AMNESTY INTERNATIONAL I NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "LIKESTILLINGS- OG DISKRIMINERINGSOMBUDET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES DØVEFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "TIA - TOLKENE I AKADEMIKERFORBUNDET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK TOLKEFORENING",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "SMB TOLKEFORUM",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "RØDE KORS",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "KIRKENS BYMISJON",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSKE KVINNERS SANITETSFORENING",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "LØVEMAMMAENE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "SMB NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "KONTORET FOR FRI RETTSHJELP, OSLO KOMMUNE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "RETTSHJELPSALLIANSEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "RETTSPOLITISK FORENING",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "HIVNORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "JUSSBUSS",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "JUSSFORMIDLINGEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "JURIDISK RÅDGIVNING FOR KVINNER",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "KRISESENTERSEKRETARIATET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "ROSA",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "SAMTYKKEALLIANSEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "PRO SENTRET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "PION - PROSTITUERTES INTERESSEORGANISASJON I NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "YS STAT",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NORGES POLITILEDERLAG",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "KRIMINALOMSORGENS YRKESFORBUND",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NORSK TOLLERFORBUND",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "HOVEDORGANISASJONEN VIRKE",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "SAMFUNNSBEDRIFTENE BRANN OG REDNING",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "SAMFUNNSBEDRIFTENE AVFALL OG RESSURS",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "BETONG NORGE",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "POLITIETS FELLESFORBUND",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "POLITIJURISTENE",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "JURISTFORBUNDET",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "JURISTFORBUNDET - DOMMERFORENINGEN",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "ADVOKATFORENINGEN",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "TEKNA - TEKNISK-NATURVITENSKAPELIG FORENING",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "FINANS NORGE",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "MICROSOFT NORGE",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "TEK NORGE",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NORSK DATASENTERINDUSTRI",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "ABELIA",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NHO SERVICE OG HANDEL",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NHO ELEKTRO",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "LANGSIKT",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "KS - KOMMUNESEKTORENS ORGANISASJON",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "FORSKERFORBUNDET",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NORSKOG",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NORGES BYGDEKVINNELAG",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "STIFTELSEN NORSK BRANNVERNFORENING",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "FAIR PLAY BYGG NORGE",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "EIENDOM NORGE",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "STIFTELSEN NORSK LUFTAMBULANSE",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "REDNINGSSELSKAPET",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "FLYTE",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NOAH",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "ECONA",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "KYSTREDERIENE",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "SYKLISTFORENINGEN",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "STIFTELSEN RETTFERD",
+     "dato": "2026-10-23"
+    }
    ]
   },
   {
@@ -2615,6 +4517,293 @@
      "organisasjon": "Østfold fylkeskommune",
      "dato": ""
     }
+   ],
+   "n_oral": 71,
+   "oral_organisations": [
+    {
+     "organisasjon": "LO NORGE OG TILKNYTTEDE FORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NHO OG TILKNYTTEDE FORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "KS",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "AGDER FYLKESKOMMUNE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORDLAND FYLKESKOMMUNE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FINNMARK FYLKESKOMMUNE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "ROGALAND FYLKESKOMMUNE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "VESTLAND FYLKESKOMMUNE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "MØRE OG ROMSDAL FYLKESKOMMUNE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "TRØNDELAG FYLKESKOMMUNE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "TROMS FYLKESKOMMUNE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "INNLANDET FYLKESKOMMUNE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "TELEMARK FYLKESKOMMUNE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "BUSKERUD FYLKESKOMMUNE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "VESTFOLD FYLKESKOMMUNE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "AKERSHUS FYLKESKOMMUNE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "OSLO KOMMUNE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "ØSTFOLD FYLKESKOMMUNE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "HOVEDORGANISASJONEN VIRKE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "YS-TILKNYTTEDE FORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "ARBEIDSGIVERFORENINGEN SPEKTER",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "MASKINENTREPRENØRENES FORBUND (MEF)",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES FORSKNINGSRÅD",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FORSKNINGSINSTITUTTENES FELLESARENA, FFA",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FORSKERFORBUNDET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "RIF - RÅDGIVENDE INGENIØRERS FORENING",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "TEKNA - TEKNISK-NATURVITENSKAPELIG FORENING",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES LASTEBILEIER-FORBUND (NLF)",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "OPPLYSNINGSRÅDET FOR VEITRAFIKKEN",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "KONGELIG NORSK AUTOMOBILKLUB - KNA",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NAF",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "BILIMPORTØRENES LANDSFORENING",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSK KOMMUNALTEKNISK FORENING",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "KOLLEKTIVTRAFIKKFORENINGEN",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "SYKLISTFORENINGEN",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "ELEVORGANISASJONEN",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "TRYGG TRAFIKK",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "MA – RUSFRI TRAFIKK",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSK MOTORCYKKEL UNION",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "MILJØSTIFTELSEN ZERO",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NATURVERNFORBUNDET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSK FORENING MOT STØY",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "GODSALLIANSEN",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "SJØMATBEDRIFTENE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "GRØNT LANDTRANSPORTPROGRAM",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "BIOGASS NORGE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "ENERGIGASS NORGE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSK HYDROGENFORUM",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "ELBILFORENINGEN",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NASJONAL RASSIKRINGSGRUPPE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSKE KVINNERS SANITETSFORENING",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSK REISELIV / NORWEGIAN TOURISM PARTNERS",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "KYSTREDERIENE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSKE HAVNER",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES REDERIFORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "MARITIMT FORUM",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "MARITIME CLEANTECH",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSKOG",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES SKOGEIERFORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "TREINDUSTRIENS LANDSFORENING",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FUNKSJONSHEMMEDES FELLESORGANISASJON OG TILKNYTTEDE FORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES HANDIKAPFORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSK FORBUND FOR UTVIKLINGSHEMMEDE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "CHANGING PLACES NORGE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "PENSJONISTFORBUNDET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "MEDIEBEDRIFTENES LANDSFORENING",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "LANDSLAGET FOR LOKALAVISER, LLA",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "SÁLAS - SAMISK FORLEGGER- OG AVISFORENING",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES MUSEUMSFORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES KULTURVERNFORBUND OG TILKNYTTEDE FORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "DET NASJONALE NETTVERKET FOR MUSEUMSBANENE",
+     "dato": "2026-10-19"
+    }
    ]
   },
   {
@@ -2627,6 +4816,8 @@
    "sak_tittel": "Statsbudsjettet 2027 (kapitler fordelt til utdannings- og forskningskomiteen)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -3399,6 +5590,737 @@
      "organisasjon": "VOKSENOPPLÆRINGSFORBUNDET",
      "dato": ""
     }
+   ],
+   "n_oral": 182,
+   "oral_organisations": [
+    {
+     "organisasjon": "NORSK FOSTERHJEMSFORENING",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "VIRKE HELSE OG VELFERD",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NHO GENEO",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "IDEELT BARNEVERNSFORUM (IB)",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "STIFTELSEN CRUX",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "BARNEOMBUDET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "BARNEVERNSPEDAGOGENE I AKADEMIKERFORBUNDET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FAGFORBUNDET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "ADOPSJON NORGE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "LANDSFORENINGEN FOR BARNEVERNSBARN (LFB)",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "STIFTELSEN KIRKENS FAMILIEVERN",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "KS",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FO (FELLESORGANISASJONEN)",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "HOME-START NORGE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "1001-ALLIANSEN (UNDER LANDSFORENINGEN 1001 DAGER)",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "JORDMORFORBUNDET NSF",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "HELSESYKEPLEIERNE NSF",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSKE KVINNERS SANITETSFORENING",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "LY - FOR DEG MED EN OPPVEKST PREGET AV VOKSNES RUS",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "HK NORGE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FUNKSJONSHEMMEDES FELLESORGANISASJON",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "UNGE FUNKSJONSHEMMEDE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "REDD BARNA",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "PRESS - REDD BARNA UNGDOM",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "UNICEF NORGE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "KIRKENS BYMISJON",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "BLÅ KORS",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES RØDE KORS",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "RÅDET FOR PSYKISK HELSE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "MIR",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "KRISESENTERSEKRETARIATET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "STIFTELSEN NOK. NORGE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "STINE SOFIES STIFTELSE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "ACTIS - RUSFELTETS SAMARBEIDSORGAN",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FORENINGEN MOT PSYKISK VOLD",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "SELVHJELP FOR INNVANDRERE OG FLYKTNINGER SEIF",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "LIKESTILLINGS- OG DISKRIMINERINGSOMBUDET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NÆRINGSLIVETS HOVEDORGANISASJON (NHO)",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSK SYKEPLEIERFORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES KVINNELOBBY",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSK KVINNESAKSFORENING",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FOKUS - FORUM FOR KVINNER OG UTVIKLINGSSPØRSMÅL",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "REFORM - RESSURSSENTER FOR MENN",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "KOS & KAOS - THE NORDIC JEWISH NETWORK",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "SKEIVT KRISTENT NETTVERK",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "LANDSFORENINGEN FOR SKEIVE FUNKISER",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FRI - FORENINGEN FOR KJØNNS- OG SEKSUALITETSMANGFOLD",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "STIFTELSEN HELSEUTVALGET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES IDRETTSFORBUND OG OLYMPISKE OG PARALYMPISKE KOMITÉ",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FRIVILLIGHET NORGE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "DEN NORSKE TURISTFORENING (DNT)",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSK FRILUFTSLIV",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "UNGDOM OG FRITID",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "TVERGA",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "ABELIA",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES E-SPORTFORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "KREFTFORENINGEN",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "REDNINGSSELSKAPET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES ASTMA- OG ALLERGIFORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES MUSIKKORPS FORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES KORFORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "KORALLIANSEN",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSK FORENING FOR MUSIKKTERAPI",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "DE UNGES ORKESTERFORBUND (UNOF)",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "MUSIKK I SKOLEN",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NOREGS UNGDOMSLAG",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NYNORSK FORUM",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "LANDSRÅDET FOR NORGES BARNE- OG UNGDOMSORGANISASJONER",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "TVILLINGFORENINGEN",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "SLEKT OG DATA",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FUNDRAISING NORGE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "STIFTELSEN DAM",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORGES HANDIKAPFORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "SPILLAVHENGIGHET NORGE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FORANDRINGSFABRIKKEN STIFTELSE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "HOVEDORGANISASJONEN VIRKE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSK TEATER- OG ORKESTERFORENING",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "KS KOMMUNESEKTORENS ORGANISASJON",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "ARBEIDSGIVERFORENINGEN SPEKTER",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "RUIJAN KVÄÄNILIITTO / NORSKE KVENERS FORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "PAHN - SENTER FOR SCENEKUNST NORGE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "CREO",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "SKUESPILLERFORBUNDET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "SKUESPILLER- OG DANSERALLIANSEN AS",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "STIFTELSEN PRODA PROFESJONELL DANSETRENING",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSKE DANSEKUNSTNERE, FORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSK KOMPONISTFORENING",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "DRAMATIKERFORBUNDET",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSK JAZZFORUM",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "OPERANORGE",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "NORSK OPERASANGERFORBUND",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "FOLKORG - ORGANISASJON FOR FOLKEMUSIKK OG FOLKEDANS",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "AMEDIA AS",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "SÁLAS - SAMISK FORLEGGER- OG AVISFORENING",
+     "dato": "2026-10-19"
+    },
+    {
+     "organisasjon": "KULTURALLIANSEN",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "TEATER MANU",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "SAMSPILL INTERNATIONAL MUSIC NETWORK",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "TEATERFORBUNDET NORGE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORGES FRIVILLIGSENTRALER",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "BALANSEKUNST",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "KUNSTNERNETTVERKET",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "KUNSTSENTRENE I NORGE (KIN)",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSKE KUNSTFORENINGER",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSKE KUNSTHÅNDVERKERE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSKE BILLEDKUNSTNERE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSKE GRAFIKERE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK BILLEDHOGGERFORENING",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "UNGE KUNSTNERES SAMFUND",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "LANDSFORENINGEN NORSKE MALERE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSKE KULTURARRANGØRER",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "ARRANGØRFORUM",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "KULTURROM",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "FORENINGEN NORDEN",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "DEN NORSKE FORFATTERFORENING",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "FORFATTERFORBUNDET",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK OVERSETTERFORENING",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK FAGLITTERÆR FORFATTER- OG OVERSETTERFORENING",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSKE BARNE- OG UNGDOMSBOKFORFATTERE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "FORLEGGERFORENINGEN",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "BOKHANDLERFORENINGEN",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK FORFATTERSENTRUM",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK BIBLIOTEKFORENING",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK KRITIKERLAG",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "STIFTELSEN LITTERATURHUSET",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "STIFTELSEN LESE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NYNORSK BEDRIFTSFORUM",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "RIKSMÅLSFORBUNDET",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "STORE NORSKE LEKSIKON",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "MUSIKKENS STUDIEFORBUND",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "VOKSENOPPLÆRINGSFORBUNDET",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "STUDIEFORBUNDET FUNKIS",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "FOLKEAKADEMIENES LANDSFORBUND",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSKE KULTURHUS",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "STL (SAMARBEIDSRÅDET FOR TROS- OG LIVSSYNSSAMFUNN)",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "KABB - KRISTENT ARBEID BLANT BLINDE OG SVAKSYNTE",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "CP-FORENINGEN",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "ISAAC NORGE",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NORSK FORBUND FOR UTVIKLINGSHEMMEDE",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NORGES DØVEFORBUND",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "KOPINOR",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "GRAFILL",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "GRAMART",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NORWACO",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NASJONALMUSEET / KUNSTMUSEUMSNETTVERKET",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NORGES MUSEUMSFORBUND",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "ARKIVFORBUNDET",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "FORENINGEN INIO",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "FORSKERFORBUNDET",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NORGES VERDENSARV",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NORGES KULTURVERNFORBUND",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "FORTIDSMINNEFORENINGEN",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "FORENINGEN FREDET",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "BYGGHÅNDVERK NORGE",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NORSK FORENING FOR FARTØYVERN",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "DEN NORSKE KIRKE",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NORGES KRISTNE RÅD",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "SJØMANNSKIRKEN",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "HOVEDORGANISASJONEN KA",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "SPIR - PROFESJONSFORBUNDET FOR PRESTER, DIAKONER, KATEKETER OG PEDAGOGER",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "FORBRUKERRÅDET",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "HUSEIERNE",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "FINANS NORGE",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "FAIRTRADE NORGE",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "STIFTELSEN MILJØFYRTÅRN",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "INTERNASJONALT SAMISK FILMINSTITUTT",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NORSKE FILMDISTRIBUTØRERS FORENING",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "FILM & KINO",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "FILMREG",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "BYGDEKINOEN",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "SENTER FOR UNDERSØKENDE JOURNALISTIKK (SUJO)",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NORSK NETTVERK FOR DATASPILLBEDRIFTER - NONEDA",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "DØVES MEDIA",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "MEDIEBEDRIFTENES LANDSFORENING",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NORSK REDAKTØRFORENING",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NORSK JOURNALISTLAG (NJ)",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "PARAT MEDIA",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "SCHIBSTED",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NRK",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "VIRKE PRODUSENTFORENINGEN",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NORSK FILMFORBUND",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "NORSK LOKALRADIOFORBUND",
+     "dato": "2026-10-23"
+    },
+    {
+     "organisasjon": "LANDSLAGET FOR LOKALAVISER, LLA",
+     "dato": "2026-10-23"
+    }
    ]
   },
   {
@@ -3411,6 +6333,8 @@
    "sak_tittel": "Statsbudsjettet 2027 (kapitler fordelt til helse- og omsorgskomiteen)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -4115,6 +7039,705 @@
      "organisasjon": "Ønsketransporten",
      "dato": ""
     }
+   ],
+   "n_oral": 174,
+   "oral_organisations": [
+    {
+     "organisasjon": "DEN NORSKE LEGEFORENING",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK BARNELEGEFORENING",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK PSYKOLOGFORENING",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "DEN NORSKE TANNLEGEFORENING",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "TANNLEGER I PRIVAT SEKTOR (TIPS)",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK TANNPLEIERFORENING",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES FARMACEUTISKE FORENING",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "DEN NORSKE JORDMORFORENING",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "DELTA",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "VERNEPLEIERFORBUNDET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK OSTEOPATFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "AKUPUNKTURFORENINGEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK LOGOPEDFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "LEGEMIDDELINDUSTRIEN (LMI)",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "APOTEKFORENINGEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FARMA NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "OPTIKERBRANSJEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK VANN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FRAMTIDEN I VÅRE HENDER",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "MOTVIND NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "SAMARBEIDSFORUMET AV FUNKSJONSHEMMEDES ORGANISASJONER - SAFO",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES HANDIKAPFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK FORBUND FOR UTVIKLINGSHEMMEDE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FUNKSJONSHEMMEDES FELLESORGANISASJON (FFO)",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FORENINGEN JAG",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "PÅRØRENDEALLIANSEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "LANDSFORENINGEN FOR PÅRØRENDE INNEN PSYKISK HELSE (LPP)",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "DET HJELPER, BRUKER OG PÅRØRENDEORGANISASJON",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NASJONALT SENTER FOR ERFARINGSKOMPETANSE INNEN PSYKISK HELSE (MENTAL HELSE)",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "ERFARINGSSENTRUM",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "REGIONALE BRUKERSTYRTE SENTER (RBS)",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "DEN NASJONALE STØTTEGRUPPEN ETTER 22.JULI",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "KOS & KAOS - THE NORDIC JEWISH NETWORK",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "BLÅ KORS",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "RØDE KORS",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "STIFTELSEN NORSK LUFTAMBULANSE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "SUNNAASSTIFTELSEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "HELSETJENESTEAKSJONEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FRIVILLIGHET NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES FRIVILLIGSENTRALER",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "KIRKENS BYMISJON",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "KIRKENS SOS",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "KREFTFORENINGEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "GYNKREFTFORENINGEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "BLODKREFTFORENINGEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "LUNGEKREFTFORENINGEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "HJERNERÅDET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "HJERNERYSTELSESFORENINGEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "HJERNESVULSTFORENINGEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "MPS-FORENINGEN / EPILEPSIFORBUNDET DRAVET / FORENINGEN FOR SJELDNE NEVROUTVIKLINGSFORSTYRRELSER",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "CEREBRAL PARESE-FORENINGEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "AUTISMEFORENINGEN I NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "MS-FORBUNDET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES PARKINSONFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES MYALGISK ENCEFALOPATI FORENING",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "ENDOMETRIOSEFORENINGEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "RÅDET FOR MUSKELSKJELETTHELSE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "LANDSFORENINGEN FOR NYREPASIENTER OG TRANSPLANTERTE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES ASTMA- OG ALLERGIFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "PSORIASIS OG EKSEMFORBUNDET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "LHL, LANDSFORENINGEN FOR HJERTE, LUNGE OG HJERNESLAG",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "LANDSFORENINGEN FOR OVERVEKTIGE (LFO)",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "TVILLINGFORENINGEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "DIABETESFORBUNDET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "SPILLAVHENGIGHET NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES BLINDEFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK GLAUKOMFORENING",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES DØVEFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "HØRSELSFORBUNDET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "MENTAL HELSE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "MENTAL HELSE UNGDOM",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "RÅDET FOR PSYKISK HELSE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FONTENEHUS NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES FORSKNINGSRÅD",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "STIFTELSEN DAM",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "RELIS",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "STIFTELSEN LESE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "VOKSENOPPLÆRINGSFORBUNDET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "ANSA - ASSOCIATION OF NORWEGIAN STUDENTS ABROAD",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "ELEVORGANISASJONEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "SAMSKIPNADSRÅDET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "MOT NORGE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "RUSFELTETS HOVEDORGANISASJON",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "ACTIS - RUSFELTETS SAMARBEIDSORGAN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "RIO - EN LANDSDEKKENDE BRUKERORGANISASJON PÅ RUSFELTET",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "PREVENTIO",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FORENINGEN TRYGGERE RUSPOLITIKK",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "AKAN KOMPETANSESENTER",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "BACK IN THE RING STI",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "WAYBACK STIFTELSEN LIVET ETTER SONING",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "STIFTELSEN CRUX",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "URO UTVIKLINGSHEMMING - RUS - OPPLYSNING",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FRILUFTSRÅDENES LANDSFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORSK FRILUFTSLIV",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "AKTIVITETSALLIANSEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "DEN NORSKE TURISTFORENING (DNT)",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "SYKLISTFORENINGEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "ET LIV I BEVEGELSE STI, (ELIB)",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "NORGES IDRETTSFORBUND",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FOTBALLSTIFTELSEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "STOLPEJAKTEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "TVERGA",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "ØNSKETRANSPORTEN",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "FLYTE",
+     "dato": "2026-10-21"
+    },
+    {
+     "organisasjon": "LANDSORGANISASJONEN I NORGE (LO)",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "FAGFORBUNDET",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "FO (FELLESORGANISASJONEN)",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK TJENESTEMANNSLAG",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK MANUELLTERAPEUTFORENING",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK KIROPRAKTORFORENING",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NHO GENEO",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "MELANOR",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NHO MAT OG DRIKKE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "BRYGGERI- OG DRIKKEVAREFORENINGEN (BROD)",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "ABELIA",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "TEK NORGE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "FORSKERFORBUNDET",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "KLINISKE ERNÆRINGSFYSIOLOGERS FORENING TILSLUTTET FORSKERFORBUNDET",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK FYSIOTERAPEUTFORBUND",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK RADIOGRAFFORBUND",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK SYKEPLEIERFORBUND",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "HELSESYKEPLEIERNE NSF",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "JORDMORFORBUNDET NSF",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "PSYKISK HELSE OG RUS NSF",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "AMATHEA",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "AMMEHJELPEN",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSKE KVINNERS SANITETSFORENING",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "LIKESTILLINGS- OG DISKRIMINERINGSOMBUDET",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NASJONALT SRHR-NETTVERK",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "SRHR UNG-NETTVERKET",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "SEX OG SAMFUNN",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "SEX OG POLITIKK",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "STIFTELSEN HELSEUTVALGET",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "FRI - FORENINGEN FOR KJØNNS- OG SEKSUALITETSMANGFOLD",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "HIVNORGE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "PION - PROSTITUERTES INTERESSEORGANISASJON I NORGE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "PRO SENTRET",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "STIFTELSEN NOK. NORGE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "FORENINGEN MOT PSYKISK VOLD",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "KRISESENTERSEKRETARIATET",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORCE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "KS",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "ARBEIDSGIVERFORENINGEN SPEKTER",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "VIRKE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "VIRKE HELSE OG VELFERD",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "HOVEDORGANISASJONEN KA",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NITO - NORGES INGENIØR- OG TEKNOLOGORGANISASJON",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK KVALITETSFORBEDRING AV LABORATORIEUNDERSØKELSER (NOKLUS)",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "SAMFUNNSVITERNE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "TEKNA - TEKNISK-NATURVITENSKAPELIG FORENING",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "LØVEMAMMAENE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "VOKSNE FOR BARN",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "LY - FOR DEG MED EN OPPVEKST PREGET AV VOKSNES RUS",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "STINE SOFIES STIFTELSE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "SENDT BORT",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "REDD BARNA",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "BARNEOMBUDET",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "LANDSFORENINGEN 1001 DAGER",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "FORANDRINGSFABRIKKEN",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "ICDP NORGE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NASJONALT KOMPETANSESENTER FOR KULTUR, HELSE OG OMSORG",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK FORENING FOR MUSIKKTERAPI",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NORSK MUSIKKRÅD",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "STIFTELSEN SYKEHUSKLOVNENE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "LIVSGLEDE FOR ELDRE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "PENSJONISTFORBUNDET",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NASJONALFORENINGEN FOR FOLKEHELSEN",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "SANG I ELDREOMSORGEN- STIFTELSEN KRAFTTAK FOR SANG",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "STIFTELSEN VERDIGHETSENTERET",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "CAMPHILL LANDSBYSTIFTELSE I NORGE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "HUSEIERNE",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "NBBL",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "STIFTELSEN NORSK BRANNVERNFORENING",
+     "dato": "2026-10-22"
+    },
+    {
+     "organisasjon": "FREMSAM - NETTVERK FOR HELSEFREMMENDE SAMFUNN",
+     "dato": "2026-10-22"
+    }
    ]
   },
   {
@@ -4127,6 +7750,8 @@
    "sak_tittel": "Statsbudsjettet 2027 (kapitler fordelt til kommunal- og forvaltningskomiteen)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -4627,6 +8252,617 @@
      "organisasjon": "AAP-aksjonen",
      "dato": ""
     }
+   ],
+   "n_oral": 152,
+   "oral_organisations": [
+    {
+     "organisasjon": "KS",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "OSLO KOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "RAKKESTAD KOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "ASKER KOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NOTODDEN KOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "SYKKYLVEN KOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "TIME KOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "ORKLAND KOMMUNE (DELTAR DIGITALT)",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "STEIGEN KOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "GOL KOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "GAMVIK KOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "TØNSBERG KOMMUNE (DELTAR DIGITALT)",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "TYNSET (DELTAR DIGITALT)",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "KRISTIANSAND KOMMUNE (DELTAR DIGITALT)",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "ALVER KOMMUNE (DELTAR DIGITALT)",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "SENJA KOMMUNE (DELTAR DIGITALT)",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "SAMETINGET",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "VESTLAND FYLKESKOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORDLAND FYLKESKOMMUNE (DELTAR DIGITALT)",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "VESTFOLD FYLKESKOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "BUSKERUD FYLKESKOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "ØSTFOLD FYLKESKOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "MØRE OG ROMSDAL FYLKESKOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FINNMARK FYLKESKOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "INNLANDET FYLKESKOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "AKERSHUS FYLKESKOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "TROMS FYLKESKOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "OSLOREGIONEN IPR",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "LANDSORGANISASJONEN I NORGE (LO)",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FAGFORBUNDET",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FELLESFORBUNDET",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FO (FELLESORGANISASJONEN)",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "HK NORGE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "UNIO",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "DELTA",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FORSKERFORBUNDET",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORSK TJENESTEMANNSLAG",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORGES JURISTFORBUND",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "TEKNA - TEKNISK-NATURVITENSKAPELIG FORENING",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "SAMFUNNSVITERNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NITO - NORGES INGENIØR- OG TEKNOLOGORGANISASJON",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NHO ELEKTRO",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "SKOLELEDERFORBUNDET",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "UTDANNINGSFORBUNDET",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "LEKTORLAGET",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "PBL (PRIVATE BARNEHAGERS LANDSFORBUND)",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NHO GENEO",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "LÆRERSTUDENTENE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NBBL",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "LEIEBOERFORENINGEN",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "EIENDOM NORGE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORSK EIENDOM",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "HUSEIERNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORGES EIENDOMSMEGLERFORBUND",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORSK KOMMUNALTEKNISK FORENING",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORSK VANN",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NHO BYGGENÆRINGEN",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "EBA ENTREPRENØRFORENINGEN BYGG OG ANLEGG",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "BETONG NORGE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "MASKINENTREPRENØRENES FORBUND",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "TREINDUSTRIENS LANDSFORENING",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "RIF - RÅDGIVENDE INGENIØRERS FORENING",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "BYGGHÅNDVERK NORGE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORSKE LANDSKAPSARKITEKTERS FORENING (NLA)",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORGES AUTOMOBIL-FORBUND",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "KONGELIG NORSK AUTOMOBILKLUB - KNA",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "RUIJAN KVÄÄNILIITTO / NORSKE KVENERS FORBUND",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "KOS",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "LIKESTILLINGS- OG DISKRIMINERINGSOMBUDET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "BARNEOMBUDET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "ANTIRASISTISK SENTER",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "MINOTENK",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "ORGANISASJONEN MOT OFFENTLIG DISKRIMINERING",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "CARITAS NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "MIRA-SENTERET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "KIA NORGE (KRISTENT INTERKULTURELT ARBEID)",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "LIN - LIKESTILLING, INKLUDERING OG NETTVERK",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORGES RØDE KORS",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "REDD BARNA",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "AMNESTY INTERNATIONAL I NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FN-SAMBANDET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "UNICEF NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "BLÅ KORS",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "SPILLAVHENGIGHET NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "HOVEDORGANISASJONEN KA",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "KIRKENS BYMISJON",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "KRISESENTERSEKRETARIATET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "JUSSBUSS",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "PENSJONISTFORBUNDET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "LANDSRÅDET FOR NORGES BARNE- OG UNGDOMSORGANISASJONER",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "HVITE BUSSER STI",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "AKTIVE FREDSREISER AS",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK LEIRSKOLEFORENING",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "UNGDOM OG FRITID",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORGES BYGDEUNGDOMSLAG",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORGES IDRETTSFORBUND",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK FRILUFTSLIV",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FLYTE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK REISELIV /NORWEGIAN TOURISM PARTNERS",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FJELLNETTVERKET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "SABIMA",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NATURVERNFORBUNDET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK BIBLIOTEKFORENING",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "KOMPETANSEFORBUNDET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NYNORSK FORUM",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "BOKHANDLERFORENINGEN",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FORLEGGERFORENINGEN",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "STIFTELSEN LESE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "ARBEIDSGIVERFORENINGEN SPEKTER",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "VIRKE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "PARAT NAV",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "KJØPMANNSHUSET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "COOP NORGE SA",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NHO SERVICE OG HANDEL",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "TEK NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK DATASENTERINDUSTRI",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "DEN NORSKE DATAFORENING",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NASJONALT BREDBÅNDSRÅD",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "SENIORNETT NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK FORBUND FOR UTVIKLINGSHEMMEDE (NFU)",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FUNKSJONSHEMMEDES FELLESORGANISASJON (FFO)",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORGES HANDIKAPFORBUND",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "SAMARBEIDSFORUMET AV FUNKSJONSHEMMEDES ORGANISASJONER - SAFO",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORGES BLINDEFORBUND",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "AUTISMEFORENINGEN I NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSKE KVINNERS SANITETSFORENING",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "AAP-AKSJONEN",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "CHANGING PLACES NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK PSYKOLOGFORENING",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK SYKEPLEIERFORBUND",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "HELSESYKEPLEIERNE NSF",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "LANDSFORENINGEN FOR PÅRØRENDE INNEN PSYKISK HELSE (LPP)",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "PÅRØRENDEALLIANSEN",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "LØVEMAMMAENE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "KREFTFORENINGEN",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "HJERNESVULSTFORENINGEN",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "SAMFUNNSBEDRIFTENE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "ABELIA",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FIN - FORENINGEN FOR INNOVASJONSSELSKAPER I NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FINANS NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "ECONA",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORGES FORSKNINGSRÅD",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NÆRINGSHAGENE I NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FORSKNINGSINSTITUTTENES FELLESARENA, FFA",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FORENINGEN INIO",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "LANGSIKT",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "OPPLYSNINGSRÅDET FOR VEITRAFIKKEN",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "KOLLEKTIVTRAFIKKFORENINGEN",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "ELEVORGANISASJONEN",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NASJONAL RASSIKRINGSGRUPPE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORGES LASTEBILEIER-FORBUND",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "YRKESTRAFIKKFORBUNDET",
+     "dato": "2026-10-20"
+    }
    ]
   },
   {
@@ -4786,6 +9022,209 @@
     {
      "organisasjon": "Østfold fylkeskommune",
      "dato": ""
+    }
+   ],
+   "n_oral": 50,
+   "oral_organisations": [
+    {
+     "organisasjon": "LANDSORGANISASJONEN I NORGE (LO)",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FORBUNDET STYRKE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NTL - NORSK TJENESTEMANNSLAG",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FELLESFORBUNDET",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "PARAT FORSVAR",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "BEFALETS FELLESORGANISASJON",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORGES OFFISERS- OG SPESIALISTFORBUND",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORSK SJØOFFISERSFORBUND",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "TILLITSVALGTORDNINGEN I FORSVARET",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORGES VETERANFORBUND FOR INTERNASJONALE OPPDRAG",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "VETERANFORBUNDET SIOPS - SKADDE I INTERNASJONALE OPERASJONER",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "LUFTMILITÆRT SAMFUND",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "LANDSRÅDET FOR HEIMEVERNET",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORGES FORSVARSFORENING",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "DET FRIVILLIGE SKYTTERVESEN",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "YATA NORGE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "ABELIA",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORSK INDUSTRI",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FORSVARS- OG SIKKERHETSINDUSTRIENS FORENING",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "KONGSBERG",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NAMMO",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FIN - FORENINGEN FOR INNOVASJONSSELSKAPER I NORGE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NIFRO - NORSK INDUSTRIFORUM FOR ROMVIRKSOMHET",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "MICROSOFT NORGE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORSK FJERNVARME OG OVERSKUDDSENERGI",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORSK VANN",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORSKOG",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "OFOTBANEALLIANSEN",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "EBA ENTREPRENØRFORENINGEN BYGG OG ANLEGG",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "BYGGHÅNDVERK NORGE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "BETONG NORGE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FORSKERFORBUNDET",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORGES FORSKNINGSRÅD",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FORSKNINGSINSTITUTTENES FELLESARENA, FFA",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "KOMPETANSEFORBUNDET",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "RADIONOR COMMUNICATIONS",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORSK-UKRAINSK VENNEFORENING",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORSKE KVINNERS SANITETSFORENING",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORGES RØDE KORS",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "MARITIMT FORUM",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "KYSTREDERIENE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "KS",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FORSVARSFORUM INNLANDET",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "ØSTFOLD FYLKESKOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FORSVARSFORUM NORD",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FINNMARK FYLKESKOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "TROMS FYLKESKOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORDLAND FYLKESKOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "ANDØY KOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FORSVARSFORUM VESTLAND",
+     "dato": "2026-10-16"
     }
    ]
   },
@@ -5015,6 +9454,293 @@
      "organisasjon": "ZERO",
      "dato": ""
     }
+   ],
+   "n_oral": 71,
+   "oral_organisations": [
+    {
+     "organisasjon": "FN-SAMBANDET",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "UNICEF NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORGES RØDE KORS",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "LEGER UTEN GRENSER",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "KIRKENS NØDHJELP",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NRC FLYKTNINGHJELPEN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "REDD BARNA",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORSK FOLKEHJELP",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "DIGNI",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "CARITAS NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "ADRA NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "LANGSIKT",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "FATTIGDOMSBEKJEMPER! – STRØMMESTIFTELSEN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "PLAN INTERNATIONAL NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "SOS-BARNEBYER NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "FORUT",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "FOKUS - FORUM FOR KVINNER OG UTVIKLINGSSPØRSMÅL",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORGES KVINNELOBBY",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "AFGHANISTANKOMITEEN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORPAL - NORSK KONSORTRIUM FOR HØYERE UTDANNING I PALESTINA",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "INTERNATIONAL COUNCIL FOR OPEN AND DISTANCE EDUCATION - ICDE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "GLOBAL CAMPAIGN FOR EDUCATION - NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "SAIH, STUDENTENES OG AKADEMIKERNES INTERNASJONALE HJELPEFOND",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "UTDANNINGSFORBUNDET",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "SEX OG POLITIKK",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "HIVNORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "OSLO FREEDOM FORUM NORWAY",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "HUMAN RIGHTS HOUSE FOUNDATION (HRHF)",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "MENNESKERETTIGHETSFONDET",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "LANDSORGANISASJONEN I NORGE (LO)",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "DEN NORSKE HELSINGFORSKOMITÉ",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "AMNESTY INTERNATIONAL I AMNESTY",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "URO – UNGDOMMENS RETTIGHETSORGAN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "FRAMTIDEN I VÅRE HENDER",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "CHANGEMAKER",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "REGNSKOGFONDET",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "WWF VERDENS NATURFOND",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "ZERO",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "UTVIKLINGSFONDET",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "FORUM FOR UTVIKLING OG MIJLØ",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "SPIRE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORSKE LEGER MOT ATOMVÅPEN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NEI TIL ATOMVÅPEN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORGES FREDSRÅD",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "ICAN NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORSK SYKEPLEIERFORBUND",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORSK NETTVERK FOR GLOBAL MENTAL HELSE / NORWEGIAN NETWORK ON GLOBAL MENTAL HEALTH",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "LHLS INTERNASJONALE TUBERKULOSESTIFTELSE (LHL INTERNASJONAL)",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "KREFTFORENINGEN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "ATLAS-ALLIANSEN",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORGES BLINDEFORBUND",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORGES IDRETTSFORBUND OG OLYMPISKE OG PARALYMPISKE KOMITÉ",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORGES BYGDEKVINNELAG",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORGES VEL",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "SJØMAT NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "BIOMARINT FORUM",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "SJØMATBEDRIFTENE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "TRYGG MAT TRACKING (TMT)",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORGES REDERIFORBUND",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NÆRINGSLIVETS HOVEDORGANISASJON (NHO)",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "FINANS NORGE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NEI TIL EU",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORGE-AMERIKA FORENINGEN (NORAM)",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORSK-UKRAINSK VENNEFORENING",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORWEGIAN ARTS ABROAD (NAA)",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NOPA NORSK FORENING FOR KOMPONISTER OG TEKSTFORFATTERE",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "KUNSTNERNETTVERKET",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "MEDIEBEDRIFTENES LANDSFORENING",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "CREO",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "NORSK MUSIKKRÅD",
+     "dato": "2026-10-15"
+    },
+    {
+     "organisasjon": "FOLKORG OG NORSK JAZZFORUM",
+     "dato": "2026-10-15"
+    }
    ]
   },
   {
@@ -5027,6 +9753,8 @@
    "sak_tittel": "Statsbudsjettet 2027 (kapitler fordelt til energi- og miljøkomiteen)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5475,6 +10203,485 @@
      "organisasjon": "ZERO",
      "dato": ""
     }
+   ],
+   "n_oral": 119,
+   "oral_organisations": [
+    {
+     "organisasjon": "NÆRINGSLIVETS HOVEDORGANISASJON",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "KS - KOMMUNESEKTORENS ORGANISASJON",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORSK INDUSTRI",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "HOVEDORGANISASJONEN VIRKE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "STATKRAFT",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FORNYBAR NORGE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "ABELIA",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "ELMERA GROUP",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NITO - NORGES INGENIØR- OG TEKNOLOGORGANISASJON",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NHO BYGGENÆRINGEN",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "TREINDUSTRIENS LANDSFORENING",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORSKE TREVARER",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "BYGGHÅNDVERK NORGE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "BETONG NORGE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NHO MAT OG DRIKKE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "SJØMAT NORGE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "SJØMATBEDRIFTENE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "BRYGGERI- OG DRIKKEVAREFORENINGEN (BROD)",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "WWF VERDENS NATURFOND",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NATURVERNFORBUNDET",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "GREENPEACE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "BELLONA",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "ZERO",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "SABIMA",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NOAH",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "LA HUMLA SUSE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "REGNSKOGFONDET",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "SPIRE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FRAMTIDEN I VÅRE HENDER",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FORUM FOR UTVIKLING OG MILJØ",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORGES KULTURVERNFORBUND",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORGES VERDENSARV",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "RUNDE MILJØSENTER",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORSK FYRFORENING",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "KULTURLANDSKAPSSENTERET I TELEMARK AS",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "HK NORGE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "SAMFUNNSBEDRIFTENE AVFALL OG RESSURS",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NG NORDIC",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "SIRK NORGE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "ECONA",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NHO SJØFART",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORGES REDERIFORBUND",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "KYSTREDERIENE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORSK SJØOFFISERSFORBUND",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FISKEBÅT",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "BIOMARINT FORUM",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "MARITIME CLEANTECH",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "FINANS NORGE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "RIF - RÅDGIVENDE INGENIØRERS FORENING",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORGES SKOGEIERFORBUND",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORSKOG",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "NORSK GARTNERFORBUND",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "INNLANDET FYLKESKOMMUNE",
+     "dato": "2026-10-16"
+    },
+    {
+     "organisasjon": "LANDSORGANISASJONEN I NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FELLESFORBUNDET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NTL - NORSK TJENESTEMANNSLAG",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FORBUNDET STYRKE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "OFFSHORE NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "HAUGALANDSRÅDET IPR",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "TEKNA - TEKNISK-NATURVITENSKAPELIG FORENING",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NHO ELEKTRO",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORGES BONDELAG",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK BONDE- OG SMÅBRUKARLAG",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "TINE SA",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "DAGLIGVAREHANDELENS MILJØFORUM AS",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "HUSEIERNE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK EIENDOM",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NBBL",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "GRØNN BYGGALLIANSE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FORBRUKERRÅDET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK BIOENERGIFORENING",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "BIOGASS NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "ENERGIGASS NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "OCEAN-POWER AS",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "EL OG IT FORBUNDET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "SAMFUNNSBEDRIFTENE ENERGI OG IKT",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "DISTRIKTSENERGI",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "SMÅKRAFTFORENINGA",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "DEN NORSKE TURISTFORENING (DNT)",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK FRILUFTSLIV",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORGES JEGER- OG FISKERFORBUND",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSKE LAKSEELVER",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FRILUFTSRÅDENES LANDSFORBUND",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "RØDE KORS",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "REDD BARNA",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "KIRKENS NØDHJELP",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORGES ASTMA- OG ALLERGIFORBUND",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK FORENING MOT STØY",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "OSLO KOMMUNE, BYRÅDSAVDELING FOR MILJØ OG SAMFERDSEL",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "OSLOREGIONEN IPR",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "OSLOFJORDENS FRILUFTSRÅD",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK VANN",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "PÅDRIV",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORGES IDRETTSFORBUND",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK KOMMUNALTEKNISK FORENING",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "SAMSKIPNADSRÅDET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK FJERNVARME OG OVERSKUDDSENERGI",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK VARMEPUMPEFORENING",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "MASKINENTREPRENØRENES FORBUND",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "GRØNT LANDTRANSPORTPROGRAM",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "DRIVKRAFT NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK HYDROGENFORUM",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "BILIMPORTØRENES LANDSFORENING",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "ELBILFORENINGEN",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "SYKLISTFORENINGEN",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "HOLD NORGE RENT",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NETTVERK FJORD- OG KYSTKOMMUNER",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "BÅTVRAK",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "RUTERETUR",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORGES FORSKNINGSRÅD",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NINA (NORSK INSTITUTT FOR NATURFORSKNING)",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "FORSKNINGSINSTITUTTENES FELLESARENA, FFA",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NORSK DATASENTERINDUSTRI",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "NARVIK HAVN KF",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "MOTVIND NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "UTVIKLINGSFONDET",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "MILJØMERKING NORGE",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "STIFTELSEN MILJØFYRTÅRN",
+     "dato": "2026-10-20"
+    },
+    {
+     "organisasjon": "STANDARD NORGE",
+     "dato": "2026-10-20"
+    }
    ]
   },
   {
@@ -5487,6 +10694,8 @@
    "sak_tittel": "Statsbudsjettet 2027 (kapitler fordelt til justiskomiteen)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5499,6 +10708,8 @@
    "sak_tittel": "Representantforslag om å gi stortingsrepresentanter og regjeringsmedlemmer vigselsrett",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5511,6 +10722,8 @@
    "sak_tittel": "Representantforslag om å tillate digitale lotterier for frivillige organisasjoner og idrettslag",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5523,6 +10736,8 @@
    "sak_tittel": "Endringer i utlendingsloven (familiegjenforening med barn m.m.)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5535,6 +10750,8 @@
    "sak_tittel": "Datatilsynets og Personvernnemndas årsrapportar for 2025",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5546,7 +10763,22 @@
    "sak_id": 200328,
    "sak_tittel": "Redegjørelse av forsvarsministeren om styring og kontroll i forsvarssektoren",
    "n_submissions": 0,
-   "organisasjoner": []
+   "organisasjoner": [],
+   "n_oral": 3,
+   "oral_organisations": [
+    {
+     "organisasjon": "Forsvarsbygg",
+     "dato": "2026-11-13"
+    },
+    {
+     "organisasjon": "Forsvarsmateriell",
+     "dato": "2026-11-13"
+    },
+    {
+     "organisasjon": "Forsvarssjef general Eirik Johan Kristoffersen",
+     "dato": "2026-11-13"
+    }
+   ]
   },
   {
    "hearing_id": 10005977,
@@ -5634,6 +10866,89 @@
      "organisasjon": "Virke Servicehandel",
      "dato": ""
     }
+   ],
+   "n_oral": 20,
+   "oral_organisations": [
+    {
+     "organisasjon": "NHO MAT OG DRIKKE",
+     "dato": "2026-11-04"
+    },
+    {
+     "organisasjon": "NHO SERVICE OG HANDEL, BRANSJEFORENINGEN HANDEL",
+     "dato": "2026-11-04"
+    },
+    {
+     "organisasjon": "HOVEDORGANISASJONEN VIRKE",
+     "dato": "2026-11-04"
+    },
+    {
+     "organisasjon": "VIRKE SERVICEHANDEL",
+     "dato": "2026-11-04"
+    },
+    {
+     "organisasjon": "LANDSORGANISASJONEN I NORGE (LO)",
+     "dato": "2026-11-04"
+    },
+    {
+     "organisasjon": "FELLESFORBUNDET",
+     "dato": "2026-11-04"
+    },
+    {
+     "organisasjon": "HK NORGE",
+     "dato": "2026-11-04"
+    },
+    {
+     "organisasjon": "NORSK NÆRINGS- OG NYTELSESMIDDELARBEIDERFORBUND",
+     "dato": "2026-11-04"
+    },
+    {
+     "organisasjon": "NORGESGRUPPEN ASA",
+     "dato": "2026-11-04"
+    },
+    {
+     "organisasjon": "REITAN RETAIL",
+     "dato": "2026-11-04"
+    },
+    {
+     "organisasjon": "COOP NORGE SA",
+     "dato": "2026-11-04"
+    },
+    {
+     "organisasjon": "ODA",
+     "dato": "2026-11-04"
+    },
+    {
+     "organisasjon": "NORGES BONDELAG",
+     "dato": "2026-11-04"
+    },
+    {
+     "organisasjon": "NORSK BONDE- OG SMÅBRUKARLAG",
+     "dato": "2026-11-04"
+    },
+    {
+     "organisasjon": "NORGES BYGDEUNGDOMSLAG",
+     "dato": "2026-11-04"
+    },
+    {
+     "organisasjon": "NORGES BYGDEKVINNELAG",
+     "dato": "2026-11-04"
+    },
+    {
+     "organisasjon": "KONKURRANSETILSYNET",
+     "dato": "2026-11-04"
+    },
+    {
+     "organisasjon": "FORBRUKERRÅDET",
+     "dato": "2026-11-04"
+    },
+    {
+     "organisasjon": "DAGLIGVARELEVERANDØRENES FORENING",
+     "dato": "2026-11-04"
+    },
+    {
+     "organisasjon": "BONDENS MARKED NORGE",
+     "dato": "2026-11-04"
+    }
    ]
   },
   {
@@ -5646,6 +10961,8 @@
    "sak_tittel": "Representantforslag om innføring av rullerende maksimal tillatt biomasse (MTB) for å sikre helårsarbeidsplasser, bidra til bedre miljø og dyrevelferd og økt verdiskaping",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5658,6 +10975,8 @@
    "sak_tittel": "Representantforslag om en nasjonal strategi for datasenterindustrien",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5670,6 +10989,8 @@
    "sak_tittel": "Representantforslag om en mer kunnskapsorientert læreplan med en styrket lærerrolle",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5682,6 +11003,8 @@
    "sak_tittel": "Representantforslag om modernisering av regelverket for offentlige søkerlister",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5694,6 +11017,8 @@
    "sak_tittel": "Statsbudsjettet 2027 (kapitler fordelt til næringskomiteen)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5706,6 +11031,8 @@
    "sak_tittel": "Representantforslag om å redusere bompengebelastningen på E39 Mandal-Kristiansand",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5718,6 +11045,8 @@
    "sak_tittel": "Statsbudsjettet 2027 (kapitler fordelt til samferdelskomiteen)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5730,6 +11059,8 @@
    "sak_tittel": "Representantforslag fra stortingsrepresentantene Marie Sneve Martinussen, Bjørnar Moxnes og Remi Sølvberg om å få kriminelle aktører ut fra barnevernet",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5742,6 +11073,8 @@
    "sak_tittel": "Samtykke til godkjenning av EØS-komiteen si avgjerd nr. 70/2026 om innlemming av forordninga i EØS-avtalen (S-delen)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5754,6 +11087,8 @@
    "sak_tittel": "Endringar i lov om medisinsk utstyr (gjennomføring av forordning (EU) 2024/568 om gebyrer og avgifter som skal betales til Det europeiske legemiddelbyrå (EMA))",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5766,6 +11101,8 @@
    "sak_tittel": "Representantforslag om digital suverenitet og nasjonal kontroll over digital helseinfrastruktur",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5778,6 +11115,8 @@
    "sak_tittel": "Representantforslag om bedre oppfølging av overlevende og etterlatte etter katastrofer",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5790,6 +11129,8 @@
    "sak_tittel": "Representantforslag om å lovliggjøre og legge til rette for pluggbare solceller og batterier",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5802,6 +11143,8 @@
    "sak_tittel": "Representantforslag om å forby jakt på ekorn",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5814,6 +11157,8 @@
    "sak_tittel": "Representantforslag om å forby reklame for fossil energi",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5826,6 +11171,8 @@
    "sak_tittel": "Representantforslag om å stanse opptrappingsplanen for CO2-avgiften",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5838,6 +11185,8 @@
    "sak_tittel": "Representantforslag om stemmerett ved kommune- og fylkestingsvalg",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5850,6 +11199,8 @@
    "sak_tittel": "Grunnlovsframlegg om ny § 120 b (om norsk som nasjonalt hovudspråk)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5862,6 +11213,8 @@
    "sak_tittel": "Grunnlovsforslag om ny 112 a (om viltlevende marine ressurser)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5874,6 +11227,8 @@
    "sak_tittel": "Grunnlovsforslag om ny § 112 a (om at de viltlevende marine ressursene tilhører fellesskapet og skal komme kystsamfunnene til gode)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5886,6 +11241,8 @@
    "sak_tittel": "Representantforslag om et trygt og sikkert institusjonsbarnevern",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5898,6 +11255,8 @@
    "sak_tittel": "Grunnlovsforslag om endring i § 96 (om uavhengig påtalemyndighet)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5910,6 +11269,8 @@
    "sak_tittel": "Grunnlovsforslag om endring i § 96 (om uavhengig offentlig påtale)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5921,7 +11282,34 @@
    "sak_id": 100020,
    "sak_tittel": "Grunnlovsforslag om endring i § 96 (om uavhengig påtalemyndighet)",
    "n_submissions": 0,
-   "organisasjoner": []
+   "organisasjoner": [],
+   "n_oral": 6,
+   "oral_organisations": [
+    {
+     "organisasjon": "Riksadvokaten",
+     "dato": "2026-11-16"
+    },
+    {
+     "organisasjon": "NORGES INSTITUSJON FOR MENNESKERETTIGHETER",
+     "dato": "2026-11-16"
+    },
+    {
+     "organisasjon": "JURISTFORBUNDET",
+     "dato": "2026-11-16"
+    },
+    {
+     "organisasjon": "Advokatforeningen",
+     "dato": "2026-11-16"
+    },
+    {
+     "organisasjon": "POLITIJURISTENE",
+     "dato": "2026-11-16"
+    },
+    {
+     "organisasjon": "STATSADVOKATENES FORENING",
+     "dato": "2026-11-16"
+    }
+   ]
   },
   {
    "hearing_id": 10006003,
@@ -5953,6 +11341,33 @@
      "organisasjon": "Norges Fredslag",
      "dato": ""
     }
+   ],
+   "n_oral": 6,
+   "oral_organisations": [
+    {
+     "organisasjon": "NORSK INDUSTRI",
+     "dato": "2026-11-02"
+    },
+    {
+     "organisasjon": "FORSVARS- OG SIKKERHETSINDUSTRIENS FORENING",
+     "dato": "2026-11-02"
+    },
+    {
+     "organisasjon": "KONGSBERG",
+     "dato": "2026-11-02"
+    },
+    {
+     "organisasjon": "NAMMO",
+     "dato": "2026-11-02"
+    },
+    {
+     "organisasjon": "FELLESFORBUNDET",
+     "dato": "2026-11-02"
+    },
+    {
+     "organisasjon": "CHANGEMAKER",
+     "dato": "2026-11-02"
+    }
    ]
   },
   {
@@ -5965,6 +11380,8 @@
    "sak_tittel": "Representantforslag om å forby koranskoler med overnatting og innføre nytt straffebud mot negativ sosial kontroll",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -5977,6 +11394,8 @@
    "sak_tittel": "Representantforslag om tiltak for å motarbeide tvangsekteskap og kjønnslemlestelser",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6013,6 +11432,41 @@
      "organisasjon": "Tilsynsrådet for tvangsreturer og utlendingsinternatet",
      "dato": ""
     }
+   ],
+   "n_oral": 8,
+   "oral_organisations": [
+    {
+     "organisasjon": "PARAT POLITIET",
+     "dato": "2026-11-05"
+    },
+    {
+     "organisasjon": "NORSK TJENESTEMANNSLAG",
+     "dato": "2026-11-05"
+    },
+    {
+     "organisasjon": "NORGES INSTITUSJON FOR MENNESKERETTIGHETER",
+     "dato": "2026-11-05"
+    },
+    {
+     "organisasjon": "NORGES RØDE KORS",
+     "dato": "2026-11-05"
+    },
+    {
+     "organisasjon": "ROSA",
+     "dato": "2026-11-05"
+    },
+    {
+     "organisasjon": "TILSYNSRÅDET FOR TVANGSRETURER OG UTLENDINGSINTERNATET",
+     "dato": "2026-11-05"
+    },
+    {
+     "organisasjon": "ULLENSAKER KOMMUNE, TRANDUM HELSETJENESTE",
+     "dato": "2026-11-05"
+    },
+    {
+     "organisasjon": "JUSSBUSS",
+     "dato": "2026-11-05"
+    }
    ]
   },
   {
@@ -6025,6 +11479,8 @@
    "sak_tittel": "Endringer i utlendingsloven (overføring av driften av utlendingsinternatet fra politiet til kriminalomsorgen, restriksjoner under oppholdet mv.)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6037,6 +11493,8 @@
    "sak_tittel": "Representantforslag om et midlertidig forbud mot KI-briller og andre former for kroppsbåret teknologi som muliggjør skjult overvåkning av andre",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6049,6 +11507,8 @@
    "sak_tittel": "Representantforslag om å gi kommunene reell vetorett ved etablering av asylmottak",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6061,6 +11521,8 @@
    "sak_tittel": "Representantforslag om å gjenreise norsk jernbane",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6073,6 +11535,8 @@
    "sak_tittel": "Representantforslag om organisasjonsfrihet og arbeiderrettigheter på statsstøttede private skoler",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6085,6 +11549,8 @@
    "sak_tittel": "Representantforslag om å få Luftambulansen tilbake i statlig regi ",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6097,6 +11563,8 @@
    "sak_tittel": "Representantforslag om å gjennomgå og modernisere norsk alkoholpolitikk",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6109,6 +11577,8 @@
    "sak_tittel": "Representantforslag om en nasjonal miljøfleksibilitetsordning",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6121,6 +11591,8 @@
    "sak_tittel": "Representantforslag om en mer fremtidsrettet havbruksnæring",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6133,6 +11605,8 @@
    "sak_tittel": "Representantforslag om å omklassifisere Statkraft fra kategori 1 til kategori 2 i statens eierskapsforvaltning",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6145,6 +11619,8 @@
    "sak_tittel": "Endringer i straffeprosessloven mv. (prosessuelle regler for selvstendig inndragning)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6265,6 +11741,117 @@
      "organisasjon": "ZERO",
      "dato": ""
     }
+   ],
+   "n_oral": 27,
+   "oral_organisations": [
+    {
+     "organisasjon": "NHO",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "ABELIA",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "FORNYBAR NORGE",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "TEK NORGE",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "SAMFUNNSBEDRIFTENE ENERGI OG IKT",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "NHO ELEKTRO",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "NORSK DATASENTERINDUSTRI",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "DISTRIKTSENERGI",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "LANDSORGANISASJONEN I NORGE, LO",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "FORBUNDET STYRKE",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "TEKNA",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "ZERO",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "MOTVIND NORGE",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "NATURVERNFORBUNDET",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "DEN NORSKE TURISTFORENING (DNT)",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "STATKRAFT",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "OCEAN-POWER AS",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "GAPIT NORDICS AS",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "AIAIAPP AS",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "ATNORTH",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "BULK INFRASTRUCTURE",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "BW VELORA AS",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "DATAENERGY",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "EDGECONNEX",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "NEI TIL EU",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "INDUSTRIAKSJONEN",
+     "dato": "2026-11-24"
+    },
+    {
+     "organisasjon": "MICROSOFT",
+     "dato": "2026-11-24"
+    }
    ]
   },
   {
@@ -6277,6 +11864,8 @@
    "sak_tittel": "Representantforslag om å nytte vernetiltaka og handlingsrommet i EØS-avtalen for å attreise nasjonal styring over kraftpolitikken og stabile og rimelege kraftprisar i Noreg",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6289,6 +11878,8 @@
    "sak_tittel": "Samtykke til inngåelse av avtale med Kommisjonen om tilknytning til EUs avtale om felles anskaffelse av den felles sentrale plattformen for CBAM",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6301,6 +11892,8 @@
    "sak_tittel": "Representantforslag om en tryggere hverdag for syklister\n",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6313,6 +11906,8 @@
    "sak_tittel": "Representantforslag om stans i datasenterutbygging og kontroll over kraft- og industripolitikken",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6325,6 +11920,8 @@
    "sak_tittel": "Representantforslag om konsesjonssystem for etablering av datasentre",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6337,6 +11934,8 @@
    "sak_tittel": "Representantforslag om midlertidig stans av økt strømforbruk til datasentre (S-delen)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6349,6 +11948,8 @@
    "sak_tittel": "Endringer i arbeidsmiljøloven (forskriftshjemmel om maskiner og annet arbeidsutstyr) og samtykke til godkjenning av EØS-komiteens beslutning nr. 171/2025 om innlemmelse i EØS-avtalen av forordning (EU) 2023/1230 om maskiner (S-delen)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6361,6 +11962,8 @@
    "sak_tittel": "Endringer i EØS-vareloven mv. (gjennomføring av markedstilsynsforordningen) og samtykke til godkjenning av EØS-komiteens beslutning nr. 317/2023 om innlemmelse i EØS-avtalen av forordning (EU) 2019/1020 om markedstilsyn og produktsamsvar (S-delen)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6373,6 +11976,8 @@
    "sak_tittel": "Representantforslag om å midlertidig stanse oppkjøp av Nussir, kobbergruva i Kvalsund",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6385,6 +11990,8 @@
    "sak_tittel": "Representantforslag om å bruke offentlige anskaffelser til å fremme sosial bærekraft og arbeidsinkludering",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6397,6 +12004,8 @@
    "sak_tittel": "Endringer i folketrygdloven (refusjon av forskutterte sykepenger mv.)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6409,6 +12018,8 @@
    "sak_tittel": "Representantforslag om å styrke ambulansetenesta og akuttberedskapen i heile Noreg",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6421,6 +12032,8 @@
    "sak_tittel": "Representantforslag om ei ny retning for barnevernet sitt institusjonstilbod",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6433,6 +12046,8 @@
    "sak_tittel": "Representantforslag om bedre offentlige anbudskonkurranser med lett tilgjengelig konkurransegrunnlag",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6445,6 +12060,8 @@
    "sak_tittel": "Representantforslag om strømstøtte til næringslivet",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6457,6 +12074,8 @@
    "sak_tittel": "Representantforslag om å nå og forstå Norges klimamål",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6469,6 +12088,8 @@
    "sak_tittel": "Representantforslag om at staten må bidra i spleiselaget for å sikre nitrogenrensing av norsk avløpsvann",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6481,6 +12102,8 @@
    "sak_tittel": "Endringer i rettsgebyrloven (nedjustering av gebyret for behandling av begjæringer om tvangssalg etter tvangsfullbyrdelsesloven)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6493,6 +12116,8 @@
    "sak_tittel": "Representantforslag om å styrke nasjonal kapasitet til å oppdage og stanse uautorisert droneaktivitet",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6505,6 +12130,8 @@
    "sak_tittel": "Ein likestillingspolitikk i takt med tida. Likestilling for gutar og menn",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6517,6 +12144,8 @@
    "sak_tittel": "Representantforslag om å bygge 30 000 boliger for førstegangsetablerere",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6529,6 +12158,8 @@
    "sak_tittel": "Representantforslag om en slankere og mer effektiv stat",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6541,6 +12172,8 @@
    "sak_tittel": "Representantforslag om at Norge skal bli det sjette landet i Europas nye retursamarbeid",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6553,6 +12186,8 @@
    "sak_tittel": "Endringer i arbeids- og velferdsforvaltningsloven (behandlingsansvar i arbeids- og velferdsforvaltningen)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6565,6 +12200,8 @@
    "sak_tittel": "Representantforslag om strengere regulering av kosmetiske inngrep og injeksjoner",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6577,6 +12214,8 @@
    "sak_tittel": "Representantforslag om å la kommunene selv regulere konsum av alkohol på offentlig sted",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6589,6 +12228,8 @@
    "sak_tittel": "Representantforslag om styrket vern, tydeligere ansvar og én vei inn for pårørende",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6601,6 +12242,8 @@
    "sak_tittel": "Endringer i vassdragsreguleringsloven og vannfallrettighetsloven (felles konsesjonskraftpris)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6613,6 +12256,8 @@
    "sak_tittel": "Representantforslag om å sikre fremtiden til Kystruten",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6625,6 +12270,8 @@
    "sak_tittel": "Representantforslag om å gjenreise tilliten til jernbanen",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6637,6 +12284,8 @@
    "sak_tittel": "Representantforslag om å sikre pendlerparkering ved nye Moss stasjon og ved jernbanestasjoner i hele landet",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6648,7 +12297,9 @@
    "sak_id": 200538,
    "sak_tittel": "Ein likestillingspolitikk i takt med tida. Likestilling for gutar og menn",
    "n_submissions": 0,
-   "organisasjoner": []
+   "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": []
   },
   {
    "hearing_id": 10006052,
@@ -6660,6 +12311,8 @@
    "sak_tittel": "Endringer i utlendingsloven (utvidet adgang til frihetsberøvelse mv. i saker som berører grunnleggende nasjonale interesser)",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
@@ -6671,7 +12324,9 @@
    "sak_id": 200528,
    "sak_tittel": "Representantforslag om å bekjempe vold og trusler i norsk skole",
    "n_submissions": 0,
-   "organisasjoner": []
+   "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": []
   },
   {
    "hearing_id": 10006054,
@@ -6683,6 +12338,8 @@
    "sak_tittel": "Representantforslag om å bekjempe vold og trusler i norsk skole",
    "n_submissions": 0,
    "organisasjoner": [],
+   "n_oral": 0,
+   "oral_organisations": [],
    "error": "HTTPError: HTTP Error 500: Internal Server Error"
   }
  ],
@@ -6938,6 +12595,258 @@
    "submissions": 4
   }
  ],
+ "top_oral_organisasjoner": [
+  {
+   "organisasjon": "ABELIA",
+   "hearings": 11,
+   "submissions": 11
+  },
+  {
+   "organisasjon": "HOVEDORGANISASJONEN VIRKE",
+   "hearings": 9,
+   "submissions": 10
+  },
+  {
+   "organisasjon": "FELLESFORBUNDET",
+   "hearings": 9,
+   "submissions": 9
+  },
+  {
+   "organisasjon": "ARBEIDSGIVERFORENINGEN SPEKTER",
+   "hearings": 8,
+   "submissions": 8
+  },
+  {
+   "organisasjon": "FORSKERFORBUNDET",
+   "hearings": 8,
+   "submissions": 8
+  },
+  {
+   "organisasjon": "LANDSORGANISASJONEN I NORGE (LO)",
+   "hearings": 8,
+   "submissions": 8
+  },
+  {
+   "organisasjon": "REDD BARNA",
+   "hearings": 8,
+   "submissions": 8
+  },
+  {
+   "organisasjon": "BYGGHÅNDVERK NORGE",
+   "hearings": 7,
+   "submissions": 7
+  },
+  {
+   "organisasjon": "FINANS NORGE",
+   "hearings": 7,
+   "submissions": 7
+  },
+  {
+   "organisasjon": "KREFTFORENINGEN",
+   "hearings": 7,
+   "submissions": 7
+  },
+  {
+   "organisasjon": "KS",
+   "hearings": 7,
+   "submissions": 7
+  },
+  {
+   "organisasjon": "NORGES FORSKNINGSRÅD",
+   "hearings": 7,
+   "submissions": 7
+  },
+  {
+   "organisasjon": "NORGES RØDE KORS",
+   "hearings": 7,
+   "submissions": 7
+  },
+  {
+   "organisasjon": "NORSKE KVINNERS SANITETSFORENING",
+   "hearings": 7,
+   "submissions": 7
+  },
+  {
+   "organisasjon": "BARNEOMBUDET",
+   "hearings": 6,
+   "submissions": 6
+  },
+  {
+   "organisasjon": "FORSKNINGSINSTITUTTENES FELLESARENA, FFA",
+   "hearings": 6,
+   "submissions": 6
+  },
+  {
+   "organisasjon": "HK NORGE",
+   "hearings": 6,
+   "submissions": 6
+  },
+  {
+   "organisasjon": "KYSTREDERIENE",
+   "hearings": 6,
+   "submissions": 6
+  },
+  {
+   "organisasjon": "LIKESTILLINGS- OG DISKRIMINERINGSOMBUDET",
+   "hearings": 6,
+   "submissions": 6
+  },
+  {
+   "organisasjon": "NATURVERNFORBUNDET",
+   "hearings": 6,
+   "submissions": 6
+  },
+  {
+   "organisasjon": "NORGES BLINDEFORBUND",
+   "hearings": 6,
+   "submissions": 6
+  },
+  {
+   "organisasjon": "NORGES HANDIKAPFORBUND",
+   "hearings": 6,
+   "submissions": 6
+  },
+  {
+   "organisasjon": "NORGES IDRETTSFORBUND OG OLYMPISKE OG PARALYMPISKE KOMITÉ",
+   "hearings": 6,
+   "submissions": 6
+  },
+  {
+   "organisasjon": "NORGES REDERIFORBUND",
+   "hearings": 6,
+   "submissions": 6
+  },
+  {
+   "organisasjon": "NORSK INDUSTRI",
+   "hearings": 6,
+   "submissions": 6
+  },
+  {
+   "organisasjon": "NORSK TJENESTEMANNSLAG",
+   "hearings": 6,
+   "submissions": 6
+  },
+  {
+   "organisasjon": "NORSKOG",
+   "hearings": 6,
+   "submissions": 6
+  },
+  {
+   "organisasjon": "TEKNA - TEKNISK-NATURVITENSKAPELIG FORENING",
+   "hearings": 6,
+   "submissions": 6
+  },
+  {
+   "organisasjon": "AUTISMEFORENINGEN I NORGE",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "BLÅ KORS",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "ECONA",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "FAGFORBUNDET",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "FIN - FORENINGEN FOR INNOVASJONSSELSKAPER I NORGE",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "FLYTE",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "FORBUNDET STYRKE",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "FRAMTIDEN I VÅRE HENDER",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "HUSEIERNE",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "KIRKENS BYMISJON",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "NHO BYGGENÆRINGEN",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "NHO GENEO",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "NITO - NORGES INGENIØR- OG TEKNOLOGORGANISASJON",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "NORGES BYGDEUNGDOMSLAG",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "NORGES DØVEFORBUND",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "NORSK DATASENTERINDUSTRI",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "NORSK SYKEPLEIERFORBUND",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "NÆRINGSLIVETS HOVEDORGANISASJON (NHO)",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "PENSJONISTFORBUNDET",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "SJØMATBEDRIFTENE",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "SYKLISTFORENINGEN",
+   "hearings": 5,
+   "submissions": 5
+  },
+  {
+   "organisasjon": "ZERO",
+   "hearings": 5,
+   "submissions": 5
+  }
+ ],
  "committees": [
   {
    "komite_id": "ENERGI",
@@ -6946,6 +12855,9 @@
    "hearings_with_submissions": 2,
    "submissions": 136,
    "distinct_organisasjoner": 124,
+   "hearings_with_oral": 2,
+   "oral_appearances": 146,
+   "distinct_oral_organisasjoner": 133,
    "top_organisasjoner": [
     {
      "organisasjon": "Abelia",
@@ -7072,6 +12984,133 @@
      "hearings": 1,
      "submissions": 1
     }
+   ],
+   "top_oral_organisasjoner": [
+    {
+     "organisasjon": "ABELIA",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "DEN NORSKE TURISTFORENING (DNT)",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "DISTRIKTSENERGI",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "FORBUNDET STYRKE",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "FORNYBAR NORGE",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "MOTVIND NORGE",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "NATURVERNFORBUNDET",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "NHO ELEKTRO",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "NORSK DATASENTERINDUSTRI",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "OCEAN-POWER AS",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "SAMFUNNSBEDRIFTENE ENERGI OG IKT",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "STATKRAFT",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "ZERO",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "AIAIAPP AS",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ATNORTH",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BELLONA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BETONG NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BILIMPORTØRENES LANDSFORENING",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BIOGASS NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BIOMARINT FORUM",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BRYGGERI- OG DRIKKEVAREFORENINGEN (BROD)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BULK INFRASTRUCTURE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BW VELORA AS",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BYGGHÅNDVERK NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BÅTVRAK",
+     "hearings": 1,
+     "submissions": 1
+    }
    ]
   },
   {
@@ -7081,6 +13120,9 @@
    "hearings_with_submissions": 1,
    "submissions": 173,
    "distinct_organisasjoner": 173,
+   "hearings_with_oral": 1,
+   "oral_appearances": 174,
+   "distinct_oral_organisasjoner": 174,
    "top_organisasjoner": [
     {
      "organisasjon": "ANSA - Association of Norwegian Students Abroad",
@@ -7207,6 +13249,133 @@
      "hearings": 1,
      "submissions": 1
     }
+   ],
+   "top_oral_organisasjoner": [
+    {
+     "organisasjon": "ABELIA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ACTIS - RUSFELTETS SAMARBEIDSORGAN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AKAN KOMPETANSESENTER",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AKTIVITETSALLIANSEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AKUPUNKTURFORENINGEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AMATHEA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AMMEHJELPEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ANSA - ASSOCIATION OF NORWEGIAN STUDENTS ABROAD",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "APOTEKFORENINGEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ARBEIDSGIVERFORENINGEN SPEKTER",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AUTISMEFORENINGEN I NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BACK IN THE RING STI",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BARNEOMBUDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BLODKREFTFORENINGEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BLÅ KORS",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BRYGGERI- OG DRIKKEVAREFORENINGEN (BROD)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "CAMPHILL LANDSBYSTIFTELSE I NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "CEREBRAL PARESE-FORENINGEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DELTA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DEN NASJONALE STØTTEGRUPPEN ETTER 22.JULI",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DEN NORSKE JORDMORFORENING",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DEN NORSKE LEGEFORENING",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DEN NORSKE TANNLEGEFORENING",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DEN NORSKE TURISTFORENING (DNT)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DET HJELPER, BRUKER OG PÅRØRENDEORGANISASJON",
+     "hearings": 1,
+     "submissions": 1
+    }
    ]
   },
   {
@@ -7216,6 +13385,9 @@
    "hearings_with_submissions": 1,
    "submissions": 122,
    "distinct_organisasjoner": 121,
+   "hearings_with_oral": 1,
+   "oral_appearances": 152,
+   "distinct_oral_organisasjoner": 152,
    "top_organisasjoner": [
     {
      "organisasjon": "Vestland fylkeskommune",
@@ -7342,6 +13514,133 @@
      "hearings": 1,
      "submissions": 1
     }
+   ],
+   "top_oral_organisasjoner": [
+    {
+     "organisasjon": "AAP-AKSJONEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ABELIA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AKERSHUS FYLKESKOMMUNE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AKTIVE FREDSREISER AS",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ALVER KOMMUNE (DELTAR DIGITALT)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AMNESTY INTERNATIONAL I NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ANTIRASISTISK SENTER",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ARBEIDSGIVERFORENINGEN SPEKTER",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ASKER KOMMUNE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AUTISMEFORENINGEN I NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BARNEOMBUDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BETONG NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BLÅ KORS",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BOKHANDLERFORENINGEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BUSKERUD FYLKESKOMMUNE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BYGGHÅNDVERK NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "CARITAS NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "CHANGING PLACES NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "COOP NORGE SA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DELTA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DEN NORSKE DATAFORENING",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "EBA ENTREPRENØRFORENINGEN BYGG OG ANLEGG",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ECONA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "EIENDOM NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ELEVORGANISASJONEN",
+     "hearings": 1,
+     "submissions": 1
+    }
    ]
   },
   {
@@ -7351,6 +13650,9 @@
    "hearings_with_submissions": 1,
    "submissions": 78,
    "distinct_organisasjoner": 77,
+   "hearings_with_oral": 1,
+   "oral_appearances": 71,
+   "distinct_oral_organisasjoner": 71,
    "top_organisasjoner": [
     {
      "organisasjon": "Forskningsinstituttenes fellesarena, FFA",
@@ -7477,6 +13779,133 @@
      "hearings": 1,
      "submissions": 1
     }
+   ],
+   "top_oral_organisasjoner": [
+    {
+     "organisasjon": "AGDER FYLKESKOMMUNE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AKERSHUS FYLKESKOMMUNE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ARBEIDSGIVERFORENINGEN SPEKTER",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BILIMPORTØRENES LANDSFORENING",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BIOGASS NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BUSKERUD FYLKESKOMMUNE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "CHANGING PLACES NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DET NASJONALE NETTVERKET FOR MUSEUMSBANENE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ELBILFORENINGEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ELEVORGANISASJONEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ENERGIGASS NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FINNMARK FYLKESKOMMUNE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FORSKERFORBUNDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FORSKNINGSINSTITUTTENES FELLESARENA, FFA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FUNKSJONSHEMMEDES FELLESORGANISASJON OG TILKNYTTEDE FORBUND",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "GODSALLIANSEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "GRØNT LANDTRANSPORTPROGRAM",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "HOVEDORGANISASJONEN VIRKE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "INNLANDET FYLKESKOMMUNE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "KOLLEKTIVTRAFIKKFORENINGEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "KONGELIG NORSK AUTOMOBILKLUB - KNA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "KS",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "KYSTREDERIENE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "LANDSLAGET FOR LOKALAVISER, LLA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "LO NORGE OG TILKNYTTEDE FORBUND",
+     "hearings": 1,
+     "submissions": 1
+    }
    ]
   },
   {
@@ -7486,6 +13915,9 @@
    "hearings_with_submissions": 2,
    "submissions": 120,
    "distinct_organisasjoner": 114,
+   "hearings_with_oral": 2,
+   "oral_appearances": 114,
+   "distinct_oral_organisasjoner": 107,
    "top_organisasjoner": [
     {
      "organisasjon": "Hovedorganisasjonen Virke",
@@ -7612,6 +14044,133 @@
      "hearings": 1,
      "submissions": 1
     }
+   ],
+   "top_oral_organisasjoner": [
+    {
+     "organisasjon": "FELLESFORBUNDET",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "HOVEDORGANISASJONEN VIRKE",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "NHO MAT OG DRIKKE",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "NORGES BONDELAG",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "NORGES BYGDEKVINNELAG",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "NORGES BYGDEUNGDOMSLAG",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "NORSK BONDE- OG SMÅBRUKARLAG",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "4H NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ABELIA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AKADEMIKERNE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ARBEIDSGIVERFORENINGEN SPEKTER",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BIOGASS NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BIOLOGISK-DYNAMISK FORENING",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BIOMARINT FORUM",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BONDENS MARKED",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BONDENS MARKED NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BRYGGERI- OG DRIKKEVAREFORENINGEN (BROD)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BYGGHÅNDVERK NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "COOP NORGE SA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DAGLIGVARELEVERANDØRENES FORENING",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DEN NORSKE VETERINÆRFORENING",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DYREBESKYTTELSEN NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DYREVERNALLIANSEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "EIENDOM NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ENERGIGASS NORGE",
+     "hearings": 1,
+     "submissions": 1
+    }
    ]
   },
   {
@@ -7621,6 +14180,9 @@
    "hearings_with_submissions": 2,
    "submissions": 94,
    "distinct_organisasjoner": 88,
+   "hearings_with_oral": 2,
+   "oral_appearances": 102,
+   "distinct_oral_organisasjoner": 100,
    "top_organisasjoner": [
     {
      "organisasjon": "Jussbuss",
@@ -7747,6 +14309,133 @@
      "hearings": 1,
      "submissions": 1
     }
+   ],
+   "top_oral_organisasjoner": [
+    {
+     "organisasjon": "JUSSBUSS",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "ROSA",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "ABELIA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ACTIS - RUSFELTETS SAMARBEIDSORGAN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ADVOKATFORENINGEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AKTIVITETSALLIANSEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AMNESTY INTERNATIONAL I NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AUTISMEFORENINGEN I NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BACK IN THE RING STI",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BARNEOMBUDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BETONG NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BLÅ KORS",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DET FRIVILLIGE SKYTTERVESEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DIME OSLO OG BERGEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ECONA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "EIENDOM NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FAIR PLAY BYGG NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FINANS NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FLYTE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FOR FANGERS PÅRØRENDE (FFP)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FORANDRINGSFABRIKKEN STIFTELSE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FORSKERFORBUNDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FOTBALLSTIFTELSEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FRELSESARMEEN, FENGSELSARBEIDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FUNKSJONSHEMMEDES FELLESORGANISASJON (FFO)",
+     "hearings": 1,
+     "submissions": 1
+    }
    ]
   },
   {
@@ -7756,6 +14445,9 @@
    "hearings_with_submissions": 1,
    "submissions": 190,
    "distinct_organisasjoner": 187,
+   "hearings_with_oral": 1,
+   "oral_appearances": 182,
+   "distinct_oral_organisasjoner": 182,
    "top_organisasjoner": [
     {
      "organisasjon": "Arkivforbundet",
@@ -7882,6 +14574,133 @@
      "hearings": 1,
      "submissions": 1
     }
+   ],
+   "top_oral_organisasjoner": [
+    {
+     "organisasjon": "1001-ALLIANSEN (UNDER LANDSFORENINGEN 1001 DAGER)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ABELIA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ACTIS - RUSFELTETS SAMARBEIDSORGAN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ADOPSJON NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AMEDIA AS",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ARBEIDSGIVERFORENINGEN SPEKTER",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ARKIVFORBUNDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ARRANGØRFORUM",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BALANSEKUNST",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BARNEOMBUDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BARNEVERNSPEDAGOGENE I AKADEMIKERFORBUNDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BLÅ KORS",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BOKHANDLERFORENINGEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BYGDEKINOEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BYGGHÅNDVERK NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "CP-FORENINGEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "CREO",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DE UNGES ORKESTERFORBUND (UNOF)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DEN NORSKE FORFATTERFORENING",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DEN NORSKE KIRKE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DEN NORSKE TURISTFORENING (DNT)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DRAMATIKERFORBUNDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DØVES MEDIA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FAGFORBUNDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FAIRTRADE NORGE",
+     "hearings": 1,
+     "submissions": 1
+    }
    ]
   },
   {
@@ -7891,6 +14710,9 @@
    "hearings_with_submissions": 1,
    "submissions": 110,
    "distinct_organisasjoner": 107,
+   "hearings_with_oral": 1,
+   "oral_appearances": 95,
+   "distinct_oral_organisasjoner": 93,
    "top_organisasjoner": [
     {
      "organisasjon": "Foreldreutvalget for grunnopplæringen (FUG)",
@@ -8017,6 +14839,133 @@
      "hearings": 1,
      "submissions": 1
     }
+   ],
+   "top_oral_organisasjoner": [
+    {
+     "organisasjon": "FORELDREUTVALGET FOR GRUNNOPPLÆRINGEN (FUG)",
+     "hearings": 1,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "KOMMUNESEKTORENS ORGANISASJON (KS)",
+     "hearings": 1,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "ABELIA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AKADEMIKERNE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ANSA - ASSOCIATION OF NORWEGIAN STUDENTS ABROAD",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ARBEIDSGIVERFORENINGEN SPEKTER",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AUTISMEFORENINGEN I NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BARNEOMBUDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BIBLIOTEKARFORBUNDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "CREO",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DELTA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DEN NORSKE LEGEFORENING",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DEN NORSKE VETERINÆRFORENING",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DYSLEKSI NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ECONA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ELEVORGANISASJONEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FAGFORBUNDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FELLESFORBUNDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FELLESORGANISASJONEN (FO)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FFO (FUNKSJONSHEMMEDES FELLESORGANISASJON)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FIN - FORENINGEN FOR INNOVASJONSSELSKAPER I NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FINANSFORBUNDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FLEKSIBEL UTDANNING NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FLYTE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FOLKEHØGSKOLERÅDET",
+     "hearings": 1,
+     "submissions": 1
+    }
    ]
   },
   {
@@ -8026,7 +14975,62 @@
    "hearings_with_submissions": 0,
    "submissions": 0,
    "distinct_organisasjoner": 0,
-   "top_organisasjoner": []
+   "hearings_with_oral": 3,
+   "oral_appearances": 10,
+   "distinct_oral_organisasjoner": 10,
+   "top_organisasjoner": [],
+   "top_oral_organisasjoner": [
+    {
+     "organisasjon": "Advokatforeningen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Forsvarsbygg",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Forsvarsmateriell",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Forsvarssjef general Eirik Johan Kristoffersen",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "JURISTFORBUNDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "NORGES INSTITUSJON FOR MENNESKERETTIGHETER",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Norad",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "POLITIJURISTENE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "Riksadvokaten",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "STATSADVOKATENES FORENING",
+     "hearings": 1,
+     "submissions": 1
+    }
+   ]
   },
   {
    "komite_id": "ARBSOS",
@@ -8035,6 +15039,9 @@
    "hearings_with_submissions": 1,
    "submissions": 93,
    "distinct_organisasjoner": 92,
+   "hearings_with_oral": 1,
+   "oral_appearances": 90,
+   "distinct_oral_organisasjoner": 89,
    "top_organisasjoner": [
     {
      "organisasjon": "Hovedorganisasjonen Virke",
@@ -8161,6 +15168,133 @@
      "hearings": 1,
      "submissions": 1
     }
+   ],
+   "top_oral_organisasjoner": [
+    {
+     "organisasjon": "HOVEDORGANISASJONEN VIRKE",
+     "hearings": 1,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "AAP-AKSJONEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ABELIA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ADHD NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AKADEMIKERNE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AKADEMIKERNE NAV",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AKTIVITETSALLIANSEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ALOPECIAFORENINGEN NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ARBEID & INKLUDERING I NHO SERVICE OG HANDEL",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ARBEIDSGIVERFORENINGEN SPEKTER",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AUTISMEFORENINGEN I NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AVYO I DELTA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BARNEOMBUDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BIPOLARFORENINGEN NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BLÅ KORS",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BYGGHÅNDVERK NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "CARITAS NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "CP-FORENINGEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "CREO",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DELTA - EN ARBEIDSTAKERORGANISASJON I YS",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "EBA ENTREPRENØRFORENINGEN BYGG OG ANLEGG",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FAGFORBUNDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FAIR PLAY BYGG NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FELLESFORBUNDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FO (FELLESORGANISASJONEN)",
+     "hearings": 1,
+     "submissions": 1
+    }
    ]
   },
   {
@@ -8170,6 +15304,9 @@
    "hearings_with_submissions": 3,
    "submissions": 96,
    "distinct_organisasjoner": 90,
+   "hearings_with_oral": 3,
+   "oral_appearances": 127,
+   "distinct_oral_organisasjoner": 118,
    "top_organisasjoner": [
     {
      "organisasjon": "Changemaker",
@@ -8296,6 +15433,133 @@
      "hearings": 1,
      "submissions": 1
     }
+   ],
+   "top_oral_organisasjoner": [
+    {
+     "organisasjon": "CHANGEMAKER",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "FELLESFORBUNDET",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "FORSVARS- OG SIKKERHETSINDUSTRIENS FORENING",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "KONGSBERG",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "LANDSORGANISASJONEN I NORGE (LO)",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "NAMMO",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "NORGES RØDE KORS",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "NORSK INDUSTRI",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "NORSK-UKRAINSK VENNEFORENING",
+     "hearings": 2,
+     "submissions": 2
+    },
+    {
+     "organisasjon": "ABELIA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ADRA NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AFGHANISTANKOMITEEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AMNESTY INTERNATIONAL I AMNESTY",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ANDØY KOMMUNE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ATLAS-ALLIANSEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BEFALETS FELLESORGANISASJON",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BETONG NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BIOMARINT FORUM",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BYGGHÅNDVERK NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "CARITAS NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "CREO",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DEN NORSKE HELSINGFORSKOMITÉ",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DET FRIVILLIGE SKYTTERVESEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DIGNI",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "EBA ENTREPRENØRFORENINGEN BYGG OG ANLEGG",
+     "hearings": 1,
+     "submissions": 1
+    }
    ]
   },
   {
@@ -8305,6 +15569,9 @@
    "hearings_with_submissions": 1,
    "submissions": 79,
    "distinct_organisasjoner": 78,
+   "hearings_with_oral": 1,
+   "oral_appearances": 83,
+   "distinct_oral_organisasjoner": 83,
    "top_organisasjoner": [
     {
      "organisasjon": "NHO Byggenæringen",
@@ -8431,14 +15698,148 @@
      "hearings": 1,
      "submissions": 1
     }
+   ],
+   "top_oral_organisasjoner": [
+    {
+     "organisasjon": "ABELIA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "AKADEMIKERNE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ARBEIDSGIVERFORENINGEN SPEKTER",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BELLONA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BILIMPORTØRENES LANDSFORENING",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BIOGASS NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BIOMARINT FORUM",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BRYGGERI- OG DRIKKEVAREFORENINGEN (BROD)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "BYGGHÅNDVERK NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "DRIVKRAFT NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ECONA",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "EIENDOM NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ELBILFORENINGEN",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "ENERGIGASS NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FELLESFORBUNDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FILM & KINO",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FIN - FORENINGEN FOR INNOVASJONSSELSKAPER I NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FINANS NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FINANSFORBUNDET",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FISKEBÅT",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FORNYBAR NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FORSKNINGSINSTITUTTENES FELLESARENA (FFA)",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FRAMTIDEN I VÅRE HENDER",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "FRIVILLIGHET NORGE",
+     "hearings": 1,
+     "submissions": 1
+    },
+    {
+     "organisasjon": "GRØNN BYGGALLIANSE",
+     "hearings": 1,
+     "submissions": 1
+    }
    ]
   }
  ],
  "summary": {
   "hearings": 127,
   "hearings_with_submissions": 16,
+  "hearings_with_written": 16,
   "hearings_http_500_no_data": 106,
   "submissions": 1291,
-  "distinct_organisasjoner": 701
+  "distinct_organisasjoner": 701,
+  "hearings_with_oral": 19,
+  "hearings_with_any": 19,
+  "oral_appearances": 1346,
+  "distinct_oral_organisasjoner": 710,
+  "distinct_all_organisasjoner": 745,
+  "oral_errors": 0
  }
 }

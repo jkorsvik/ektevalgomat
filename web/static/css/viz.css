@@ -1520,3 +1520,37 @@
     text-align: left;
   }
 }
+
+/* /penger, /folg-pengene, /makt: statutory central-party donors and Stortinget committee hearings */
+.donor-table th.num-col,
+.donor-table td.num-col {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.donor-year-details {
+  margin: var(--sp-4) 0 var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: var(--sp-3) var(--sp-5);
+}
+
+.donor-year-details > summary {
+  cursor: pointer;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--ink);
+  padding: var(--sp-2) 0;
+  line-height: 1.4;
+}
+
+.donor-year-details > summary:hover {
+  color: var(--accent-strong);
+}
+
+.donor-year-details[open] > summary {
+  margin-bottom: var(--sp-3);
+}
+

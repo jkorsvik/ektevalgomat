@@ -155,12 +155,90 @@
     </table>
   </div>
 
+  <h3 id="givere">Største registrerte givere til sentralleddet (Partiloven)</h3>
   <p class="prose-lede">
-    Giverlisten per bidrag er ikke med. Registerets paginerte endepunkt svarer
-    500 for hver parameterkombinasjon som er prøvd, så nettstedets egen tabell
-    kunne ikke gjenskapes. Det som står her, er de publiserte sumtallene, som
-    stemmer med summen av partiene for alle årene.
+    Under partiloven §§ 18–20 må partiene rapportere navngitte bidrag over
+    lovens beløpsgrense til <a href="{{.RegisterURL}}">partifinansiering.no</a>.
+    Tabellen under viser opptil fem største registrerte givere til hvert partis
+    sentralledd (<em>Sentral partiorganisasjon</em>) i 2025. Lokallag og
+    ungdomspartier er holdt utenfor her, og gateadresser er utelatt av
+    personvernhensyn. Enkeltbidrag fra registeret legges aldri sammen med
+    SSB-regnskapene over.
   </p>
+  <div class="table-scroll">
+    <table class="data-table donor-table">
+      <thead>
+        <tr>
+          <th>Parti</th>
+          <th>Giver</th>
+          <th class="num-col">Beløp (kr)</th>
+          <th>Omfang</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .DonorTop2025}}
+        <tr>
+          <th title="{{.PartyName}}"><span class="party-tag"><span class="rom-dot rom-dot-{{.PartyID}}"></span>{{.PartyShort}}</span></th>
+          <td>{{.DonorName}}</td>
+          <td class="num-col">{{.AmountKr}}</td>
+          <td><span class="kart-bar" aria-hidden="true"><span class="kart-bar-fill {{.BarClass}}"></span></span></td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+
+  <details class="donor-year-details">
+    <summary>Alle registrerte givere til sentralleddet i 2025 ({{.DonorCount2025}} bidrag på tvers av 9 partier)</summary>
+    <div class="table-scroll">
+      <table class="data-table donor-table">
+        <thead>
+          <tr>
+            <th>Parti</th>
+            <th>Giver</th>
+            <th class="num-col">Beløp (kr)</th>
+            <th>Omfang</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .DonorAll2025}}
+          <tr>
+            <th title="{{.PartyName}}"><span class="party-tag"><span class="rom-dot rom-dot-{{.PartyID}}"></span>{{.PartyShort}}</span></th>
+            <td>{{.DonorName}}</td>
+            <td class="num-col">{{.AmountKr}}</td>
+            <td><span class="kart-bar" aria-hidden="true"><span class="kart-bar-fill {{.BarClass}}"></span></span></td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="donor-year-details">
+    <summary>Registrerte givere til sentralleddet i 2024 ({{.DonorCount2024}} bidrag på tvers av 9 partier)</summary>
+    <div class="table-scroll">
+      <table class="data-table donor-table">
+        <thead>
+          <tr>
+            <th>Parti</th>
+            <th>Giver</th>
+            <th class="num-col">Beløp (kr)</th>
+            <th>Omfang</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .DonorAll2024}}
+          <tr>
+            <th title="{{.PartyName}}"><span class="party-tag"><span class="rom-dot rom-dot-{{.PartyID}}"></span>{{.PartyShort}}</span></th>
+            <td>{{.DonorName}}</td>
+            <td class="num-col">{{.AmountKr}}</td>
+            <td><span class="kart-bar" aria-hidden="true"><span class="kart-bar-fill {{.BarClass}}"></span></span></td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </details>
 
   <h3>Hva kilden ikke sier</h3>
   <p class="prose-lede">

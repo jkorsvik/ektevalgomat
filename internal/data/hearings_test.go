@@ -1,0 +1,164 @@
+package data
+
+import (
+	"strings"
+	"testing"
+)
+
+func TestHearingsIndexIsNonEmptyAndNeverStoresTekst(t *testing.T) {
+	raw := string(hearingsIndexJSON)
+	if strings.Contains(raw, `"tekst"`) {
+		t.Fatal(`internal/data/hearings/index.json contains forbidden "tekst" field`)
+	}
+
+	s := HearingsSummary()
+	if s.Session == "" || s.GeneratedAt == "" {
+		t.Errorf("HearingsSummary missing provenance: %+v", s)
+	}
+	if s.Hearings < 90 {
+		t.Errorf("HearingsSummary().Hearings = %d, want >= 90", s.Hearings)
+	}
+	if s.HearingsWithSubmissions < 15 {
+		t.Errorf("HearingsSummary().HearingsWithSubmissions = %d, want >= 15", s.HearingsWithSubmissions)
+	}
+	if s.Submissions < 1000 {
+		t.Errorf("HearingsSummary().Submissions = %d, want >= 1000", s.Submissions)
+	}
+	if s.DistinctOrganisations < 500 {
+		t.Errorf("HearingsSummary().DistinctOrganisations = %d, want >= 500", s.DistinctOrganisations)
+	}
+	if s.HearingsHTTP500NoData != 106 {
+		t.Errorf("HearingsSummary().HearingsHTTP500NoData = %d, want 106", s.HearingsHTTP500NoData)
+	}
+
+	// Stored summary must reconcile against the derived counts from hearings[].
+	stored := hearingsIndexDoc.Summary
+	if stored.Hearings != s.Hearings {
+		t.Errorf("stored summary.hearings = %d, derived %d", stored.Hearings, s.Hearings)
+	}
+	if stored.HearingsWithSubmissions != s.HearingsWithSubmissions {
+		t.Errorf("stored summary.hearings_with_submissions = %d, derived %d", stored.HearingsWithSubmissions, s.HearingsWithSubmissions)
+	}
+	if stored.HearingsHTTP500NoData != s.HearingsHTTP500NoData {
+		t.Errorf("stored summary.hearings_http_500_no_data = %d, derived %d", stored.HearingsHTTP500NoData, s.HearingsHTTP500NoData)
+	}
+	if stored.Submissions != s.Submissions {
+		t.Errorf("stored summary.submissions = %d, derived %d", stored.Submissions, s.Submissions)
+	}
+	if stored.DistinctOrganisasjoner == nil || *stored.DistinctOrganisasjoner != s.DistinctOrganisations {
+		t.Errorf("stored summary.distinct_organisasjoner = %v, want %d", stored.DistinctOrganisasjoner, s.DistinctOrganisations)
+	}
+
+	for _, h := range hearingsIndexDoc.Hearings {
+		if h.HearingID <= 0 || h.Komite == "" || h.KomiteID == "" || h.SakTittel == "" {
+			t.Errorf("incomplete hearing record: %+v", h)
+		}
+		if h.NSubmissions != len(h.Organisasjoner) {
+			t.Errorf("hearing %d: n_submissions=%d, len(organisasjoner)=%d", h.HearingID, h.NSubmissions, len(h.Organisasjoner))
+		}
+	}
+}
+
+func TestTopHearingOrganisationsIsDeterministic(t *testing.T) {
+	top10 := TopHearingOrganisations(10)
+	if len(top10) != 10 {
+		t.Fatalf("TopHearingOrganisations(10) returned %d entries, want 10", len(top10))
+	}
+	top50 := TopHearingOrganisations(50)
+	if len(top50) != 50 {
+		t.Fatalf("TopHearingOrganisations(50) returned %d entries, want 50", len(top50))
+	}
+	for i, org := range top50 {
+		if org.Organisation == "" {
+			t.Errorf("top50[%d] has empty Organisation", i)
+		}
+		if org.Hearings <= 0 || org.Submissions < org.Hearings {
+			t.Errorf("top50[%d] (%s) invalid counts: hearings=%d submissions=%d", i, org.Organisation, org.Hearings, org.Submissions)
+		}
+		if i > 0 {
+			prev := top50[i-1]
+			if prev.Hearings < org.Hearings ||
+				(prev.Hearings == org.Hearings && prev.Submissions < org.Submissions) ||
+				(prev.Hearings == org.Hearings && prev.Submissions == org.Submissions && prev.Organisation >= org.Organisation) {
+				t.Errorf("TopHearingOrganisations not deterministically sorted at %d: prev=%+v cur=%+v", i, prev, org)
+			}
+		}
+		if i < 10 && top10[i] != org {
+			t.Errorf("top10[%d] = %+v, top50[%d] = %+v", i, top10[i], i, org)
+		}
+	}
+
+	if got := TopHearingOrganisations(0); len(got) != 0 {
+		t.Errorf("TopHearingOrganisations(0) = %v, want empty", got)
+	}
+	if got := TopHearingOrganisations(-5); len(got) != 0 {
+		t.Errorf("TopHearingOrganisations(-5) = %v, want empty", got)
+	}
+}
+
+func TestHearingsForCommitteeAndTopOrganisationsForCommittee(t *testing.T) {
+	stats := CommitteeHearingStats()
+	if len(stats) < 10 {
+		t.Fatalf("CommitteeHearingStats() returned %d committees, want >= 10", len(stats))
+	}
+
+	checkedWithSubs := 0
+	for i, cs := range stats {
+		if cs.KomiteID == "" || cs.Komite == "" {
+			t.Errorf("CommitteeHearingStats[%d] missing id or name: %+v", i, cs)
+		}
+		if i > 0 {
+			prev := stats[i-1]
+			if prev.Hearings < cs.Hearings ||
+				(prev.Hearings == cs.Hearings && prev.Submissions < cs.Submissions) ||
+				(prev.Hearings == cs.Hearings && prev.Submissions == cs.Submissions && prev.KomiteID >= cs.KomiteID) {
+				t.Errorf("CommitteeHearingStats not sorted at %d: prev=%+v cur=%+v", i, prev, cs)
+			}
+		}
+		hs := HearingsForCommittee(cs.KomiteID)
+		if len(hs) != cs.Hearings {
+			t.Errorf("HearingsForCommittee(%q) len = %d, want %d", cs.KomiteID, len(hs), cs.Hearings)
+		}
+		for _, h := range hs {
+			if h.KomiteID != cs.KomiteID {
+				t.Errorf("HearingsForCommittee(%q) returned hearing with komite_id %q", cs.KomiteID, h.KomiteID)
+			}
+		}
+		if cs.HearingsWithSubmissions > 0 {
+			checkedWithSubs++
+			top := TopOrganisationsForCommittee(cs.KomiteID, 5)
+			if len(top) == 0 {
+				t.Errorf("TopOrganisationsForCommittee(%q, 5) is empty despite %d submissions", cs.KomiteID, cs.Submissions)
+			}
+			for j, org := range top {
+				if org.Organisation == "" || org.Hearings <= 0 || org.Submissions < org.Hearings {
+					t.Errorf("committee %s top[%d] invalid: %+v", cs.KomiteID, j, org)
+				}
+				if j > 0 {
+					prev := top[j-1]
+					if prev.Hearings < org.Hearings ||
+						(prev.Hearings == org.Hearings && prev.Submissions < org.Submissions) ||
+						(prev.Hearings == org.Hearings && prev.Submissions == org.Submissions && prev.Organisation >= org.Organisation) {
+						t.Errorf("committee %s top orgs not sorted at %d: prev=%+v cur=%+v", cs.KomiteID, j, prev, org)
+					}
+				}
+			}
+		}
+	}
+	if checkedWithSubs < 8 {
+		t.Errorf("only %d committees had submissions, want >= 8", checkedWithSubs)
+	}
+
+	if got := HearingsForCommittee(""); len(got) != 0 {
+		t.Errorf("HearingsForCommittee(empty) = %v, want empty", got)
+	}
+	if got := HearingsForCommittee("FINNES_IKKE"); len(got) != 0 {
+		t.Errorf("HearingsForCommittee(FINNES_IKKE) = %v, want empty", got)
+	}
+	if got := TopOrganisationsForCommittee("FINNES_IKKE", 5); len(got) != 0 {
+		t.Errorf("TopOrganisationsForCommittee(FINNES_IKKE) = %v, want empty", got)
+	}
+	if got := TopOrganisationsForCommittee("FINANS", 0); len(got) != 0 {
+		t.Errorf("TopOrganisationsForCommittee(FINANS, 0) = %v, want empty", got)
+	}
+}

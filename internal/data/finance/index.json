@@ -4,7 +4,7 @@
   "title": "11233: Partifinansiering, etter regnskapspost, politisk parti, statistikkvariabel og år",
   "api": "https://data.ssb.no/api/v0/no/table/11233",
   "human_url": "https://www.ssb.no/statbank/table/11233",
-  "retrieved_at": "2026-10-27",
+  "retrieved_at": "2026-12-12",
   "unit": "kroner",
   "note": "Annual party accounts as reported to SSB. No field measures anonymous donations; A.3.5 is a residual for uncategorised givers and must not be read as an anonymity count."
  },
@@ -2614,9 +2614,9 @@
    "name": "Statsforvalteren, register over bidrag etter partiloven",
    "api": "https://partistatistikkclient.statsforvalteren.no/financing",
    "human_url": "https://www.partifinansiering.no/nb/arlige-bidrag/",
-   "retrieved_at": "2026-10-27",
+   "retrieved_at": "2026-12-12",
    "unit": "kroner",
-   "note": "Contributions above the statutory threshold, as reported by the parties. Not the same measure as SSB 11233 A.3 and never added to it. Donor-level rows are not included: the register's paginated endpoint answers 500 for every parameter shape tried, so the site's own table could not be reproduced; this block holds the published aggregates."
+   "note": "Statutory contributions above the threshold reported under Partiloven §§ 18–20. Not the same measure as SSB 11233 A.3 and never added to it. register.central_donors holds individual statutory contributions to central party organisations (Sentral partiorganisasjon, partyLevelId=4) for 2024–2025; local/youth branches and street addresses are omitted."
   },
   "totals_by_year": [
    {
@@ -3878,6 +3878,2752 @@
       "amount": 17395813
      }
     ]
+   }
+  ],
+  "central_donors": [
+   {
+    "contributor_name": "Landsorganisasjonen i Norge",
+    "party_id": "ap",
+    "party_name": "Arbeiderpartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 29280037,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Fagforbundet",
+    "party_id": "ap",
+    "party_name": "Arbeiderpartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 7000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Fellesforbundet",
+    "party_id": "ap",
+    "party_name": "Arbeiderpartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 2200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Gullak Holding AS",
+    "party_id": "ap",
+    "party_name": "Arbeiderpartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Norsk Nærings- og Nytelsemiddelarbeiderforbund",
+    "party_id": "ap",
+    "party_name": "Arbeiderpartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Norsk Arbeidsmandsforbund",
+    "party_id": "ap",
+    "party_name": "Arbeiderpartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 400000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Norsk Sjømannsforbund",
+    "party_id": "ap",
+    "party_name": "Arbeiderpartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 175000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Norsk Jernbaneforbund",
+    "party_id": "ap",
+    "party_name": "Arbeiderpartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 120000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Aksjon for Borgerlig Valgseier",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 10000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "WATRIUM AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 2000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Sundt AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "BLYSTAD GROUP AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Eiendomsspar AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Herbjørn Hansson",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Joh Johannson Handel AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Safedrive AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Leif Ovesøn Høegh",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 500000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Seabrokers AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 500000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "UTHALDEN AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 450000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "WILH. WILHELMSEN HOLDING ASA",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 400000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Intervest AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Jakob Hatteland Resources AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "CORTEX AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Svemorka Holding AS/",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "BANAN II AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Cousi Invest AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "GMC GROUP AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "HLK INVEST AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Tinden Holding AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Carlot Drift AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 75000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Ips Nordic AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 75000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Alto Holding AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 60000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Carucel Management AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Torgeir Mjør Grimsrud",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Sundt AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Agra AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Blystad Group AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Eiendomsspar AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Joh Johannson Handel AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Sole Kapital AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Watrium AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Banan II AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 800000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "AS Audley",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 500000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Leif Ovesøn Høegh",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 500000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Safedrive AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 500000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Sanden AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 500000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Wilh. Wilhelmsen Holding ASA",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 400000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Carucel Management AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 350000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Uthalden AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 300000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Jakob Hatteland Resources AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Oak Management AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Cortex AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Løvenskiold-Vækerø Carl Otto Løvenskiold",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Mustad industrier AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Pactum Sigma AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Pactum Theta AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Seabrokers Group AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "PACTUM GAMMA AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 150000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Skips AS Pegasus",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 150000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Stella Industrier AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 150000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "AS Draupner",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Anthon B Nilsen AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "GMC Group AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "HIMI INVEST AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "SAYONARA AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Sonata AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Carl Diderik Cappelen",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Glastad AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Glastad Holdning AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Letron AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Stella AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Sverre Tidemand",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "CANICA AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Verso AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 750000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Safedrive AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 700000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "TYCOON INDUSTRIER AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 500000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "RASMUSSENGRUPPEN AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 400000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Blystad Group AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "FARVATN AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Hanne K Lærdal",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Ingrid Lærdal",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Jon Åsmund Lærdal",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Tore Lærdal",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Cortex AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Daimyo AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Ict Group AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "SHARK INDUSTRIES AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Sundt AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "HIMI INVEST AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 150000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Holdings AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 150000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "UTHALDEN AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 150000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Albjerk AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Beauty Eiendom AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Carl Joachim Løvenskiold",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Effector AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Johannes Wouter Tonckens",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Løvenskiold-Vækerø Carl Otto L",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Magne Sørsveen Eriksen",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Mahogny Capital AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Pison AS v/Per Sævik",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Seabrokers Group AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "August Industrier AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "FRAM MANAGEMENT AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Javipa AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Jensito AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Mosvold & CO AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Mullaks AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Ola Mæle",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Pegasi AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Pemco Holding AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Tinden Holding AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Wilh Wilhelmsen Holding AS",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Ole-Morten Duesund",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1003727,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Børge Andre Roum",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 500150,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Stefan Robert Norris",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 407470,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Hans Petter Sveen",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 215510,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Rønnaug Bekkhus",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 215470,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Tore Bergum",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 170000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Arild Hermstad",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 143185,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Sveinung Skjong-Arnestad",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 114375,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Oda Herrmann",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 114200,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Hans Inge Alander",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 106640,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Axel Klanderud",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 105000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Johannes Myrstad Brodwall",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 103545,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Janne Margrethe Schønheyder",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 102000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Bjørn Sandvik",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Andreas Børde",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 97443,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Marius Langballe Dalin",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 82537,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Harald Moskvil",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 75900,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Ralph Michael Herter",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 70550,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Tore Bjørndal",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 65477,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Egil Hjelmeland",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 60000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Benedicte Lund",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 57500,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Christian Johnsen",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 54500,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Capitalism Holding As",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 54078,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Stig Ingemar Traavik",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 53750,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Andreas Stråbø Normann",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 52400,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Lena Skeie",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50900,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Anette Eirik Flynn Opland",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 44700,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Eirik Johannessen",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 40750,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Njordur AS",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 40500,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Wenche Margrethe Aas",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 39120,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Odin Hørthe-Omdal Urdland",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 38445,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Geir Gaarder",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 37850,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Bart Van de Pontseele",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 37527,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Steinar Storløkken",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 37000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Landsorganisasjonen i Norge",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1500000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Mimir Kristjansson",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 306964,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Fellesforbundet",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Hege Bae Nyholt",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 210749,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Seher Aydar",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 183364,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Bjørnar Moxnes",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 183008,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Marie Sneve Martinussen",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 148782,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Hans Petter Thorongil Strøm de Fine",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 138072,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Tobias Drevland Lund",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 137381,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Sofie Marhaug",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 134340,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Kasper Bekkeli Espeland",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 133428,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Torstein Dahle",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 110411,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Jens-Ingvald Olsen",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 110000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Carl-Herman Frydenlund",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Nina Reim",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 99000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Hanne Beate Stenvaag",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 96614,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Jorunn Folkvord",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 95826,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Sara Nustad Mauland",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 94290,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Siavash Mobasheri",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 88500,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Mathilde Lømo",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 84000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Daniel Adrian Henriksson",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 72680,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Britt Karin Søvik",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 66000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Svein Birger Ørsnes",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 60000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Sigve Lorås Torland",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 55000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Einar Ove Rysjedal",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 54216,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "NNN",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Terje Kollbotn",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 49803,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Even Aleksander Solberg",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 46178,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Mathias Hunskår Furevik",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 42875,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Bård Kjetil Dahl",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 40000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Jørgen Harboe Wilhelmsen",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 40000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Marit Juvem",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 40000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Norsk Jernbaneforbund",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 40000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Thorleif Bertelsen",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 37000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Knut Mikalsen",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 35000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Sofia Rana",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 35000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Fagforbundet",
+    "party_id": "sp",
+    "party_name": "Senterpartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 2900000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Landsorganisasjonen i Norge",
+    "party_id": "sp",
+    "party_name": "Senterpartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1500000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Fellesforbundet",
+    "party_id": "sp",
+    "party_name": "Senterpartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Norsk Sjømannsforbund",
+    "party_id": "sp",
+    "party_name": "Senterpartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 175000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Norsk Jernbaneforbund",
+    "party_id": "sp",
+    "party_name": "Senterpartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 40000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Landsorganisasjonen i Norge",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 6000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Fagforbundet",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 3250000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Fellesforbundet",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 300000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Norsk Nærings- og Nytelsesmiddelarbeiderforbund",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 150000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Copyleft Solutions AS",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 144094,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Ingrid Fiskaa",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 121331,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Kathy Lie",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 121331,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Kirsti Bergstø",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 118931,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Lars Haltbrekken",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 118931,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Marian Abdi Hussein",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 118931,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Norsk Sjømannsforbund",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Andreas Sjalg Unneland",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 88556,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Audun Lysbakken",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 88556,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Birgit Oline Kjerstad",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 88556,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Freddy André Øvstegård",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 88556,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Grete Wold",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 88556,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Kari Elisabeth Kaski",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 88556,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Torgeir Knag Fylkesnes",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 88556,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Norsk Arbeidsmandsforbund",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Mona Fagerås",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 44279,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Norsk Jernbaneforbund",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 40000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "AS Holding",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 3000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "SAFEDRIVE AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1500000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "DAIMYO AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "EIENDOMSSPAR AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Jens Dag Ulltveit-Moe",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "FARVATN AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 750000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Bremat AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 500000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "JOH JOHANNSON HANDEL AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 500000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "SOLE KAPITAL AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 500000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Sanden AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 500000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "HIMI INVEST AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 350000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Hanne Kristin Lærdal",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Ingrid Lærdal",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Jon Åsmund Lærdal",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Tore Lærdal",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Cortex AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "DONE.AI AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Nexgen AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Pemco Holding AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Sundt AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "VIND AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Reaktor Returns AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 150000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "JAKOB HATTELAND RESOURCES AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 125000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "ALBJERK HOLDING AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "BANAN II AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Herbjørn Hansson",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "JAVIPA AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "NAT CHARTERING AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "NYE BACHELOR AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "SHARK INDUSTRIES AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Uthalden AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "VOLDSTAD EIENDOM AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Wilh. Wilhelmsen Holding ASA",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Advista AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 81250,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "JENSITO AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 75000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "FLETTE AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "LINGINVEST AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "TH OVE RAMMSGATE AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2025"
+   },
+   {
+    "contributor_name": "Landsorganisasjonen i Norge",
+    "party_id": "ap",
+    "party_name": "Arbeiderpartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 9106303,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Fagforbundet",
+    "party_id": "ap",
+    "party_name": "Arbeiderpartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1500000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "AOF Norge",
+    "party_id": "ap",
+    "party_name": "Arbeiderpartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 375320,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "HK region Innlandet",
+    "party_id": "ap",
+    "party_name": "Arbeiderpartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 81797,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Buskerud Fylkeskommune",
+    "party_id": "ap",
+    "party_name": "Arbeiderpartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 24924,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Kistefos AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 10000000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Canica AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 7000000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Fellesaksjon for verdiskapning og privat norsk eierskap",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 4684138,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Torstein Ingvald Tvenge",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Thor Halvorssen",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Uthalden AS",
+    "party_id": "frp",
+    "party_name": "Fremskrittspartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 150000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Fellesaksjon for verdiskapning og privat norsk eierskap",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 9368275,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Canica AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 5000000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Kistefos AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 5000000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Agra AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Torstein Tvenge",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "AS Audley",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 500000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Sanden AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 500000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Sole Kapital AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 500000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Dima AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 400000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Sayonara AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Thor Halvorsen",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Uthalden AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Fram Management AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Mustad Industrier AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Pactum Sigma AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 200000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Pactum Gamma AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 150000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Skarbua AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 132903,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Carucel AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Jonas Gustaf Aspelin Ramm",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Lorentzens Skibs Management AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Matterhorn AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Morten Steenstrup",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "NRP / Albatross Investment AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Oak Management AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Selvaag AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Stella AS og Stella Industrier",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Sunnega AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Weisshorn AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Jsl AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Strømstangen AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Naustgardstind AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 39033,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Pure Potential AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 39033,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Vendalen AS",
+    "party_id": "h",
+    "party_name": "Høyre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 39033,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Fellesaksjon for verdiskapning og privat norsk eierskap",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 2342068,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Johannes Wouter Tonckens",
+    "party_id": "krf",
+    "party_name": "Kristelig Folkeparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 100000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Arild Hermstad",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 57576,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Rasmus Hansson",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 52150,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Une Aina Bastholm",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 46340,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Andreas Børde",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 40450,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Harald Moskvil",
+    "party_id": "mdg",
+    "party_name": "Miljøpartiet De Grønne",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 36450,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Mimir Kristjansson",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 270291,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Hege Bae Nyholt",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 203415,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Sofie Marhaug",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 189954,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Tobias Drevland Lund",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 183031,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Seher Aydar",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 180040,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Siavash Mobasheri",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 180000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Bjørnar Moxnes",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 169572,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Marie Sneve Martinussen",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 143348,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Rødt Lillehammer",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 142668,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Kasper Espeland",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 140786,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Svein Birger Ørsnes",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 125892,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Jorun Folkvord",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 102612,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Mathilde Lømo",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 91000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Lisbeth Raanes Hansen",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 78910,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Roald Arentz",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 73691,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Britt Karin Søvik",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 72000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Mari Riise Knudsen",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 60013,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Einar Rysjedal",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 55579,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Daniel Henriksson",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50724,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Bård Kjetil Dahl",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 40000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Gaute Lund",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 38166,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Jan Carrol Henriksen",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 37869,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Maren Rismyhr",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 37743,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Trond Bergsjø",
+    "party_id": "rodt",
+    "party_name": "Rødt",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 35141,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Fagforbundet",
+    "party_id": "sp",
+    "party_name": "Senterpartiet",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Fagforbundet",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1500000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Andreas Sjalg Unneland",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 167664,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Audun Lysbakken",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 112308,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Birgit Oline Kjerstad",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 112308,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Freddy André Øvstegård",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 112308,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Grete Wold",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 112308,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Ingrid Fiskaa",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 112308,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Kari Elisabeth Kaski",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 112308,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Kathy Lie",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 112308,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Kirsti Bergstø",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 112308,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Lars Haltbrekken",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 112308,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Marian Abdi Hussein",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 112308,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Torgeir Knag Fylkesnes",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 112308,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Mona Fagerås",
+    "party_id": "sv",
+    "party_name": "Sosialistisk Venstreparti",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 56154,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Fellesaksjon for verdiskapning og privat norsk eierskap",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 2342069,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Canica AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Torstein Tvenge",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 1000000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Leif O. Høegh",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 500000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Thor Halvorssen",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 250000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Langebru AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2024"
+   },
+   {
+    "contributor_name": "Uthalden AS",
+    "party_id": "v",
+    "party_name": "Venstre",
+    "party_level": "Sentral partiorganisasjon",
+    "amount": 50000,
+    "year": "2024"
    }
   ],
   "mismatched_years": [],

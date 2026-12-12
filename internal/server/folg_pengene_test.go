@@ -246,3 +246,52 @@ func TestFolgPengeneRouteRendersCleanlyAndMeetsSiteInvariants(t *testing.T) {
 		t.Errorf("/folg-pengene has %d receipt rows, want 5", receiptRowCount)
 	}
 }
+
+func TestFolgPengeneStep2ShowsTopHearingOrgsAndDonorLink(t *testing.T) {
+	vm := buildFolgPengeneView(data.Store, SnapshotDate)
+	topOrgs := data.TopHearingOrganisations(10)
+	if len(topOrgs) != 10 {
+		t.Fatalf("data.TopHearingOrganisations(10) len = %d, want 10", len(topOrgs))
+	}
+	if len(vm.TopHearingOrgs) != 10 {
+		t.Fatalf("vm.TopHearingOrgs len = %d, want 10", len(vm.TopHearingOrgs))
+	}
+
+	srv := newTestServer()
+	w := httptest.NewRecorder()
+	srv.ServeHTTP(w, httptest.NewRequest("GET", "/folg-pengene", nil))
+	if w.Code != http.StatusOK {
+		t.Fatalf("GET /folg-pengene status = %d, want 200", w.Code)
+	}
+	body := squash(w.Body.String())
+
+	if !strings.Contains(body, `href="/penger#givere"`) {
+		t.Error(`/folg-pengene missing link href="/penger#givere"`)
+	}
+	if !strings.Contains(body, "stortingskomiteer") && !strings.Contains(body, "Stortingets åpne høringer") {
+		t.Error("/folg-pengene Step 2 missing Stortinget hearings subsection heading")
+	}
+
+	hs := data.HearingsSummary()
+	if hs.HearingsHTTP500NoData != 106 {
+		t.Errorf("HearingsSummary().HearingsHTTP500NoData = %d, want 106", hs.HearingsHTTP500NoData)
+	}
+	if vm.HearingHTTP500Count != hs.HearingsHTTP500NoData {
+		t.Errorf("vm.HearingHTTP500Count = %d, want %d", vm.HearingHTTP500Count, hs.HearingsHTTP500NoData)
+	}
+	for _, want := range []string{
+		itoa(hs.HearingsHTTP500NoData) + " høringer mangler",
+		"HTTP 500",
+		"bare de " + thousands(hs.HearingsWithSubmissions) + " høringene",
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/folg-pengene Step 2 must disclose %q so readers are not misled about the 106 HTTP-500 hearings gap", want)
+		}
+	}
+
+	for _, org := range topOrgs {
+		if !strings.Contains(body, org.Organisation) {
+			t.Errorf("/folg-pengene missing top hearing organisation %q", org.Organisation)
+		}
+	}
+}

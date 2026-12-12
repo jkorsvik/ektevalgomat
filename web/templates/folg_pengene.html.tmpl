@@ -196,6 +196,48 @@
       </div>
       <p class="viz-caption">Avledet fra kodede stortingsvoteringer og primærkilder i datasettet. <a href="/utsagn/{{.LobbyStatementNumber}}">Åpne alle kildene på utsagn {{.LobbyStatementNumber}} <span aria-hidden="true">→</span></a> · <a href="/personer">Se representanter og verv på /personer <span aria-hidden="true">→</span></a></p>
     </div>
+
+    <div class="viz-panel" aria-label="Organisasjoner med flest høringer i Stortinget">
+      <div class="viz-head">
+        <p class="viz-kicker">Stortingets åpne høringer · {{.HearingSession}}</p>
+        <h3 class="viz-title">Hvem møter i Stortingets åpne høringer — og blindsonen utenfor</h3>
+        <p class="viz-subtitle">
+          Når stortingskomiteer holder åpne høringer, er deltakerne offentlige:
+          {{.HearingSubmissionCount}} skriftlige innspill fra {{.HearingOrgCount}} ulike
+          organisasjoner i de {{.HearingWithSubsCount}} høringene med publiserte innspill
+          (av {{.HearingCount}} høringer i {{.HearingSession}}). {{.HearingHTTP500Count}}
+          høringer mangler foreløpig innspillsliste hos kilden (HTTP 500 hos Stortinget), så
+          de {{.HearingOrgCount}} organisasjonene omfatter bare de {{.HearingWithSubsCount}}
+          høringene der Stortinget faktisk publiserer innspill. Blindsonen er påvirkningen
+          utenfor salen: hvem som betaler for uformell kontakt med statsråder og stortingskomiteer,
+          mangler fortsatt offentlig logg. Se også
+          <a href="/penger#givere">største registrerte givere til sentralleddet på /penger#givere</a>.
+        </p>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table donor-table">
+          <thead>
+            <tr>
+              <th>Organisasjon (topp 10)</th>
+              <th class="num-col">Høringer</th>
+              <th class="num-col">Innspill</th>
+              <th>Omfang</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{range .TopHearingOrgs}}
+            <tr>
+              <th>{{.Name}}</th>
+              <td class="num-col">{{.Hearings}}</td>
+              <td class="num-col">{{.Submissions}}</td>
+              <td><span class="kart-bar" aria-hidden="true"><span class="kart-bar-fill {{.BarClass}}"></span></span></td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+      <p class="viz-caption">Kilde: Stortingets åpne data (horinger og horingsinnspill, {{.HearingSession}}). Fritekstfelt lagres aldri. <a href="/makt#horinger">Se høringstall per stortingskomité på /makt <span aria-hidden="true">→</span></a></p>
+    </div>
   </section>
 
   <section class="fp-section" id="trinn-3" aria-labelledby="trinn-3-title">

@@ -81,7 +81,6 @@ type personDetailView struct {
 	Session      string
 
 	PersonID        string
-	EscapedID       string
 	DisplayName     string
 	RegisterName    string
 	Party           data.Party
@@ -94,6 +93,7 @@ type personDetailView struct {
 	RoleCount      int
 	VervCount      int
 	InterestCount  int
+	InterestText   string
 	CommitteeCount int
 	ProposalCount  int
 	QuestionCount  int
@@ -120,11 +120,12 @@ type personDetailView struct {
 	SessionsText  string
 	VoteCoverage  string
 
-	ProposalSession  string
-	Proposals        []personProposalView
-	QuestionSession  string
-	QuestionsVisible []personQuestionView
-	QuestionsExtra   []personQuestionView
+	ProposalSession       string
+	Proposals             []personProposalView
+	QuestionSession       string
+	QuestionsVisible      []personQuestionView
+	QuestionsExtra        []personQuestionView
+	QuestionsExtraSummary string
 
 	Evidence            []personEvidenceView
 	TopDonors2025       []pengerCentralDonor
@@ -220,6 +221,16 @@ func containsWholeName(haystack, needle string) bool {
 	}
 }
 
+func questionsExtraSummary(extra int) string {
+	if extra <= 0 {
+		return ""
+	}
+	if extra == 1 {
+		return "Vis det siste skriftlige spørsmålet"
+	}
+	return fmt.Sprintf("Vis de øvrige %d skriftlige spørsmålene", extra)
+}
+
 func evidenceMatchesPerson(e data.Evidence, p data.Person, displayName string) bool {
 	actor := strings.TrimSpace(e.Actor)
 	if actor == "" {
@@ -270,7 +281,6 @@ func buildPersonDetailView(ds *data.Dataset, p data.Person, snapshotDate string)
 			OpenLabel:    openLabel,
 			Snapshot:     r.SnapshotDated(),
 			SourceURL:    r.SourceURL,
-			SourceNote:   r.SourceNote,
 		})
 		switch r.Role {
 		case "verv":
@@ -473,54 +483,55 @@ func buildPersonDetailView(ds *data.Dataset, p data.Person, snapshotDate string)
 	partner, _ := ds.Party(partnerID)
 
 	return personDetailView{
-		Meta:                personMeta(p, party, county),
-		SnapshotDate:        snapshotDate,
-		RegisterDate:        data.VervSnapshotDate(),
-		Session:             data.StortingSession(),
-		PersonID:            p.ID,
-		EscapedID:           url.PathEscape(p.ID),
-		DisplayName:         displayName,
-		RegisterName:        p.Name,
-		Party:               party,
-		County:              county,
-		Deputy:              deputy,
-		SeatBadge:           seatBadge,
-		GovernmentRoles:     govBadges,
-		HasActiveGov:        hasActiveGov,
-		RoleCount:           len(roles),
-		VervCount:           vervCount,
-		InterestCount:       interestCount,
-		CommitteeCount:      len(committees),
-		ProposalCount:       len(proposals),
-		QuestionCount:       len(questions),
-		EvidenceCount:       len(evidenceItems),
-		VoteHeadline:        voteHeadline,
-		Roles:               roles,
-		HistoryFrom:         historyFrom,
-		HistoryTo:           historyTo,
-		HistoryEnded:        historyEnded,
-		HistoryNew:          historyNew,
-		Committees:          committees,
-		CommitteeCoverage:   committeeCoverage(),
-		HearingSession:      hs.Session,
-		HearingCoverage:     hearingCoverage,
-		HasVotes:            hasVotes,
-		VoteSentence:        voteSent,
-		VotedText:           votedText,
-		DivisionsText:       divisionsText,
-		ForText:             forText,
-		MotText:             motText,
-		DeviationText:       deviationText,
-		SessionsText:        sessionsText,
-		VoteCoverage:        voteCoverage(),
-		ProposalSession:     data.ProposalSession(),
-		Proposals:           proposals,
-		QuestionSession:     data.QuestionsSummary().Source.Session,
-		QuestionsVisible:    questionsVisible,
-		QuestionsExtra:      questionsExtra,
-		Evidence:            evidenceItems,
-		TopDonors2025:       topDonors,
-		ComparePartnerID:    partnerID,
-		ComparePartnerShort: partner.Short,
+		Meta:                  personMeta(p, party, county),
+		SnapshotDate:          snapshotDate,
+		RegisterDate:          data.VervSnapshotDate(),
+		Session:               data.StortingSession(),
+		PersonID:              p.ID,
+		DisplayName:           displayName,
+		RegisterName:          p.Name,
+		Party:                 party,
+		County:                county,
+		Deputy:                deputy,
+		SeatBadge:             seatBadge,
+		GovernmentRoles:       govBadges,
+		HasActiveGov:          hasActiveGov,
+		RoleCount:             len(roles),
+		VervCount:             vervCount,
+		InterestCount:         interestCount,
+		InterestText:          pluralNO(interestCount, "selskapsinteresse", "selskapsinteresser"),
+		CommitteeCount:        len(committees),
+		ProposalCount:         len(proposals),
+		QuestionCount:         len(questions),
+		EvidenceCount:         len(evidenceItems),
+		VoteHeadline:          voteHeadline,
+		Roles:                 roles,
+		HistoryFrom:           historyFrom,
+		HistoryTo:             historyTo,
+		HistoryEnded:          historyEnded,
+		HistoryNew:            historyNew,
+		Committees:            committees,
+		CommitteeCoverage:     committeeCoverage(),
+		HearingSession:        hs.Session,
+		HearingCoverage:       hearingCoverage,
+		HasVotes:              hasVotes,
+		VoteSentence:          voteSent,
+		VotedText:             votedText,
+		DivisionsText:         divisionsText,
+		ForText:               forText,
+		MotText:               motText,
+		DeviationText:         deviationText,
+		SessionsText:          sessionsText,
+		VoteCoverage:          voteCoverage(),
+		ProposalSession:       data.ProposalSession(),
+		Proposals:             proposals,
+		QuestionSession:       data.QuestionsSummary().Source.Session,
+		QuestionsVisible:      questionsVisible,
+		QuestionsExtra:        questionsExtra,
+		QuestionsExtraSummary: questionsExtraSummary(len(questionsExtra)),
+		Evidence:              evidenceItems,
+		TopDonors2025:         topDonors,
+		ComparePartnerID:      partnerID,
+		ComparePartnerShort:   partner.Short,
 	}
 }

@@ -3,6 +3,7 @@ package server
 import (
 	"fmt"
 	"html"
+	"html/template"
 	"io"
 	"log/slog"
 	"net/http"
@@ -13,6 +14,7 @@ import (
 	"testing"
 
 	"github.com/jkorsvik/ektevalgomat/internal/data"
+	"github.com/jkorsvik/ektevalgomat/web"
 )
 
 func TestPersonDossierAll169SittingMPsRenderCleanly(t *testing.T) {
@@ -41,7 +43,7 @@ func TestPersonDossierAll169SittingMPsRenderCleanly(t *testing.T) {
 	dotDecRe := regexp.MustCompile(`>[-−]?[0-9]+\.[0-9]+<`)
 	tableRe := regexp.MustCompile(`<table\b[^>]*class="[^"]*\bdata-table\b`)
 	headingRe := regexp.MustCompile(`<h([1-6])\b[^>]*>`)
-	copyBtnRe := regexp.MustCompile(`<button type="button" class="receipt-copy-btn" data-copy-fragment="dossier" aria-label="([^"]+)">Kopier lenke</button>`)
+	copyBtnRe := regexp.MustCompile(`<button type="button" class="receipt-copy-btn" data-copy-fragment="dossier" data-copy-message="Lenke til representantsiden er kopiert\." aria-label="([^"]+)">Kopier lenke</button>`)
 
 	for _, p := range ppl {
 		escaped := url.PathEscape(p.ID)
@@ -200,6 +202,18 @@ func TestPersonDossierAll169SittingMPsRenderCleanly(t *testing.T) {
 			if strings.Contains(body, leaked) {
 				t.Errorf("%s: leaked forbidden field %q", path, leaked)
 			}
+		}
+		lowerBody := strings.ToLower(body)
+		for _, leakedNote := range []string{"register states", "register snapshot"} {
+			if strings.Contains(lowerBody, leakedNote) {
+				t.Errorf("%s: leaked internal English source_note %q", path, leakedNote)
+			}
+		}
+		if regexp.MustCompile(`(?:^|[^0-9])1 selskapsinteresser`).MatchString(body) {
+			t.Errorf("%s: plural '1 selskapsinteresser' should be singular '1 selskapsinteresse'", path)
+		}
+		if regexp.MustCompile(`(?:^|[^0-9])1 skriftlige spørsmålene`).MatchString(body) {
+			t.Errorf("%s: plural '1 skriftlige spørsmålene' should be singular", path)
 		}
 
 		// 8. Unified footer landmark.
@@ -498,5 +512,99 @@ func TestPersonHelpersLookupMetaAndWordBoundaryMatching(t *testing.T) {
 	}
 	if !evidenceMatchesPerson(data.Evidence{Actor: "Fremskrittspartiet (Sve, Frank Edvard)"}, sve, "Frank Edvard Sve") {
 		t.Error("evidenceMatchesPerson failed to match exact Last, First")
+	}
+
+	boundaryCases := []struct {
+		haystack string
+		needle   string
+		want     bool
+	}{
+		{"Fremskrittspartiet (Frank Edvard Sveian)", "Frank Edvard Sve", false},
+		{"Fremskrittspartiet (XFrank Edvard Sve)", "Frank Edvard Sve", false},
+		{"Frank Edvard Sveian og Frank Edvard Sve", "Frank Edvard Sve", true},
+		{"Åse-Linn og Bård Hoksrudås", "Bård Hoksrud", false},
+	}
+	for _, tc := range boundaryCases {
+		if got := containsWholeName(tc.haystack, tc.needle); got != tc.want {
+			t.Errorf("containsWholeName(%q, %q) = %v, want %v", tc.haystack, tc.needle, got, tc.want)
+		}
+	}
+}
+
+func TestPersonDossierStickyContextClearanceAndNorwegianInflections(t *testing.T) {
+	h := New(slog.New(slog.NewTextHandler(io.Discard, nil)))
+
+	// 1. viz.css .person-hero and .person-section clear .sticky-context on desktop and mobile (<=480px).
+	wCSS := httptest.NewRecorder()
+	h.ServeHTTP(wCSS, httptest.NewRequest(http.MethodGet, "/static/css/viz.css", nil))
+	if wCSS.Code != http.StatusOK {
+		t.Fatalf("GET /static/css/viz.css status = %d, want 200", wCSS.Code)
+	}
+	cssBody := wCSS.Body.String()
+	for _, sel := range []string{`\.person-hero`, `\.person-section`} {
+		desktopRe := regexp.MustCompile(`(?s)` + sel + `\s*\{[^}]*scroll-margin-top:\s*calc\(var\(--sp-9\)\s*\+\s*var\(--sp-6\)\)`)
+		if !desktopRe.MatchString(cssBody) {
+			t.Errorf("/static/css/viz.css: %s scroll-margin-top must use calc(var(--sp-9) + var(--sp-6)) on desktop", sel)
+		}
+	}
+	mobileRe := regexp.MustCompile(`(?s)@media\s*\(max-width:\s*480px\)\s*\{[^}]*\.person-hero\s*,\s*\.person-section\s*\{[^}]*scroll-margin-top:\s*calc\(var\(--sp-9\)\s*\+\s*var\(--sp-8\)\)`)
+	if !mobileRe.MatchString(cssBody) {
+		t.Error("/static/css/viz.css: @media (max-width: 480px) must set .person-hero, .person-section scroll-margin-top to calc(var(--sp-9) + var(--sp-8))")
+	}
+
+	// 2. ISABUS (14 verv, 1 selskapsinteresse) renders singular "1 selskapsinteresse".
+	isabusBody := html.UnescapeString(bodyOf(t, h, "/person/ISABUS"))
+	if !strings.Contains(isabusBody, "14 verv · 1 selskapsinteresse") {
+		t.Error("/person/ISABUS missing singular '14 verv · 1 selskapsinteresse'")
+	}
+	if strings.Contains(isabusBody, "1 selskapsinteresser") {
+		t.Error("/person/ISABUS still renders '1 selskapsinteresser'")
+	}
+
+	// 3. ES renders clean Norwegian table without English source_note.
+	esBody := html.UnescapeString(bodyOf(t, h, "/person/ES"))
+	if strings.Contains(strings.ToLower(esBody), "register states") {
+		t.Error("/person/ES leaked English 'register states' source_note")
+	}
+	if !strings.Contains(esBody, "2026-10-29") {
+		t.Error("/person/ES missing start date 2026-10-29 in Fra column")
+	}
+
+	// 4. questionsExtraSummary helper and template render when QuestionsExtra has 1 item (16 total questions).
+	if got := questionsExtraSummary(0); got != "" {
+		t.Errorf("questionsExtraSummary(0) = %q, want empty", got)
+	}
+	if got := questionsExtraSummary(1); got != "Vis det siste skriftlige spørsmålet" {
+		t.Errorf("questionsExtraSummary(1) = %q, want %q", got, "Vis det siste skriftlige spørsmålet")
+	}
+	if got := questionsExtraSummary(4); got != "Vis de øvrige 4 skriftlige spørsmålene" {
+		t.Errorf("questionsExtraSummary(4) = %q, want %q", got, "Vis de øvrige 4 skriftlige spørsmålene")
+	}
+
+	bah, ok := data.PersonByID("BÅH")
+	if !ok {
+		t.Fatal("missing BÅH in dataset")
+	}
+	base := buildPersonDetailView(data.Store, bah, SnapshotDate)
+	base.QuestionCount = 16
+	base.QuestionsExtra = base.QuestionsExtra[:1]
+	base.QuestionsExtraSummary = questionsExtraSummary(len(base.QuestionsExtra))
+	personTmpl := template.Must(template.New("person.html.tmpl").Funcs(template.FuncMap{
+		"year":               currentYear,
+		"asset":              withVersion,
+		"coreNav":            coreNavLinks,
+		"isNavDropdownPath":  isNavDropdownPath,
+		"exploreMenu":        exploreMenuGroups,
+		"metaNav":            metaNavLinks,
+		"evidenceClassBadge": evidenceClassBadge,
+		"sourceTierShort":    sourceTierShort,
+	}).ParseFS(web.Templates, "templates/person.html.tmpl", "templates/partials.tmpl"))
+	var buf strings.Builder
+	if err := personTmpl.ExecuteTemplate(&buf, "person.html.tmpl", base); err != nil {
+		t.Fatalf("execute person.html.tmpl with 1 extra question: %v", err)
+	}
+	renderedExtra := html.UnescapeString(buf.String())
+	if !strings.Contains(renderedExtra, "Vis det siste skriftlige spørsmålet (16 totalt)") {
+		t.Errorf("1 extra question summary missing 'Vis det siste skriftlige spørsmålet (16 totalt)'")
 	}
 }

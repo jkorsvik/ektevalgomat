@@ -5,6 +5,7 @@
 
   var COPIED_LABEL = "Lenke kopiert";
   var DEFAULT_LABEL = "Kopier lenke";
+  var DEFAULT_COPY_MESSAGE = "Lenke til kvitteringen er kopiert.";
   var RESET_MS = 2200;
   var timers = new WeakMap();
 
@@ -62,7 +63,9 @@
     }
     btn.textContent = COPIED_LABEL;
     btn.classList.add("is-copied");
-    announce("Lenke til kvitteringen er kopiert.");
+    var customMsg = btn.getAttribute("data-copy-message");
+    var message = customMsg && customMsg.trim() ? customMsg.trim() : DEFAULT_COPY_MESSAGE;
+    announce(message);
     timers.set(
       btn,
       window.setTimeout(function () {

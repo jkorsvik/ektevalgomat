@@ -1657,7 +1657,7 @@
   border-radius: 10px;
   background: var(--card);
   margin-bottom: var(--sp-7);
-  scroll-margin-top: var(--sp-6);
+  scroll-margin-top: calc(var(--sp-9) + var(--sp-6));
 }
 
 .person-hero:target {
@@ -1758,7 +1758,7 @@
   padding-top: var(--sp-7);
   margin-top: var(--sp-7);
   border-top: 1px solid var(--line);
-  scroll-margin-top: var(--sp-6);
+  scroll-margin-top: calc(var(--sp-9) + var(--sp-6));
 }
 
 .person-section h2 {
@@ -1863,6 +1863,10 @@
 }
 
 @media (max-width: 480px) {
+  .person-hero,
+  .person-section {
+    scroll-margin-top: calc(var(--sp-9) + var(--sp-8));
+  }
   .person-summary-grid {
     grid-template-columns: 1fr;
   }

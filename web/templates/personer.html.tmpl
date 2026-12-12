@@ -201,7 +201,7 @@
             {{if $p.County}}<br><span class="vote-note">Valgkrets: {{$p.County}}</span>{{end}}
             {{if $p.CommitteeText}}<br><span class="vote-note">{{$p.CommitteeText}}</span>{{end}}
             {{if $p.VoteText}}<br><span class="vote-note">{{$p.VoteText}}</span>{{end}}
-            <br><span class="vote-note">{{$p.ProposalsCount}} forslag · {{$p.QuestionsCount}} skriftlige spørsmål</span>
+            <br><span class="vote-note">{{$p.ProposalsCount}} forslag · {{$p.QuestionsText}}</span>
           </td>
           <td rowspan="{{len $p.Roles}}"><span class="party-tag"><span class="rom-dot rom-dot-{{$p.PartyID}}" aria-hidden="true"></span>{{$p.PartyShort}}</span></td>
           {{end}}

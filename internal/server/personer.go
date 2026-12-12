@@ -29,7 +29,6 @@ type personRoleView struct {
 	OpenLabel    string
 	Snapshot     bool
 	SourceURL    string
-	SourceNote   string
 }
 
 type personRow struct {
@@ -45,6 +44,7 @@ type personRow struct {
 	InterestCount  int
 	ProposalsCount int
 	QuestionsCount int
+	QuestionsText  string
 	HasGovernment  bool
 	// VoteText is one sentence about how this person actually voted, or empty
 	// when the source published no per-representative rows for them. It is built
@@ -244,6 +244,7 @@ func buildPersonerView(ds *data.Dataset, snapshotDate string) personerView {
 			PartyShort:     party.Short,
 			ProposalsCount: propCount,
 			QuestionsCount: qCount,
+			QuestionsText:  pluralNO(qCount, "skriftlig spørsmål", "skriftlige spørsmål"),
 		}
 		for _, r := range p.Roles {
 			openLabel := "ikke avsluttet i registeret"
@@ -262,7 +263,6 @@ func buildPersonerView(ds *data.Dataset, snapshotDate string) personerView {
 				OpenLabel:    openLabel,
 				Snapshot:     r.SnapshotDated(),
 				SourceURL:    r.SourceURL,
-				SourceNote:   r.SourceNote,
 			}
 			row.Roles = append(row.Roles, rv)
 			if r.Role == "verv" {
@@ -280,12 +280,11 @@ func buildPersonerView(ds *data.Dataset, snapshotDate string) personerView {
 			withVerv++
 		}
 		if totalReg := row.VervCount + row.InterestCount; totalReg > 0 {
-			metric := fmt.Sprintf("%d oppføringer", totalReg)
-			if totalReg == 1 {
-				metric = "1 oppføring"
-			}
+			metric := pluralNO(totalReg, "oppføring", "oppføringer")
 			if row.InterestCount > 0 {
-				metric += fmt.Sprintf(" (%d verv, %d selskapsinteresser)", row.VervCount, row.InterestCount)
+				metric += fmt.Sprintf(" (%s, %s)",
+					pluralNO(row.VervCount, "verv", "verv"),
+					pluralNO(row.InterestCount, "selskapsinteresse", "selskapsinteresser"))
 			}
 			vervs = append(vervs, vervEntry{
 				total: totalReg,

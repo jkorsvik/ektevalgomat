@@ -437,3 +437,19 @@ func TestPersonerDiscoveryHighlightsAreFactualAndLinked(t *testing.T) {
 		}
 	}
 }
+
+func TestPersonerSingularPluralInflections(t *testing.T) {
+	body := bodyOf(t, newTestServer(), "/personer")
+	if !strings.Contains(body, "15 oppføringer (14 verv, 1 selskapsinteresse)") {
+		t.Error("/personer TopVerv missing singular '15 oppføringer (14 verv, 1 selskapsinteresse)' for ISABUS")
+	}
+	if !strings.Contains(body, "1 skriftlig spørsmål") {
+		t.Error("/personer missing singular '1 skriftlig spørsmål' (e.g. for ES)")
+	}
+	if strings.Contains(body, "1 selskapsinteresser") {
+		t.Error("/personer rendered ungrammatical '1 selskapsinteresser'")
+	}
+	if strings.Contains(body, "· 1 skriftlige spørsmål") {
+		t.Error("/personer rendered ungrammatical '· 1 skriftlige spørsmål'")
+	}
+}

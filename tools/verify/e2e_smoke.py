@@ -300,6 +300,69 @@ def check_sagt_og_stemt(page: Page, base_url: str, label: str) -> None:
     )
 
 
+def check_person_sticky_clearance(page: Page, base_url: str, label: str) -> None:
+    def wait_for_scroll_settle(require_scrolled: bool = False) -> None:
+        prev_y = None
+        for _ in range(30):
+            cur_y = page.evaluate("() => window.scrollY")
+            if require_scrolled and cur_y < 5:
+                page.wait_for_timeout(80)
+                continue
+            if prev_y is not None and abs(cur_y - prev_y) < 0.5:
+                return
+            prev_y = cur_y
+            page.wait_for_timeout(80)
+
+    # 1. Clicking a .person-jump-links anchor must clear .sticky-context.
+    page.goto(f"{base_url}/person/B%C3%85H", wait_until="networkidle")
+    jump = page.locator('.person-jump-links a[href="#stemmegivning"]')
+    assert jump.is_visible(), f"[{label}] /person/B%C3%85H: jump link #stemmegivning not visible"
+    jump.click()
+    wait_for_scroll_settle(require_scrolled=True)
+
+    metrics = page.evaluate(
+        """() => {
+            const sticky = document.querySelector('.sticky-context').getBoundingClientRect();
+            const target = document.querySelector('#stemmegivning').getBoundingClientRect();
+            return {
+                stickyTop: sticky.top,
+                stickyBottom: sticky.bottom,
+                targetTop: target.top,
+            };
+        }"""
+    )
+    assert metrics["stickyTop"] <= 1.0, (
+        f"[{label}] /person/B%C3%85H#stemmegivning: expected sticky-context pinned at top, got top={metrics['stickyTop']:.1f}"
+    )
+    assert metrics["targetTop"] >= metrics["stickyBottom"] - 0.5, (
+        f"[{label}] /person/B%C3%85H#stemmegivning: section top {metrics['targetTop']:.1f}px "
+        f"covered by sticky-context bottom {metrics['stickyBottom']:.1f}px"
+    )
+
+    # 2. Direct fragment load to #dossier must also clear .sticky-context when pinned.
+    page.goto("about:blank")
+    page.goto(f"{base_url}/person/B%C3%85H#dossier", wait_until="networkidle")
+    wait_for_scroll_settle()
+    dossier = page.evaluate(
+        """() => {
+            const sticky = document.querySelector('.sticky-context').getBoundingClientRect();
+            const target = document.querySelector('#dossier').getBoundingClientRect();
+            return {
+                stickyTop: sticky.top,
+                stickyBottom: sticky.bottom,
+                targetTop: target.top,
+            };
+        }"""
+    )
+    assert dossier["stickyTop"] <= 1.0, (
+        f"[{label}] /person/B%C3%85H#dossier: expected sticky-context pinned at top, got top={dossier['stickyTop']:.1f}"
+    )
+    assert dossier["targetTop"] >= dossier["stickyBottom"] - 0.5, (
+        f"[{label}] /person/B%C3%85H#dossier: hero top {dossier['targetTop']:.1f}px "
+        f"covered by sticky-context bottom {dossier['stickyBottom']:.1f}px"
+    )
+
+
 def check_404(page: Page, base_url: str) -> None:
     resp = page.goto(f"{base_url}/nonexistent-404-smoke", wait_until="domcontentloaded")
     assert resp is not None, "404 check: no HTTP response"
@@ -328,6 +391,9 @@ def run_suite(base_url: str) -> None:
 
                     check_sagt_og_stemt(page, base_url, label)
                     print(f"  PASS [{label:7s}] /sagt-og-stemt (koblet collapsed, coded visible, clean text)")
+
+                    check_person_sticky_clearance(page, base_url, label)
+                    print(f"  PASS [{label:7s}] /person/B%C3%85H (#dossier & #stemmegivning clear .sticky-context)")
 
                     if label == "mobile":
                         check_mobile_front_page(page, base_url)

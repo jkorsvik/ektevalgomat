@@ -1,0 +1,32 @@
+id: ev-2026-12-07-sv-hoy-inntekt-skatt-plenum
+statement_id: utsagn-53
+party_id: "sv"
+actor: "Sosialistisk Venstreparti (Marthe Hammer)"
+date: "2026-12-07"
+evidence_type: plenumsinnlegg
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Marthe Hammer (SV) argumenterte i finansdebatten 7. desember 2026 for å ta
+  inn mer i skatt fra dem som har aller mest for å prioritere enda mer til
+  offentlig helsevesen, i motsetning til Høyres skattekutt til de rikeste.
+claim_action: >
+  Replikk fra SVs finanspolitiske talsperson i Stortingets finansdebatt om
+  Innst. 2 S (2026–2027), 7. desember 2026.
+verbatim_excerpt: >
+  Vi hadde hatt moglegheit til å prioritere endå meir til ei offentleg
+  finansiert helseteneste viss det også hadde vore sånn at vi kunne ha teke
+  inn endå meir i skatt frå dei som har aller, aller mest. Det som er Høgre
+  sitt svar, er å bruke dei store, store pengane på å gje skattelette til
+  dei aller, aller rikaste.
+status: uttalt
+position: 2
+source_tier: A
+evidensstyrke_cap: moderat
+source_name: "Stortingsreferat 07.12.2026 (Finansdebatten, Innst. 2 S)"
+source_url: "https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202627-12-07"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +2: SVs finanspolitiske talsperson krever uttrykkelig å ta inn mer i
+  skatt fra dem med størst inntekt og formue for å finansiere felles velferd,
+  i samsvar med partiets programfestede linje.
+retrieved_at: "2026-12-12"

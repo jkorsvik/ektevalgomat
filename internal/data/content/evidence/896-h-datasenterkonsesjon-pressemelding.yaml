@@ -1,0 +1,30 @@
+id: ev-2026-12-03-h-datasenterkonsesjon-pressemelding
+statement_id: utsagn-11
+party_id: "h"
+actor: "Høyre (Aleksander Stokkebø)"
+date: "2026-12-03"
+evidence_type: pressemelding
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Høyre fremhevet ved datasenterforliket 3. desember 2026 at partiet lenge
+  har etterlyst en tydelig nasjonal plan for datasenterindustrien og en
+  mulig konsesjonsordning for kontrollert vekst.
+claim_action: >
+  Offisiell nyhetsmelding fra Høyre om stortingsflertallets enighet om ny
+  regulering av datasentre, publisert 3. desember 2026 (oppdatert 4.
+  desember 2026).
+verbatim_excerpt: >
+  Høyre har lenge etterlyst en tydelig nasjonal plan for
+  datasenterindustrien og en mulig konsesjonsordning. Vi vil stille tydelige
+  og forutsigbare krav til datasentrene og sikre en kontrollert vekst.
+status: uttalt
+position: 2
+source_tier: C
+source_name: "Høyre — pressemelding 03.12.2026 (Enighet om ny regulering av datasentre)"
+source_url: "https://hoyre.no/2026/12/03/enighet-om-ny-regulering-av-datasentre/"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +2: saksordfører og energipolitisk talsperson Aleksander Stokkebø
+  bekrefter at Høyre aktivt har etterlyst en nasjonal plan og vurdering av
+  konsesjonsordning, helt i tråd med Høyres merknad i mars 2026.
+retrieved_at: "2026-12-12"

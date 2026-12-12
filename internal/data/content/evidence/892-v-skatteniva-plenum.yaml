@@ -1,0 +1,31 @@
+id: ev-2026-12-07-v-skatteniva-plenum
+statement_id: utsagn-55
+party_id: "v"
+actor: "Venstre (Abid Raja)"
+date: "2026-12-07"
+evidence_type: plenumsinnlegg
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Abid Raja (V) understreket i finansdebatten 7. desember 2026 at Venstres
+  alternative statsbudsjett gir totale netto skattelettelser på 9,2
+  milliarder kroner.
+claim_action: >
+  Replikk fra Venstres finanspolitiske talsperson i Stortingets finansdebatt
+  om Innst. 2 S (2026–2027), 7. desember 2026.
+verbatim_excerpt: >
+  Vi senker inntektsskatten, men også skatt på næring, slik at total netto
+  skattelettelse er 9,2 mrd. kr. […] i sum blir det netto skattelettelser på
+  9,2 mrd. kr.
+status: uttalt
+position: 2
+source_tier: A
+evidensstyrke_cap: moderat
+source_name: "Stortingsreferat 07.12.2026 (Finansdebatten, Innst. 2 S)"
+source_url: "https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202627-12-07"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +2: Venstres talsperson i finansdebatten fremhever uttrykkelig at
+  partiet senker både inntekts- og næringsskatt slik at summen blir en
+  total netto skattelettelse på 9,2 mrd. kroner, direkte på utsagnets
+  samlede nivå.
+retrieved_at: "2026-12-12"

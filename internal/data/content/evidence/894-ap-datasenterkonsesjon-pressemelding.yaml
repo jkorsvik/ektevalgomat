@@ -1,0 +1,29 @@
+id: ev-2026-11-09-ap-datasenterkonsesjon-pressemelding
+statement_id: utsagn-11
+party_id: "ap"
+actor: "Arbeiderpartiet"
+date: "2026-11-09"
+evidence_type: pressemelding
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Arbeiderpartiet varslet 9. november 2026 at partiet vil innføre en
+  konsesjonsordning som gjør det mulig å stille tydeligere krav til
+  etablering og drift av datasentre i Norge.
+claim_action: >
+  Offisiell nyhetssak fra Arbeiderpartiet publisert 9. november 2026 om at
+  regjeringen tar grep for kontrollert vekst og konsesjonsordning for
+  datasentre.
+verbatim_excerpt: >
+  Vi vil derfor innføre en konsesjonsordning som gjør det mulig å stille
+  tydeligere krav til etablering og drift av datasentre.
+status: uttalt
+position: 2
+source_tier: C
+source_name: "Arbeiderpartiet — pressemelding 09.11.2026 (Norge trenger datasentre)"
+source_url: "https://www.arbeiderpartiet.no/aktuelt/norge-trenger-datasentre/"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +2: partiets egen publisering erklærer nå uttrykkelig at partiet vil
+  innføre en konsesjonsordning for datasentre — et dokumentert skifte fra
+  Arbeiderpartiets mot-stemmer i Stortinget i mai 2025 og mars 2026 (-1).
+retrieved_at: "2026-12-12"

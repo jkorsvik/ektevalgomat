@@ -1,0 +1,33 @@
+id: ev-2026-12-03-sp-ambulanse-plenum
+statement_id: utsagn-27
+party_id: "sp"
+actor: "Senterpartiet (Kjersti Toppe)"
+date: "2026-12-03"
+evidence_type: plenumsinnlegg
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Kjersti Toppe (Sp) påpekte i Stortinget 3. desember 2026 at ingen
+  helseforetak når de veiledende responstidsmålene for ambulanse, og viste til
+  Senterpartiets eget representantforslag om å sikre ambulanseberedskapen.
+claim_action: >
+  Innlegg i Stortingets interpellasjonsdebatt om ambulanseberedskap og
+  responstidsmål, 3. desember 2026 (sak nr. 7).
+verbatim_excerpt: >
+  Difor har Senterpartiet fremja eit representantforslag som komiteen har til
+  behandling, eigentleg med same utgangspunkt som interpellanten i dag. […]
+  Problemet er at ingen av helseføretaka har nådd dei rettleiande tidene for
+  responstid for ambulanse ved akutte oppdrag.
+status: uttalt
+position: 2
+source_tier: A
+evidensstyrke_cap: moderat
+source_name: "Stortingsreferat 03.12.2026 (Interpellasjon om ambulanseberedskap)"
+source_url: "https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202627-12-03"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +2: i finansdebatten 07.12.2026 hadde ikke Sp et like entydig
+  utsagn på skattepåstandene utenfor drivstoffavgift; her fra Stortinget
+  03.12.2026 knytter Sps helsepolitiske talsperson partiets eget
+  representantforslag direkte til at helseforetakene ikke når
+  responstidsmålene for ambulanse.
+retrieved_at: "2026-12-12"

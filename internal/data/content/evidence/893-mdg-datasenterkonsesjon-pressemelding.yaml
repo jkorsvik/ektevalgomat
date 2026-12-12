@@ -1,0 +1,31 @@
+id: ev-2026-11-06-mdg-datasenterkonsesjon-pressemelding
+statement_id: utsagn-11
+party_id: "mdg"
+actor: "Miljøpartiet De Grønne (Frøya Skjold Sjursæther)"
+date: "2026-11-06"
+evidence_type: pressemelding
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  MDG krevde i pressemelding 6. november 2026 at det innføres et
+  konsesjonssystem for tilkobling av store kraftforbrukere som datasentre,
+  der samfunnskritiske funksjoner og grønn omstilling prioriteres.
+claim_action: >
+  Offisiell pressemelding fra Miljøpartiet De Grønne om fremleggelse av
+  representantforslag for midlertidig stans og konsesjonssystem for
+  datasentre, publisert 6. november 2026.
+verbatim_excerpt: >
+  Det innføres et konsesjonssystem for tilkobling av store forbrukere av
+  kraft hvor vi prioriterer samfunnskritiske funksjoner, prosjekter som
+  bidrar til elektrifisering og grønn omstilling, samt fleksibilitet og
+  bedre utnyttelse av kraftsystemet.
+status: uttalt
+position: 2
+source_tier: C
+source_name: "MDG — pressemelding 06.11.2026 (Vil dra i datasenter-bremsen)"
+source_url: "https://mdg.no/politikk/aktuelt/nyhet/datasenter-stans"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +2: partiets egen pressemelding stiller uttrykkelig krav om å
+  innføre et konsesjonssystem for store kraftforbrukere som datasentre, i
+  tråd med partiets stortingsstemmer i 2025 og 2026.
+retrieved_at: "2026-12-12"

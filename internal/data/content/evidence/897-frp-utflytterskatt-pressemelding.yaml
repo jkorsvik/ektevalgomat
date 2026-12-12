@@ -1,0 +1,31 @@
+id: ev-2026-11-26-frp-utflytterskatt-pressemelding
+statement_id: utsagn-58
+party_id: "frp"
+actor: "Fremskrittspartiet (Hans Andreas Limi)"
+date: "2026-11-26"
+evidence_type: pressemelding
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  FrP foreslo i pressemelding 26. november 2026 å oppheve 12-årsregelen i
+  exit-skatten slik at gründere og høykompetent arbeidskraft ikke skremmes
+  ut av eller bort fra Norge.
+claim_action: >
+  Offisiell pressemelding fra Fremskrittspartiet om skatte- og
+  avgiftsopplegget for næringslivet i statsbudsjettet for 2027, publisert
+  26. november 2026.
+verbatim_excerpt: >
+  I budsjettet foreslår FrP også å oppheve 12-årsregelen i exit-skatten. –
+  Gründere skal ikke måtte flytte ut av Norge når de får en god idé, og
+  høykompetent arbeidskraft som ønsker å jobbe i Norge en kortere periode,
+  skal ikke skremmes vekk av exit-skatten.
+status: uttalt
+position: 2
+source_tier: C
+source_name: "Fremskrittspartiet — pressemelding 26.11.2026 (Et lønnsomt næringsliv)"
+source_url: "https://www.frp.no/nyheter/et-lonnsomt-naeringsliv"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +2: partiets egen budsjettpressemelding legger fram et konkret
+  forslag om å oppheve 12-årsregelen i utflytterskatten, som tar partiet
+  fra innstrammingsmotstand i 2022 (+1) til et uttalt lempingsforslag (+2).
+retrieved_at: "2026-12-12"

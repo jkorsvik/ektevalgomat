@@ -1,0 +1,37 @@
+id: ev-2026-12-07-mdg-utflytterskatt-plenum
+statement_id: utsagn-58
+party_id: "mdg"
+actor: "Miljøpartiet De Grønne (Oda Indgaard)"
+date: "2026-12-07"
+evidence_type: plenumsinnlegg
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Oda Indgaard (MDG) opplyste i finansdebatten 7. desember 2026 at MDG i sitt
+  alternative statsbudsjett ønsker å fjerne exitskatten for dem som har hatt
+  lav botid i Norge for å lette rekruttering av kompetanse til gründere.
+claim_action: >
+  Replikk fra MDGs finanspolitiske talsperson i Stortingets finansdebatt om
+  Innst. 2 S (2026–2027), 7. desember 2026.
+verbatim_excerpt: >
+  Det er mye i MDGs alternative statsbudsjett jeg gjerne skulle ha fått inn i
+  tillegg til det vi har fått til i budsjettenigheten. Noe av det handler om
+  både skattepolitikk og næringspolitikk. Vi ønsker en annen innretning på
+  formuesskatten, med høye bunnfradrag som sikrer at det er lettere å være
+  gründer, og vi ønsker å gjøre det lettere for gründervirksomheter å skaffe
+  arbeidskompetanse fra utlandet ved å fjerne exitskatten for dem som har
+  hatt lav botid i Norge – som to eksempler.
+status: uttalt
+position: 1
+source_tier: A
+evidensstyrke_cap: moderat
+source_name: "Stortingsreferat 07.12.2026 (Finansdebatten, Innst. 2 S)"
+source_url: "https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202627-12-07"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +1, ikke +2: MDGs finanspolitiske talsperson tar til orde for en
+  målrettet lemping av utflytterskatten (å fjerne exitskatten for personer
+  med lav botid i Norge) for å lette kompetanseinnhenting i oppstartsselskap,
+  samtidig som kjernen i utflytterskatten opprettholdes — samme gradering (+1)
+  som KrFs mobilitetsbegrunnelse i fil 718, og en dokumentert endring fra
+  MDGs 2022-innstramming (-2).
+retrieved_at: "2026-12-12"

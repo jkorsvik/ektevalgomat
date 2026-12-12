@@ -1,0 +1,29 @@
+id: ev-2026-12-07-ap-norgespris-plenum
+statement_id: utsagn-12
+party_id: "ap"
+actor: "Arbeiderpartiet (Tuva Moflag)"
+date: "2026-12-07"
+evidence_type: plenumsinnlegg
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Tuva Moflag (A) slo som leder av finanskomiteen fast i finansdebatten 7.
+  desember 2026 at Norgespris gir trygghet mot høye og variable strømpriser
+  og videreføres i statsbudsjettet for 2027.
+claim_action: >
+  Hovedinnlegg fra finanskomiteens leder Tuva Moflag (A) i Stortingets
+  finansdebatt om Innst. 2 S (2026–2027), 7. desember 2026.
+verbatim_excerpt: >
+  Norgespris på strøm gir trygghet for folk i møte med høye og variable
+  strømpriser. […] Ordningen med norgespris videreføres i dette budsjettet
+status: uttalt
+position: 1
+source_tier: A
+evidensstyrke_cap: moderat
+source_name: "Stortingsreferat 07.12.2026 (Finansdebatten, Innst. 2 S)"
+source_url: "https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202627-12-07"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +1: Arbeiderpartiets hovedtalsperson i finansdebatten forsvarer og
+  viderefører statens referanseprisordning Norgespris i 2027-budsjettet, i
+  samsvar med partiets stortingslinje fra 2022 og 2025 (+1).
+retrieved_at: "2026-12-12"

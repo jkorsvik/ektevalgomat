@@ -1,0 +1,31 @@
+id: ev-2026-12-03-v-datasenterkonsesjon-pressemelding
+statement_id: utsagn-11
+party_id: "v"
+actor: "Venstre (Grunde Almeland)"
+date: "2026-12-03"
+evidence_type: pressemelding
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Venstre avviste i pressemelding 3. desember 2026 stortingsflertallets
+  konsesjonsordning for datasentre som nytt byråkrati som ikke løser
+  utfordringene, og foreslo i stedet å videreutvikle dagens regelverk.
+claim_action: >
+  Offisiell pressemelding fra Venstre ved avgivelsen av energi- og
+  miljøkomiteens innstilling om datasenterregulering, publisert 3. desember
+  2026.
+verbatim_excerpt: >
+  Flertallets løsning, en konsesjonsordning som først får hovedprinsippene
+  sine høsten 2027, vil ikke løse utfordringene datasenterutbygging byr på.
+  Det vil bare skape et nytt byråkrati rundt det, uten å styrke vår
+  digitale suverenitet eller ta bedre vare på naturen.
+status: uttalt
+position: -2
+source_tier: C
+source_name: "Venstre — pressemelding 03.12.2026 (Norge må kunne stå på egne digitale ben)"
+source_url: "https://www.venstre.no/artikkel/2026/12/03/norge-ma-kunne-sta-pa-egne-digitale-ben/"
+claim_confidence: dokumentert
+context_note: >
+  Kodet -2: Venstre avviser eksplisitt flertallets konsesjonsordning som
+  unødvendig nytt byråkrati og fremmer alternative regler i eksisterende
+  lovverk, som avklarer partiets linje etter 1–1-splitten i mars 2026.
+retrieved_at: "2026-12-12"

@@ -1,0 +1,34 @@
+id: ev-2026-12-11-krf-datasenterkonsesjon-plenum
+statement_id: utsagn-11
+party_id: "krf"
+actor: "Kristelig Folkeparti (Hans Edvard Askjer)"
+date: "2026-12-11"
+evidence_type: plenumsinnlegg
+evidence_class: partiets_begrunnelse
+scan_summary: >
+  Hans Edvard Askjer (KrF) krevde i Stortinget 11. desember 2026 en nasjonal
+  konsesjonsordning for datasentre for å stille krav om samfunnsnytte,
+  sikkerhet, arbeidsplasser og lokale ringvirkninger.
+claim_action: >
+  Hovedinnlegg fra KrFs energipolitiske talsperson i Stortingets debatt om
+  regulering av datasenterutbygging (Innst. 99 L / Innst. 91 S), 11. desember
+  2026.
+verbatim_excerpt: >
+  KrF mener vi må klare to ting samtidig: Vi må ta kontroll over
+  utviklingen, og vi må legge til rette for datasentre Norge faktisk har
+  behov for. Derfor vil vi ha en nasjonal konsesjonsordning, en ordning som
+  gir oss mulighet til å stille reelle krav om samfunnsnytte, sikkerhet,
+  arbeidsplasser og lokale ringvirkninger.
+status: uttalt
+position: 2
+source_tier: A
+evidensstyrke_cap: moderat
+source_name: "Stortingsreferat 11.12.2026 (Innst. 99 L / Innst. 91 S)"
+source_url: "https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202627-12-11"
+claim_confidence: dokumentert
+context_note: >
+  Kodet +2: i finansdebatten 07.12.2026 hadde ikke KrF noe rent utsagn på de
+  generelle skattepåstandene; i stortingsdebatten 11.12.2026 krever partiets
+  talsperson uttrykkelig en nasjonal konsesjonsordning for datasentre for å
+  sikre samfunnsnytte og kraftkontroll.
+retrieved_at: "2026-12-12"

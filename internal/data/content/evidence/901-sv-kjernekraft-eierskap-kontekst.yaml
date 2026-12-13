@@ -1,0 +1,28 @@
+id: ev-2026-05-26-sv-kjernekraft-eierskap-kontekst
+statement_id: utsagn-06
+party_id: sv
+actor: Sosialistisk Venstreparti (energi- og miljøkomiteen)
+date: '2026-05-26'
+evidence_type: innstilling
+evidence_class: partiets_begrunnelse
+scan_summary: SV avviser kjernekraftutbygging generelt i Innst. 278 S (2025–2026)
+  og stemte mot både Rødts statseierskapsforslag og Høyres forslag om privat finansiert
+  kjernekraft. Posisjonen forblir ukodet.
+claim_action: SVs medlem i energi- og miljøkomiteen går imot kjernekraft i Norge
+  og understreker at staten uansett må ta ansvar for sikkerheten; SV stemte mot
+  forslag 30–32 (votering_id 27715) og mot forslag 27.
+verbatim_excerpt: Atomkraftverk er ikke en pølsebu. Det er ikke bare å sette opp
+  et atomkraftverk å håndtere problemene i etterkant. Staten må planlegge og ta
+  fullstendig ansvar for sikkerheten til norske innbyggere.
+status: forslag_avvist_stemte_mot
+position: null
+source_tier: A
+source_name: Innst. 278 S (2025–2026); votering_id 27715
+source_url: https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2025-2026/inns-202526-278s/
+claim_confidence: dokumentert
+context_note: 'Ikke kodet (position: null med vilje): SV avviser kjernekraft som
+  kraftkilde i Norge og stemte mot både Rødts forslag om fullt statlig eierskap
+  (votering 27715) og Høyres forslag om privat finansiert utbygging (votering 27717).
+  Å kode dette som eierskapsposisjon ville tilskrive SV et standpunkt partiet bevisst
+  ikke tar om en eventuell utbygging.'
+retrieved_at: '2026-12-12'

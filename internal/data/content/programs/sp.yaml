@@ -59,6 +59,22 @@ points:
     topic: Offentlig ansvar for nasjonalt eierskap
     quote: "Det er et offentlig ansvar å sikre nasjonalt eierskap til naturressurser, kritisk infrastruktur og selskap som er viktige for norsk sikkerhet."
     where: "s. 96, kapitlet «Næring og industri: Verdiskaping i hele Norge»"
+  - dimension: Forvaltning av fellesskapets ressurser / energi
+    topic: Fjerne normprisrådet for havbruk
+    quote: "Fjerne normprisrådet for havbruksnæringen."
+    where: "s. 75, kapitlet «Hav og kyst», underkapittel «Havbruk»"
+    statements: ["utsagn-16"]
+    word_positions: {utsagn-16: 2}
+    word_position_note: "Programmet krever uttrykkelig å fjerne normprisrådet for havbruksnæringen."
+    # begrunnelse: vil fjerne normprisrådet for havbruksnæringen
+  - dimension: Forvaltning av fellesskapets ressurser / energi
+    topic: Statlig mineralselskap
+    quote: "Opprett et statlig mineralselskap."
+    where: "s. 102, kapitlet «Energi og mineraler», underkapittel «Mineraler»"
+    statements: ["utsagn-17"]
+    word_positions: {utsagn-17: 2}
+    word_position_note: "Programmet går direkte inn for å opprette et statlig mineralselskap, mens Sp i Stortinget stemte mot mindretallsforslaget om dette."
+    # begrunnelse: vil opprette et statlig mineralselskap
 
   # Dimensjon 4: Teknologisk kapasitet
   - dimension: Teknologisk kapasitet
@@ -107,6 +123,22 @@ points:
     where: "s. 13, kapitlet «Beredskap: Styrket nasjonalt totalforsvar», underkapittel «Nødetatene»"
     statements: ["utsagn-28"]
     # begrunnelse: vil beholde og videreutvikle sykehus som grunnmuren i helseberedskapen
+  - dimension: Universell grunnmur
+    topic: Statlig finansiering av bredbåndsutbygging
+    quote: "Sikre fortsatt statlig finansiering av bredbåndsutbygging på minst samme nivå som i dag, og uten kommunal egenandel."
+    where: "s. 118, kapitlet «Samferdsel», underkapittel «Digitalisering»"
+    statements: ["utsagn-61"]
+    word_positions: {utsagn-61: 2}
+    word_position_note: "Programmet går direkte inn for fortsatt statlig finansiering av bredbåndsutbygging på minst samme nivå."
+    # begrunnelse: vil sikre fortsatt statlig finansiering av bredbåndsutbygging
+  - dimension: Universell grunnmur
+    topic: Utvide prøveprosjektet På dørterskelen
+    quote: "Vurdere å utvide prøveprosjektet \"På dørterskelen\" i regi av Posten og KS til å omfatte flere kommuner."
+    where: "s. 119, kapitlet «Samferdsel», underkapittel «Post»"
+    statements: ["utsagn-29"]
+    word_positions: {utsagn-29: 1}
+    word_position_note: "Programmet støtter å vurdere å utvide prøveprosjektet På dørterskelen til flere kommuner."
+    # begrunnelse: vil vurdere å utvide På dørterskelen til flere kommuner
 
   # Dimensjon 7: Barns muligheter
   - dimension: Barns muligheter
@@ -141,6 +173,22 @@ points:
     topic: Bosetting og spredt infrastruktur som beredskap
     quote: "Den beste beredskap og forsvar er bosetting, god infrastruktur, matproduksjon og annen næringsvirksomhet spredt over hele Norge."
     where: "s. 11, kapitlet «Beredskap: Styrket nasjonalt totalforsvar»"
+  - dimension: Robusthet / adaptabilitet
+    topic: Desentralisert kornlagring på gårder
+    quote: "Videreføre og styrke satsingen på beredskapslager for korn. Lagring bør skje både i sentrale lagre og desentralisert på gårder."
+    where: "s. 12, kapitlet «Beredskap: Styrket nasjonalt totalforsvar»"
+    statements: ["utsagn-38"]
+    word_positions: {utsagn-38: 2}
+    word_position_note: "Programmet sier uttrykkelig at kornlagring bør skje både i sentrale lagre og desentralisert på gårder, mens Sp stemte mot et stortingsforslag om gårdsbaserte beredskapslagre."
+    # begrunnelse: vil lagre beredskapskorn også desentralisert på gårder
+  - dimension: Robusthet / adaptabilitet
+    topic: Dekke frivilliges kostnader til nødnett
+    quote: "Dekke frivillige beredskapsorganisasjoners kostnader til nødnett."
+    where: "s. 15, kapitlet «Beredskap: Styrket nasjonalt totalforsvar», underkapittel «Frivilligheten»"
+    statements: ["utsagn-60"]
+    word_positions: {utsagn-60: 1}
+    word_position_note: "Programmet vil dekke frivillige beredskapsorganisasjoners kostnader til nødnett, mens Sp i Stortinget sluttet seg til videreført brukerbetaling på kap. 3451 post 5."
+    # begrunnelse: vil dekke frivillige beredskapsorganisasjoners kostnader til nødnett
 
   # Dimensjon 9: Generasjonsansvar
   - dimension: Generasjonsansvar

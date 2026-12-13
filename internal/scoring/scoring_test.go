@@ -209,13 +209,13 @@ func TestUncodedCellIsNeverRatedOnTheStrengthScale(t *testing.T) {
 	// Sp's programmer were coded on utsagn-45 and those cells stopped
 	// being uncoded-with-sources cells.
 	if uncodedWithSources < 1 {
-		t.Errorf("found %d uncoded cells with sources, want at least 1 (utsagn-57/ap)", uncodedWithSources)
+		t.Errorf("found %d uncoded cells with sources, want at least 1 (utsagn-06/sv)", uncodedWithSources)
 	}
 }
 
 func TestKnownUncodedCellsSayNoCodedPosition(t *testing.T) {
 	for _, c := range []struct{ statement, party string }{
-		{"utsagn-57", "ap"},
+		{"utsagn-06", "sv"},
 	} {
 		cell := ComputeCell(data.Store, c.statement, c.party)
 		if cell.PartyPosition != nil {

@@ -1,0 +1,25 @@
+id: ev-2026-12-11-rodt-nasjonal-skytjeneste-votering
+statement_id: utsagn-19
+party_id: rodt
+actor: Rødt (helse- og omsorgskomiteen)
+date: '2026-12-11'
+evidence_type: voteringsspor
+evidence_class: partiets_begrunnelse
+scan_summary: Rødt fremmet og stemte for forslaget i Innst. 93 S (2026–2027) om
+  å prioritere arbeidet med en nasjonal skytjeneste under norsk kontroll (votering
+  28943).
+claim_action: Votering_id 28943 på Innst. 93 S (2026–2027), forslag 1 og 3 fremmet
+  av SV, Sp og Rødt.
+verbatim_excerpt: Stortinget ber regjeringen prioritere arbeidet med en nasjonal
+  skytjeneste innen utgangen av 2027 og sikre at helsetjenesten er en del av dette
+  arbeidet. Datalagring skal være under nasjonal kontroll og programvare under norsk
+  jurisdiksjon.
+status: forslag_avvist_stemte_for
+position: -2
+source_tier: A
+source_name: Innst. 93 S (2026–2027), forslag 1 og 3; votering_id 28943
+source_url: https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-093s/?all=true
+claim_confidence: dokumentert
+context_note: 'Kodet -2: Rødt fremmet og stemte for forslag 1 og 3 (votering 28943)
+  om en nasjonal skytjeneste under norsk jurisdiksjon.'
+retrieved_at: '2026-12-12'

@@ -59,6 +59,22 @@ points:
     topic: "Utnytte fornybare energiressurser"
     quote: "Offentlige myndigheter må vise vilje til å utnytte landets fornybare energiressurser og sørge for at Norge forblir et land med rikelig, ren og rimelig energi."
     where: "Energi, s. 84"
+  - dimension: "Forvaltning av fellesskapets ressurser / energi"
+    topic: "Implementere kjernekraft i energimiksen"
+    quote: "igangsette arbeidet med å implementere kjernekraft som en del av fremtidens energimiks"
+    where: "Kjernekraft, s. 88"
+    statements: ["utsagn-13"]
+    word_positions: {utsagn-13: 2}
+    word_position_note: "Programmet vil igangsette arbeidet med å implementere kjernekraft som en del av fremtidens energimiks."
+    # begrunnelse: vil igangsette arbeidet med å implementere kjernekraft
+  - dimension: "Forvaltning av fellesskapets ressurser / energi"
+    topic: "Avvikle grunnrenteskatten og normprisrådet"
+    quote: "avvikle grunnrenteskatten og normprisrådet for havbruksnæringen"
+    where: "Havbruk, s. 54"
+    statements: ["utsagn-16"]
+    word_positions: {utsagn-16: 2}
+    word_position_note: "Programmet går direkte inn for å avvikle normprisrådet for havbruksnæringen."
+    # begrunnelse: vil avvikle normprisrådet for havbruksnæringen
   - dimension: "Teknologisk kapasitet"
     topic: "Sikring av samfunnskritisk informasjon"
     quote: "Samfunnskritisk informasjon må sikres etter høyeste tilgjengelige standard."
@@ -131,6 +147,14 @@ points:
     topic: "Nasjonal lagring av helseutstyr"
     quote: "etablere en nasjonal ordning for lagring av kritisk helseutstyr og medisiner"
     where: "Samfunnssikkerhet og beredskap, s. 33"
+  - dimension: "Robusthet / adaptabilitet"
+    topic: "Kostnadsfri tilgang til nødnettet for frivillige"
+    quote: "Fremskrittspartiet ønsker at frivillige som driver med beredskap, skal få lønnskompensasjon for tapt arbeidsfortjeneste, fritak for avgifter på utstyr og kjøretøy som brukes i beredskap og kostnadsfri tilgang til nødnettet."
+    where: "Samfunnssikkerhet og beredskap, s. 32"
+    statements: ["utsagn-60"]
+    word_positions: {utsagn-60: 1}
+    word_position_note: "Programmet vil gi frivillige beredskapsaktører kostnadsfri tilgang til nødnettet, men tar ikke stilling til kommunale brukere."
+    # begrunnelse: vil gi frivillige kostnadsfri tilgang til nødnettet
   - dimension: "Generasjonsansvar"
     topic: "Naturarv til neste generasjoner"
     quote: "Vi skal ivareta og forvalte naturen vår på en god måte, og overlate den i god stand til neste generasjoner."

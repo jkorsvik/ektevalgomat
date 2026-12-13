@@ -1,0 +1,27 @@
+id: ev-2025-ap-skatt-store-arv-nettside
+statement_id: utsagn-57
+party_id: ap
+actor: Arbeiderpartiet
+date: 2025 (offisiell partipolitikk)
+evidence_type: presseuttalelse
+evidence_class: partiets_begrunnelse
+scan_summary: Arbeiderpartiets offisielle politikkside om arveavgift slår fast at
+  partiet ikke vil gjeninnføre arveavgiften, og peker heller på formuesskatten som
+  mer treffsikker.
+claim_action: Arbeiderpartiet avviser å gjeninnføre arveavgiften på partiets egen
+  politikkside, med henvisning til at den tidligere i hovedsak rammet vanlige folk
+  mens de rikeste kunne planlegge seg bort fra den.
+verbatim_excerpt: Arbeiderpartiet vil ikke gjeninnføre arveavgiften. [...] Arbeiderpartiet
+  reduserte arveavgiften betydelig da vi satt i regjering, for den traff i liten
+  grad de med de største formuene, mens den ble opplevd urimelig av vanlige folk.
+status: uttalt
+position: -2
+source_tier: C
+source_name: 'Arbeiderpartiet.no: Arveavgift'
+source_url: https://www.arbeiderpartiet.no/politikken/arveavgift/
+claim_confidence: dokumentert
+context_note: 'Kodet -2: direkte førstehåndskilde fra Arbeiderpartiet selv som avviser
+  å gjeninnføre arveavgift og heller viser til formuesskatt og inntektsskatt. Utfyller
+  det eldre plenumsinnlegget fra 2024 der Sp-finansministeren uttalte seg på regjeringens
+  vegne.'
+retrieved_at: '2026-12-12'

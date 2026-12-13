@@ -1,0 +1,26 @@
+id: ev-2026-05-26-krf-kjernekraft-eierskap-votering
+statement_id: utsagn-06
+party_id: krf
+actor: Kristelig Folkeparti (stortingsgruppen)
+date: '2026-05-26'
+evidence_type: voteringsspor
+evidence_class: fakta
+scan_summary: KrF varslet støtte til og stemte for Høyres forslag om privat finansiert
+  kjernekraft (votering 27717), og stemte mot Rødts forslag om fullt statlig eierskap.
+claim_action: 'Votering_id 27717 (Innst. 278 S, forslag 27): KrF 3 for, 0 mot. I
+  samme møte stemte KrF mot Rødts forslag 30–32 om fullt statlig eierskap.'
+verbatim_excerpt: 'Forslag nr. 27 lyder: «Stortinget ber regjeringen legge til rette
+  for utbygging av kjernekraft i Norge, dersom private aktører selv finansierer
+  utbygging, drift og dekommisjonering.» [...] Kristelig Folkeparti har varslet
+  støtte til forslagene.'
+status: forslag_avvist_stemte_for
+position: -1
+source_tier: A
+source_name: Stortingsreferat 26.05.2026 (Innst. 278 S (2025–2026), forslag 27);
+  votering_id 27717
+source_url: https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202526-05-26
+claim_confidence: dokumentert
+context_note: 'Kodet -1: KrF stemte for tilrettelegging for privat finansiert kjernekraft
+  (votering 27717) og mot Rødts forslag om fullt statlig eierskap (votering 27715),
+  i tråd med stortingsprogrammets modell med private aktører og hjemfallsrett.'
+retrieved_at: '2026-12-12'

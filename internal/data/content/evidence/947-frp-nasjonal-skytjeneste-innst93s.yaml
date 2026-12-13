@@ -1,0 +1,26 @@
+id: ev-2026-12-11-frp-nasjonal-skytjeneste-innst93s
+statement_id: utsagn-19
+party_id: frp
+actor: Fremskrittspartiet (helse- og omsorgskomiteen)
+date: '2026-12-11'
+evidence_type: innstilling
+evidence_class: partiets_begrunnelse
+scan_summary: I Innst. 93 S (2026–2027) sier FrP seg enig i at Norge trenger en
+  nasjonal skytjeneste, men stemmer mot SV/Sp/Rødts forslag på grunn av tidsfrist
+  og manglende retningslinjer for datasentre (votering 28943).
+claim_action: FrPs komitémerknad i Innst. 93 S (2026–2027) og stemme mot forslag
+  1 og 3 (votering_id 28943).
+verbatim_excerpt: Komiteens medlemmer fra Fremskrittspartiet er enige i at Norge
+  trenger en nasjonal skytjeneste [...] Disse medlemmer mener det ikke er realistisk
+  å starte arbeidet med nasjonal skytjeneste innen utgangen av 2026
+status: forslag_avvist_stemte_mot
+position: 0
+source_tier: A
+consistency_flag: tension
+source_name: Innst. 93 S (2026–2027); votering_id 28943
+source_url: https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-093s/?all=true
+claim_confidence: dokumentert
+context_note: 'Kodet 0 (spenning): FrPs merknad støtter prinsipielt en offentlig
+  eid og drevet nasjonal skytjeneste, men partiet stemte mot forslag 1 og 3 av hensyn
+  til tidsplan og uavklarte jurisdiksjonsregler.'
+retrieved_at: '2026-12-12'

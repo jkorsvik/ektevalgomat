@@ -14,6 +14,7 @@ var crossDimension = map[string]string{
 	"ap[18]":  "datasentrenes styring ligger i Teknologisk kapasitet i programmet, men utsagn-11 regner det som Norsk handlefrihet",
 	"ap[19]":  "bredbånd ligger i Teknologisk kapasitet i programmet, men utsagn-61 regner støtten som Universell grunnmur",
 	"ap[27]":  "barnehageprisen ligger i Universell grunnmur i programmet, men utsagn-34 er Barns muligheter",
+	"h[9]":    "privatfinansiert kjernekraft ligger i Forvaltning av fellesskapets ressurser i programmet, men utsagn-06 spør om statlig kontroll, i Norsk handlefrihet",
 	"krf[5]":  "kjernekraft-eierskap ligger i Forvaltning av fellesskapets ressurser i programmet, men utsagn-06 spør om statlig kontroll, i Norsk handlefrihet",
 	"mdg[21]": "åpen kildekode ligger i Teknologisk kapasitet i programmet, men utsagn-23 regner det som Innovasjon / omstillingsevne",
 	"mdg[33]": "skolemåltidet ligger i Universell grunnmur i programmet, men utsagn-35 er Barns muligheter",
@@ -27,10 +28,9 @@ var crossDimension = map[string]string{
 // be a deliberate act, not a side effect of another edit.
 func TestEveryProgramLinkResolvesAndIsPlaced(t *testing.T) {
 	ds := Store
-	// PR-28 added 5 same-dimension programme links (frp[4], sp[6], sv[4],
-	// rodt[4], mdg[9] -> utsagn-07).
-	const wantLinks = 69
-	const wantPoints = 64
+	// PR-38 added 18 verbatim programme links across H, FrP, Sp, and KrF.
+	const wantLinks = 87
+	const wantPoints = 80
 
 	links, points := 0, 0
 	byStatement := map[string]int{}
@@ -65,8 +65,8 @@ func TestEveryProgramLinkResolvesAndIsPlaced(t *testing.T) {
 	if points != wantPoints {
 		t.Errorf("points carrying a link: got %d, want %d", points, wantPoints)
 	}
-	if len(byStatement) != 32 {
-		t.Errorf("statements reached by a link: got %d, want 32", len(byStatement))
+	if len(byStatement) != 37 {
+		t.Errorf("statements reached by a link: got %d, want 37", len(byStatement))
 	}
 	// The great majority of points must stay unlinked: the join is sparse
 	// on purpose, and a rule that linked everything would be inventing.

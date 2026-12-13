@@ -1,0 +1,23 @@
+id: ev-2026-12-11-ap-datasenterkonsesjon-votering
+statement_id: utsagn-11
+party_id: ap
+actor: Arbeiderpartiet (stortingsgruppen)
+date: '2026-12-11'
+evidence_type: voteringsspor
+evidence_class: fakta
+scan_summary: Ap stemte for komiteens tilråding IV i Innst. 99 L (2026–2027) om
+  å utrede en nasjonal konsesjonsordning for datasentre (votering 28902).
+claim_action: Votering_id 28902 på Innst. 99 L (2026–2027), tilråding IV (vedtatt
+  av Ap, FrP, H, SV, Sp, MDG og KrF mot Rødt og Venstre).
+verbatim_excerpt: Stortinget ber regjeringen utrede en nasjonal konsesjonsordning
+  for datasentre som skal bidra til kontrollert vekst og samfunnsnyttige datasentre
+status: forslag_vedtatt_stemte_for
+position: 2
+source_tier: A
+source_name: Innst. 99 L (2026–2027), tilråding IV; votering_id 28902
+source_url: https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-099l/?all=true
+claim_confidence: dokumentert
+context_note: 'Kodet +2: Aps regjering og komitémedlemmer var med på det brede datasenterforliket
+  i Innst. 99 L (tilråding IV, votering 28902), og statsråd Terje Aasland bekreftet
+  i debatten 11.12.2026 at regjeringen tar sikte på å innføre en konsesjonsordning.'
+retrieved_at: '2026-12-12'

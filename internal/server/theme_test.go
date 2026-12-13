@@ -72,8 +72,8 @@ func TestThemeBlockMarksTheLinkedPoints(t *testing.T) {
 			}
 		}
 	}
-	if covered != 32 {
-		t.Errorf("statements with a linked point: got %d, want 32", covered)
+	if covered != 37 {
+		t.Errorf("statements with a linked point: got %d, want 37", covered)
 	}
 }
 

@@ -1,0 +1,21 @@
+id: ev-2025-sp-nodnett-program
+statement_id: utsagn-60
+party_id: sp
+actor: Senterpartiet
+date: 2025 (landsmøtevedtatt stortingsprogram)
+evidence_type: partiprogram
+evidence_class: partiets_begrunnelse
+scan_summary: Senterpartiets stortingsvalgprogram 2025–2029 vil dekke frivillige
+  beredskapsorganisasjoners kostnader til nødnett.
+claim_action: Programpunkt under Beredskap (s. 15) krever at frivillige beredskapsorganisasjoners
+  kostnader til nødnett dekkes, uten å omtale kommunale brukere.
+verbatim_excerpt: Dekke frivillige beredskapsorganisasjoners kostnader til nødnett.
+status: programfestet
+position: 1
+source_tier: C
+source_name: Senterpartiets stortingsvalgprogram 2025–2029
+source_url: https://www.senterpartiet.no/politikk/_/attachment/inline/ea7e4063-1374-47bf-8b10-839bf68904c0:3c54bc9ec99b5e017f069f2312b3962bd934c78a/Senterpartiets%20stortingsvalgprogram%202025-2029%20bokm%C3%A5l%20i%20PDF.pdf
+claim_confidence: dokumentert
+context_note: 'Kodet +1: programmet dekker frivillige beredskapsorganisasjoners
+  kostnader til nødnett, men nevner ikke kommunale aktører. Ikke +2.'
+retrieved_at: '2026-12-12'

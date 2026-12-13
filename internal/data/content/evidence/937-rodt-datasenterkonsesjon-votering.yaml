@@ -1,0 +1,26 @@
+id: ev-2026-12-11-rodt-datasenterkonsesjon-votering
+statement_id: utsagn-11
+party_id: rodt
+actor: Rødt (stortingsgruppen)
+date: '2026-12-11'
+evidence_type: voteringsspor
+evidence_class: fakta
+scan_summary: Rødt fremmet og stemte for et nasjonalt konsesjonssystem for datasentre
+  (votering 28898 og 28908), og stemte mot flertallets utredningsvedtak (votering
+  28902) fordi det ikke gikk langt nok.
+claim_action: Votering_id 28898 (Innst. 99 L forslag 3/7, Rødt for sammen med SV
+  og MDG) og votering_id 28908 (Innst. 91 S, lovfestet konsesjonsplikt, Rødt for).
+verbatim_excerpt: Disse må inkludere et nasjonalt konsesjonssystem for store nye
+  forbrukere av kraft, og nye generelle kriterier for nettilknytning som tar utgangspunkt
+  i samfunnsnytte
+status: forslag_avvist_stemte_for
+position: 2
+source_tier: A
+source_name: Innst. 99 L (2026–2027), forslag 3 og 7; votering_id 28898
+source_url: https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-099l/?all=true
+claim_confidence: dokumentert
+context_note: 'Kodet +2: Rødt stemte for å opprette et nasjonalt konsesjonssystem
+  nå (votering 28898) og for lovfestet konsesjonsplikt (votering 28908), og stemte
+  mot tilråding IV (votering 28902) fordi Bjørnar Moxnes i debatten krevde umiddelbar
+  stans og dansk modell fremfor en treg utredning.'
+retrieved_at: '2026-12-12'

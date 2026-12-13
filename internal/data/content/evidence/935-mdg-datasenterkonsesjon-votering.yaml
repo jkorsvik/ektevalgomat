@@ -1,0 +1,22 @@
+id: ev-2026-12-11-mdg-datasenterkonsesjon-votering
+statement_id: utsagn-11
+party_id: mdg
+actor: Miljøpartiet De Grønne (stortingsgruppen)
+date: '2026-12-11'
+evidence_type: voteringsspor
+evidence_class: fakta
+scan_summary: MDG stemte for komiteens tilråding IV i Innst. 99 L (2026–2027) om
+  å utrede en nasjonal konsesjonsordning for datasentre (votering 28902).
+claim_action: Votering_id 28902 på Innst. 99 L (2026–2027), tilråding IV (vedtatt
+  av Ap, FrP, H, SV, Sp, MDG og KrF mot Rødt og Venstre).
+verbatim_excerpt: Stortinget ber regjeringen utrede en nasjonal konsesjonsordning
+  for datasentre som skal bidra til kontrollert vekst og samfunnsnyttige datasentre
+status: forslag_vedtatt_stemte_for
+position: 2
+source_tier: A
+source_name: Innst. 99 L (2026–2027), tilråding IV; votering_id 28902
+source_url: https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-099l/?all=true
+claim_confidence: dokumentert
+context_note: 'Kodet +2: MDG stemte både for skarpere konsesjonssystem (votering
+  28898) og for det vedtatte flertallsvedtaket (votering 28902).'
+retrieved_at: '2026-12-12'

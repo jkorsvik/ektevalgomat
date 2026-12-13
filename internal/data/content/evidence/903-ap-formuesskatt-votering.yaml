@@ -1,0 +1,26 @@
+id: ev-2025-12-18-ap-formuesskatt-votering
+statement_id: utsagn-52
+party_id: ap
+actor: Arbeiderpartiet (finanskomiteen og stortingsgruppen)
+date: '2025-12-18'
+evidence_type: voteringsspor
+evidence_class: fakta
+scan_summary: Ap fremmet flertallsinnstillingen i Innst. 3 S (2025–2026) og stemte
+  for budsjettvedtaket om trinnskatt og formuesskatt for 2026 (158,0 mrd. kr), mot
+  H/FrP/KrF/Vs skattekutt.
+claim_action: 'Votering_id 26617 på Innst. 3 S (2025–2026), kap. 5501 post 70 Trinnskatt
+  og formuesskatt mv. (158 017 000 000 kr): Ap stemte for å videreføre formuesskatten,
+  mens FrP, H, KrF og V stemte mot.'
+verbatim_excerpt: Komiteens tilråding fremmes av medlemmene i komiteen fra Arbeiderpartiet,
+  Sosialistisk Venstreparti, Senterpartiet, Rødt og Miljøpartiet De Grønne.
+status: forslag_vedtatt_stemte_for
+position: -1
+source_tier: A
+source_name: Innst. 3 S (2025–2026), kap. 5501 post 70; votering_id 26617
+source_url: https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2025-2026/inns-202526-003s/?all=true
+claim_confidence: dokumentert
+context_note: 'Kodet -1: vedtaket om kap. 5501 post 70 (158,0 mrd. kr) samler trinnskatt
+  og formuesskatt i én post, men bekrefter i handling at Ap videreførte formuesskatten
+  for 2026 (sats 1,0 og 1,1 pst.) mot høyresidens kuttforslag. Postbeløpet står
+  i innstillingens tabell og er gjengitt i handlingsbeskrivelsen.'
+retrieved_at: '2026-12-12'

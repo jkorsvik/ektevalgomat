@@ -36,8 +36,8 @@ points:
     quote: "Være positiv til at private aktører etablerer kjernekraft, men sikre at nasjonalt eierskap"
     where: "Forvalteransvaret tatt på alvor: Energi, s. 46"
     statements: ["utsagn-06", "utsagn-13"]
-    word_positions: {utsagn-13: 1}
-    word_position_note: "Programmet stiller seg positivt til at private aktører etablerer kjernekraft, samtidig som nasjonalt eierskap ivaretas."
+    word_positions: {utsagn-06: -1, utsagn-13: 1}
+    word_position_note: "Programmet stiller seg positivt til at private aktører etablerer kjernekraft (fremfor fullt statlig eierskap), samtidig som nasjonalt eierskap ivaretas."
     # begrunnelse: vil sikre nasjonalt eierskap til kjernekraft
   - dimension: "Forvaltning av fellesskapets ressurser / energi"
     topic: "Norsk eierskap til kritisk infrastruktur"
@@ -47,6 +47,14 @@ points:
     topic: "Vern mot oljeleting"
     quote: "Sikre varig vern mot oljeleting og petroleumsaktivitet i havområdene utenfor Lofoten,"
     where: "Forvalteransvaret tatt på alvor: Energi, s. 47"
+  - dimension: "Forvaltning av fellesskapets ressurser / energi"
+    topic: "Midlertidig forbud mot havbunnsmineraler"
+    quote: "Støtte et nasjonalt og globalt midlertidig forbud mot utvinning av havbunnsmineraler inntil det finnes tilstrekkelig kunnskap for å sikre at utvinningen kan skje uten skade på vitale verdier knyttet til naturmangfold og økosystemfunksjoner."
+    where: "Forvalteransvaret tatt på alvor: Mineraler, s. 73"
+    statements: ["utsagn-14", "utsagn-15"]
+    word_positions: {utsagn-14: -2, utsagn-15: 2}
+    word_position_note: "Programmet støtter uttrykkelig et nasjonalt og globalt midlertidig forbud mot utvinning av havbunnsmineraler inntil kunnskapsgrunnlaget er på plass."
+    # begrunnelse: støtter nasjonalt og globalt midlertidig forbud mot havbunnsmineraler
   - dimension: "Teknologisk kapasitet"
     topic: "Teknologikompetanse i forvaltningen"
     quote: "Styrke kompetansen på teknologisk utvikling og fremsyn i forvaltningen."
@@ -95,6 +103,14 @@ points:
     where: "Trygghet i hverdagen: Helse – Primærhelsetjenesten, s. 29"
     statements: ["utsagn-27"]
     # begrunnelse: vil sikre de prehospitale tjenestene over hele landet
+  - dimension: "Universell grunnmur"
+    topic: "Målrettet offentlig tannhelsetjeneste"
+    quote: "Sikre den offentlige tannhelsetjenesten tilstrekkelig finansiering for å ivareta de lovpålagte oppgavene de har, og legge til rette for godt samarbeid mellom privat og offentlig tannhelsetjeneste for å ivareta den øvrige befolkningens behov for tannhelsetjenester, herunder tannregulering. Det må særlig prioriteres at økonomisk og sosialt vanskeligstilte har tilgang til nødvendig tannbehandling."
+    where: "Trygghet i hverdagen: Tannhelse, s. 31"
+    statements: ["utsagn-25"]
+    word_positions: {utsagn-25: 2}
+    word_position_note: "Programmet prioriterer at økonomisk og sosialt vanskeligstilte får nødvendig tannbehandling og samarbeid mellom offentlig og privat tannhelsetjeneste."
+    # begrunnelse: vil prioritere offentlig tannhelse til vanskeligstilte og samarbeid med private
   - dimension: "Barns muligheter"
     topic: "God start uavhengig av økonomi og bakgrunn"
     quote: "Gi alle barn og unge en god start på livet, uavhengig av økonomi, bakgrunn og"

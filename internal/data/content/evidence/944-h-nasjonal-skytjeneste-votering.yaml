@@ -1,0 +1,22 @@
+id: ev-2026-12-11-h-nasjonal-skytjeneste-votering
+statement_id: utsagn-19
+party_id: h
+actor: Høyre (stortingsgruppen)
+date: '2026-12-11'
+evidence_type: voteringsspor
+evidence_class: fakta
+scan_summary: H stemte mot SV, Sp og Rødts forslag om nasjonal skytjeneste i helsesektoren
+  i Innst. 93 S (2026–2027), votering 28943.
+claim_action: Votering_id 28943 på Innst. 93 S (2026–2027), forslag 1 og 3 (avvist).
+verbatim_excerpt: Stortinget ber regjeringen prioritere arbeidet med en nasjonal
+  skytjeneste innen utgangen av 2027 og sikre at helsetjenesten er en del av dette
+  arbeidet.
+status: forslag_avvist_stemte_mot
+position: 1
+source_tier: A
+source_name: Innst. 93 S (2026–2027), forslag 1 og 3; votering_id 28943
+source_url: https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-093s/?all=true
+claim_confidence: dokumentert
+context_note: 'Kodet +1: H stemte mot forslaget om å prioritere en egen nasjonal
+  skytjeneste under norsk jurisdiksjon i votering 28943.'
+retrieved_at: '2026-12-12'

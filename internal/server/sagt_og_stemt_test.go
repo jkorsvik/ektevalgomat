@@ -853,3 +853,55 @@ func TestSagtStemtCoversDecember2026FinansdebattenAndPressSymmetrically(t *testi
 		}
 	}
 }
+
+func TestSagtStemtAndGapClosurePR38(t *testing.T) {
+	vm := buildSagtStemtView(data.Store, SnapshotDate)
+	for _, ps := range vm.PartySummaries {
+		coded := ps.Ulik + ps.Samme
+		if ps.Total < 10 {
+			t.Errorf("party %s (%s) has %d /sagt-og-stemt rows, want >= 10", ps.ID, ps.Short, ps.Total)
+		}
+		if coded < 6 {
+			t.Errorf("party %s (%s) has %d coded /sagt-og-stemt rows, want >= 6", ps.ID, ps.Short, coded)
+		}
+	}
+
+	// Verify specific newly coded programme-vs-vote rows across H, FrP, Sp, KrF.
+	rowByKey := map[string]sagtStemtRow{}
+	for _, r := range vm.Rows {
+		rowByKey[r.StatementID+":"+r.PartyID] = r
+	}
+	for _, tc := range []struct {
+		key        string
+		wantStatus string
+	}{
+		{"utsagn-06:krf", sagtStemtStatusSamme},
+		{"utsagn-14:h", sagtStemtStatusSamme},
+		{"utsagn-15:krf", sagtStemtStatusSamme},
+		{"utsagn-16:frp", sagtStemtStatusSamme},
+		{"utsagn-17:sp", sagtStemtStatusUlik},
+		{"utsagn-38:sp", sagtStemtStatusUlik},
+	} {
+		row, ok := rowByKey[tc.key]
+		if !ok {
+			t.Errorf("missing expected /sagt-og-stemt row %s", tc.key)
+			continue
+		}
+		if row.Status != tc.wantStatus {
+			t.Errorf("%s status = %q, want %q", tc.key, row.Status, tc.wantStatus)
+		}
+	}
+
+	// Verify /utsagn/60 and /utsagn/61 render non-empty party positions without leaks.
+	srv := newTestServer()
+	for _, path := range []string{"/utsagn/11", "/utsagn/19", "/utsagn/23", "/utsagn/60", "/utsagn/61"} {
+		body := bodyOf(t, srv, path)
+		if !strings.Contains(body, `class="card party-card"`) {
+			t.Errorf("%s missing party cards", path)
+		}
+		stripped := regexp.MustCompile(`href='https://github\.com[^']*'`).ReplaceAllString(body, "")
+		if m := regexp.MustCompile(`\bev-\d{4}-`).FindString(stripped); m != "" {
+			t.Errorf("%s leaked raw evidence ID prefix %q", path, m)
+		}
+	}
+}

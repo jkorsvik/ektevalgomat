@@ -96,7 +96,7 @@ func TestOGSideCardsAllEditorialSlugs(t *testing.T) {
 	slugs := []string{
 		"sammenlign", "sagt-og-stemt", "folg-pengene", "budsjett", "penger", "personer",
 		"partier", "metode", "data", "resultat", "utforsk", "kart",
-		"stemmer", "tidslinje", "rommet", "makt", "eierskap", "bidra", "om",
+		"stemmer", "tidslinje", "rommet", "makt", "eierskap", "bidra", "om", "na",
 	}
 	seenETags := map[string]string{}
 	for _, slug := range slugs {
@@ -119,6 +119,35 @@ func TestOGSideCardsAllEditorialSlugs(t *testing.T) {
 			t.Errorf("GET %s produced identical PNG ETag as %s", path, prev)
 		}
 		seenETags[etag] = path
+	}
+}
+
+func TestOGNaCardPNG(t *testing.T) {
+	h := New(slog.New(slog.NewTextHandler(io.Discard, nil)))
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/og/na.png", nil))
+
+	if w.Code != http.StatusOK {
+		t.Fatalf("GET /og/na.png status = %d, want 200", w.Code)
+	}
+	if ct := w.Header().Get("Content-Type"); ct != "image/png" {
+		t.Errorf("Content-Type = %q, want image/png", ct)
+	}
+	if cc := w.Header().Get("Cache-Control"); cc != "public, max-age=86400" {
+		t.Errorf("Cache-Control = %q, want public, max-age=86400", cc)
+	}
+	etag := w.Header().Get("ETag")
+	if etag == "" {
+		t.Error("missing ETag header on /og/na.png")
+	}
+	decodeAndCheckOGPNG(t, "/og/na.png", w.Body.Bytes())
+
+	req304 := httptest.NewRequest(http.MethodGet, "/og/na.png", nil)
+	req304.Header.Set("If-None-Match", etag)
+	w304 := httptest.NewRecorder()
+	h.ServeHTTP(w304, req304)
+	if w304.Code != http.StatusNotModified {
+		t.Errorf("conditional GET /og/na.png status = %d, want 304", w304.Code)
 	}
 }
 
@@ -285,6 +314,7 @@ func TestOGMetaTagsWiredOnEveryPublicPage(t *testing.T) {
 		{"/eierskap", siteBase + "/og/side/eierskap.png"},
 		{"/bidra", siteBase + "/og/side/bidra.png"},
 		{"/om", siteBase + "/og/side/om.png"},
+		{"/na", siteBase + "/og/na.png"},
 		{"/utsagn/1", siteBase + "/og/utsagn/1.png"},
 		{"/utsagn/52", siteBase + "/og/utsagn/52.png"},
 		{"/parti/ap", siteBase + "/og/parti/ap.png"},

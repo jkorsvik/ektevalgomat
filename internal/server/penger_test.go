@@ -298,3 +298,75 @@ func TestPengerExploreContractReflectsStatutoryDonorsAndRemainingGap(t *testing.
 		}
 	}
 }
+
+func TestPengerSSBSubtypesLevelTotalsMultiPartyAndHearingOverlaps(t *testing.T) {
+	raw := getPenger(t)
+	body := squash(raw)
+
+	// 1. SSB 11233 contribution subtypes for 2025 across all 9 parties.
+	for _, want := range []string{
+		"Bidrag etter givertype i SSB-regnskapet",
+		"Privatpersoner",
+		"Kommersielle foretak",
+		"Arbeidslivsorganisasjoner",
+		"Andre organisasjoner",
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/penger missing SSB subtype heading/column %q", want)
+		}
+	}
+	for _, p := range data.Store.Parties {
+		sub, ok := data.SSBContributionSubtypes(p.ID, "2025")
+		if !ok || sub.FromCompanies == nil || sub.FromWorkerOrgs == nil || sub.FromPrivatePersons == nil {
+			t.Fatalf("missing 2025 SSBContributionSubtypes for %s", p.ID)
+		}
+		if !strings.Contains(raw, nok(*sub.FromPrivatePersons)) {
+			t.Errorf("/penger missing 2025 private persons contribution %s for %s", nok(*sub.FromPrivatePersons), p.ID)
+		}
+		if !strings.Contains(raw, nok(*sub.FromCompanies)) {
+			t.Errorf("/penger missing 2025 commercial companies contribution %s for %s", nok(*sub.FromCompanies), p.ID)
+		}
+	}
+
+	// 2. Central vs regional/local/youth totals (2025 & 2024).
+	for _, want := range []string{
+		"Sentralledd mot fylkes-, lokal- og ungdomslag",
+		"27,2 %",
+		"28,4 %",
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/penger missing level breakdown datum %q", want)
+		}
+	}
+	for _, wantAmt := range []int64{125089687, 46736397, 171826084, 74919513, 29688796, 104608309} {
+		if !strings.Contains(raw, nok(wantAmt)) {
+			t.Errorf("/penger missing register level total %s", nok(wantAmt))
+		}
+	}
+
+	// 3. Multi-party donors (2024–2025).
+	for _, want := range []string{
+		"Givere som støtter flere partier (2024–2025)",
+		"Kistefos AS",
+		"Canica AS",
+		"Sundt AS",
+		"Landsorganisasjonen i Norge",
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/penger missing multi-party donor datum %q", want)
+		}
+	}
+
+	// 4. Donor-hearing overlaps with central vs youth/local distinction and InfluenceDisclaimer.
+	for _, want := range []string{
+		"Givere som også deltar i Stortingets åpne høringer",
+		"Landsrådet for Norges Barne- og Ungdomsorganisasjoner",
+		"Fagforbundet",
+		"Fellesforbundet",
+		data.InfluenceDisclaimer,
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/penger missing donor-hearing overlap datum %q", want)
+		}
+	}
+}

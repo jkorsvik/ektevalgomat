@@ -68,6 +68,15 @@ var ogSiteCard = ogCardSpec{
 	Alt:         "Ekte valgomat — hvert partistandpunkt har en primærkilde",
 }
 
+var ogNaCard = ogCardSpec{
+	Kicker:      "STORTINGET NÅ · 2026–2027",
+	Headline:    "Hva skjer nå på Stortinget",
+	Subtitle:    "Siste delte voteringer, partiavvik, forslag, skriftlige spørsmål, Riksrevisjonen og vervregisteret.",
+	AccentStrip: ogBrandAccent,
+	AccentText:  ogBrandAccent,
+	Alt:         "Hva skjer nå på Stortinget — voteringer, partiavvik, forslag, revisjon og verv på Ekte valgomat",
+}
+
 // ogSideCards defines the allowlisted editorial preview cards served at
 // /og/side/{slug}.png and referenced by pageMeta. Unknown slugs return 404.
 var ogSideCards = map[string]ogCardSpec{
@@ -223,6 +232,7 @@ var ogSideCards = map[string]ogCardSpec{
 		AccentText:  ogBrandAccent,
 		Alt:         "Om Ekte valgomat — hvorfor prosjektet finnes og hva som er bygget",
 	},
+	"na": ogNaCard,
 }
 
 const maxOGCacheEntries = 512
@@ -321,6 +331,10 @@ func (a ogPNGAsset) serve(w http.ResponseWriter, r *http.Request) {
 
 func (s *ogStore) handleSite(w http.ResponseWriter, r *http.Request) {
 	s.getOrRender("site", ogSiteCard).serve(w, r)
+}
+
+func (s *ogStore) handleNa(w http.ResponseWriter, r *http.Request) {
+	s.getOrRender("na", ogNaCard).serve(w, r)
 }
 
 func (s *ogStore) handleSide(w http.ResponseWriter, r *http.Request) {

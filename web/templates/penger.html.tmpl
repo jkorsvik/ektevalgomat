@@ -123,6 +123,41 @@
     </table>
   </div>
 
+  <h3>Bidrag etter givertype i SSB-regnskapet, {{.LatestYear}}</h3>
+  <p class="prose-lede">
+    SSB tabell {{.Table}} fordeler partiets bokførte bidrag ({{.LatestYear}}, i hele kroner)
+    på privatpersoner, kommersielle foretak, arbeidslivsorganisasjoner, andre organisasjoner
+    og ukategoriserte givere.
+  </p>
+  <div class="table-scroll">
+    <table class="data-table donor-table">
+      <thead>
+        <tr>
+          <th>Parti</th>
+          <th class="num-col">Privatpersoner</th>
+          <th class="num-col">Kommersielle foretak</th>
+          <th class="num-col">Arbeidslivsorganisasjoner</th>
+          <th class="num-col">Andre organisasjoner</th>
+          <th class="num-col">Ukategoriserte</th>
+          <th class="num-col">Bidrag i alt</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .SSBSubtypes}}
+        <tr>
+          <th title="{{.Name}}"><span class="party-tag"><span class="rom-dot rom-dot-{{.ID}}"></span>{{.Short}}</span></th>
+          <td class="num-col">{{if .HasPrivate}}{{.PrivatePersons}}{{else}}<span class="muted">–</span>{{end}}</td>
+          <td class="num-col">{{if .HasCompanies}}{{.Companies}}{{else}}<span class="muted">–</span>{{end}}</td>
+          <td class="num-col">{{if .HasWorkerOrgs}}{{.WorkerOrgs}}{{else}}<span class="muted">–</span>{{end}}</td>
+          <td class="num-col">{{if .HasOtherOrgs}}{{.OtherOrgs}}{{else}}<span class="muted">–</span>{{end}}</td>
+          <td class="num-col">{{if .HasUncat}}{{.Uncategorised}}{{else}}<span class="muted">–</span>{{end}}</td>
+          <td class="num-col"><strong>{{if .HasTotal}}{{.Total}}{{else}}<span class="muted">–</span>{{end}}</strong></td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+
   <h3>Bidrag registrert etter partiloven</h3>
   <p class="prose-lede">
     Den andre pengekilden: {{.RegisterName}}, hentet {{.RegisterRetrieved}}.
@@ -154,6 +189,86 @@
       </tbody>
     </table>
   </div>
+
+  <h3>Sentralledd mot fylkes-, lokal- og ungdomslag ({{.RegisterYear}} og 2024)</h3>
+  <p class="prose-lede">
+    Registeret skiller mellom bidrag til partiets sentralledd (<em>Sentral partiorganisasjon</em>)
+    og bidrag til fylkeslag, kommunepartier og ungdomsorganisasjoner. I {{.RegisterYear}} utgjorde
+    bidragene til fylkes-, lokal- og ungdomsledd <strong>{{.LevelSum2025.RegionalLocalKr}} kr</strong>
+    ({{.LevelSum2025.LocalSharePct}} % av alle registrerte bidrag til de ni partiene).
+  </p>
+  <div class="table-scroll">
+    <table class="data-table donor-table">
+      <thead>
+        <tr>
+          <th>Parti ({{.RegisterYear}})</th>
+          <th class="num-col">Sentralledd (kr)</th>
+          <th class="num-col">Fylkes-/lokal-/ungdomslag (kr)</th>
+          <th class="num-col">Lokal andel</th>
+          <th class="num-col">Alle ledd i alt (kr)</th>
+          <th class="num-col">Bidrag</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .LevelTotals2025}}
+        <tr>
+          <th title="{{.Name}}"><span class="party-tag"><span class="rom-dot rom-dot-{{.ID}}"></span>{{.Short}}</span></th>
+          <td class="num-col">{{.CentralKr}}</td>
+          <td class="num-col">{{.RegionalLocalKr}}</td>
+          <td class="num-col">{{.LocalSharePct}} %</td>
+          <td class="num-col"><strong>{{.AllLevelKr}}</strong></td>
+          <td class="num-col">{{.DonorCount}}</td>
+        </tr>
+        {{end}}
+        <tr>
+          <th title="{{.LevelSum2025.Name}}">{{.LevelSum2025.Short}}</th>
+          <td class="num-col"><strong>{{.LevelSum2025.CentralKr}}</strong></td>
+          <td class="num-col"><strong>{{.LevelSum2025.RegionalLocalKr}}</strong></td>
+          <td class="num-col"><strong>{{.LevelSum2025.LocalSharePct}} %</strong></td>
+          <td class="num-col"><strong>{{.LevelSum2025.AllLevelKr}}</strong></td>
+          <td class="num-col"><strong>{{.LevelSum2025.DonorCount}}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details class="donor-year-details">
+    <summary>Sentralledd mot fylkes-, lokal- og ungdomslag i 2024 ({{.LevelSum2024.AllLevelKr}} kr i alt · {{.LevelSum2024.LocalSharePct}} % lokalt/ungdom)</summary>
+    <div class="table-scroll">
+      <table class="data-table donor-table">
+        <thead>
+          <tr>
+            <th>Parti (2024)</th>
+            <th class="num-col">Sentralledd (kr)</th>
+            <th class="num-col">Fylkes-/lokal-/ungdomslag (kr)</th>
+            <th class="num-col">Lokal andel</th>
+            <th class="num-col">Alle ledd i alt (kr)</th>
+            <th class="num-col">Bidrag</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .LevelTotals2024}}
+          <tr>
+            <th title="{{.Name}}"><span class="party-tag"><span class="rom-dot rom-dot-{{.ID}}"></span>{{.Short}}</span></th>
+            <td class="num-col">{{.CentralKr}}</td>
+            <td class="num-col">{{.RegionalLocalKr}}</td>
+            <td class="num-col">{{.LocalSharePct}} %</td>
+            <td class="num-col"><strong>{{.AllLevelKr}}</strong></td>
+            <td class="num-col">{{.DonorCount}}</td>
+          </tr>
+          {{end}}
+          <tr>
+            <th title="{{.LevelSum2024.Name}}">{{.LevelSum2024.Short}}</th>
+            <td class="num-col"><strong>{{.LevelSum2024.CentralKr}}</strong></td>
+            <td class="num-col"><strong>{{.LevelSum2024.RegionalLocalKr}}</strong></td>
+            <td class="num-col"><strong>{{.LevelSum2024.LocalSharePct}} %</strong></td>
+            <td class="num-col"><strong>{{.LevelSum2024.AllLevelKr}}</strong></td>
+            <td class="num-col"><strong>{{.LevelSum2024.DonorCount}}</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
 
   <h3 id="givere">Største registrerte givere til sentralleddet (Partiloven)</h3>
   <p class="prose-lede">
@@ -239,6 +354,144 @@
       </table>
     </div>
   </details>
+
+  <h3>Givere som støtter flere partier (2024–2025)</h3>
+  <p class="prose-lede">
+    Enkelte givere har rapportert lovpålagte bidrag til to eller flere partier i 2024–2025.
+    Hovedtabellen under viser de 15 største giverne til partienes <strong>sentralledd</strong>
+    (av {{.MultiPartyCentralCnt}} flerparti-givere på sentralt nivå); alle ledd inkludert
+    fylkes-, lokal- og ungdomslag ligger i utfoldingen under.
+  </p>
+  <div class="table-scroll">
+    <table class="data-table donor-table">
+      <thead>
+        <tr>
+          <th>Giver (sentralledd 2024–2025)</th>
+          <th>Partier og beløp</th>
+          <th>År</th>
+          <th class="num-col">Sum (kr)</th>
+          <th>Omfang</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .MultiPartyCentralTop}}
+        <tr>
+          <th>{{.DonorName}}</th>
+          <td>
+            {{range $i, $p := .Parties}}{{if $i}}, {{end}}<span class="party-tag"><span class="rom-dot rom-dot-{{$p.ID}}"></span>{{$p.Short}}</span> ({{$p.AmountKr}} kr){{end}}
+          </td>
+          <td class="date-cell">{{.Years}}</td>
+          <td class="num-col"><strong>{{.TotalKr}}</strong></td>
+          <td><span class="kart-bar" aria-hidden="true"><span class="kart-bar-fill {{.BarClass}}"></span></span></td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+
+  <details class="donor-year-details">
+    <summary>Alle {{.MultiPartyCentralCnt}} givere som støttet flere partiers sentralledd (2024–2025)</summary>
+    <div class="table-scroll">
+      <table class="data-table donor-table">
+        <thead>
+          <tr>
+            <th>Giver (sentralledd)</th>
+            <th>Partier og beløp</th>
+            <th>År</th>
+            <th class="num-col">Sum (kr)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .MultiPartyCentralAll}}
+          <tr>
+            <th>{{.DonorName}}</th>
+            <td>
+              {{range $i, $p := .Parties}}{{if $i}}, {{end}}<span class="party-tag"><span class="rom-dot rom-dot-{{$p.ID}}"></span>{{$p.Short}}</span> ({{$p.AmountKr}} kr){{end}}
+            </td>
+            <td class="date-cell">{{.Years}}</td>
+            <td class="num-col">{{.TotalKr}}</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="donor-year-details">
+    <summary>Alle {{.MultiPartyAllLevelCnt}} givere på tvers av alle partiledd inkl. fylkes-, lokal- og ungdomslag (2024–2025)</summary>
+    <p class="vote-note">
+      Merk at alle partiledd inkluderer lovpålagte overføringer til ungdomsorganisasjoner (f.eks. fra LNU /
+      Landsrådet for Norges Barne- og Ungdomsorganisasjoner) samt fylkes- og kommunepartier.
+    </p>
+    <div class="table-scroll">
+      <table class="data-table donor-table">
+        <thead>
+          <tr>
+            <th>Giver (alle ledd)</th>
+            <th>Partier og beløp</th>
+            <th>År</th>
+            <th class="num-col">Sum (kr)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .MultiPartyAllLevel}}
+          <tr>
+            <th>{{.DonorName}}</th>
+            <td>
+              {{range $i, $p := .Parties}}{{if $i}}, {{end}}<span class="party-tag"><span class="rom-dot rom-dot-{{$p.ID}}"></span>{{$p.Short}}</span> ({{$p.AmountKr}} kr){{end}}
+            </td>
+            <td class="date-cell">{{.Years}}</td>
+            <td class="num-col">{{.TotalKr}}</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <h3>Givere som også deltar i Stortingets åpne høringer</h3>
+  <p class="prose-lede">{{.InfluenceDisclaimer}}</p>
+  <p class="vote-note">
+    Tabellen kobler navngitte givere i Partiloven-registeret (2024–2025, alle partiledd) mot
+    registrerte høringsdeltakere i Stortingets komitéhøringer (2026–2027), med tydelig skille mellom
+    bidrag til sentralleddet og midler til fylkes-, lokal- eller ungdomslag (f.eks. LNU-tilskudd til ungdomspartier).
+  </p>
+  <div class="table-scroll">
+    <table class="data-table donor-table">
+      <thead>
+        <tr>
+          <th>Organisasjon</th>
+          <th>Partibidrag 2024–2025 (sentralt vs lokalt/ungdom)</th>
+          <th class="num-col">Høringer</th>
+          <th class="num-col">Muntlig</th>
+          <th class="num-col">Skriftlig</th>
+          <th>Komiteer</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .DonorHearingOverlaps}}
+        <tr>
+          <th>{{.OrgName}}</th>
+          <td>
+            <strong>{{.TotalDonatedKr}} kr</strong> samlet ({{.DonorYears}})
+            {{if .OnlyLocal}}
+            <br><span class="role-org">Kun fylkes-/lokal-/ungdomslag: {{.RegionalLocalKr}} kr (0 kr til sentralledd)</span>
+            {{else if .IncludesLocal}}
+            <br><span class="role-org">Sentralledd: {{.CentralDonatedKr}} kr · Fylkes-/lokal-/ungdomslag: {{.RegionalLocalKr}} kr</span>
+            {{else}}
+            <br><span class="role-org">Kun sentralledd ({{.CentralDonatedKr}} kr)</span>
+            {{end}}
+            <br><span class="role-org">{{range $i, $dp := .DonorParties}}{{if $i}}, {{end}}{{$dp.Short}}: {{$dp.AmountKr}} kr{{end}}</span>
+          </td>
+          <td class="num-col">{{.HearingCount}}</td>
+          <td class="num-col">{{.OralCount}}</td>
+          <td class="num-col">{{.WrittenCount}}</td>
+          <td>{{.Committees}}</td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
 
   <h3>Hva kilden ikke sier</h3>
   <p class="prose-lede">

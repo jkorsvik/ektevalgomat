@@ -727,6 +727,7 @@ func New(logger *slog.Logger) http.Handler {
 	folgPengeneTmpl := page("folg_pengene.html.tmpl")
 	sagtStemtTmpl := page("sagt_og_stemt.html.tmpl")
 	sammenlignTmpl := page("sammenlign.html.tmpl")
+	naTmpl := page("na.html.tmpl")
 	notFoundTmpl := page("notfound.html.tmpl")
 
 	renderNotFound := func(w http.ResponseWriter, r *http.Request) {
@@ -766,6 +767,7 @@ func New(logger *slog.Logger) http.Handler {
 	mux.Handle("GET /static/", cacheStatic(http.FileServerFS(web.Static)))
 
 	mux.HandleFunc("GET /og/site.png", state.og.handleSite)
+	mux.HandleFunc("GET /og/na.png", state.og.handleNa)
 	mux.HandleFunc("GET /og/side/{file}", state.og.handleSide)
 	mux.HandleFunc("GET /og/utsagn/{file}", state.og.handleStatement)
 	mux.HandleFunc("GET /og/parti/{file}", state.og.handleParty)
@@ -983,6 +985,11 @@ func New(logger *slog.Logger) http.Handler {
 		renderHTML(w, logger, "makt", maktTmpl, state.maktVM)
 	})
 
+	// Current-session 2026-2027 parliamentary activity feed; precomputed once at startup.
+	mux.HandleFunc("GET /na", func(w http.ResponseWriter, r *http.Request) {
+		renderHTML(w, logger, "na", naTmpl, state.naVM)
+	})
+
 	mux.HandleFunc("GET /budsjett", func(w http.ResponseWriter, r *http.Request) {
 		view, ok := buildBudgetView(ds, "budsjett-2027")
 		if !ok {
@@ -1160,6 +1167,7 @@ type startupState struct {
 	pengerVM      pengerView
 	eierskapVM    eierskapView
 	maktVM        maktView
+	naVM          naView
 	yearVM        yearView
 	folgPengeneVM folgPengeneView
 	sagtStemtVM   sagtStemtView
@@ -1192,6 +1200,7 @@ func initStartupState(ds *data.Dataset) *startupState {
 			pengerVM:      buildPengerView(ds, SnapshotDate),
 			eierskapVM:    buildEierskapView(SnapshotDate),
 			maktVM:        buildMaktView(SnapshotDate),
+			naVM:          buildNaView(ds, SnapshotDate),
 			yearVM:        buildYearView(SnapshotDate),
 			folgPengeneVM: buildFolgPengeneView(ds, SnapshotDate),
 			sagtStemtVM:   buildSagtStemtView(ds, SnapshotDate),

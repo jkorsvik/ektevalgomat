@@ -69,8 +69,8 @@ var exploreGroupDefinitions = []struct {
 	{
 		ID:          "handling",
 		Title:       "Hva gjør de, og hvem bestemmer?",
-		Description: "Se hvem som stemmer sammen, hvilke verv representantene har, og hvor den formelle makten sitter.",
-		Hrefs:       []string{"/stemmer", "/personer", "/makt"},
+		Description: "Se hva som skjer nå på Stortinget, hvem som stemmer sammen, hvilke verv representantene har, og hvor den formelle makten sitter.",
+		Hrefs:       []string{"/na", "/stemmer", "/personer", "/makt"},
 	},
 	{
 		ID:          "ressurser",

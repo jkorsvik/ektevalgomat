@@ -40,12 +40,49 @@ type personCommitteeView struct {
 
 type personProposalView struct {
 	ID            string
+	Session       string
 	Reference     string
 	Title         string
 	Committee     string
 	Subjects      string
 	ProposerCount int
 	URL           string
+}
+
+type personDeviationView struct {
+	VoteringID     int
+	Date           string
+	VoteLabel      string
+	PartyLineLabel string
+	Forslag        string
+	SakID          string
+	SakURL         string
+}
+
+type personCrossDonorParty struct {
+	PartyID          string
+	PartyShort       string
+	TotalKr          string
+	CentralKr        string
+	RegionalLocalKr  string
+	HasRegionalLocal bool
+}
+
+type personCrossMatchView struct {
+	RoleLabel            string
+	Post                 string
+	OrgName              string
+	MatchedDonor         bool
+	DonorParties         []personCrossDonorParty
+	TotalDonatedKr       string
+	DonorYears           string
+	MatchedHearing       bool
+	HearingCount         int
+	WrittenCount         int
+	OralCount            int
+	CommitteesText       string
+	SharedCommitteesText string
+	SameCommittee        bool
 }
 
 type personQuestionView struct {
@@ -110,17 +147,24 @@ type personDetailView struct {
 	HearingSession    string
 	HearingCoverage   string
 
-	HasVotes      bool
-	VoteSentence  string
-	VotedText     string
-	DivisionsText string
-	ForText       string
-	MotText       string
-	DeviationText string
-	SessionsText  string
-	VoteCoverage  string
+	CrossMatches        []personCrossMatchView
+	InfluenceDisclaimer string
+
+	HasVotes                 bool
+	VoteSentence             string
+	VotedText                string
+	DivisionsText            string
+	ForText                  string
+	MotText                  string
+	DeviationText            string
+	HistoricalDeviationCount int
+	RecentDeviations         []personDeviationView
+	SessionsText             string
+	VoteCoverage             string
 
 	ProposalSession       string
+	ProposalSessionsText  string
+	ProposalSessionsShort string
 	Proposals             []personProposalView
 	QuestionSession       string
 	QuestionsVisible      []personQuestionView
@@ -372,12 +416,58 @@ func buildPersonDetailView(ds *data.Dataset, p data.Person, snapshotDate string)
 		thousands(hs.HearingsHTTP500NoData),
 	)
 
-	// Section 2: roll-call votes.
+	// Cross-register overlaps (verv/selskapsinteresser ∩ Partiloven donors ∩ Stortinget hearings).
+	commNames := committeeNameMap()
+	joinCommittees := func(ids []string) string {
+		names := make([]string, 0, len(ids))
+		for _, id := range ids {
+			if n, ok := commNames[id]; ok && n != "" {
+				names = append(names, n)
+			} else {
+				names = append(names, id)
+			}
+		}
+		return strings.Join(names, ", ")
+	}
+	rawMatches := data.PersonCrossRegisterMatches(p.ID)
+	crossMatches := make([]personCrossMatchView, 0, len(rawMatches))
+	for _, m := range rawMatches {
+		donorParties := make([]personCrossDonorParty, 0, len(m.DonorParties))
+		for _, dp := range m.DonorParties {
+			donorParties = append(donorParties, personCrossDonorParty{
+				PartyID:          dp.PartyID,
+				PartyShort:       partyShortLabel(ds, dp.PartyID),
+				TotalKr:          nok(dp.Amount),
+				CentralKr:        nok(dp.CentralAmount),
+				RegionalLocalKr:  nok(dp.RegionalLocalAmount),
+				HasRegionalLocal: dp.RegionalLocalAmount > 0,
+			})
+		}
+		crossMatches = append(crossMatches, personCrossMatchView{
+			RoleLabel:            roleLabel(m.Role),
+			Post:                 m.Post,
+			OrgName:              m.OrgName,
+			MatchedDonor:         m.MatchedDonor,
+			DonorParties:         donorParties,
+			TotalDonatedKr:       nok(m.TotalDonated),
+			DonorYears:           strings.Join(m.DonorYears, ", "),
+			MatchedHearing:       m.MatchedHearing,
+			HearingCount:         m.HearingCount,
+			WrittenCount:         m.WrittenCount,
+			OralCount:            m.OralCount,
+			CommitteesText:       joinCommittees(m.Committees),
+			SharedCommitteesText: joinCommittees(m.SharedCommittees),
+			SameCommittee:        m.SameCommittee,
+		})
+	}
+
+	// Section 2: roll-call votes and 2026-2027 party-line deviations.
 	pv, hasVoteRec := data.PersonVotesFor(p.ID)
 	hasVotes := hasVoteRec && pv.Voted > 0
 	voteHeadline := "Ingen registrert"
 	voteSent := ""
 	votedText, divisionsText, forText, motText, deviationText, sessionsText := "", "", "", "", "", ""
+	var recentDevs []personDeviationView
 	if hasVotes {
 		voteHeadline = fmt.Sprintf("%s av %s", thousands(pv.Voted), thousands(pv.Divisions))
 		voteSent = voteSentence(pv.Voted, pv.Divisions, pv.Deviation)
@@ -387,14 +477,47 @@ func buildPersonDetailView(ds *data.Dataset, p data.Person, snapshotDate string)
 		motText = thousands(pv.Mot)
 		deviationText = thousands(pv.Deviation)
 		sessionsText = strings.Join(pv.Sessions, ", ")
+
+		sortedDevs := append([]data.PersonVoteDeviation(nil), pv.RecentDeviations...)
+		sort.SliceStable(sortedDevs, func(i, j int) bool {
+			if sortedDevs[i].Date != sortedDevs[j].Date {
+				return sortedDevs[i].Date > sortedDevs[j].Date
+			}
+			return sortedDevs[i].VoteringID > sortedDevs[j].VoteringID
+		})
+		for _, d := range sortedDevs {
+			sakURL := ""
+			if d.SakID != "" {
+				sakURL = "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=" + url.QueryEscape(d.SakID)
+			}
+			recentDevs = append(recentDevs, personDeviationView{
+				VoteringID:     d.VoteringID,
+				Date:           dateNO(d.Date),
+				VoteLabel:      "Stemte " + d.Vote,
+				PartyLineLabel: "Partilinje " + d.PartyLine,
+				Forslag:        cleanProposalText(d.Forslag),
+				SakID:          d.SakID,
+				SakURL:         sakURL,
+			})
+		}
 	}
 
 	// Section 3: proposals and written questions.
+	propSessions := data.ProposalSessions()
+	propSessionsShort := joinNorwegianList(propSessions)
+	propSessionsText := "sesjonen " + data.ProposalSession()
+	if len(propSessions) > 1 {
+		propSessionsText = "sesjonene " + propSessionsShort
+	} else if len(propSessions) == 1 {
+		propSessionsText = "sesjonen " + propSessions[0]
+	}
+
 	rawProps := data.ProposalsForPerson(p.ID)
 	proposals := make([]personProposalView, 0, len(rawProps))
 	for _, pr := range rawProps {
 		proposals = append(proposals, personProposalView{
 			ID:            pr.ID,
+			Session:       pr.Session,
 			Reference:     pr.Reference,
 			Title:         pr.Title,
 			Committee:     pr.Committee,
@@ -483,55 +606,61 @@ func buildPersonDetailView(ds *data.Dataset, p data.Person, snapshotDate string)
 	partner, _ := ds.Party(partnerID)
 
 	return personDetailView{
-		Meta:                  personMeta(p, party, county),
-		SnapshotDate:          snapshotDate,
-		RegisterDate:          data.VervSnapshotDate(),
-		Session:               data.StortingSession(),
-		PersonID:              p.ID,
-		DisplayName:           displayName,
-		RegisterName:          p.Name,
-		Party:                 party,
-		County:                county,
-		Deputy:                deputy,
-		SeatBadge:             seatBadge,
-		GovernmentRoles:       govBadges,
-		HasActiveGov:          hasActiveGov,
-		RoleCount:             len(roles),
-		VervCount:             vervCount,
-		InterestCount:         interestCount,
-		InterestText:          pluralNO(interestCount, "selskapsinteresse", "selskapsinteresser"),
-		CommitteeCount:        len(committees),
-		ProposalCount:         len(proposals),
-		QuestionCount:         len(questions),
-		EvidenceCount:         len(evidenceItems),
-		VoteHeadline:          voteHeadline,
-		Roles:                 roles,
-		HistoryFrom:           historyFrom,
-		HistoryTo:             historyTo,
-		HistoryEnded:          historyEnded,
-		HistoryNew:            historyNew,
-		Committees:            committees,
-		CommitteeCoverage:     committeeCoverage(),
-		HearingSession:        hs.Session,
-		HearingCoverage:       hearingCoverage,
-		HasVotes:              hasVotes,
-		VoteSentence:          voteSent,
-		VotedText:             votedText,
-		DivisionsText:         divisionsText,
-		ForText:               forText,
-		MotText:               motText,
-		DeviationText:         deviationText,
-		SessionsText:          sessionsText,
-		VoteCoverage:          voteCoverage(),
-		ProposalSession:       data.ProposalSession(),
-		Proposals:             proposals,
-		QuestionSession:       data.QuestionsSummary().Source.Session,
-		QuestionsVisible:      questionsVisible,
-		QuestionsExtra:        questionsExtra,
-		QuestionsExtraSummary: questionsExtraSummary(len(questionsExtra)),
-		Evidence:              evidenceItems,
-		TopDonors2025:         topDonors,
-		ComparePartnerID:      partnerID,
-		ComparePartnerShort:   partner.Short,
+		Meta:                     personMeta(p, party, county),
+		SnapshotDate:             snapshotDate,
+		RegisterDate:             data.VervSnapshotDate(),
+		Session:                  data.StortingSession(),
+		PersonID:                 p.ID,
+		DisplayName:              displayName,
+		RegisterName:             p.Name,
+		Party:                    party,
+		County:                   county,
+		Deputy:                   deputy,
+		SeatBadge:                seatBadge,
+		GovernmentRoles:          govBadges,
+		HasActiveGov:             hasActiveGov,
+		RoleCount:                len(roles),
+		VervCount:                vervCount,
+		InterestCount:            interestCount,
+		InterestText:             pluralNO(interestCount, "selskapsinteresse", "selskapsinteresser"),
+		CommitteeCount:           len(committees),
+		ProposalCount:            len(proposals),
+		QuestionCount:            len(questions),
+		EvidenceCount:            len(evidenceItems),
+		VoteHeadline:             voteHeadline,
+		Roles:                    roles,
+		HistoryFrom:              historyFrom,
+		HistoryTo:                historyTo,
+		HistoryEnded:             historyEnded,
+		HistoryNew:               historyNew,
+		Committees:               committees,
+		CommitteeCoverage:        committeeCoverage(),
+		HearingSession:           hs.Session,
+		HearingCoverage:          hearingCoverage,
+		CrossMatches:             crossMatches,
+		InfluenceDisclaimer:      data.InfluenceDisclaimer,
+		HasVotes:                 hasVotes,
+		VoteSentence:             voteSent,
+		VotedText:                votedText,
+		DivisionsText:            divisionsText,
+		ForText:                  forText,
+		MotText:                  motText,
+		DeviationText:            deviationText,
+		HistoricalDeviationCount: pv.Deviation,
+		RecentDeviations:         recentDevs,
+		SessionsText:             sessionsText,
+		VoteCoverage:             voteCoverage(),
+		ProposalSession:          data.ProposalSession(),
+		ProposalSessionsText:     propSessionsText,
+		ProposalSessionsShort:    propSessionsShort,
+		Proposals:                proposals,
+		QuestionSession:          data.QuestionsSummary().Source.Session,
+		QuestionsVisible:         questionsVisible,
+		QuestionsExtra:           questionsExtra,
+		QuestionsExtraSummary:    questionsExtraSummary(len(questionsExtra)),
+		Evidence:                 evidenceItems,
+		TopDonors2025:            topDonors,
+		ComparePartnerID:         partnerID,
+		ComparePartnerShort:      partner.Short,
 	}
 }

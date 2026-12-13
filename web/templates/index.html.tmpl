@@ -91,6 +91,15 @@
         </article>
       </div>
     </div>
+    <div class="front-now-strip">
+      <p class="front-now-title"><strong>Hva skjer på Stortinget nå?</strong> · Sesjonen {{.Receipts.NowSession}}</p>
+      <p class="front-now-body">
+        {{.Receipts.NowVotes}} delte voteringer, {{.Receipts.NowDeviations}} avvik fra partilinjen,
+        {{.Receipts.NowProposals}} nye forslag, {{.Receipts.NowQuestions}} skriftlige spørsmål og
+        {{.Receipts.NowAudits}} kontrollrapporter.
+        <a href="/na">Se siste hendelser på /na&nbsp;<span aria-hidden="true">→</span></a>
+      </p>
+    </div>
     <p class="front-more">
       Les <a href="/om">hvorfor dette finnes</a>,
       <a href="/metode">metoden</a>,

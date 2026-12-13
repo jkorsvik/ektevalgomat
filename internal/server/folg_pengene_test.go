@@ -295,3 +295,29 @@ func TestFolgPengeneStep2ShowsTopHearingOrgsAndDonorLink(t *testing.T) {
 		}
 	}
 }
+
+func TestFolgPengeneStep2IncludesOralAndWrittenHearings(t *testing.T) {
+	srv := newTestServer()
+	w := httptest.NewRecorder()
+	srv.ServeHTTP(w, httptest.NewRequest("GET", "/folg-pengene", nil))
+	if w.Code != http.StatusOK {
+		t.Fatalf("GET /folg-pengene status = %d, want 200", w.Code)
+	}
+	body := squash(w.Body.String())
+	hs := data.HearingsSummary()
+
+	for _, want := range []string{
+		itoa(hs.OralHearings) + " høringer med muntlig program",
+		thousands(hs.OralAppearances) + " muntlige høringsopptredener",
+		thousands(hs.OralOrgs) + " ulike organisasjoner",
+		thousands(hs.Submissions) + " skriftlige innspill",
+		thousands(hs.WrittenOrgs) + " ulike organisasjoner",
+		thousands(hs.CombinedOrgs) + " samlet ulike organisasjoner",
+		"Muntlig",
+		"Skriftlig",
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/folg-pengene Step 2 missing oral/written datum %q", want)
+		}
+	}
+}

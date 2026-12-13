@@ -203,11 +203,16 @@
         <h3 class="viz-title">Hvem møter i Stortingets åpne høringer — og blindsonen utenfor</h3>
         <p class="viz-subtitle">
           Når stortingskomiteer holder åpne høringer, er deltakerne offentlige:
-          {{.HearingSubmissionCount}} skriftlige innspill fra {{.HearingOrgCount}} ulike
-          organisasjoner i de {{.HearingWithSubsCount}} høringene med publiserte innspill
-          (av {{.HearingCount}} høringer i {{.HearingSession}}). {{.HearingHTTP500Count}}
-          høringer mangler foreløpig innspillsliste hos kilden (HTTP 500 hos Stortinget), så
-          de {{.HearingOrgCount}} organisasjonene omfatter bare de {{.HearingWithSubsCount}}
+          {{.HearingWithOralCount}} høringer med muntlig program omfatter
+          <strong>{{.HearingOralAppearances}} muntlige høringsopptredener</strong> fra
+          <strong>{{.HearingOralOrgCount}} ulike organisasjoner</strong>, og
+          {{.HearingWithSubsCount}} høringer med publiserte skriftlige innspill omfatter
+          <strong>{{.HearingSubmissionCount}} skriftlige innspill</strong> fra
+          <strong>{{.HearingOrgCount}} ulike organisasjoner</strong> — til sammen
+          <strong>{{.HearingCombinedOrgCount}} samlet ulike organisasjoner</strong> (av
+          {{.HearingCount}} høringer i {{.HearingSession}}). {{.HearingHTTP500Count}}
+          høringer mangler foreløpig skriftlig innspillsliste hos kilden (HTTP 500 hos Stortinget), så
+          de skriftlige innspillene omfatter bare de {{.HearingWithSubsCount}}
           høringene der Stortinget faktisk publiserer innspill. Blindsonen er påvirkningen
           utenfor salen: hvem som betaler for uformell kontakt med statsråder og stortingskomiteer,
           mangler fortsatt offentlig logg. Se også
@@ -220,7 +225,8 @@
             <tr>
               <th>Organisasjon (topp 10)</th>
               <th class="num-col">Høringer</th>
-              <th class="num-col">Innspill</th>
+              <th class="num-col">Muntlig</th>
+              <th class="num-col">Skriftlig</th>
               <th>Omfang</th>
             </tr>
           </thead>
@@ -229,14 +235,15 @@
             <tr>
               <th>{{.Name}}</th>
               <td class="num-col">{{.Hearings}}</td>
-              <td class="num-col">{{.Submissions}}</td>
+              <td class="num-col">{{.OralCount}}</td>
+              <td class="num-col">{{.WrittenCount}}</td>
               <td><span class="kart-bar" aria-hidden="true"><span class="kart-bar-fill {{.BarClass}}"></span></span></td>
             </tr>
             {{end}}
           </tbody>
         </table>
       </div>
-      <p class="viz-caption">Kilde: Stortingets åpne data (horinger og horingsinnspill, {{.HearingSession}}). Fritekstfelt lagres aldri. <a href="/makt#horinger">Se høringstall per stortingskomité på /makt <span aria-hidden="true">→</span></a></p>
+      <p class="viz-caption">Kilde: Stortingets åpne data (horinger, horingsprogram og horingsinnspill, {{.HearingSession}}). Fritekstfelt lagres aldri. <a href="/makt#horinger">Se høringstall per stortingskomité på /makt <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 

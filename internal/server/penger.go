@@ -3,6 +3,7 @@ package server
 import (
 	"fmt"
 	"math"
+	"sort"
 	"strconv"
 	"strings"
 
@@ -111,6 +112,92 @@ type pengerView struct {
 	DonorAll2024   []pengerCentralDonor
 	DonorCount2025 int
 	DonorCount2024 int
+
+	SSBSubtypes []pengerSSBSubtypeRow
+
+	LevelTotals2025 []pengerLevelTotalRow
+	LevelSum2025    pengerLevelTotalRow
+	LevelTotals2024 []pengerLevelTotalRow
+	LevelSum2024    pengerLevelTotalRow
+
+	MultiPartyCentralTop  []pengerMultiPartyRow
+	MultiPartyCentralAll  []pengerMultiPartyRow
+	MultiPartyCentralCnt  int
+	MultiPartyAllLevel    []pengerMultiPartyRow
+	MultiPartyAllLevelCnt int
+
+	DonorHearingOverlaps []pengerDonorHearingRow
+	InfluenceDisclaimer  string
+}
+
+type pengerSSBSubtypeRow struct {
+	ID             string
+	Short          string
+	Name           string
+	PrivatePersons string
+	HasPrivate     bool
+	Companies      string
+	HasCompanies   bool
+	WorkerOrgs     string
+	HasWorkerOrgs  bool
+	OtherOrgs      string
+	HasOtherOrgs   bool
+	Uncategorised  string
+	HasUncat       bool
+	Total          string
+	HasTotal       bool
+}
+
+type pengerLevelTotalRow struct {
+	ID                 string
+	Short              string
+	Name               string
+	CentralKr          string
+	RegionalLocalKr    string
+	LocalSharePct      string
+	AllLevelKr         string
+	DonorCount         int
+	CentralCount       int
+	RegionalLocalCount int
+}
+
+type pengerMultiPartyParty struct {
+	ID       string
+	Short    string
+	AmountKr string
+}
+
+type pengerMultiPartyRow struct {
+	DonorName  string
+	PartyCount int
+	Parties    []pengerMultiPartyParty
+	Years      string
+	TotalKr    string
+	BarClass   string
+}
+
+type pengerDonorHearingParty struct {
+	ID               string
+	Short            string
+	AmountKr         string
+	CentralKr        string
+	RegionalLocalKr  string
+	HasRegionalLocal bool
+}
+
+type pengerDonorHearingRow struct {
+	OrgName          string
+	DonorParties     []pengerDonorHearingParty
+	TotalDonatedKr   string
+	CentralDonatedKr string
+	RegionalLocalKr  string
+	IncludesLocal    bool
+	OnlyLocal        bool
+	DonorYears       string
+	HearingCount     int
+	WrittenCount     int
+	OralCount        int
+	Committees       string
 }
 
 // kronerMill formats kroner as millions with a Norwegian decimal comma, or "" for
@@ -327,6 +414,196 @@ func buildPengerView(ds *data.Dataset, snapshotDate string) pengerView {
 		}
 	}
 
+	// 1. SSB 11233 contribution subtypes for latest year.
+	var ssbSubtypes []pengerSSBSubtypeRow
+	for _, p := range parties {
+		sub, ok := data.SSBContributionSubtypes(p.ID, latestYear)
+		if !ok {
+			continue
+		}
+		row := pengerSSBSubtypeRow{
+			ID:    p.ID,
+			Short: p.Short,
+			Name:  p.Name,
+		}
+		if sub.FromPrivatePersons != nil {
+			row.PrivatePersons = nok(*sub.FromPrivatePersons)
+			row.HasPrivate = true
+		}
+		if sub.FromCompanies != nil {
+			row.Companies = nok(*sub.FromCompanies)
+			row.HasCompanies = true
+		}
+		if sub.FromWorkerOrgs != nil {
+			row.WorkerOrgs = nok(*sub.FromWorkerOrgs)
+			row.HasWorkerOrgs = true
+		}
+		if sub.FromOtherOrgs != nil {
+			row.OtherOrgs = nok(*sub.FromOtherOrgs)
+			row.HasOtherOrgs = true
+		}
+		if sub.FromUncategorised != nil {
+			row.Uncategorised = nok(*sub.FromUncategorised)
+			row.HasUncat = true
+		}
+		if sub.ContributionsTotal != nil {
+			row.Total = nok(*sub.ContributionsTotal)
+			row.HasTotal = true
+		}
+		ssbSubtypes = append(ssbSubtypes, row)
+	}
+
+	// 2. Partiloven central vs regional/local/youth totals (2025 & 2024).
+	partyByID := make(map[string]data.Party, len(ds.Parties))
+	for _, p := range ds.Parties {
+		partyByID[p.ID] = p
+	}
+	buildLevelRows := func(year string) ([]pengerLevelTotalRow, pengerLevelTotalRow) {
+		raw := data.RegisterLevelTotals(year)
+		rows := make([]pengerLevelTotalRow, 0, len(raw))
+		var sumCentral, sumLocal, sumAll int64
+		var sumCentralCnt, sumLocalCnt, sumDonorCnt int
+		for _, lt := range raw {
+			party := partyByID[lt.PartyID]
+			sharePct := "0,0"
+			if lt.AllLevelTotal > 0 {
+				sharePct = percent(100 * float64(lt.RegionalLocalTotal) / float64(lt.AllLevelTotal))
+			}
+			rows = append(rows, pengerLevelTotalRow{
+				ID:                 lt.PartyID,
+				Short:              party.Short,
+				Name:               party.Name,
+				CentralKr:          nok(lt.CentralTotal),
+				RegionalLocalKr:    nok(lt.RegionalLocalTotal),
+				LocalSharePct:      sharePct,
+				AllLevelKr:         nok(lt.AllLevelTotal),
+				DonorCount:         lt.DonorCount,
+				CentralCount:       lt.CentralCount,
+				RegionalLocalCount: lt.RegionalLocalCount,
+			})
+			sumCentral += lt.CentralTotal
+			sumLocal += lt.RegionalLocalTotal
+			sumAll += lt.AllLevelTotal
+			sumCentralCnt += lt.CentralCount
+			sumLocalCnt += lt.RegionalLocalCount
+			sumDonorCnt += lt.DonorCount
+		}
+		sumShare := "0,0"
+		if sumAll > 0 {
+			sumShare = percent(100 * float64(sumLocal) / float64(sumAll))
+		}
+		sumRow := pengerLevelTotalRow{
+			Short:              "Sum (9 partier)",
+			Name:               "Samlet for de ni stortingspartiene",
+			CentralKr:          nok(sumCentral),
+			RegionalLocalKr:    nok(sumLocal),
+			LocalSharePct:      sumShare,
+			AllLevelKr:         nok(sumAll),
+			DonorCount:         sumDonorCnt,
+			CentralCount:       sumCentralCnt,
+			RegionalLocalCount: sumLocalCnt,
+		}
+		return rows, sumRow
+	}
+	level2025, levelSum2025 := buildLevelRows("2025")
+	level2024, levelSum2024 := buildLevelRows("2024")
+
+	// 3. Multi-party donors (2024–2025), central and all-level.
+	buildMultiPartyRows := func(donors []data.MultiPartyDonor) []pengerMultiPartyRow {
+		var maxTotal int64
+		for _, d := range donors {
+			if d.TotalAmount > maxTotal {
+				maxTotal = d.TotalAmount
+			}
+		}
+		out := make([]pengerMultiPartyRow, 0, len(donors))
+		for _, d := range donors {
+			type pa struct {
+				id  string
+				amt int64
+			}
+			var ps []pa
+			for pid, amt := range d.PartyTotals {
+				ps = append(ps, pa{id: pid, amt: amt})
+			}
+			sort.Slice(ps, func(i, j int) bool {
+				if ps[i].amt != ps[j].amt {
+					return ps[i].amt > ps[j].amt
+				}
+				return ps[i].id < ps[j].id
+			})
+			partyList := make([]pengerMultiPartyParty, 0, len(ps))
+			for _, x := range ps {
+				partyList = append(partyList, pengerMultiPartyParty{
+					ID:       x.id,
+					Short:    partyShortLabel(ds, x.id),
+					AmountKr: nok(x.amt),
+				})
+			}
+			bar := "pct-0"
+			if maxTotal > 0 {
+				bar = pctStepClass(100 * float64(d.TotalAmount) / float64(maxTotal))
+			}
+			out = append(out, pengerMultiPartyRow{
+				DonorName:  d.DonorName,
+				PartyCount: d.PartyCount,
+				Parties:    partyList,
+				Years:      strings.Join(d.Years, ", "),
+				TotalKr:    nok(d.TotalAmount),
+				BarClass:   bar,
+			})
+		}
+		return out
+	}
+	multiCentralAll := buildMultiPartyRows(data.MultiPartyDonors([]string{"2024", "2025"}, false))
+	const multiTopLimit = 15
+	multiCentralTop := multiCentralAll
+	if len(multiCentralTop) > multiTopLimit {
+		multiCentralTop = multiCentralTop[:multiTopLimit]
+	}
+	multiAllLevel := buildMultiPartyRows(data.MultiPartyDonors([]string{"2024", "2025"}, true))
+
+	// 4. Donor-hearing overlaps with central vs youth/local distinction.
+	commNames := committeeNameMap()
+	rawOverlaps := data.DonorHearingOverlaps()
+	overlaps := make([]pengerDonorHearingRow, 0, len(rawOverlaps))
+	for _, o := range rawOverlaps {
+		dParties := make([]pengerDonorHearingParty, 0, len(o.DonorParties))
+		for _, dp := range o.DonorParties {
+			dParties = append(dParties, pengerDonorHearingParty{
+				ID:               dp.PartyID,
+				Short:            partyShortLabel(ds, dp.PartyID),
+				AmountKr:         nok(dp.Amount),
+				CentralKr:        nok(dp.CentralAmount),
+				RegionalLocalKr:  nok(dp.RegionalLocalAmount),
+				HasRegionalLocal: dp.RegionalLocalAmount > 0,
+			})
+		}
+		commList := make([]string, 0, len(o.Committees))
+		for _, cid := range o.Committees {
+			if n, ok := commNames[cid]; ok && n != "" {
+				commList = append(commList, n)
+			} else {
+				commList = append(commList, cid)
+			}
+		}
+		regLocal := o.TotalDonated - o.CentralDonated
+		overlaps = append(overlaps, pengerDonorHearingRow{
+			OrgName:          o.OrgName,
+			DonorParties:     dParties,
+			TotalDonatedKr:   nok(o.TotalDonated),
+			CentralDonatedKr: nok(o.CentralDonated),
+			RegionalLocalKr:  nok(regLocal),
+			IncludesLocal:    o.IncludesLocal,
+			OnlyLocal:        o.CentralDonated == 0 && regLocal > 0,
+			DonorYears:       strings.Join(o.DonorYears, ", "),
+			HearingCount:     o.HearingCount,
+			WrittenCount:     o.WrittenCount,
+			OralCount:        o.OralCount,
+			Committees:       strings.Join(commList, ", "),
+		})
+	}
+
 	table, api, human, retrieved, unit := data.FinanceSource()
 	firstYear := ""
 	if len(years) > 0 {
@@ -362,5 +639,18 @@ func buildPengerView(ds *data.Dataset, snapshotDate string) pengerView {
 		DonorAll2024:   donorAll2024,
 		DonorCount2025: len(donorAll2025),
 		DonorCount2024: len(donorAll2024),
+
+		SSBSubtypes:           ssbSubtypes,
+		LevelTotals2025:       level2025,
+		LevelSum2025:          levelSum2025,
+		LevelTotals2024:       level2024,
+		LevelSum2024:          levelSum2024,
+		MultiPartyCentralTop:  multiCentralTop,
+		MultiPartyCentralAll:  multiCentralAll,
+		MultiPartyCentralCnt:  len(multiCentralAll),
+		MultiPartyAllLevel:    multiAllLevel,
+		MultiPartyAllLevelCnt: len(multiAllLevel),
+		DonorHearingOverlaps:  overlaps,
+		InfluenceDisclaimer:   data.InfluenceDisclaimer,
 	}
 }

@@ -608,3 +608,125 @@ func TestPersonDossierStickyContextClearanceAndNorwegianInflections(t *testing.T
 		t.Errorf("1 extra question summary missing 'Vis det siste skriftlige spørsmålet (16 totalt)'")
 	}
 }
+
+func TestPersonDossierMultiSessionProposals20262027DeviationsAndCrossRegisterMatches(t *testing.T) {
+	h := New(slog.New(slog.NewTextHandler(io.Discard, nil)))
+
+	// 1. Multi-session proposals (2026-2027 ahead of 2025-2026, plural "sesjonene", session column).
+	rawOBT := bodyOf(t, h, "/person/OBT")
+	obtBody := html.UnescapeString(rawOBT)
+	if strings.Contains(obtBody, "Saker i sesjonen 2026-2027, 2025-2026") {
+		t.Error("/person/OBT still uses singular 'Saker i sesjonen 2026-2027, 2025-2026'")
+	}
+	if !strings.Contains(obtBody, "Saker i sesjonene 2026-2027 og 2025-2026") {
+		t.Error("/person/OBT missing pluralized 'Saker i sesjonene 2026-2027 og 2025-2026'")
+	}
+	obtProps := data.ProposalsForPerson("OBT")
+	var first2627, first2526 string
+	for _, pr := range obtProps {
+		if pr.Session == "2026-2027" && first2627 == "" {
+			first2627 = pr.Reference
+		}
+		if pr.Session == "2025-2026" && first2526 == "" {
+			first2526 = pr.Reference
+		}
+	}
+	if first2627 == "" || first2526 == "" {
+		t.Fatalf("expected OBT to have proposals in both 2026-2027 (%q) and 2025-2026 (%q)", first2627, first2526)
+	}
+	propSecIdx := strings.Index(obtBody, `id="forslag-og-sporsmal"`)
+	if propSecIdx < 0 {
+		t.Fatal("/person/OBT missing #forslag-og-sporsmal")
+	}
+	propSec := obtBody[propSecIdx:]
+	if !strings.Contains(propSec, "<th>Sesjon</th>") {
+		t.Error("/person/OBT proposals table missing <th>Sesjon</th> column")
+	}
+	idx2627 := strings.Index(propSec, first2627)
+	idx2526 := strings.Index(propSec, first2526)
+	if idx2627 < 0 || idx2526 < 0 || idx2627 > idx2526 {
+		t.Errorf("/person/OBT proposals not ordered 2026-2027 (%d) ahead of 2025-2026 (%d)", idx2627, idx2526)
+	}
+
+	// 2. Section 2: 2026-2027 deviations subsection for NA, HASABD, and ABIR (0 in 2026-2027 despite historical 14).
+	naBody := html.UnescapeString(bodyOf(t, h, "/person/NA"))
+	for _, want := range []string{
+		"Registrerte avvik fra partilinjen i sesjonen 2026-2027",
+		"Sak/?p=200350",
+		"Stemte for",
+		"Partilinje mot",
+	} {
+		if !strings.Contains(naBody, want) {
+			t.Errorf("/person/NA missing 2026-2027 deviation item %q", want)
+		}
+	}
+
+	hasBody := html.UnescapeString(bodyOf(t, h, "/person/HASABD"))
+	for _, want := range []string{
+		"Registrerte avvik fra partilinjen i sesjonen 2026-2027",
+		"Sak/?p=200476",
+		"Sak/?p=200468",
+	} {
+		if !strings.Contains(hasBody, want) {
+			t.Errorf("/person/HASABD missing 2026-2027 deviation item %q", want)
+		}
+	}
+
+	abirBody := html.UnescapeString(bodyOf(t, h, "/person/ABIR"))
+	if !strings.Contains(abirBody, "Registrerte avvik fra partilinjen i sesjonen 2026-2027") {
+		t.Error("/person/ABIR missing 2026-2027 deviations subsection")
+	}
+	if !strings.Contains(abirBody, "Ingen registrerte avvik fra eget partis linje i sesjonen 2026-2027") {
+		t.Error("/person/ABIR missing clear empty note for 0 deviations in 2026-2027")
+	}
+
+	// 3. Section 1: Cross-register matches + InfluenceDisclaimer on NA, ABIR, BLA, HASABD.
+	for _, tc := range []struct {
+		id   string
+		body string
+		want []string
+	}{
+		{
+			"NA", naBody,
+			[]string{
+				"Sammenfall mellom registrerte verv, høringer og partibidrag",
+				"Pactum Sigma AS",
+				"Pactum Theta AS",
+				data.InfluenceDisclaimer,
+			},
+		},
+		{
+			"ABIR", abirBody,
+			[]string{
+				"Sammenfall mellom registrerte verv, høringer og partibidrag",
+				"Redd Barna",
+				"Samme komité som representanten sitter i",
+				"Finanskomiteen",
+				data.InfluenceDisclaimer,
+			},
+		},
+		{
+			"BLA", html.UnescapeString(bodyOf(t, h, "/person/BLA")),
+			[]string{
+				"Sammenfall mellom registrerte verv, høringer og partibidrag",
+				"Nordland Fylkeskommune",
+				"Samme komité som representanten sitter i",
+				"Kommunal- og forvaltningskomiteen",
+				data.InfluenceDisclaimer,
+			},
+		},
+		{
+			"HASABD", hasBody,
+			[]string{
+				"Sammenfall mellom registrerte verv, høringer og partibidrag",
+				data.InfluenceDisclaimer,
+			},
+		},
+	} {
+		for _, w := range tc.want {
+			if !strings.Contains(tc.body, w) {
+				t.Errorf("/person/%s missing cross-register requirement %q", tc.id, w)
+			}
+		}
+	}
+}

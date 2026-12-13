@@ -44,6 +44,14 @@ type frontReceipts struct {
 	BudgetAltCount     int
 	BudgetAltParties   []string
 	BudgetAltText      string
+
+	// Compact "Hva skjer på Stortinget nå?" strip (/na)
+	NowSession    string
+	NowVotes      int
+	NowDeviations int
+	NowProposals  int
+	NowQuestions  int
+	NowAudits     int
 }
 
 // frontPartyProseName formats a party for running Norwegian prose:
@@ -205,5 +213,30 @@ func buildFrontReceipts(ds *data.Dataset) frontReceipts {
 		BudgetAltCount:     len(altParties),
 		BudgetAltParties:   altParties,
 		BudgetAltText:      strings.Join(altParties, ", "),
+
+		NowSession:    "2026-2027",
+		NowVotes:      countNonUnanimousVotesForSession(votes, "2026-2027"),
+		NowDeviations: countRecentDeviations(),
+		NowProposals:  len(data.ProposalsForSession("2026-2027")),
+		NowQuestions:  data.QuestionsSummary().Counts.Questions,
+		NowAudits:     len(data.AuditReports()),
 	}
+}
+
+func countNonUnanimousVotesForSession(votes []data.Vote, session string) int {
+	n := 0
+	for _, v := range votes {
+		if !v.Unanimous && v.Session == session {
+			n++
+		}
+	}
+	return n
+}
+
+func countRecentDeviations() int {
+	n := 0
+	for _, pv := range data.PersonVoteSummary().Persons {
+		n += len(pv.RecentDeviations)
+	}
+	return n
 }

@@ -31,7 +31,7 @@ func TestSitemapCoversEveryNavPage(t *testing.T) {
 			t.Errorf("sitemap is missing %s", l.Href)
 		}
 	}
-	for _, p := range []string{"/personvern", "/personer"} {
+	for _, p := range []string{"/personvern", "/personer", "/na"} {
 		if !strings.Contains(body, "<loc>"+siteBase+p+"</loc>") {
 			t.Errorf("sitemap is missing %s", p)
 		}

@@ -1,0 +1,26 @@
+id: ev-2025-krf-kjernekraft-eierskap-program
+statement_id: utsagn-06
+party_id: krf
+actor: Kristelig Folkeparti
+date: 2025 (landsmøtevedtatt stortingsprogram)
+evidence_type: partiprogram
+evidence_class: partiets_begrunnelse
+scan_summary: KrFs stortingsprogram 2025–2029 stiller seg positivt til at private
+  aktører etablerer kjernekraft, med hjemfallsrett for å sikre nasjonalt eierskap
+  på sikt.
+claim_action: Programpunkt under Energi (s. 46) åpner for private aktører innen
+  kjernekraft fremfor fullt statlig eierskap, kombinert med nasjonal hjemfallsrett.
+verbatim_excerpt: Være positiv til at private aktører etablerer kjernekraft, men
+  sikre at nasjonalt eierskap ivaretas i et generasjonsperspektiv gjennom løsninger
+  inspirert av hjemfallsretten for vannkraft.
+status: programfestet
+position: -1
+source_tier: C
+source_name: KrFs stortingsprogram 2025–2029
+source_url: https://krf.no/content/uploads/2025/05/Partiprogram-2025-2029.pdf
+claim_confidence: dokumentert
+context_note: 'Kodet -1: programmet ønsker private aktører velkommen til å etablere
+  kjernekraft (fremfor fullt statlig eierskap), men krever nasjonal kontroll gjennom
+  hjemfallsrett etter modell fra vannkraften. Ikke -2 ettersom partiet ikke går
+  inn for ren privatisering uten nasjonal tilbakefallsrett.'
+retrieved_at: '2026-12-12'

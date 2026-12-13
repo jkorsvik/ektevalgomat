@@ -460,9 +460,13 @@ func buildSagtStemtView(ds *data.Dataset, snapshotDate string) sagtStemtView {
 				row.Status = sagtStemtStatusUlik
 				row.StatusLabel = "Ulik retning / skifte"
 				if cell.PositionDisagrees() {
+					when := "over tid"
+					if len(cell.PositionYears) == 1 {
+						when = fmt.Sprintf("i %d", cell.PositionYears[0])
+					}
 					row.ContextNote = fmt.Sprintf(
-						"Kildene på dette utsagnet peker i ulik retning over tid (%s). %s. Åpne utsagnssiden for hele tidslinjen.",
-						cell.PositionText(), cell.Konsistens,
+						"Kildene på dette utsagnet peker i ulik retning %s (%s). %s. Åpne utsagnssiden for hele tidslinjen.",
+						when, cell.PositionText(), cell.Konsistens,
 					)
 				} else {
 					row.ContextNote = fmt.Sprintf(

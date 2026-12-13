@@ -209,13 +209,13 @@ func TestUncodedCellIsNeverRatedOnTheStrengthScale(t *testing.T) {
 	// Sp's programmer were coded on utsagn-45 and those cells stopped
 	// being uncoded-with-sources cells.
 	if uncodedWithSources < 1 {
-		t.Errorf("found %d uncoded cells with sources, want at least 1 (utsagn-57/ap)", uncodedWithSources)
+		t.Errorf("found %d uncoded cells with sources, want at least 1 (utsagn-06/sv)", uncodedWithSources)
 	}
 }
 
 func TestKnownUncodedCellsSayNoCodedPosition(t *testing.T) {
 	for _, c := range []struct{ statement, party string }{
-		{"utsagn-57", "ap"},
+		{"utsagn-06", "sv"},
 	} {
 		cell := ComputeCell(data.Store, c.statement, c.party)
 		if cell.PartyPosition != nil {
@@ -699,5 +699,107 @@ func TestComputeCellDateComparisonHandlesUndatedAndWhitespace(t *testing.T) {
 				t.Errorf("PartyPosition = %v, want %d", cell.PartyPosition, tc.wantPos)
 			}
 		})
+	}
+}
+
+func TestKonsistensSummaryDetectsIntraYearReversalAndZeroStraddle(t *testing.T) {
+	// Unflagged intra-year sign reversal (-1 and +1 both in 2026) must report
+	// "Endret posisjon i 2026" and ConsistencyChangedOrSplit, never fall back
+	// to "Ikke nok data til å vurdere utvikling over tid".
+	dsReversal := &data.Dataset{
+		Statements: []data.Statement{{ID: "s1", Dimension: "D"}},
+		Evidence: []data.Evidence{
+			{ID: "e1", StatementID: "s1", PartyID: "sp", Date: "2026-04-28", Position: ptr(1)},
+			{ID: "e2", StatementID: "s1", PartyID: "sp", Date: "2026-12-11", Position: ptr(-1)},
+		},
+	}
+	cRev := ComputeCell(dsReversal, "s1", "sp")
+	if cRev.ConsistencyKind != ConsistencyChangedOrSplit || cRev.Konsistens != "Endret posisjon i 2026" {
+		t.Errorf("intra-year (+1, -1): Konsistens=%q ConsistencyKind=%q, want %q / %q",
+			cRev.Konsistens, cRev.ConsistencyKind, "Endret posisjon i 2026", ConsistencyChangedOrSplit)
+	}
+
+	// Unflagged intra-year zero-straddling shifts (0, +1) and (0, -1) also
+	// report "Endret posisjon i YYYY" / ConsistencyChangedOrSplit.
+	for _, pair := range [][2]int{{0, 1}, {0, -1}} {
+		dsZero := &data.Dataset{
+			Statements: []data.Statement{{ID: "s1", Dimension: "D"}},
+			Evidence: []data.Evidence{
+				{ID: "e1", StatementID: "s1", PartyID: "ap", Date: "2026-03-01", Position: ptr(pair[0])},
+				{ID: "e2", StatementID: "s1", PartyID: "ap", Date: "2026-11-01", Position: ptr(pair[1])},
+			},
+		}
+		cZero := ComputeCell(dsZero, "s1", "ap")
+		if cZero.ConsistencyKind != ConsistencyChangedOrSplit || cZero.Konsistens != "Endret posisjon i 2026" {
+			t.Errorf("intra-year %v: Konsistens=%q ConsistencyKind=%q, want %q / %q",
+				pair, cZero.Konsistens, cZero.ConsistencyKind, "Endret posisjon i 2026", ConsistencyChangedOrSplit)
+		}
+	}
+
+	// Same-side strength differences within one year (+1, +2 in 2026) keep
+	// the conservative insufficient-data label.
+	dsSameDir := &data.Dataset{
+		Statements: []data.Statement{{ID: "s1", Dimension: "D"}},
+		Evidence: []data.Evidence{
+			{ID: "e1", StatementID: "s1", PartyID: "h", Date: "2026-04-28", Position: ptr(1)},
+			{ID: "e2", StatementID: "s1", PartyID: "h", Date: "2026-12-11", Position: ptr(2)},
+		},
+	}
+	cSame := ComputeCell(dsSameDir, "s1", "h")
+	if cSame.ConsistencyKind != ConsistencyInsufficient || cSame.Konsistens != "Ikke nok data til å vurdere utvikling over tid" {
+		t.Errorf("intra-year same-side (+1, +2): Konsistens=%q ConsistencyKind=%q, want insufficient",
+			cSame.Konsistens, cSame.ConsistencyKind)
+	}
+}
+
+func TestWholeDatasetZeroStraddlingCellsAreMarkedChangedOrSplit(t *testing.T) {
+	// Any coded cell whose min and max positions cross or touch zero must never
+	// claim "Ikke nok data til å vurdere utvikling over tid".
+	for _, st := range data.Store.Statements {
+		for _, p := range data.Store.Parties {
+			cell := ComputeCell(data.Store, st.ID, p.ID)
+			if cell.PartyPosition == nil || cell.PositionMin == cell.PositionMax {
+				continue
+			}
+			sameSide := (cell.PositionMin > 0 && cell.PositionMax > 0) || (cell.PositionMin < 0 && cell.PositionMax < 0)
+			if sameSide {
+				continue
+			}
+			if cell.ConsistencyKind != ConsistencyChangedOrSplit {
+				t.Errorf("%s/%s: min=%d max=%d Konsistens=%q ConsistencyKind=%q, want %q",
+					st.ID, p.ID, cell.PositionMin, cell.PositionMax, cell.Konsistens, cell.ConsistencyKind, ConsistencyChangedOrSplit)
+			}
+			if cell.Konsistens == "Ikke nok data til å vurdere utvikling over tid" {
+				t.Errorf("%s/%s: disagreeing cell (min=%d max=%d) fell through to %q",
+					st.ID, p.ID, cell.PositionMin, cell.PositionMax, cell.Konsistens)
+			}
+		}
+	}
+
+	// Specifically verify utsagn-19/sp (intra-year shift 2026-04 -> 2026-12).
+	sp19 := ComputeCell(data.Store, "utsagn-19", "sp")
+	if !sp19.PositionDisagrees() || sp19.ConsistencyKind != ConsistencyChangedOrSplit || sp19.Konsistens != "Endret standpunkt (eksplisitt)" {
+		t.Errorf("utsagn-19/sp: PositionDisagrees=%v ConsistencyKind=%q Konsistens=%q, want true / %q / %q",
+			sp19.PositionDisagrees(), sp19.ConsistencyKind, sp19.Konsistens, ConsistencyChangedOrSplit, "Endret standpunkt (eksplisitt)")
+	}
+}
+
+func TestUtsagn23CellPositionsPreserveApril2026CodingsAndUtsagn61Caps(t *testing.T) {
+	want23 := map[string]int{
+		"sv": 2, "rodt": 2, "mdg": 2, "v": 1,
+		"ap": -1, "frp": -1, "h": -1, "sp": -1, "krf": -1,
+	}
+	for pid, want := range want23 {
+		cell := ComputeCell(data.Store, "utsagn-23", pid)
+		if cell.PartyPosition == nil || *cell.PartyPosition != want {
+			t.Errorf("utsagn-23/%s PartyPosition = %v, want %d", pid, cell.PartyPosition, want)
+		}
+	}
+
+	for _, pid := range []string{"sv", "rodt", "ap"} {
+		cell := ComputeCell(data.Store, "utsagn-61", pid)
+		if cell.Evidensstyrke != "Moderat" {
+			t.Errorf("utsagn-61/%s Evidensstyrke = %q, want %q (innstilling/innstilt row capped to moderat)", pid, cell.Evidensstyrke, "Moderat")
+		}
 	}
 }

@@ -1,0 +1,25 @@
+id: ev-2026-12-07-frp-utflytterskatt-votering
+statement_id: utsagn-58
+party_id: frp
+actor: Fremskrittspartiet (stortingsgruppen)
+date: '2026-12-07'
+evidence_type: voteringsspor
+evidence_class: partiets_begrunnelse
+scan_summary: FrP fremmet forslag i Innst. 2 S (2026–2027) om å lempe på utflyttingsskatten
+  ved å oppheve 12-årsregelen, og stemte for forslaget i Stortinget 7. desember
+  2026 (votering 28826).
+claim_action: Votering_id 28826 (Innst. 2 S forslag 2, medforslagsstiller og for-stemme
+  fra FrP, H og V).
+verbatim_excerpt: 'Forslag nr. 2 lyder: «Stortinget ber regjeringen fremme forslag
+  om å lempe på reglene for utflyttingsskatt gjennom å oppheve 12-årsregelen, redusere
+  kravet til nedbetaling ved utbytteutdelinger til gjeldende utbytteskattesats og
+  innføre unntak for personer med midlertidig skattemessig bosted i Norge.»'
+status: forslag_avvist_stemte_for
+position: 2
+source_tier: A
+source_name: Stortingsreferat 07.12.2026 (Innst. 2 S forslag 2); votering_id 28826
+source_url: https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202627-12-07
+claim_confidence: dokumentert
+context_note: 'Kodet +2: FrP fremmet uttrykkelig forslag om å lempe på utflyttingsskatten
+  og stemte for det i votering 28826.'
+retrieved_at: '2026-12-12'

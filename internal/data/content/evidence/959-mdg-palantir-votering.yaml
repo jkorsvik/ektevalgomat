@@ -1,0 +1,26 @@
+id: ev-2026-10-06-mdg-palantir-votering
+statement_id: utsagn-24
+party_id: mdg
+actor: Miljøpartiet De Grønne (stortingsgruppen)
+date: '2026-10-06'
+evidence_type: voteringsspor
+evidence_class: fakta
+scan_summary: MDG stemte for SVs løse forslag nr. 10 i trontaledebatten 6. oktober
+  2026 om å stanse nye avtaler og lage en utfasingplan for Palantir (votering 28550).
+claim_action: 'Votering_id 28550 i trontaledebatten 06.10.2026: SV, Rødt, MDG og
+  Venstre stemte for forslag nr. 10 (18 stemmer), mens Ap, FrP, Høyre, Sp og KrF
+  stemte mot (82 stemmer).'
+verbatim_excerpt: 'Det voteres over forslag nr. 10, fra Sosialistisk Venstreparti.
+  Forslaget lyder: «Stortinget ber regjeringen stanse inngåelsen av nye avtaler
+  med teknologiselskapet Palantir i offentlig sektor, kartlegge eksisterende bruk
+  og legge fram en plan for utfasing av eksisterende avtaler.»'
+status: forslag_avvist_stemte_for
+position: -1
+source_tier: A
+source_name: Stortingsreferat 06.10.2026 (Trontaledebatten), forslag 10; votering_id
+  28550
+source_url: https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202627-10-06
+claim_confidence: dokumentert
+context_note: 'Kodet -1: MDG stemte for SVs forslag 10 (votering 28550) om å stanse
+  nye Palantir-avtaler og legge frem en plan for utfasing.'
+retrieved_at: '2026-12-12'

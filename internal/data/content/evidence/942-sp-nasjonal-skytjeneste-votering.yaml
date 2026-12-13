@@ -1,0 +1,27 @@
+id: ev-2026-12-11-sp-nasjonal-skytjeneste-votering
+statement_id: utsagn-19
+party_id: sp
+actor: Senterpartiet (helse- og omsorgskomiteen)
+date: '2026-12-11'
+evidence_type: voteringsspor
+evidence_class: partiets_begrunnelse
+scan_summary: Sp fremmet og stemte for forslaget i Innst. 93 S (2026–2027) om å
+  prioritere arbeidet med en nasjonal skytjeneste under norsk kontroll (votering
+  28943).
+claim_action: Votering_id 28943 på Innst. 93 S (2026–2027), forslag 1 og 3 fremmet
+  av SV, Sp og Rødt.
+verbatim_excerpt: Stortinget ber regjeringen prioritere arbeidet med en nasjonal
+  skytjeneste innen utgangen av 2027 og sikre at helsetjenesten er en del av dette
+  arbeidet. Datalagring skal være under nasjonal kontroll og programvare under norsk
+  jurisdiksjon.
+status: forslag_avvist_stemte_for
+position: -1
+source_tier: A
+consistency_flag: changed_position
+source_name: Innst. 93 S (2026–2027), forslag 1 og 3; votering_id 28943
+source_url: https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-093s/?all=true
+claim_confidence: dokumentert
+context_note: 'Kodet -1: markerer et skifte fra april 2026 (da Sp var skeptisk til
+  statlig sky i Innst. 225 S); i desember 2026 var Sp medforslagsstiller og stemte
+  for å prioritere en nasjonal skytjeneste innen utgangen av 2027 (votering 28943).'
+retrieved_at: '2026-12-12'

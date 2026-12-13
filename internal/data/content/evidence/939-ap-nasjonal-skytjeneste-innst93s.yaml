@@ -1,0 +1,27 @@
+id: ev-2026-12-11-ap-nasjonal-skytjeneste-innst93s
+statement_id: utsagn-19
+party_id: ap
+actor: Arbeiderpartiet (helse- og omsorgskomiteen og stortingsgruppen)
+date: '2026-12-11'
+evidence_type: innstilling
+evidence_class: partiets_begrunnelse
+scan_summary: I Innst. 93 S (2026–2027) sier Ap at en egen nasjonal skyløsning ikke
+  nødvendigvis er mest effektivt, og stemte mot SV/Sp/Rødts forslag om nasjonal
+  skytjeneste (votering 28943).
+claim_action: Aps komitémerknad i Innst. 93 S (2026–2027) og stemmegivning mot forslag
+  1 og 3 (votering_id 28943).
+verbatim_excerpt: Komiteens medlemmer fra Arbeiderpartiet mener nasjonal kontroll
+  over kritisk digital infrastruktur må styrkes, særlig i helse- og omsorgssektoren.
+  Disse medlemmer vil samtidig understreke at opprettelse av en egen nasjonal skyløsning
+  ikke nødvendigvis er den mest effektive måte å styrke sikkerhet, beredskap og
+  nasjonal kontroll på.
+status: forslag_avvist_stemte_mot
+position: 1
+source_tier: A
+source_name: Innst. 93 S (2026–2027); votering_id 28943
+source_url: https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-093s/?all=true
+claim_confidence: dokumentert
+context_note: 'Kodet +1: Ap prioriterer sikkerhetskrav, datakontroll og portabilitet
+  i eksisterende og fremtidige løsninger fremfor å binde staten til å bygge en egen
+  nasjonal skytjeneste.'
+retrieved_at: '2026-12-12'

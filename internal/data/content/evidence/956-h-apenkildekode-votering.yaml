@@ -1,0 +1,26 @@
+id: ev-2026-12-11-h-apenkildekode-votering
+statement_id: utsagn-23
+party_id: h
+actor: Høyre (stortingsgruppen)
+date: '2026-12-11'
+evidence_type: voteringsspor
+evidence_class: fakta
+scan_summary: H stemte mot Innst. 93 S (2026–2027) tilråding I om å inkludere helsesektoren
+  i statens arbeid med politikk for åpen kildekode og åpne standarder (votering
+  28945). Posisjonen forblir ukodet.
+claim_action: Votering_id 28945 på Innst. 93 S (2026–2027), tilråding I (vedtatt
+  av Ap, SV, Sp, Rødt, MDG, KrF og V mot FrP og Høyre).
+verbatim_excerpt: Stortinget ber regjeringen sikre at helse- og omsorgssektorens
+  behov inngår i Digitaliserings- og forvaltningsdepartementets arbeid med politikk
+  for åpen kildekode, åpne standarder og interoperabilitet i offentlig sektor, og
+  legge vekt på tiltak som motvirker leverandørlåsing.
+status: forslag_vedtatt_stemte_mot
+position: null
+source_tier: A
+source_name: Innst. 93 S (2026–2027), tilråding I; votering_id 28945
+source_url: https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-093s/?all=true
+claim_confidence: dokumentert
+context_note: 'Kodet null: tilråding I gjaldt innlemming av helsesektorens behov i
+  DFDs eksisterende arbeid med åpen kildekode, ikke opprettelse av et eget bevilgningsprogram
+  slik utsagn-23 spør om. Vises kun som desember 2026-kontekst.'
+retrieved_at: '2026-12-12'

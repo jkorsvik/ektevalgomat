@@ -1,0 +1,25 @@
+id: ev-2026-12-07-v-utflytterskatt-votering
+statement_id: utsagn-58
+party_id: v
+actor: Venstre (stortingsgruppen)
+date: '2026-12-07'
+evidence_type: voteringsspor
+evidence_class: partiets_begrunnelse
+scan_summary: Venstre foreslo i Innst. 2 S (2026–2027) å endre utflyttingsskatten
+  (100 mill. kr) og stemte for forslaget om å lempe på reglene 7. desember 2026
+  (votering 28826).
+claim_action: Venstres komitémerknad i Innst. 2 S (2026–2027) og stemme for forslag
+  nr. 2 i votering_id 28826.
+verbatim_excerpt: Dette medlem foreslår videre å endre utflyttingsskatten, forbedre
+  ordningen med skattefradrag for investeringer i oppstartsselskaper og forbedre
+  opsjonsbeskatningen.
+status: forslag_avvist_stemte_for
+position: 2
+source_tier: A
+source_name: Innst. 2 S (2026–2027); votering_id 28826
+source_url: https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-002s/?all=true
+claim_confidence: dokumentert
+context_note: 'Kodet +2: Venstre foreslår å endre exit-skatten i eget budsjettalternativ
+  (-100 mill. kr) og stemte for forslaget om å lempe på utflyttingsskatten i votering
+  28826.'
+retrieved_at: '2026-12-12'

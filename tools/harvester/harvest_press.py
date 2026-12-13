@@ -248,6 +248,10 @@ _DOMAIN_SYNONYMS: dict[str, tuple[str, ...]] = {
     "bredbandsstotte": ("bredbåndsstøtte",),
     "saakorn": ("såkorn",),
     "apen": ("åpen kildekode",),
+    "arv": ("arveavgift", "arveskatt"),
+    "arveavgift": ("arveskatt",),
+    "arveskatt": ("arveavgift",),
+    "ki": ("kunstig intelligens",),
 }
 
 # ---------------------------------------------------------------------------

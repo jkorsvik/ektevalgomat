@@ -7,25 +7,27 @@ source. Built from the research memo in `docs/research-memo.md`
 (2026-09-23) — see `docs/roadmap.md` for the full build history and
 exactly what's deliberately not built yet (an ownership graph,
 double-coding reviewer workflow, and `beneficiaries`/`cost_bearers`
-fields the memo describes but no evidence yet needs). Current state (2026-12-12): 60 statements, 757 evidence
-files. That is the memo's 42 (utsagn 1-42), 2 "Tillegg" extras (44, 45),
+fields the memo describes but no evidence yet needs). Current state (2026-12-12): 60 statements, 836 evidence
+files (533 of 540 coded cells). That is the memo's 42 (utsagn 1-42), 2 "Tillegg" extras (44, 45),
 two owner-approved dimensions added after user feedback,
 "Tilgang, integrering og rettsstat" (46-51) and "Finansiering av
 fellesskapet" (52-58), utsagn-59 in "Norsk handlefrihet", and the two
 statsbudsjett 2027 statements (60, 61) added 2026-10-12. There is
 no utsagn 43, see roadmap "Phase 2r".
-54 of 60 statements have a coded position for all 9 parties. The six
-that do not are utsagn-06 (7 of 9), utsagn-52 (8 of 9), utsagn-55 (8 of 9)
-and utsagn-57 (8 of 9), each one searched and left honestly empty, plus
-utsagn-60 and 61, which carry institutional evidence only. roadmap.md's
+57 of 60 statements have a coded position for all 9 parties. The
+three that do not are utsagn-06 (8 of 9, SV left honestly uncoded),
+utsagn-60 (5 of 9), and utsagn-61 (7 of 9). roadmap.md's
 "Current state" section says why each gap is a gap. Every statement is one
 claim with a "Hva betyr et svar i praksis?" box, and 14 are phrased in the
 opposite direction to hold the acquiescence spread at 12 points (was 41).
 Tests enforce both, see the roadmap. Every verbatim excerpt and every
 "stemte for/mot" is checked against its source by
-`tools/verify/verify_excerpts.py` and `tools/verify/verify_votes.py`; 433 of
-the 757 evidence rows carry such an excerpt, and the rest are votes and
-documents where the claim is the action itself, not a quotation.
+`tools/verify/verify_excerpts.py` and `tools/verify/verify_votes.py` (549
+vote files checked, 0 mismatch); 511 of the 836 evidence rows carry such an excerpt
+(all 511 verified offline in `internal/data/archive`), and the rest are
+votes and documents where the claim is the action itself, not a quotation.
+`/sagt-og-stemt` compares 118 party-statement pairs (12 `ulik`, 69 `samme`,
+37 `koblet`) across 87 programme links and archived parliamentary/press records.
 
 Live at **https://ektevalgomat.no**. A "small public Go server": Go
 stdlib `net/http`, content `go:embed`ded into the binary, a `FROM

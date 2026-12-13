@@ -1,0 +1,25 @@
+id: ev-2025-ap-formuesskatt-nettside
+statement_id: utsagn-52
+party_id: ap
+actor: Arbeiderpartiet
+date: 2025 (offisiell partipolitikk)
+evidence_type: presseuttalelse
+evidence_class: partiets_begrunnelse
+scan_summary: Arbeiderpartiets offisielle politikkside om formuesskatt slår fast
+  at partiet vil beholde formuesskatten og går imot Høyres forslag om kutt på arbeidende
+  kapital.
+claim_action: Arbeiderpartiet begrunner formuesskatten med at den reduserer forskjeller
+  og sikrer at Norges rikeste bidrar til fellesskapet.
+verbatim_excerpt: Formuesskatten gjør at de rikeste bidrar til fellesskapet, og
+  er med på å redusere forskjeller. [...] Omfordele mer ved å beholde endringene
+  våre i formuesskatten for et likere og mer rettferdig Norge.
+status: uttalt
+position: -2
+source_tier: C
+source_name: 'Arbeiderpartiet.no: Formuesskatt'
+source_url: https://www.arbeiderpartiet.no/politikken/formuesskatt/
+claim_confidence: dokumentert
+context_note: 'Kodet -2: partiets egen politikkside sier uttrykkelig at Arbeiderpartiet
+  vil beholde og forsterke formuesskatten for omfordeling og avviser kutt i formuesskatten
+  på aksjer, næringseiendom og driftsmidler.'
+retrieved_at: '2026-12-12'

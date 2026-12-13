@@ -1,0 +1,24 @@
+id: ev-2025-12-16-sp-bredband-votering
+statement_id: utsagn-61
+party_id: sp
+actor: Senterpartiet (stortingsgruppen)
+date: '2025-12-16'
+evidence_type: voteringsspor
+evidence_class: fakta
+scan_summary: Sp fremmet og stemte for +125 mill. kr til kap. 1541 post 60 Bredbåndsutbygging
+  i Innst. 16 S (2025–2026), votering 26584.
+claim_action: Votering_id 26584 på Innst. 16 S (2025–2026), som økte kap. 1541 post
+  60 fra 34,11 til 159,11 mill. kr (+125 mill. kr).
+verbatim_excerpt: Komiteens flertall, medlemmene fra Arbeiderpartiet, Sosialistisk
+  Venstreparti, Senterpartiet, Rødt og Miljøpartiet de Grønne , viser til budsjettforliket
+  og Innst. 2 S (2025–2026) der bevilgningen på kap. 1541 post 60 foreslås økt med
+  125 mill. kroner for å øke tilskudd til bredbåndsutbygging.
+status: forslag_vedtatt_stemte_for
+position: 2
+source_tier: A
+source_name: Innst. 16 S (2025–2026), kap. 1541 post 60; votering_id 26584
+source_url: https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2025-2026/inns-202526-016s/?all=true
+claim_confidence: dokumentert
+context_note: 'Kodet +2: Sp sikret +125 mill. kr i 2026-forliket og fulgte opp saken
+  direkte i plenumsdebatten 16.12.2025.'
+retrieved_at: '2026-12-12'

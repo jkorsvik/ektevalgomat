@@ -1,0 +1,27 @@
+id: ev-2026-12-07-h-utflytterskatt-votering
+statement_id: utsagn-58
+party_id: h
+actor: Høyre (stortingsgruppen)
+date: '2026-12-07'
+evidence_type: voteringsspor
+evidence_class: fakta
+scan_summary: Høyre satte av 100 mill. kr til justeringer i utflyttingsskatten i
+  sitt alternative statsbudsjett for 2027 og stemte for forslaget om å lempe på
+  utflyttingsskatten (votering 28826).
+claim_action: 'Votering_id 28826 (7. desember 2026): Høyre stemte for forslag nr.
+  2 om å oppheve 12-årsregelen i utflyttingsskatten og lette reglene, i tråd med
+  eget budsjettalternativ i Innst. 2 S (2026–2027).'
+verbatim_excerpt: 'Forslag nr. 2 lyder: «Stortinget ber regjeringen fremme forslag
+  om å lempe på reglene for utflyttingsskatt gjennom å oppheve 12-årsregelen, redusere
+  kravet til nedbetaling ved utbytteutdelinger til gjeldende utbytteskattesats og
+  innføre unntak for personer med midlertidig skattemessig bosted i Norge.»'
+status: forslag_avvist_stemte_for
+position: 2
+source_tier: A
+source_name: Stortingsreferat 07.12.2026 (Innst. 2 S forslag 2); votering_id 28826
+source_url: https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202627-12-07
+claim_confidence: dokumentert
+context_note: 'Kodet +2: Høyre stemte for lemping av utflyttingsskatten i votering
+  28826 og foreslo 100 mill. kr til justeringer i sitt alternative budsjett i Innst.
+  2 S (2026–2027).'
+retrieved_at: '2026-12-12'

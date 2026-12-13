@@ -154,8 +154,9 @@ func TestStrengthLineSaysWhichSourcesCarryTheLabel(t *testing.T) {
 // read "Ikke vurdert" next to "●●● Sterk" (2026-10-02). Checked on every
 // statement page, and the card count guards against a vacuous pass.
 // The count moved 3 -> 2 -> 1 on 2026-10-13, as Rødt's and then Sp's
-// programmer were coded on utsagn-45. Both cards there now carry a
-// position, so utsagn-57 Ap is the only uncoded card left in the dataset.
+// programmer were coded on utsagn-45. On 2026-12-12 utsagn-57 Ap was coded
+// from Ap's policy page while utsagn-06 SV received uncoded Tier-A context,
+// so utsagn-06 SV is the 1 uncoded card with sources in the dataset.
 func TestUncodedPartyCardShowsNoStrengthRating(t *testing.T) {
 	h := New(slog.New(slog.NewTextHandler(os.Stderr, nil)))
 	uncodedCards := 0
@@ -189,7 +190,7 @@ func TestUncodedPartyCardShowsNoStrengthRating(t *testing.T) {
 		}
 	}
 	if uncodedCards != 1 {
-		t.Errorf("found %d uncoded party cards, want 1 (utsagn-57 Ap); update this count if the data changed on purpose", uncodedCards)
+		t.Errorf("found %d uncoded party cards, want 1 (utsagn-06 SV); update this count if the data changed on purpose", uncodedCards)
 	}
 }
 

@@ -43,6 +43,30 @@ points:
     topic: Vannkraften forblir i statens eie
     quote: "vurdere organiseringen av Statkraft, der eierskapet til den norske vannkraften forblir i statens eie, mens både risikoinvesteringer i utlandet og investeringer i andre energiformer i Norge gjøres i samarbeid med private aktører"
     where: "«Trygg økonomisk styring», s. 35"
+  - dimension: Forvaltning av fellesskapets ressurser / energi
+    topic: Strømstøtte fremfor makspris
+    quote: "beholde en strømstøtteordning så lenge det er nødvendig, og tilbakeføre fra statens ekstraordinære overskudd til forbrukere i områder hvor strømmen er dyrest"
+    where: "«Energi for fremtiden», s. 46"
+    statements: ["utsagn-12"]
+    word_positions: {utsagn-12: 2}
+    word_position_note: "Programmet går inn for å beholde strømstøtteordningen og tilbakeføre ekstraordinære overskudd til forbrukere fremfor en lovbestemt makspris."
+    # begrunnelse: vil beholde strømstøtteordning og tilbakeføre overskudd
+  - dimension: Forvaltning av fellesskapets ressurser / energi
+    topic: Privatfinansiert kjernekraft
+    quote: "legge til rette for utbygging av kjernekraft i Norge, dersom private aktører finansierer utbygging, drift og dekommisjonering"
+    where: "«Energi for fremtiden», s. 47"
+    statements: ["utsagn-06", "utsagn-13"]
+    word_positions: {utsagn-06: -2, utsagn-13: 2}
+    word_position_note: "Programmet legger til rette for utbygging av kjernekraft når private aktører finansierer utbygging, drift og dekommisjonering, og går dermed imot fullt statlig eierskap."
+    # begrunnelse: vil åpne for privatfinansiert kjernekraft
+  - dimension: Forvaltning av fellesskapets ressurser / energi
+    topic: Trinnvis åpning for havbunnsmineraler
+    quote: "videreføre en trinnvis åpning av norsk kontinentalsokkel for havbunnsmineralvirksomhet og sikre at en eventuell tillatelse til utvinning av havbunnsmineraler kun skal gis dersom fremtidig kunnskap viser at det kan gjøres bærekraftig og miljømessig forsvarlig"
+    where: "«Mineraler i fjellet og på havbunnen», s. 41"
+    statements: ["utsagn-14"]
+    word_positions: {utsagn-14: 2}
+    word_position_note: "Programmet vil videreføre en trinnvis åpning av norsk kontinentalsokkel for havbunnsmineralvirksomhet."
+    # begrunnelse: vil videreføre trinnvis åpning for havbunnsmineraler
 
   - dimension: Teknologisk kapasitet
     topic: Felles rammeverk for data og analyse
@@ -84,6 +108,14 @@ points:
     topic: Bekjempe digitalt utenforskap
     quote: "bekjempe digitalt utenforskap gjennom å tilby hjelp og alternativer og ha godt designede løsninger"
     where: "«Digitalisering», s. 91"
+  - dimension: Universell grunnmur
+    topic: Målrettet offentlig tannhelse
+    quote: "ha en god tannhelsetjeneste, der de som trenger det mest, får tilbud om nødvendig behandling i den offentlige tannhelsetjenesten"
+    where: "«Forebygging og folkehelse», s. 54"
+    statements: ["utsagn-25"]
+    word_positions: {utsagn-25: 2}
+    word_position_note: "Programmet prioriterer nødvendig behandling i den offentlige tannhelsetjenesten for dem som trenger det mest."
+    # begrunnelse: vil gi målrettet offentlig tannhelse til dem som trenger det mest
 
   - dimension: Barns muligheter
     topic: Barnevern for de mest sårbare
@@ -97,6 +129,12 @@ points:
     topic: Utjevne sosiale forskjeller i skolen
     quote: "styrke forskningen på tiltak som utjevner sosiale forskjeller i skolen, ved å etablere nasjonale forløpsregistre om barn i barnehager og skoler, innenfor strenge regler for personvern"
     where: "«Grunnskole», s. 25"
+  - dimension: Barns muligheter
+    topic: Gratis kjernetid for utsatte familier
+    quote: "utvide ordningene med gratis kjernetid og redusert egenbetaling for familiene som trenger det mest, i tillegg til at barnehageprisene skal være lave for alle"
+    where: "«Barnehage», s. 23"
+    statements: ["utsagn-34"]
+    # begrunnelse: vil utvide gratis kjernetid og redusert egenbetaling for dem som trenger det mest
 
   - dimension: Robusthet / adaptabilitet
     topic: Langtidsplan for sivil beredskap

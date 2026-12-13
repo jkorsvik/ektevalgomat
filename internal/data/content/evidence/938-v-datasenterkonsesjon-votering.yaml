@@ -1,0 +1,28 @@
+id: ev-2026-12-11-v-datasenterkonsesjon-votering
+statement_id: utsagn-11
+party_id: v
+actor: Venstre (Grunde Almeland og stortingsgruppen)
+date: '2026-12-11'
+evidence_type: voteringsspor
+evidence_class: partiets_begrunnelse
+scan_summary: Venstre stemte mot å utrede en nasjonal konsesjonsordning for datasentre
+  (votering 28902 og 28898), og advarte mot å bygge et nytt byråkrati som utsetter
+  løsninger.
+claim_action: 'Votering_id 28902 på Innst. 99 L (2026–2027), tilråding IV: Venstre
+  stemte mot (med Grunde Almelands direkte begrunnelse i Stortingets debatt samme
+  dag).'
+verbatim_excerpt: Svaret deres er en konsesjonsordning som ikke får hovedprinsippene
+  sine før høsten 2027, et helt nytt byråkrati bygget fra bunnen, mens søknadene
+  potensielt hoper seg opp og kraften potensielt fortsatt deles ut, uten at vi spør
+  hva Norge får igjen. Det løser ikke et problem, det utsetter det i flere år.
+status: forslag_vedtatt_stemte_mot
+position: -2
+source_tier: A
+source_name: Stortingsreferat 11.12.2026 (Innst. 99 L tilråding IV); votering_id
+  28902
+source_url: https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202627-12-11
+claim_confidence: dokumentert
+context_note: 'Kodet -2: Venstres eneste nei-stemme blant flertallsvedtakene gjaldt
+  nettopp utredningen av ny konsesjonsordning, med eksplisitt begrunnelse om å bruke
+  eksisterende nettvirkemidler fremfor et nytt konsesjonsbyråkrati.'
+retrieved_at: '2026-12-12'

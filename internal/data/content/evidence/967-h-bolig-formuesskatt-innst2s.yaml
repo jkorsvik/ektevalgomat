@@ -1,0 +1,25 @@
+id: ev-2026-11-30-h-bolig-formuesskatt-innst2s
+statement_id: utsagn-54
+party_id: h
+actor: Høyre (finanskomiteen)
+date: '2026-11-30'
+evidence_type: innstilling
+evidence_class: fakta
+scan_summary: I Høyres alternative statsbudsjett i Innst. 2 S (2026–2027) foreslår
+  partiet å heve grensen for høy verdsetting av primærbolig i formuesskatten fra
+  14 til 20 mill. kr.
+claim_action: 'Høyres skattetabell i Innst. 2 S (2026–2027): «Formuesskattens satser
+  reduseres med 1/4. Grensen for høy verdsetting av primærbolig økes til 20 mill.
+  kroner» (-9 630 mill. kr samlet).'
+status: foreslått
+position: 2
+source_tier: A
+evidensstyrke_cap: moderat
+source_name: Innst. 2 S (2026–2027), Høyres alternative statsbudsjett
+source_url: https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-002s/?all=true
+claim_confidence: dokumentert
+context_note: 'Kodet +2: Høyre øker grensen for høy verdsetting av primærbolig fra
+  14 til 20 mill. kr i sitt alternative budsjett for 2027 (ut over generell satsreduksjon).
+  Raden mangler verbatim_excerpt med vilje fordi tabellcellen gir et arkivvindu
+  over 6 000 tegn.'
+retrieved_at: '2026-12-12'

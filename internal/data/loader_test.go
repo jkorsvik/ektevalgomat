@@ -306,8 +306,17 @@ func TestStoreLoadsExpectedCounts(t *testing.T) {
 	// 2026-12-11 refs-202627-12-11 on utsagn-11) and 6 official
 	// pressemeldinger from November–December 2026 across left/center/right
 	// (MDG/Ap/V/H on utsagn-11, FrP on utsagn-58, Sp on utsagn-29).
-	if got := len(Store.Evidence); got != 757 {
-		t.Errorf("Evidence = %d, want 757", got)
+	//
+	// 2026-12-12 (PR-38 gap-closure, Dec 2026 votes/innstillinger & utsagn-60/61):
+	// +79 evidence files, 899-977 — closing utsagn-06 KrF (-1; SV kept uncoded
+	// with Tier-A context), utsagn-52 Ap (-2), utsagn-55 Sp (+1 via macro net
+	// tax cuts), utsagn-57 Ap (-2), coding utsagn-60 (Nødnett, 5/9) and
+	// utsagn-61 (Bredbåndsstøtten, 7/9; innstilling/innstilt rows 924/925/929
+	// capped to moderat), plus Dec 2026 votes/innstillinger on utsagn-11, 19
+	// (including Sp's intra-year shift 942), 23 (948-956 kept as uncoded Tier-A
+	// context so April 2026 coded positions stand), 24, 53, 54, and 58.
+	if got := len(Store.Evidence); got != 836 {
+		t.Errorf("Evidence = %d, want 836", got)
 	}
 }
 
@@ -615,21 +624,61 @@ func TestKjernekraftStatligKontrollPositionsAreCoded(t *testing.T) {
 }
 
 func TestKjernekraftStatligKontrollLeavesAmbiguousPartiesUncoded(t *testing.T) {
-	// SV and KrF are deliberately NOT coded on utsagn-06, for two
-	// different honest reasons — see docs/research-notes for the general
-	// discipline this follows:
-	//   - SV's own committee merknad argues against subsidizing PRIVATE
-	//     nuclear and against a rushed process — a real position, but a
-	//     different claim than "Norway must have full state ownership"
-	//     (the statement's actual text). Coding SV here would attribute
-	//     a stronger, more specific claim than SV's own words make.
-	//   - KrF has no seat on the energi- og miljøkomite for this case, so
-	//     no committee merknad exists to read at all. KrF's floor vote
-	//     alone (4 mot on the final tilråding) is exactly the ambiguous
-	//     signal the FrP case above warns against over-interpreting.
-	for _, partyID := range []string{"sv", "krf"} {
-		if items := Store.EvidenceForCell("utsagn-06", partyID); len(items) != 0 {
-			t.Errorf("EvidenceForCell(utsagn-06, %s) = %d items, want 0 (real committee text exists but doesn't support this statement's specific claim)", partyID, len(items))
+	// SV is deliberately NOT coded on utsagn-06: SV's committee merknad in
+	// Innst. 278 S argues against nuclear power altogether and SV voted mot
+	// both Rødt's state-ownership proposal (votering 27715) and Høyre's
+	// private-financed proposal (votering 27717). File 901 attaches that
+	// Tier-A context with position: null so readers see SV's actual stance
+	// without inventing an ownership preference.
+	svItems := Store.EvidenceForCell("utsagn-06", "sv")
+	if len(svItems) != 1 || svItems[0].Position != nil {
+		t.Errorf("EvidenceForCell(utsagn-06, sv) = %d items (pos=%v), want 1 uncoded context item",
+			len(svItems), svItems)
+	}
+
+	// KrF IS coded -1 on utsagn-06 via its 2025–2029 programme (s. 46:
+	// "positiv til at private aktører etablerer kjernekraft, men sikre at
+	// nasjonalt eierskap ivaretas ... gjennom løsninger inspirert av
+	// hjemfallsretten") and its 2026-05-26 vote for private-financed nuclear
+	// (votering 27717) and against full state ownership (votering 27715).
+	krfItems := Store.EvidenceForCell("utsagn-06", "krf")
+	if len(krfItems) != 2 {
+		t.Fatalf("EvidenceForCell(utsagn-06, krf) = %d items, want 2", len(krfItems))
+	}
+	for _, e := range krfItems {
+		if e.Position == nil || *e.Position != -1 {
+			t.Errorf("utsagn-06/krf item %s has position %v, want -1", e.ID, e.Position)
+		}
+	}
+}
+
+func TestPR38GapClosureAndDec2026UpdatesLoaded(t *testing.T) {
+	for _, sid := range []string{"utsagn-52", "utsagn-55", "utsagn-57"} {
+		for _, p := range Store.Parties {
+			coded := false
+			for _, e := range Store.EvidenceForCell(sid, p.ID) {
+				if e.Position != nil {
+					coded = true
+					break
+				}
+			}
+			if !coded {
+				t.Errorf("%s/%s: expected coded position after PR-38 gap closure", sid, p.ID)
+			}
+		}
+	}
+	for sid, minCoded := range map[string]int{"utsagn-60": 5, "utsagn-61": 7} {
+		codedParties := 0
+		for _, p := range Store.Parties {
+			for _, e := range Store.EvidenceForCell(sid, p.ID) {
+				if e.Position != nil {
+					codedParties++
+					break
+				}
+			}
+		}
+		if codedParties < minCoded {
+			t.Errorf("%s: coded parties = %d, want >= %d", sid, codedParties, minCoded)
 		}
 	}
 }
@@ -1103,6 +1152,56 @@ func TestTransparencyStatementsHaveBalancedPerspectives(t *testing.T) {
 		}
 		if strings.TrimSpace(s.Perspectives.SourceNote) == "" {
 			t.Errorf("%s: Perspectives.SourceNote is empty", id)
+		}
+	}
+}
+
+func TestApenKildekodeUtsagn23PreservesApril2026Positions(t *testing.T) {
+	wantApril := map[string]int{
+		"sv": 2, "rodt": 2, "mdg": 2, "v": 1,
+		"ap": -1, "frp": -1, "h": -1, "sp": -1, "krf": -1,
+	}
+	for pid, wantPos := range wantApril {
+		items := Store.EvidenceForCell("utsagn-23", pid)
+		var coded []Evidence
+		var decContext []Evidence
+		for _, e := range items {
+			if e.Position != nil {
+				coded = append(coded, e)
+			}
+			if strings.HasPrefix(e.ID, "ev-2026-12-11-") && strings.HasSuffix(e.ID, "-apenkildekode-votering") {
+				decContext = append(decContext, e)
+			}
+		}
+		if len(coded) != 1 || *coded[0].Position != wantPos {
+			t.Errorf("utsagn-23/%s coded items = %+v, want 1 item with position %d", pid, coded, wantPos)
+		}
+		if len(decContext) != 1 || decContext[0].Position != nil {
+			t.Errorf("utsagn-23/%s Dec 2026 Innst. 93 S tilråding I must remain uncoded context (position: nil); got %+v", pid, decContext)
+		}
+	}
+}
+
+func TestUtsagn61InnstillingRowsCarryModeratCapAndNoScanSummaryLeaks(t *testing.T) {
+	cappedIDs := map[string]bool{
+		"ev-2026-12-08-sv-bredband-innst16s":   false,
+		"ev-2026-12-08-rodt-bredband-innst16s": false,
+		"ev-2026-12-08-ap-bredband-innst16s":   false,
+	}
+	for _, e := range Store.Evidence {
+		if _, ok := cappedIDs[e.ID]; ok {
+			cappedIDs[e.ID] = true
+			if e.EvidensstyrkeCap != "moderat" {
+				t.Errorf("%s: evidensstyrke_cap = %q, want %q", e.ID, e.EvidensstyrkeCap, "moderat")
+			}
+		}
+		if strings.Contains(e.ScanSummary, "evidence/") {
+			t.Errorf("%s: scan_summary leaks internal file path: %q", e.ID, e.ScanSummary)
+		}
+	}
+	for id, seen := range cappedIDs {
+		if !seen {
+			t.Errorf("expected evidence %s not found", id)
 		}
 	}
 }

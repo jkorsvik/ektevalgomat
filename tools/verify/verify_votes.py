@@ -68,15 +68,15 @@ def vote_ids(text: str) -> list[str]:
     return out
 
 
-def rejects_proposal(vid: str) -> bool:
+def rejects_proposal(vid: str, *, fetch_document=None) -> bool:
     """True if the only thing voted on is a tilråding that the proposal "vedtas ikke"."""
-    fl = fetch_json(FORSLAG.format(vid)).get("voteringsforslag_liste") or []
+    fl = (fetch_document or fetch_json)(FORSLAG.format(vid)).get("voteringsforslag_liste") or []
     return len(fl) == 1 and "tilråding" in (fl[0].get("forslag_betegnelse") or "").lower() \
         and "vedtas ikke" in (fl[0].get("forslag_tekst") or "")
 
 
-def fetch_votes(vid: str) -> list[dict]:
-    return fetch_json(API.format(vid)).get("voteringsresultat_liste") or []
+def fetch_votes(vid: str, *, fetch_document=None) -> list[dict]:
+    return (fetch_document or fetch_json)(API.format(vid)).get("voteringsresultat_liste") or []
 
 
 def fetch_json(url: str) -> dict:

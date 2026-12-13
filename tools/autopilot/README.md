@@ -59,6 +59,20 @@ See the `ektevalgomat-autopilot` skill for the full loop. In short: read the
 queue, spawn `ekv-harvester` (deepseek-v4.1-flash) per item, gate, promote,
 then run both repo-wide verifiers and commit.
 
+## Konsistens proposals
+
+    uv run tools/autopilot/konsistens_pipeline.py plan
+    uv run tools/autopilot/konsistens_pipeline.py verify tools/autopilot/staging/<item>
+    uv run tools/autopilot/konsistens_pipeline.py propose tools/autopilot/staging/<item>.receipt.json
+
+Open `tools/autopilot/reports/konsistens/gaps.md` (or `gaps.json` for automation)
+and hand a linked research prompt to Deep Research or the Yggdrasil local
+GPU worker (`qwen4-35b-a3b`). Stage its draft `.yaml` files before
+running `verify`. Use `--offline` to check against cached responses only.
+`propose` accepts multiple receipts and prints the command and payload by
+default. Use `--apply` for personal L2 Cockpit intake, with a default cap of
+three new proposals per run.
+
 ## Why the workers are cheap models
 
 The design does not need an expensive model, because the model is not the

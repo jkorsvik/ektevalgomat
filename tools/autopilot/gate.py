@@ -80,9 +80,10 @@ CAPS = {"", "svak", "moderat"}
 CONFIDENCE = {"dokumentert", "sannsynlig", "sannsynliggjort", "usikkert", "ukjent"}
 
 
-def known_ids() -> tuple[set[str], set[str]]:
-    stmts = {yaml.safe_load(p.read_text())["id"] for p in (CONTENT / "statements").glob("*.yaml")}
-    parties = {yaml.safe_load(p.read_text())["id"] for p in (CONTENT / "parties").glob("*.yaml")}
+def known_ids(content: pathlib.Path | None = None) -> tuple[set[str], set[str]]:
+    content = content if content is not None else CONTENT
+    stmts = {yaml.safe_load(p.read_text())["id"] for p in (content / "statements").glob("*.yaml")}
+    parties = {yaml.safe_load(p.read_text())["id"] for p in (content / "parties").glob("*.yaml")}
     return stmts, parties
 
 
@@ -132,10 +133,19 @@ def program_errors(d: dict, parties: set[str], dims: set[str], stmts: set[str]) 
     return errs
 
 
-def program_excerpt_errors(d: dict) -> list[str]:
+def missing_fragment(fragment: str, text: str) -> str:
+    try:
+        from rapidfuzz import fuzz
+    except ImportError:
+        return "MISS"
+    score = fuzz.partial_ratio_alignment(fragment, text).score
+    return f"{'EDITED' if score >= 85 else 'MISS'} score={score:.0f}"
+
+
+def program_excerpt_errors(d: dict, *, fetch_bytes=None) -> list[str]:
     url = d.get("source_url") or ""
     try:
-        text = norm(to_text(fetch(url)))
+        text = norm(to_text((fetch_bytes or fetch)(url)))
     except Exception as e:  # noqa: BLE001 - report, never hide
         return [f"FETCH {url}: {type(e).__name__}: {e}"]
     errs = []
@@ -151,10 +161,7 @@ def program_excerpt_errors(d: dict) -> list[str]:
         for fr in frags:
             j = text.find(fr, pos)
             if j < 0:
-                from rapidfuzz import fuzz
-                al = fuzz.partial_ratio_alignment(fr, text)
-                kind = "EDITED" if al.score >= 85 else "MISS"
-                errs.append(f"point {i}: {kind} score={al.score:.0f} quote={fr[:110]!r}")
+                errs.append(f"point {i}: {missing_fragment(fr, text)} quote={fr[:110]!r}")
                 break
             pos = j + len(fr)
     return errs
@@ -163,7 +170,9 @@ def program_excerpt_errors(d: dict) -> list[str]:
 def schema_errors(d: dict, stmts: set[str], parties: set[str]) -> list[str]:
     errs = [f"missing field {f}" for f in REQUIRED if f not in d]
     errs += [f"empty field {f}" for f in REQUIRED
-             if f not in PRESENT_ONLY and not str(d.get(f, "")).strip()]
+             if f not in PRESENT_ONLY and (d.get(f) is None or not str(d[f]).strip())]
+    if "id" in d and not isinstance(d["id"], str):
+        errs.append("id must be a string")
     if d.get("statement_id") and d["statement_id"] not in stmts:
         errs.append(f"unknown statement_id {d['statement_id']!r}")
     sec_ids = d.get("secondary_statement_ids")
@@ -185,7 +194,7 @@ def schema_errors(d: dict, stmts: set[str], parties: set[str]) -> list[str]:
     if d.get("claim_confidence") and d["claim_confidence"] not in CONFIDENCE:
         errs.append(f"bad claim_confidence {d['claim_confidence']!r}")
     pos = d.get("position")
-    if pos is not None and (not isinstance(pos, int) or pos not in (-2, -1, 0, 1, 2)):
+    if pos is not None and (type(pos) is not int or pos not in (-2, -1, 0, 1, 2)):
         errs.append(f"position must be -2..2 or absent, got {pos!r}")
     st = str(d.get("status") or "")
     if VOTE_STATUS_RE.search(st):
@@ -198,13 +207,13 @@ def schema_errors(d: dict, stmts: set[str], parties: set[str]) -> list[str]:
     return errs
 
 
-def excerpt_error(d: dict) -> str | None:
+def excerpt_error(d: dict, *, fetch_bytes=None) -> str | None:
     ex = (d.get("verbatim_excerpt") or "").strip()
     url = d.get("source_url") or ""
     if not ex:
         return None
     try:
-        text = norm(to_text(fetch(url)))
+        text = norm(to_text((fetch_bytes or fetch)(url)))
     except Exception as e:  # noqa: BLE001 - report, never hide
         return f"FETCH {url}: {type(e).__name__}: {e}"
     frags = fragments(ex)
@@ -214,15 +223,12 @@ def excerpt_error(d: dict) -> str | None:
     for fr in frags:
         i = text.find(fr, pos)
         if i < 0:
-            from rapidfuzz import fuzz
-            al = fuzz.partial_ratio_alignment(fr, text)
-            kind = "EDITED" if al.score >= 85 else "MISS"
-            return f"{kind} score={al.score:.0f} excerpt={fr[:120]!r}"
+            return f"{missing_fragment(fr, text)} excerpt={fr[:120]!r}"
         pos = i + len(fr)
     return None
 
 
-def vote_error(d: dict) -> str | None:
+def vote_error(d: dict, *, fetch_bytes=None) -> str | None:
     st, pid = str(d.get("status") or ""), d.get("party_id") or ""
     m = VOTE_STATUS_RE.search(st)
     if not m or pid not in PARTY:
@@ -231,10 +237,13 @@ def vote_error(d: dict) -> str | None:
     ids = cited_vote_ids(d)
     if not ids:
         return "no vote id cited"
+    vote_options = {}
+    if fetch_bytes is not None:
+        vote_options["fetch_document"] = lambda url: json.loads(fetch_bytes(url))
     for vid in ids:
         try:
-            side, n = party_side(fetch_votes(vid), PARTY[pid])
-            if side in ("for", "mot") and rejects_proposal(vid):
+            side, n = party_side(fetch_votes(vid, **vote_options), PARTY[pid])
+            if side in ("for", "mot") and rejects_proposal(vid, **vote_options):
                 side = {"for": "mot", "mot": "for"}[side]
         except Exception as e:  # noqa: BLE001
             return f"vote {vid}: FETCH {type(e).__name__}: {e}"
@@ -243,7 +252,8 @@ def vote_error(d: dict) -> str | None:
     return f"party {pid} is not {want} on any cited vote {ids}"
 
 
-def check_item(item: pathlib.Path, stmts: set[str], parties: set[str], dims: set[str]) -> dict:
+def check_item(item: pathlib.Path, stmts: set[str], parties: set[str], dims: set[str],
+               *, fetch_bytes=None) -> dict:
     meta = {}
     if (item / "meta.yaml").exists():
         meta = yaml.safe_load((item / "meta.yaml").read_text()) or {}
@@ -257,19 +267,23 @@ def check_item(item: pathlib.Path, stmts: set[str], parties: set[str], dims: set
         except yaml.YAMLError as e:
             reports.append({"file": f.name, "ok": False, "errors": [f"YAML: {e}"]})
             continue
+        if not isinstance(d, dict):
+            reports.append({"file": f.name, "ok": False, "errors": ["expected a YAML mapping"]})
+            continue
         if kind == "program":
             errs = program_errors(d, parties, dims, stmts)
             if not errs:
-                errs = program_excerpt_errors(d)
+                errs = program_excerpt_errors(d, fetch_bytes=fetch_bytes)
         else:
             errs = schema_errors(d, stmts, parties)
             for label, fn in (("excerpt", excerpt_error), ("vote", vote_error)):
                 if not errs:
-                    e = fn(d)
+                    e = fn(d, fetch_bytes=fetch_bytes)
                     if e:
                         errs.append(f"{label}: {e}")
         reports.append({"file": f.name, "ok": not errs, "errors": errs,
-                        "id": d.get("id"), "statement_id": d.get("statement_id"),
+                        "id": d.get("id") if isinstance(d.get("id"), str) else None,
+                        "statement_id": d.get("statement_id"),
                         "party_id": d.get("party_id")})
     return {"item": item.name, "kind": kind, "ok": all(r["ok"] for r in reports),
             "files": len(reports), "reports": reports}

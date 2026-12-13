@@ -2,16 +2,19 @@ package server
 
 import (
 	"html"
+	"html/template"
 	"io"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"regexp"
 	"sort"
 	"strings"
 	"testing"
 
 	"github.com/jkorsvik/ektevalgomat/internal/data"
+	"github.com/jkorsvik/ektevalgomat/web"
 )
 
 func TestNaRouteRendersFiveVerifiedSectionsFor20262027(t *testing.T) {
@@ -314,5 +317,81 @@ func TestNaDiscoveryWiringFrontPageNavAndSitemap(t *testing.T) {
 	}
 	if !strings.Contains(naBody, `<meta property="og:image" content="`+siteBase+`/og/na.png">`) {
 		t.Error("GET /na missing og:image pointing to /og/na.png")
+	}
+}
+
+func TestNaSingularCountInflectionsForDayOne(t *testing.T) {
+	tmpl := template.Must(template.New("na.html.tmpl").Funcs(template.FuncMap{
+		"year":              currentYear,
+		"asset":             withVersion,
+		"coreNav":           coreNavLinks,
+		"isNavDropdownPath": isNavDropdownPath,
+		"exploreMenu":       exploreMenuGroups,
+		"metaNav":           metaNavLinks,
+		"explore":           exploreInfo,
+		"urlPathEscape":     url.PathEscape,
+	}).ParseFS(web.Templates, "templates/na.html.tmpl", "templates/partials.tmpl"))
+
+	view := withNaInflections(naView{
+		Meta:                 naMeta(),
+		SnapshotDate:         SnapshotDate,
+		RegisterDate:         "2026-12-12",
+		Session:              "2026-2027",
+		NonUnanimousCount:    1,
+		VotesShown:           1,
+		DeviationTotal:       1,
+		DeviationMPCount:     1,
+		DeviationsShown:      1,
+		ProposalSessionTotal: 1,
+		ProposalsShown:       1,
+		QuestionTotal:        1,
+		QuestionsShown:       1,
+		AuditTotal:           2,
+		AuditRRCount:         1,
+		AuditStortingCount:   1,
+		HistoryFrom:          "2026-10-30",
+		HistoryTo:            "2026-12-12",
+		HistoryPeople:        1,
+		HistoryNewCount:      1,
+		HistoryEndedCount:    1,
+		HistoryCarriedCount:  1,
+	})
+
+	var buf strings.Builder
+	if err := tmpl.ExecuteTemplate(&buf, "na.html.tmpl", view); err != nil {
+		t.Fatalf("execute na.html.tmpl: %v", err)
+	}
+	plain := squash(regexp.MustCompile(`<[^>]+>`).ReplaceAllString(html.UnescapeString(buf.String()), " "))
+	for _, bad := range []string{
+		"1 representanter",
+		"1 siste rapporter",
+		"1 Dokument 3-saker",
+		"1 nye oppføringer",
+		"1 oppføringer",
+		"1 uendrede oppføringer",
+		"1 personer i begge utgaver",
+		"De 1 nyeste av 1 ikke-enstemmige voteringer",
+		"Tabellen viser de 1 nyeste",
+		"fordelt på 1 representant",
+	} {
+		if strings.Contains(plain, bad) {
+			t.Errorf("na.html.tmpl with count=1 rendered ungrammatical %q", bad)
+		}
+	}
+	for _, want := range []string{
+		"For 1 representant",
+		"1 rapport publisert direkte på riksrevisjonen.no",
+		"1 Dokument 3-sak",
+		"1 ny oppføring",
+		"1 oppføring som ikke lenger står",
+		"1 uendret oppføring",
+		"1 person i begge utgaver",
+		"1 ikke-enstemmig votering",
+		"1 avvik for 1 representant",
+		"Tabellen viser dette avviket;",
+	} {
+		if !strings.Contains(plain, want) {
+			t.Errorf("na.html.tmpl with count=1 missing singular phrasing %q", want)
+		}
 	}
 }

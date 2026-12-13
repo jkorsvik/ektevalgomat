@@ -227,8 +227,7 @@
         {{if .MatchedHearing}}
         <p class="person-match-line">
           <strong>Stortingets åpne høringer (2026–2027):</strong>
-          {{.HearingCount}} høringer ({{.OralCount}} muntlige innlegg, {{.WrittenCount}} skriftlige innspill)
-          {{if .CommitteesText}}i {{.CommitteesText}}{{end}}.
+          {{.HearingSummaryText}}{{if .CommitteesText}} i {{.CommitteesText}}{{end}}.
         </p>
         {{end}}
       </article>
@@ -299,7 +298,7 @@
       </table>
     </div>
     {{else}}
-    <p class="vote-note">Ingen registrerte avvik fra eget partis linje i sesjonen 2026-2027{{if gt .HistoricalDeviationCount 0}} (alle de {{.DeviationText}} registrerte avvikene ovenfor gjelder tidligere sesjoner){{end}}.</p>
+    <p class="vote-note">Ingen registrerte avvik fra eget partis linje i sesjonen 2026-2027{{if eq .HistoricalDeviationCount 1}} (det ene registrerte avviket ovenfor gjelder en tidligere sesjon){{else if gt .HistoricalDeviationCount 1}} (alle de {{.DeviationText}} registrerte avvikene ovenfor gjelder tidligere sesjoner){{end}}.</p>
     {{end}}
     {{else}}
     <div class="empty-state">

@@ -1187,6 +1187,7 @@ var (
 func initStartupState(ds *data.Dataset) *startupState {
 	startupOnce.Do(func() {
 		initExploreCache()
+		initPersonCrossMatches()
 		payload := buildQuizPayload(ds)
 		payloadJSON, err := payload.MarshalIndent()
 		if err != nil {

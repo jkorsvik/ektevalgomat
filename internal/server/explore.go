@@ -209,8 +209,7 @@ func exploreSource(href string) string {
 		props2627 := len(data.ProposalsForSession("2026-2027"))
 		qs := data.QuestionsSummary()
 		audits := data.AuditReports()
-		return fmt.Sprintf("Stortinget 2026–2027: delte voteringer, partiavvik, %s nye forslag, %s skriftlige spørsmål, %d kontrollrapporter og vervendringer.",
-			thousands(props2627), thousands(qs.Counts.Questions), len(audits))
+		return formatExploreNaSource(props2627, qs.Counts.Questions, len(audits))
 	case "/makt":
 		return fmt.Sprintf("Stortingssalen (%s representanter fra %s) og regjeringsapparatet: %s statsråd, %s partier, saker i %s og høringer i %s.",
 			thousands(len(data.People())), data.StortingSession(), thousands(countPost("statsrad")),
@@ -257,10 +256,10 @@ func exploreGap(href string) string {
 		return "Komitéplass er et øyeblikksbilde uten start- eller sluttdato."
 	case "/na":
 		hs := data.HearingsSummary()
-		return fmt.Sprintf("Viser registrerte hendelser til og med %s. %s komitéhøringer mangler skriftlig innspillsliste hos Stortinget (HTTP 500), og eldre revisjonsrapporter krever søk hos kilden.",
-			SnapshotDate, thousands(hs.HearingsHTTP500NoData))
+		return formatExploreNaGap(SnapshotDate, hs.HearingsHTTP500NoData)
 	case "/makt":
-		return "Antall seter sier ingenting om hva makten faktisk brukes til, og 106 komitéhøringer mangler skriftlig innspillsliste hos Stortinget (HTTP 500)."
+		hs := data.HearingsSummary()
+		return formatExploreMaktGap(hs.HearingsHTTP500NoData)
 	case "/folg-pengene":
 		return "Norge har ingen offentlig logg over lobbyvirksomhet — hvem som betaler for å påvirke statsråder og stortingskomiteer er ikke synlig i åpne registre."
 	case "/budsjett":
@@ -287,6 +286,23 @@ func pluralNO(n int, singular, plural string) string {
 		return thousands(n) + " " + singular
 	}
 	return thousands(n) + " " + plural
+}
+
+func formatExploreNaSource(props, questions, audits int) string {
+	return fmt.Sprintf("Stortinget 2026–2027: delte voteringer, partiavvik, %s, %s, %s og vervendringer.",
+		pluralNO(props, "nytt forslag", "nye forslag"),
+		pluralNO(questions, "skriftlig spørsmål", "skriftlige spørsmål"),
+		pluralNO(audits, "kontrollrapport", "kontrollrapporter"))
+}
+
+func formatExploreNaGap(snapshotDate string, http500 int) string {
+	return fmt.Sprintf("Viser registrerte hendelser til og med %s. %s mangler skriftlig innspillsliste hos Stortinget (HTTP 500), og eldre revisjonsrapporter krever søk hos kilden.",
+		snapshotDate, pluralNO(http500, "komitéhøring", "komitéhøringer"))
+}
+
+func formatExploreMaktGap(http500 int) string {
+	return fmt.Sprintf("Antall seter sier ingenting om hva makten faktisk brukes til, og %s mangler skriftlig innspillsliste hos Stortinget (HTTP 500).",
+		pluralNO(http500, "komitéhøring", "komitéhøringer"))
 }
 
 // countRoles is the number of dated roles across all person records.

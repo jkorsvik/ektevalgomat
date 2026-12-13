@@ -1,6 +1,7 @@
 package server
 
 import (
+	"fmt"
 	"math"
 	"strings"
 
@@ -46,12 +47,13 @@ type frontReceipts struct {
 	BudgetAltText      string
 
 	// Compact "Hva skjer på Stortinget nå?" strip (/na)
-	NowSession    string
-	NowVotes      int
-	NowDeviations int
-	NowProposals  int
-	NowQuestions  int
-	NowAudits     int
+	NowSession     string
+	NowVotes       int
+	NowDeviations  int
+	NowProposals   int
+	NowQuestions   int
+	NowAudits      int
+	NowSummaryText string
 }
 
 // frontPartyProseName formats a party for running Norwegian prose:
@@ -185,7 +187,7 @@ func buildFrontReceipts(ds *data.Dataset) frontReceipts {
 		seenAlt[c.Key] = true
 	}
 
-	return frontReceipts{
+	return withFrontNowInflections(frontReceipts{
 		PartyCount: len(ds.Parties),
 
 		FinanceYear:      latestYear,
@@ -220,7 +222,22 @@ func buildFrontReceipts(ds *data.Dataset) frontReceipts {
 		NowProposals:  len(data.ProposalsForSession("2026-2027")),
 		NowQuestions:  data.QuestionsSummary().Counts.Questions,
 		NowAudits:     len(data.AuditReports()),
-	}
+	})
+}
+
+func formatFrontNowSummary(votes, deviations, proposals, questions, audits int) string {
+	return fmt.Sprintf("%s, %s, %s, %s og %s.",
+		pluralNO(votes, "delt votering", "delte voteringer"),
+		pluralNO(deviations, "avvik fra partilinjen", "avvik fra partilinjen"),
+		pluralNO(proposals, "nytt forslag", "nye forslag"),
+		pluralNO(questions, "skriftlig spørsmål", "skriftlige spørsmål"),
+		pluralNO(audits, "kontrollrapport", "kontrollrapporter"),
+	)
+}
+
+func withFrontNowInflections(r frontReceipts) frontReceipts {
+	r.NowSummaryText = formatFrontNowSummary(r.NowVotes, r.NowDeviations, r.NowProposals, r.NowQuestions, r.NowAudits)
+	return r
 }
 
 func countNonUnanimousVotesForSession(votes []data.Vote, session string) int {

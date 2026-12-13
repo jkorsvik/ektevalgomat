@@ -81,24 +81,41 @@ type maktView struct {
 	Session               string
 	Audits                []maktAudit
 	AuditCount            int
+	AuditCountText        string
 	RiksrevisjonenCount   int
+	RiksrevisjonenText    string
 	StortingetAuditCount  int
+	StortingetAuditText   string
 	// Refusals, so a reader sees the edges of the map rather than assuming them.
 	CommitteeRefusal string
 	ArchiveRefusal   string
 
-	HearingSession          string
-	HearingCount            int
-	HearingWithOralCount    int
-	HearingOralAppearances  string
-	HearingOralOrgCount     string
-	HearingWithSubsCount    int
-	HearingHTTP500Count     int
-	HearingSubmissionCount  string
-	HearingOrgCount         string
-	HearingCombinedOrgCount string
-	TopHearingOrgs          []maktHearingOrg
-	CommitteeHearings       []maktCommitteeHearing
+	HearingSession             string
+	HearingCount               int
+	HearingCountText           string
+	HearingWithOralCount       int
+	HearingWithOralText        string
+	HearingOralAppearances     string
+	HearingOralAppearancesRaw  int
+	HearingOralAppearancesText string
+	HearingOralOrgCount        string
+	HearingOralOrgCountRaw     int
+	HearingOralOrgText         string
+	HearingWithSubsCount       int
+	HearingWithSubsText        string
+	HearingHTTP500Count        int
+	HearingHTTP500Text         string
+	HearingSubmissionCount     string
+	HearingSubmissionCountRaw  int
+	HearingSubmissionText      string
+	HearingOrgCount            string
+	HearingOrgCountRaw         int
+	HearingOrgText             string
+	HearingCombinedOrgCount    string
+	HearingCombinedOrgCountRaw int
+	HearingCombinedOrgText     string
+	TopHearingOrgs             []maktHearingOrg
+	CommitteeHearings          []maktCommitteeHearing
 }
 
 // pctStepClass rounds a percentage in 0..100 to the nearest 5% step class ("pct-0" .. "pct-100").
@@ -276,37 +293,58 @@ func buildMaktView(snapshotDate string) maktView {
 		})
 	}
 
-	return maktView{
+	return withMaktInflections(maktView{
 		Meta: meta("Makt · seter, forslag og revisjon",
 			"Hvem som har setene, hva hvert parti la på bordet, og hva Riksrevisjonen har publisert.",
 			"/makt"),
-		SnapshotDate:            snapshotDate,
-		Rows:                    rows,
-		HemicycleSeats:          buildHemicycleSeats(seats, short),
-		SeatTotal:               total,
-		ProposalTotal:           len(data.Proposals()),
-		ProposalSessionsLabel:   propSessionsLabel,
-		ProposalBreakdownText:   propBreakdownText,
-		Session:                 data.StortingSession(),
-		Audits:                  audits,
-		AuditCount:              len(audits),
-		RiksrevisjonenCount:     rrCount,
-		StortingetAuditCount:    stAuditCount,
-		CommitteeRefusal:        committeeRefusal,
-		ArchiveRefusal:          archiveRefusal,
-		HearingSession:          hs.Session,
-		HearingCount:            hs.Hearings,
-		HearingWithOralCount:    hs.OralHearings,
-		HearingOralAppearances:  thousands(hs.OralAppearances),
-		HearingOralOrgCount:     thousands(hs.OralOrgs),
-		HearingWithSubsCount:    hs.HearingsWithWritten,
-		HearingHTTP500Count:     hs.HearingsHTTP500NoData,
-		HearingSubmissionCount:  thousands(hs.Submissions),
-		HearingOrgCount:         thousands(hs.WrittenOrgs),
-		HearingCombinedOrgCount: thousands(hs.CombinedOrgs),
-		TopHearingOrgs:          hearingOrgs,
-		CommitteeHearings:       committeeHearings,
-	}
+		SnapshotDate:               snapshotDate,
+		Rows:                       rows,
+		HemicycleSeats:             buildHemicycleSeats(seats, short),
+		SeatTotal:                  total,
+		ProposalTotal:              len(data.Proposals()),
+		ProposalSessionsLabel:      propSessionsLabel,
+		ProposalBreakdownText:      propBreakdownText,
+		Session:                    data.StortingSession(),
+		Audits:                     audits,
+		AuditCount:                 len(audits),
+		RiksrevisjonenCount:        rrCount,
+		StortingetAuditCount:       stAuditCount,
+		CommitteeRefusal:           committeeRefusal,
+		ArchiveRefusal:             archiveRefusal,
+		HearingSession:             hs.Session,
+		HearingCount:               hs.Hearings,
+		HearingWithOralCount:       hs.OralHearings,
+		HearingOralAppearances:     thousands(hs.OralAppearances),
+		HearingOralAppearancesRaw:  hs.OralAppearances,
+		HearingOralOrgCount:        thousands(hs.OralOrgs),
+		HearingOralOrgCountRaw:     hs.OralOrgs,
+		HearingWithSubsCount:       hs.HearingsWithWritten,
+		HearingHTTP500Count:        hs.HearingsHTTP500NoData,
+		HearingSubmissionCount:     thousands(hs.Submissions),
+		HearingSubmissionCountRaw:  hs.Submissions,
+		HearingOrgCount:            thousands(hs.WrittenOrgs),
+		HearingOrgCountRaw:         hs.WrittenOrgs,
+		HearingCombinedOrgCount:    thousands(hs.CombinedOrgs),
+		HearingCombinedOrgCountRaw: hs.CombinedOrgs,
+		TopHearingOrgs:             hearingOrgs,
+		CommitteeHearings:          committeeHearings,
+	})
+}
+
+func withMaktInflections(v maktView) maktView {
+	v.AuditCountText = pluralNO(v.AuditCount, "nyere rapport eller revisjonssak", "nyere rapporter og revisjonssaker")
+	v.RiksrevisjonenText = formatAuditRRCount(v.RiksrevisjonenCount)
+	v.StortingetAuditText = pluralNO(v.StortingetAuditCount, "Dokument 3-sak", "Dokument 3-saker")
+	v.HearingCountText = pluralNO(v.HearingCount, "komitéhøring", "komitéhøringer")
+	v.HearingWithOralText = pluralNO(v.HearingWithOralCount, "høring", "høringer")
+	v.HearingOralAppearancesText = pluralNO(v.HearingOralAppearancesRaw, "muntlig høringsopptreden", "muntlige høringsopptredener")
+	v.HearingOralOrgText = pluralNO(v.HearingOralOrgCountRaw, "ulik organisasjon", "ulike organisasjoner")
+	v.HearingWithSubsText = pluralNO(v.HearingWithSubsCount, "høring", "høringer")
+	v.HearingHTTP500Text = pluralNO(v.HearingHTTP500Count, "høring", "høringer")
+	v.HearingSubmissionText = pluralNO(v.HearingSubmissionCountRaw, "skriftlig innspill", "skriftlige innspill")
+	v.HearingOrgText = pluralNO(v.HearingOrgCountRaw, "ulik organisasjon", "ulike organisasjoner")
+	v.HearingCombinedOrgText = pluralNO(v.HearingCombinedOrgCountRaw, "samlet ulik organisasjon", "samlet ulike organisasjoner")
+	return v
 }
 
 // buildHemicycleSeats lays out the Storting seats across 6 concentric semicircular

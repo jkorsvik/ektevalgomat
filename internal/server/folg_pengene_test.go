@@ -1,6 +1,8 @@
 package server
 
 import (
+	"html"
+	"html/template"
 	"net/http"
 	"net/http/httptest"
 	"regexp"
@@ -9,6 +11,7 @@ import (
 
 	"github.com/jkorsvik/ektevalgomat/internal/data"
 	"github.com/jkorsvik/ektevalgomat/internal/scoring"
+	"github.com/jkorsvik/ektevalgomat/web"
 )
 
 func TestBuildFolgPengeneViewCoversAllNinePartiesFunding(t *testing.T) {
@@ -318,6 +321,69 @@ func TestFolgPengeneStep2IncludesOralAndWrittenHearings(t *testing.T) {
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("/folg-pengene Step 2 missing oral/written datum %q", want)
+		}
+	}
+}
+
+func TestFolgPengeneSingularHearingInflections(t *testing.T) {
+	tmpl := template.Must(template.New("folg_pengene.html.tmpl").Funcs(template.FuncMap{
+		"year":              currentYear,
+		"asset":             withVersion,
+		"coreNav":           coreNavLinks,
+		"isNavDropdownPath": isNavDropdownPath,
+		"exploreMenu":       exploreMenuGroups,
+		"metaNav":           metaNavLinks,
+		"explore":           exploreInfo,
+	}).ParseFS(web.Templates, "templates/folg_pengene.html.tmpl", "templates/partials.tmpl"))
+
+	vm := withFolgPengeneInflections(folgPengeneView{
+		Meta:                       meta("Følg pengene", "Følg pengene", "/folg-pengene"),
+		SnapshotDate:               SnapshotDate,
+		HearingSession:             "2026-2027",
+		HearingCount:               "1",
+		HearingCountRaw:            1,
+		HearingWithOralCount:       1,
+		HearingOralAppearances:     "1",
+		HearingOralAppearancesRaw:  1,
+		HearingOralOrgCount:        "1",
+		HearingOralOrgCountRaw:     1,
+		HearingWithSubsCount:       "1",
+		HearingWithSubsCountRaw:    1,
+		HearingHTTP500Count:        1,
+		HearingSubmissionCount:     "1",
+		HearingSubmissionCountRaw:  1,
+		HearingOrgCount:            "1",
+		HearingOrgCountRaw:         1,
+		HearingCombinedOrgCount:    "1",
+		HearingCombinedOrgCountRaw: 1,
+	})
+
+	var buf strings.Builder
+	if err := tmpl.ExecuteTemplate(&buf, "folg_pengene.html.tmpl", vm); err != nil {
+		t.Fatalf("execute folg_pengene.html.tmpl: %v", err)
+	}
+	plain := squash(regexp.MustCompile(`<[^>]+>`).ReplaceAllString(html.UnescapeString(buf.String()), " "))
+	for _, bad := range []string{
+		"1 muntlige høringsopptredener",
+		"1 ulike organisasjoner",
+		"1 skriftlige innspill",
+		"1 høringer",
+		"de 1 høringene",
+	} {
+		if strings.Contains(plain, bad) {
+			t.Errorf("folg_pengene.html.tmpl with count=1 rendered ungrammatical %q", bad)
+		}
+	}
+	for _, want := range []string{
+		"1 muntlig høringsopptreden",
+		"1 ulik organisasjon",
+		"1 samlet ulik organisasjon",
+		"1 skriftlig innspill",
+		"1 høring",
+		"den ene høringen",
+	} {
+		if !strings.Contains(plain, want) {
+			t.Errorf("folg_pengene.html.tmpl with count=1 missing singular %q", want)
 		}
 	}
 }

@@ -2,13 +2,16 @@ package server
 
 import (
 	"html"
+	"html/template"
 	"log/slog"
 	"net/http/httptest"
 	"os"
+	"regexp"
 	"strings"
 	"testing"
 
 	"github.com/jkorsvik/ektevalgomat/internal/data"
+	"github.com/jkorsvik/ektevalgomat/web"
 )
 
 func getMakt(t *testing.T) string {
@@ -317,6 +320,74 @@ func TestMaktOralAndWrittenHearingsAndAccurateAuditSessionCopy(t *testing.T) {
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("/makt missing session distinction %q", want)
+		}
+	}
+}
+
+func TestMaktSingularHearingAndAuditInflections(t *testing.T) {
+	tmpl := template.Must(template.New("makt.html.tmpl").Funcs(template.FuncMap{
+		"year":              currentYear,
+		"asset":             withVersion,
+		"coreNav":           coreNavLinks,
+		"isNavDropdownPath": isNavDropdownPath,
+		"exploreMenu":       exploreMenuGroups,
+		"metaNav":           metaNavLinks,
+		"explore":           exploreInfo,
+	}).ParseFS(web.Templates, "templates/makt.html.tmpl", "templates/partials.tmpl"))
+
+	vm := withMaktInflections(maktView{
+		Meta:                       meta("Makt", "Makt", "/makt"),
+		SnapshotDate:               SnapshotDate,
+		Session:                    "2025-2026",
+		AuditCount:                 2,
+		RiksrevisjonenCount:        1,
+		StortingetAuditCount:       1,
+		HearingSession:             "2026-2027",
+		HearingCount:               1,
+		HearingWithOralCount:       1,
+		HearingOralAppearances:     "1",
+		HearingOralAppearancesRaw:  1,
+		HearingOralOrgCount:        "1",
+		HearingOralOrgCountRaw:     1,
+		HearingWithSubsCount:       1,
+		HearingHTTP500Count:        1,
+		HearingSubmissionCount:     "1",
+		HearingSubmissionCountRaw:  1,
+		HearingOrgCount:            "1",
+		HearingOrgCountRaw:         1,
+		HearingCombinedOrgCount:    "1",
+		HearingCombinedOrgCountRaw: 1,
+	})
+
+	var buf strings.Builder
+	if err := tmpl.ExecuteTemplate(&buf, "makt.html.tmpl", vm); err != nil {
+		t.Fatalf("execute makt.html.tmpl: %v", err)
+	}
+	plain := squash(regexp.MustCompile(`<[^>]+>`).ReplaceAllString(html.UnescapeString(buf.String()), " "))
+	for _, bad := range []string{
+		"1 muntlige høringsopptredener",
+		"1 ulike organisasjoner",
+		"1 skriftlige innspill",
+		"1 høringer",
+		"1 komitéhøringer",
+		"1 siste rapporter",
+		"1 Dokument 3-saker",
+	} {
+		if strings.Contains(plain, bad) {
+			t.Errorf("makt.html.tmpl with count=1 rendered ungrammatical %q", bad)
+		}
+	}
+	for _, want := range []string{
+		"1 muntlig høringsopptreden",
+		"1 ulik organisasjon",
+		"1 samlet ulik organisasjon",
+		"1 skriftlig innspill",
+		"1 komitéhøring",
+		"1 rapport fra riksrevisjonen.no",
+		"1 Dokument 3-sak",
+	} {
+		if !strings.Contains(plain, want) {
+			t.Errorf("makt.html.tmpl with count=1 missing singular %q", want)
 		}
 	}
 }

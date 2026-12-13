@@ -46,7 +46,7 @@
     <div class="viz-stat-card">
       <p class="viz-stat-num">{{.DeviationTotal}}</p>
       <p class="viz-stat-label">Avvik fra partilinjen</p>
-      <p class="viz-stat-desc">Fordelt på {{.DeviationMPCount}} representanter</p>
+      <p class="viz-stat-desc">{{if eq .DeviationMPCount 0}}Ingen representanter med avvik{{else if eq .DeviationMPCount 1}}For {{.DeviationMPText}}{{else}}Fordelt på {{.DeviationMPText}}{{end}}</p>
     </div>
     <div class="viz-stat-card">
       <p class="viz-stat-num">{{.ProposalSessionTotal}} / {{.QuestionTotal}}</p>
@@ -63,9 +63,11 @@
   <section class="person-section" id="voteringer" aria-labelledby="voteringer-title">
     <h2 id="voteringer-title">1. Siste delte voteringer ({{.Session}})</h2>
     <p class="prose-lede">
-      De <strong>{{.VotesShown}} nyeste</strong> av <strong>{{.NonUnanimousCount}}</strong> ikke-enstemmige
-      voteringer i sesjonen {{.Session}} fra Stortingets åpne data (nyeste dato og votering først).
-      Hvert parti vises med om flertallet stemte for, mot eller var delt.
+      {{if eq .NonUnanimousCount 0}}Ingen ikke-enstemmige voteringer registrert i sesjonen {{.Session}} fra Stortingets åpne data ennå.
+      {{else if eq .NonUnanimousCount 1}}<strong>1 ikke-enstemmig votering</strong> i sesjonen {{.Session}} fra Stortingets åpne data.
+      {{else if eq .VotesShown .NonUnanimousCount}}Alle de <strong>{{.NonUnanimousCount}}</strong> ikke-enstemmige voteringene i sesjonen {{.Session}} fra Stortingets åpne data (nyeste dato og votering først).
+      {{else}}De <strong>{{.VotesShown}} nyeste</strong> av <strong>{{.NonUnanimousCount}}</strong> ikke-enstemmige voteringer i sesjonen {{.Session}} fra Stortingets åpne data (nyeste dato og votering først).{{end}}
+      {{if gt .NonUnanimousCount 0}}Hvert parti vises med om flertallet stemte for, mot eller var delt.{{end}}
     </p>
     <div class="na-vote-list">
       {{range .Votes}}
@@ -115,10 +117,11 @@
   <section class="person-section" id="avvik" aria-labelledby="avvik-title">
     <h2 id="avvik-title">2. Siste avvik fra partilinjen ({{.Session}})</h2>
     <p class="prose-lede">
-      I sesjonen {{.Session}} er det registrert <strong>{{.DeviationTotal}} avvik</strong> fordelt på
-      <strong>{{.DeviationMPCount}} representanter</strong> der enkeltrepresentanten stemte motsatt av
-      eget partis flertallslinje. Tabellen viser de <strong>{{.DeviationsShown}} nyeste</strong>;
-      avviket kan skyldes delt votering i gruppen, samvittighetsspørsmål eller enkeltsaker.
+      {{if eq .DeviationTotal 0}}I sesjonen {{.Session}} er det registrert <strong>0 avvik</strong> der en representant stemte motsatt av eget partis flertallslinje.
+      {{else}}I sesjonen {{.Session}} er det registrert <strong>{{.DeviationTotal}} avvik</strong> {{if eq .DeviationMPCount 1}}for{{else}}fordelt på{{end}}
+      <strong>{{.DeviationMPText}}</strong> der enkeltrepresentanten stemte motsatt av
+      eget partis flertallslinje. {{if eq .DeviationsShown 1}}Tabellen viser dette avviket;{{else if eq .DeviationsShown .DeviationTotal}}Tabellen viser alle <strong>{{.DeviationsShown}}</strong>;{{else}}Tabellen viser de <strong>{{.DeviationsShown}} nyeste</strong>;{{end}}
+      avviket kan skyldes delt votering i gruppen, samvittighetsspørsmål eller enkeltsaker.{{end}}
     </p>
     <div class="table-scroll">
       <table class="data-table">
@@ -220,8 +223,8 @@
   <section class="person-section" id="riksrevisjonen" aria-labelledby="riksrevisjonen-title">
     <h2 id="riksrevisjonen-title">4. Siste kontrollrapporter fra Riksrevisjonen ({{.AuditTotal}})</h2>
     <p class="prose-lede">
-      Oversikten kombinerer to åpne kilder uten duplikater: <strong>{{.AuditRRCount}} siste rapporter</strong>
-      publisert direkte på <strong>riksrevisjonen.no</strong> og <strong>{{.AuditStortingCount}} Dokument 3-saker</strong>
+      Oversikten kombinerer to åpne kilder uten duplikater: <strong>{{.AuditRRText}}</strong>
+      publisert direkte på <strong>riksrevisjonen.no</strong> og <strong>{{.AuditStortingText}}</strong>
       oversendt Stortinget i sesjonen {{.Session}}. Hver rad viser hvilken kilde den kommer fra.
     </p>
     <div class="table-scroll">
@@ -252,9 +255,9 @@
     <h2 id="vervendringer-title">5. Endringer i Stortingets vervregister ({{.HistoryFrom}}–{{.HistoryTo}})</h2>
     <p class="prose-lede">
       Sammenligningen mellom vervregisterets utgaver fra <strong>{{.HistoryFrom}}</strong> og
-      <strong>{{.HistoryTo}}</strong> dekker <strong>{{.HistoryPeople}}</strong> personer i begge utgaver:
-      <strong>{{.HistoryNewCount}}</strong> nye oppføringer, <strong>{{.HistoryEndedCount}}</strong> oppføringer
-      som ikke lenger står i nyeste utgave, og <strong>{{.HistoryCarriedCount}}</strong> uendrede oppføringer.
+      <strong>{{.HistoryTo}}</strong> dekker <strong>{{.HistoryPeopleText}}</strong> i begge utgaver:
+      <strong>{{.HistoryNewText}}</strong>, <strong>{{.HistoryEndedText}}</strong>
+      som ikke lenger står i nyeste utgave, og <strong>{{.HistoryCarriedText}}</strong>.
       Registeret oppgir ikke når et verv startet eller ble avsluttet — tabellen viser kun hva som sto i den ene
       utgaven og ikke i den andre.
     </p>

@@ -2,6 +2,7 @@ package server
 
 import (
 	"html"
+	"html/template"
 	"math"
 	"net/http"
 	"net/http/httptest"
@@ -14,6 +15,7 @@ import (
 	"github.com/jkorsvik/ektevalgomat/internal/analysis"
 	"github.com/jkorsvik/ektevalgomat/internal/data"
 	"github.com/jkorsvik/ektevalgomat/internal/scoring"
+	"github.com/jkorsvik/ektevalgomat/web"
 )
 
 func TestBuildFrontReceiptsDerivesLiveValues(t *testing.T) {
@@ -415,5 +417,83 @@ func TestFrontPageNeverSkipsHeadingLevelsAndLoadsRommetCSS(t *testing.T) {
 			t.Errorf("GET / skips heading level: h%d followed by h%d", prev, lvl)
 		}
 		prev = lvl
+	}
+}
+
+func TestFrontNowStripSingularInflectionsForDayOne(t *testing.T) {
+	ds := data.Store
+	tmpl := template.Must(template.New("index.html.tmpl").Funcs(template.FuncMap{
+		"year":               currentYear,
+		"asset":              withVersion,
+		"coreNav":            coreNavLinks,
+		"isNavDropdownPath":  isNavDropdownPath,
+		"exploreMenu":        exploreMenuGroups,
+		"metaNav":            metaNavLinks,
+		"dimSlug":            dimSlug,
+		"dimQuestion":        dimQuestion,
+		"coreStatementBuilt": func() int { return coreStatementBuilt(ds) },
+		"issueURL":           issueURL,
+	}).ParseFS(web.Templates, "templates/index.html.tmpl", "templates/partials.tmpl"))
+
+	vm := struct {
+		Meta             pageMeta
+		SnapshotDate     string
+		PayloadJSON      template.JS
+		Statements       int
+		StatementList    []data.Statement
+		Parties          int
+		DimensionRows    []dimensionCoverage
+		AllDimensionRows []dimensionCoverage
+		AddendumCount    int
+		NoPosition       []data.Statement
+		Receipts         frontReceipts
+	}{
+		Meta:         meta("Test", "Test", "/"),
+		SnapshotDate: SnapshotDate,
+		Receipts: withFrontNowInflections(frontReceipts{
+			NowSession:    "2026-2027",
+			NowVotes:      1,
+			NowDeviations: 1,
+			NowProposals:  1,
+			NowQuestions:  1,
+			NowAudits:     1,
+		}),
+	}
+
+	var buf strings.Builder
+	if err := tmpl.ExecuteTemplate(&buf, "index.html.tmpl", vm); err != nil {
+		t.Fatalf("execute index.html.tmpl: %v", err)
+	}
+	rendered := squash(html.UnescapeString(buf.String()))
+	for _, bad := range []string{
+		"1 delte voteringer",
+		"1 nye forslag",
+		"1 skriftlige spørsmål",
+		"1 kontrollrapporter",
+	} {
+		if strings.Contains(rendered, bad) {
+			t.Errorf("index.html.tmpl with count=1 rendered ungrammatical %q", bad)
+		}
+	}
+	for _, want := range []string{
+		"1 delt votering",
+		"1 avvik fra partilinjen",
+		"1 nytt forslag",
+		"1 skriftlig spørsmål",
+		"1 kontrollrapport",
+	} {
+		if !strings.Contains(rendered, want) {
+			t.Errorf("index.html.tmpl with count=1 missing singular %q", want)
+		}
+	}
+
+	if got := formatFrontNowSummary(0, 0, 0, 0, 0); got != "0 delte voteringer, 0 avvik fra partilinjen, 0 nye forslag, 0 skriftlige spørsmål og 0 kontrollrapporter." {
+		t.Errorf("formatFrontNowSummary(0...) = %q", got)
+	}
+	if got := formatFrontNowSummary(1, 1, 1, 1, 1); got != "1 delt votering, 1 avvik fra partilinjen, 1 nytt forslag, 1 skriftlig spørsmål og 1 kontrollrapport." {
+		t.Errorf("formatFrontNowSummary(1...) = %q", got)
+	}
+	if got := formatFrontNowSummary(2, 3, 4, 5, 6); got != "2 delte voteringer, 3 avvik fra partilinjen, 4 nye forslag, 5 skriftlige spørsmål og 6 kontrollrapporter." {
+		t.Errorf("formatFrontNowSummary(2...) = %q", got)
 	}
 }

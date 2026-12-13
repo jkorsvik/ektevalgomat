@@ -101,30 +101,46 @@ type folgPengeneView struct {
 	AnyUncategorised bool
 
 	// Step 2 — Påvirkning og blindsonen (/personer + /utsagn/1)
-	PeopleCount             string
-	PeopleCountRaw          int
-	RoleCount               string
-	CommitteeMemberships    string
-	VoteTotal               string
-	VoteTotalRaw            int
-	NamedVoteRows           string
-	LobbyStatementNumber    int
-	LobbyStatementText      string
-	LobbyFor                []folgPengenePartyChip
-	LobbyMot                []folgPengenePartyChip
-	LobbyOther              []folgPengenePartyChip
-	ReceiptRows             []folgPengeneReceiptRow
-	HearingSession          string
-	HearingCount            string
-	HearingWithOralCount    int
-	HearingOralAppearances  string
-	HearingOralOrgCount     string
-	HearingWithSubsCount    string
-	HearingHTTP500Count     int
-	HearingSubmissionCount  string
-	HearingOrgCount         string
-	HearingCombinedOrgCount string
-	TopHearingOrgs          []folgPengeneHearingOrg
+	PeopleCount                string
+	PeopleCountRaw             int
+	RoleCount                  string
+	CommitteeMemberships       string
+	VoteTotal                  string
+	VoteTotalRaw               int
+	NamedVoteRows              string
+	LobbyStatementNumber       int
+	LobbyStatementText         string
+	LobbyFor                   []folgPengenePartyChip
+	LobbyMot                   []folgPengenePartyChip
+	LobbyOther                 []folgPengenePartyChip
+	ReceiptRows                []folgPengeneReceiptRow
+	HearingSession             string
+	HearingCount               string
+	HearingCountRaw            int
+	HearingCountText           string
+	HearingWithOralCount       int
+	HearingWithOralText        string
+	HearingOralAppearances     string
+	HearingOralAppearancesRaw  int
+	HearingOralAppearancesText string
+	HearingOralOrgCount        string
+	HearingOralOrgCountRaw     int
+	HearingOralOrgText         string
+	HearingWithSubsCount       string
+	HearingWithSubsCountRaw    int
+	HearingWithSubsText        string
+	HearingHTTP500Count        int
+	HearingHTTP500Text         string
+	HearingSubmissionCount     string
+	HearingSubmissionCountRaw  int
+	HearingSubmissionText      string
+	HearingOrgCount            string
+	HearingOrgCountRaw         int
+	HearingOrgText             string
+	HearingCombinedOrgCount    string
+	HearingCombinedOrgCountRaw int
+	HearingCombinedOrgText     string
+	TopHearingOrgs             []folgPengeneHearingOrg
 
 	// Step 3 — Ni partier, ikke to leire (/stemmer + /makt)
 	PartyCount      int
@@ -463,7 +479,7 @@ func buildFolgPengeneView(ds *data.Dataset, snapshotDate string) folgPengeneView
 		})
 	}
 
-	return folgPengeneView{
+	return withFolgPengeneInflections(folgPengeneView{
 		Meta: meta(
 			"Følg pengene · makt, åpenhet og ni partier · Ekte valgomat",
 			"Følg pengene i norsk politikk: partifinansiering, verv og blindsone for lobbyvirksomhet, stemmemønster på tvers av blokker og statsbudsjettet for 2027.",
@@ -480,30 +496,37 @@ func buildFolgPengeneView(ds *data.Dataset, snapshotDate string) folgPengeneView
 		FinanceParties:   finParties,
 		AnyUncategorised: anyUncat,
 
-		PeopleCount:             thousands(peopleCount),
-		PeopleCountRaw:          peopleCount,
-		RoleCount:               thousands(roleCount),
-		CommitteeMemberships:    thousands(ci.Counts["memberships"]),
-		VoteTotal:               thousands(voteTotal),
-		VoteTotalRaw:            voteTotal,
-		NamedVoteRows:           thousands(pv.RepresentativeRows),
-		LobbyStatementNumber:    lobbyNum,
-		LobbyStatementText:      lobbyText,
-		LobbyFor:                lobbyFor,
-		LobbyMot:                lobbyMot,
-		LobbyOther:              lobbyOther,
-		ReceiptRows:             receiptRows,
-		HearingSession:          hs.Session,
-		HearingCount:            thousands(hs.Hearings),
-		HearingWithOralCount:    hs.OralHearings,
-		HearingOralAppearances:  thousands(hs.OralAppearances),
-		HearingOralOrgCount:     thousands(hs.OralOrgs),
-		HearingWithSubsCount:    thousands(hs.HearingsWithWritten),
-		HearingHTTP500Count:     hs.HearingsHTTP500NoData,
-		HearingSubmissionCount:  thousands(hs.Submissions),
-		HearingOrgCount:         thousands(hs.WrittenOrgs),
-		HearingCombinedOrgCount: thousands(hs.CombinedOrgs),
-		TopHearingOrgs:          hearingOrgs,
+		PeopleCount:                thousands(peopleCount),
+		PeopleCountRaw:             peopleCount,
+		RoleCount:                  thousands(roleCount),
+		CommitteeMemberships:       thousands(ci.Counts["memberships"]),
+		VoteTotal:                  thousands(voteTotal),
+		VoteTotalRaw:               voteTotal,
+		NamedVoteRows:              thousands(pv.RepresentativeRows),
+		LobbyStatementNumber:       lobbyNum,
+		LobbyStatementText:         lobbyText,
+		LobbyFor:                   lobbyFor,
+		LobbyMot:                   lobbyMot,
+		LobbyOther:                 lobbyOther,
+		ReceiptRows:                receiptRows,
+		HearingSession:             hs.Session,
+		HearingCount:               thousands(hs.Hearings),
+		HearingCountRaw:            hs.Hearings,
+		HearingWithOralCount:       hs.OralHearings,
+		HearingOralAppearances:     thousands(hs.OralAppearances),
+		HearingOralAppearancesRaw:  hs.OralAppearances,
+		HearingOralOrgCount:        thousands(hs.OralOrgs),
+		HearingOralOrgCountRaw:     hs.OralOrgs,
+		HearingWithSubsCount:       thousands(hs.HearingsWithWritten),
+		HearingWithSubsCountRaw:    hs.HearingsWithWritten,
+		HearingHTTP500Count:        hs.HearingsHTTP500NoData,
+		HearingSubmissionCount:     thousands(hs.Submissions),
+		HearingSubmissionCountRaw:  hs.Submissions,
+		HearingOrgCount:            thousands(hs.WrittenOrgs),
+		HearingOrgCountRaw:         hs.WrittenOrgs,
+		HearingCombinedOrgCount:    thousands(hs.CombinedOrgs),
+		HearingCombinedOrgCountRaw: hs.CombinedOrgs,
+		TopHearingOrgs:             hearingOrgs,
 
 		PartyCount:      len(ds.Parties),
 		SeatTotal:       data.SeatTotal(),
@@ -531,5 +554,18 @@ func buildFolgPengeneView(ds *data.Dataset, snapshotDate string) folgPengeneView
 		OwnershipCompanies:   own.Companies,
 		OwnershipWhollyOwned: own.WhollyOwned,
 		OwnershipEmployees:   thousands(own.Employees),
-	}
+	})
+}
+
+func withFolgPengeneInflections(v folgPengeneView) folgPengeneView {
+	v.HearingCountText = pluralNO(v.HearingCountRaw, "høring", "høringer")
+	v.HearingWithOralText = pluralNO(v.HearingWithOralCount, "høring", "høringer")
+	v.HearingOralAppearancesText = pluralNO(v.HearingOralAppearancesRaw, "muntlig høringsopptreden", "muntlige høringsopptredener")
+	v.HearingOralOrgText = pluralNO(v.HearingOralOrgCountRaw, "ulik organisasjon", "ulike organisasjoner")
+	v.HearingWithSubsText = pluralNO(v.HearingWithSubsCountRaw, "høring", "høringer")
+	v.HearingHTTP500Text = pluralNO(v.HearingHTTP500Count, "høring", "høringer")
+	v.HearingSubmissionText = pluralNO(v.HearingSubmissionCountRaw, "skriftlig innspill", "skriftlige innspill")
+	v.HearingOrgText = pluralNO(v.HearingOrgCountRaw, "ulik organisasjon", "ulike organisasjoner")
+	v.HearingCombinedOrgText = pluralNO(v.HearingCombinedOrgCountRaw, "samlet ulik organisasjon", "samlet ulike organisasjoner")
+	return v
 }

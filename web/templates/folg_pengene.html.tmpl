@@ -203,17 +203,17 @@
         <h3 class="viz-title">Hvem møter i Stortingets åpne høringer — og blindsonen utenfor</h3>
         <p class="viz-subtitle">
           Når stortingskomiteer holder åpne høringer, er deltakerne offentlige:
-          {{.HearingWithOralCount}} høringer med muntlig program omfatter
-          <strong>{{.HearingOralAppearances}} muntlige høringsopptredener</strong> fra
-          <strong>{{.HearingOralOrgCount}} ulike organisasjoner</strong>, og
-          {{.HearingWithSubsCount}} høringer med publiserte skriftlige innspill omfatter
-          <strong>{{.HearingSubmissionCount}} skriftlige innspill</strong> fra
-          <strong>{{.HearingOrgCount}} ulike organisasjoner</strong> — til sammen
-          <strong>{{.HearingCombinedOrgCount}} samlet ulike organisasjoner</strong> (av
-          {{.HearingCount}} høringer i {{.HearingSession}}). {{.HearingHTTP500Count}}
-          høringer mangler foreløpig skriftlig innspillsliste hos kilden (HTTP 500 hos Stortinget), så
-          de skriftlige innspillene omfatter bare de {{.HearingWithSubsCount}}
-          høringene der Stortinget faktisk publiserer innspill. Blindsonen er påvirkningen
+          {{.HearingWithOralText}} med muntlig program omfatter
+          <strong>{{.HearingOralAppearancesText}}</strong> fra
+          <strong>{{.HearingOralOrgText}}</strong>, og
+          {{.HearingWithSubsText}} med publiserte skriftlige innspill omfatter
+          <strong>{{.HearingSubmissionText}}</strong> fra
+          <strong>{{.HearingOrgText}}</strong> — til sammen
+          <strong>{{.HearingCombinedOrgText}}</strong> (av
+          {{.HearingCountText}} i {{.HearingSession}}). {{.HearingHTTP500Text}}
+          mangler foreløpig skriftlig innspillsliste hos kilden (HTTP 500 hos Stortinget), så
+          de skriftlige innspillene omfatter bare {{if eq .HearingWithSubsCountRaw 1}}den ene høringen{{else}}de {{.HearingWithSubsCount}} høringene{{end}}
+          der Stortinget faktisk publiserer innspill. Blindsonen er påvirkningen
           utenfor salen: hvem som betaler for uformell kontakt med statsråder og stortingskomiteer,
           mangler fortsatt offentlig logg. Se også
           <a href="/penger#givere">største registrerte givere til sentralleddet på /penger#givere</a>.

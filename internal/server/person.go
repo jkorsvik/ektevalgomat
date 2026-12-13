@@ -5,6 +5,7 @@ import (
 	"net/url"
 	"sort"
 	"strings"
+	"sync"
 	"unicode"
 	"unicode/utf8"
 
@@ -80,6 +81,7 @@ type personCrossMatchView struct {
 	HearingCount         int
 	WrittenCount         int
 	OralCount            int
+	HearingSummaryText   string
 	CommitteesText       string
 	SharedCommitteesText string
 	SameCommittee        bool
@@ -189,6 +191,194 @@ var registerPartyCodeToID = map[string]string{
 	"V":   "v",
 }
 
+type personStaticCache struct {
+	repByID               map[string]data.Representative
+	commNames             map[string]string
+	topOrgsByCommittee    map[string][]personCommitteeOrgView
+	crossMatchesByPerson  map[string][]data.PersonRegisterMatch
+	historyFrom           string
+	historyTo             string
+	historyEndedByKey     map[string][]personHistoryItem
+	historyNewByKey       map[string][]personHistoryItem
+	hearingSession        string
+	hearingCoverage       string
+	committeeCoverage     string
+	voteCoverage          string
+	proposalSession       string
+	proposalSessionsText  string
+	proposalSessionsShort string
+	proposalsByPerson     map[string][]personProposalView
+	questionSession       string
+	questionsByPerson     map[string][]personQuestionView
+	topDonors2025ByParty  map[string][]data.RegisterDonor
+}
+
+var (
+	personCacheOnce sync.Once
+	personCache     personStaticCache
+)
+
+func initPersonCrossMatches() {
+	personCacheOnce.Do(func() {
+		ppl := data.People()
+		reps := data.Representatives()
+		repByID := make(map[string]data.Representative, len(reps))
+		for _, r := range reps {
+			repByID[r.ID] = r
+		}
+
+		commNames := committeeNameMap()
+		rosters := data.CommitteeRosters()
+		topOrgsByCommittee := make(map[string][]personCommitteeOrgView, len(rosters))
+		for _, c := range rosters {
+			rawOrgs := data.TopOrganisationsForCommittee(c.ID, 8)
+			topOrgs := make([]personCommitteeOrgView, 0, len(rawOrgs))
+			for _, o := range rawOrgs {
+				topOrgs = append(topOrgs, personCommitteeOrgView{
+					Organisation: o.Organisation,
+					Hearings:     o.Hearings,
+					Submissions:  thousands(o.Submissions),
+				})
+			}
+			topOrgsByCommittee[c.ID] = topOrgs
+		}
+
+		allMatches := data.AllPersonCrossRegisterMatches()
+		crossByPerson := make(map[string][]data.PersonRegisterMatch, len(allMatches))
+		for _, m := range allMatches {
+			crossByPerson[m.PersonID] = append(crossByPerson[m.PersonID], m)
+		}
+
+		hist := data.RegisterHistoryDiff()
+		histFrom, histTo := "", ""
+		if len(hist.ComparedBetween) == 2 {
+			histFrom, histTo = hist.ComparedBetween[0], hist.ComparedBetween[1]
+		}
+		historyEndedByKey := make(map[string][]personHistoryItem, len(hist.Ended))
+		for _, c := range hist.Ended {
+			key := c.Name + "|" + registerPartyCodeToID[c.Party]
+			historyEndedByKey[key] = append(historyEndedByKey[key], personHistoryItem{
+				Text:   c.Text,
+				Seen:   c.Seen,
+				GoneBy: c.GoneBy,
+			})
+		}
+		historyNewByKey := make(map[string][]personHistoryItem, len(hist.New))
+		for _, c := range hist.New {
+			key := c.Name + "|" + registerPartyCodeToID[c.Party]
+			historyNewByKey[key] = append(historyNewByKey[key], personHistoryItem{
+				Text:      c.Text,
+				FirstSeen: c.FirstSeen,
+			})
+		}
+
+		hs := data.HearingsSummary()
+		hearingCov := fmt.Sprintf(
+			"Høringsgrunnlag for sesjonen %s: %s totalt, %s med publiserte skriftlige innspill (%s fra %s). For %s returnerer Stortingets åpne data HTTP 500 uten innspillsliste. Bare organisasjonsnavn og dato lagres — fritekst fra innsendte notater tas aldri med.",
+			hs.Session,
+			pluralNO(hs.Hearings, "komitéhøring", "komitéhøringer"),
+			thousands(hs.HearingsWithSubmissions),
+			pluralNO(hs.Submissions, "innspill", "innspill"),
+			pluralNO(hs.DistinctOrganisations, "ulik organisasjon", "ulike organisasjoner"),
+			pluralNO(hs.HearingsHTTP500NoData, "høring", "høringer"),
+		)
+
+		propSessions := data.ProposalSessions()
+		propSessionsShort := joinNorwegianList(propSessions)
+		propSessionsText := "sesjonen " + data.ProposalSession()
+		if len(propSessions) > 1 {
+			propSessionsText = "sesjonene " + propSessionsShort
+		} else if len(propSessions) == 1 {
+			propSessionsText = "sesjonen " + propSessions[0]
+		}
+
+		proposalsByPerson := make(map[string][]personProposalView, len(ppl))
+		questionsByPerson := make(map[string][]personQuestionView, len(ppl))
+		for _, p := range ppl {
+			rawProps := data.ProposalsForPerson(p.ID)
+			if len(rawProps) > 0 {
+				props := make([]personProposalView, 0, len(rawProps))
+				for _, pr := range rawProps {
+					props = append(props, personProposalView{
+						ID:            pr.ID,
+						Session:       pr.Session,
+						Reference:     pr.Reference,
+						Title:         pr.Title,
+						Committee:     pr.Committee,
+						Subjects:      strings.Join(pr.Subjects, ", "),
+						ProposerCount: len(pr.Proposers),
+						URL:           "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=" + url.QueryEscape(pr.ID),
+					})
+				}
+				proposalsByPerson[p.ID] = props
+			}
+			rawQs := data.QuestionsForPerson(p.ID)
+			if len(rawQs) > 0 {
+				qs := make([]personQuestionView, 0, len(rawQs))
+				for _, q := range rawQs {
+					qs = append(qs, personQuestionView{
+						ID:              q.ID,
+						Number:          q.Number,
+						Date:            dateNO(q.Date),
+						ToMinisterTitle: q.ToMinisterTitle,
+						Title:           q.Title,
+						URL:             q.URL,
+					})
+				}
+				questionsByPerson[p.ID] = qs
+			}
+		}
+
+		topDonors2025ByParty := make(map[string][]data.RegisterDonor, len(data.Store.Parties))
+		const topDonorLimit = 3
+		for _, party := range data.Store.Parties {
+			donors := data.RegisterCentralDonors(party.ID, "2025")
+			if len(donors) > topDonorLimit {
+				donors = donors[:topDonorLimit]
+			}
+			topDonors2025ByParty[party.ID] = append([]data.RegisterDonor(nil), donors...)
+		}
+
+		personCache = personStaticCache{
+			repByID:               repByID,
+			commNames:             commNames,
+			topOrgsByCommittee:    topOrgsByCommittee,
+			crossMatchesByPerson:  crossByPerson,
+			historyFrom:           histFrom,
+			historyTo:             histTo,
+			historyEndedByKey:     historyEndedByKey,
+			historyNewByKey:       historyNewByKey,
+			hearingSession:        hs.Session,
+			hearingCoverage:       hearingCov,
+			committeeCoverage:     committeeCoverage(),
+			voteCoverage:          voteCoverage(),
+			proposalSession:       data.ProposalSession(),
+			proposalSessionsText:  propSessionsText,
+			proposalSessionsShort: propSessionsShort,
+			proposalsByPerson:     proposalsByPerson,
+			questionSession:       data.QuestionsSummary().Source.Session,
+			questionsByPerson:     questionsByPerson,
+			topDonors2025ByParty:  topDonors2025ByParty,
+		}
+	})
+}
+
+// personCrossMatches returns a safe copy of the precomputed cross-register
+// matches for personID in the exact deterministic order of AllPersonCrossRegisterMatches.
+func personCrossMatches(personID string) []data.PersonRegisterMatch {
+	if personID == "" {
+		return nil
+	}
+	initPersonCrossMatches()
+	matches := personCache.crossMatchesByPerson[personID]
+	if len(matches) == 0 {
+		return nil
+	}
+	out := make([]data.PersonRegisterMatch, len(matches))
+	copy(out, matches)
+	return out
+}
+
 func lookupPerson(id string) (data.Person, bool) {
 	if id == "" {
 		return data.Person{}, false
@@ -206,12 +396,9 @@ func lookupPerson(id string) (data.Person, bool) {
 }
 
 func representativeByID(id string) (data.Representative, bool) {
-	for _, r := range data.Representatives() {
-		if r.ID == id {
-			return r, true
-		}
-	}
-	return data.Representative{}, false
+	initPersonCrossMatches()
+	r, ok := personCache.repByID[id]
+	return r, ok
 }
 
 func formatPersonDisplayName(raw string) string {
@@ -359,42 +546,29 @@ func buildPersonDetailView(ds *data.Dataset, p data.Person, snapshotDate string)
 	}
 
 	// Verv history comparison (ended and new posts for this person).
-	hist := data.RegisterHistoryDiff()
-	historyFrom, historyTo := "", ""
-	if len(hist.ComparedBetween) == 2 {
-		historyFrom, historyTo = hist.ComparedBetween[0], hist.ComparedBetween[1]
-	}
-	var historyEnded, historyNew []personHistoryItem
-	for _, c := range hist.Ended {
-		if c.Name == p.Name && registerPartyCodeToID[c.Party] == p.PartyID {
-			historyEnded = append(historyEnded, personHistoryItem{
-				Text:   c.Text,
-				Seen:   c.Seen,
-				GoneBy: c.GoneBy,
-			})
-		}
-	}
-	for _, c := range hist.New {
-		if c.Name == p.Name && registerPartyCodeToID[c.Party] == p.PartyID {
-			historyNew = append(historyNew, personHistoryItem{
-				Text:      c.Text,
-				FirstSeen: c.FirstSeen,
-			})
-		}
-	}
+	initPersonCrossMatches()
+	historyFrom, historyTo := personCache.historyFrom, personCache.historyTo
+	histKey := p.Name + "|" + p.PartyID
+	historyEnded := append([]personHistoryItem(nil), personCache.historyEndedByKey[histKey]...)
+	historyNew := append([]personHistoryItem(nil), personCache.historyNewByKey[histKey]...)
 
 	// Committees paired with top hearing organisations.
 	seats := data.CommitteesForPerson(p.ID)
 	committees := make([]personCommitteeView, 0, len(seats))
 	for _, seat := range seats {
-		rawOrgs := data.TopOrganisationsForCommittee(seat.CommitteeID, 8)
-		topOrgs := make([]personCommitteeOrgView, 0, len(rawOrgs))
-		for _, o := range rawOrgs {
-			topOrgs = append(topOrgs, personCommitteeOrgView{
-				Organisation: o.Organisation,
-				Hearings:     o.Hearings,
-				Submissions:  thousands(o.Submissions),
-			})
+		var topOrgs []personCommitteeOrgView
+		if cachedOrgs, ok := personCache.topOrgsByCommittee[seat.CommitteeID]; ok {
+			topOrgs = append([]personCommitteeOrgView(nil), cachedOrgs...)
+		} else {
+			rawOrgs := data.TopOrganisationsForCommittee(seat.CommitteeID, 8)
+			topOrgs = make([]personCommitteeOrgView, 0, len(rawOrgs))
+			for _, o := range rawOrgs {
+				topOrgs = append(topOrgs, personCommitteeOrgView{
+					Organisation: o.Organisation,
+					Hearings:     o.Hearings,
+					Submissions:  thousands(o.Submissions),
+				})
+			}
 		}
 		committees = append(committees, personCommitteeView{
 			CommitteeID:   seat.CommitteeID,
@@ -405,19 +579,8 @@ func buildPersonDetailView(ds *data.Dataset, p data.Person, snapshotDate string)
 		})
 	}
 
-	hs := data.HearingsSummary()
-	hearingCoverage := fmt.Sprintf(
-		"Høringsgrunnlag for sesjonen %s: %s komitéhøringer totalt, %s med publiserte skriftlige innspill (%s innspill fra %s ulike organisasjoner). For %s høringer returnerer Stortingets åpne data HTTP 500 uten innspillsliste. Bare organisasjonsnavn og dato lagres — fritekst fra innsendte notater tas aldri med.",
-		hs.Session,
-		thousands(hs.Hearings),
-		thousands(hs.HearingsWithSubmissions),
-		thousands(hs.Submissions),
-		thousands(hs.DistinctOrganisations),
-		thousands(hs.HearingsHTTP500NoData),
-	)
-
 	// Cross-register overlaps (verv/selskapsinteresser ∩ Partiloven donors ∩ Stortinget hearings).
-	commNames := committeeNameMap()
+	commNames := personCache.commNames
 	joinCommittees := func(ids []string) string {
 		names := make([]string, 0, len(ids))
 		for _, id := range ids {
@@ -429,7 +592,7 @@ func buildPersonDetailView(ds *data.Dataset, p data.Person, snapshotDate string)
 		}
 		return strings.Join(names, ", ")
 	}
-	rawMatches := data.PersonCrossRegisterMatches(p.ID)
+	rawMatches := personCrossMatches(p.ID)
 	crossMatches := make([]personCrossMatchView, 0, len(rawMatches))
 	for _, m := range rawMatches {
 		donorParties := make([]personCrossDonorParty, 0, len(m.DonorParties))
@@ -443,6 +606,14 @@ func buildPersonDetailView(ds *data.Dataset, p data.Person, snapshotDate string)
 				HasRegionalLocal: dp.RegionalLocalAmount > 0,
 			})
 		}
+		hearingSummary := ""
+		if m.MatchedHearing {
+			hearingSummary = fmt.Sprintf("%s (%s, %s)",
+				pluralNO(m.HearingCount, "høring", "høringer"),
+				pluralNO(m.OralCount, "muntlig innlegg", "muntlige innlegg"),
+				pluralNO(m.WrittenCount, "skriftlig innspill", "skriftlige innspill"),
+			)
+		}
 		crossMatches = append(crossMatches, personCrossMatchView{
 			RoleLabel:            roleLabel(m.Role),
 			Post:                 m.Post,
@@ -455,6 +626,7 @@ func buildPersonDetailView(ds *data.Dataset, p data.Person, snapshotDate string)
 			HearingCount:         m.HearingCount,
 			WrittenCount:         m.WrittenCount,
 			OralCount:            m.OralCount,
+			HearingSummaryText:   hearingSummary,
 			CommitteesText:       joinCommittees(m.Committees),
 			SharedCommitteesText: joinCommittees(m.SharedCommittees),
 			SameCommittee:        m.SameCommittee,
@@ -503,41 +675,45 @@ func buildPersonDetailView(ds *data.Dataset, p data.Person, snapshotDate string)
 	}
 
 	// Section 3: proposals and written questions.
-	propSessions := data.ProposalSessions()
-	propSessionsShort := joinNorwegianList(propSessions)
-	propSessionsText := "sesjonen " + data.ProposalSession()
-	if len(propSessions) > 1 {
-		propSessionsText = "sesjonene " + propSessionsShort
-	} else if len(propSessions) == 1 {
-		propSessionsText = "sesjonen " + propSessions[0]
+	propSessionsShort := personCache.proposalSessionsShort
+	propSessionsText := personCache.proposalSessionsText
+
+	var proposals []personProposalView
+	if cachedProps, ok := personCache.proposalsByPerson[p.ID]; ok {
+		proposals = append([]personProposalView(nil), cachedProps...)
+	} else {
+		rawProps := data.ProposalsForPerson(p.ID)
+		proposals = make([]personProposalView, 0, len(rawProps))
+		for _, pr := range rawProps {
+			proposals = append(proposals, personProposalView{
+				ID:            pr.ID,
+				Session:       pr.Session,
+				Reference:     pr.Reference,
+				Title:         pr.Title,
+				Committee:     pr.Committee,
+				Subjects:      strings.Join(pr.Subjects, ", "),
+				ProposerCount: len(pr.Proposers),
+				URL:           "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=" + url.QueryEscape(pr.ID),
+			})
+		}
 	}
 
-	rawProps := data.ProposalsForPerson(p.ID)
-	proposals := make([]personProposalView, 0, len(rawProps))
-	for _, pr := range rawProps {
-		proposals = append(proposals, personProposalView{
-			ID:            pr.ID,
-			Session:       pr.Session,
-			Reference:     pr.Reference,
-			Title:         pr.Title,
-			Committee:     pr.Committee,
-			Subjects:      strings.Join(pr.Subjects, ", "),
-			ProposerCount: len(pr.Proposers),
-			URL:           "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=" + url.QueryEscape(pr.ID),
-		})
-	}
-
-	rawQs := data.QuestionsForPerson(p.ID)
-	questions := make([]personQuestionView, 0, len(rawQs))
-	for _, q := range rawQs {
-		questions = append(questions, personQuestionView{
-			ID:              q.ID,
-			Number:          q.Number,
-			Date:            dateNO(q.Date),
-			ToMinisterTitle: q.ToMinisterTitle,
-			Title:           q.Title,
-			URL:             q.URL,
-		})
+	var questions []personQuestionView
+	if cachedQs, ok := personCache.questionsByPerson[p.ID]; ok {
+		questions = append([]personQuestionView(nil), cachedQs...)
+	} else {
+		rawQs := data.QuestionsForPerson(p.ID)
+		questions = make([]personQuestionView, 0, len(rawQs))
+		for _, q := range rawQs {
+			questions = append(questions, personQuestionView{
+				ID:              q.ID,
+				Number:          q.Number,
+				Date:            dateNO(q.Date),
+				ToMinisterTitle: q.ToMinisterTitle,
+				Title:           q.Title,
+				URL:             q.URL,
+			})
+		}
 	}
 	const visibleQuestionsLimit = 15
 	var questionsVisible, questionsExtra []personQuestionView
@@ -586,11 +762,7 @@ func buildPersonDetailView(ds *data.Dataset, p data.Person, snapshotDate string)
 		return evidenceItems[i].ID < evidenceItems[j].ID
 	})
 
-	donors2025 := data.RegisterCentralDonors(p.PartyID, "2025")
-	const topDonorLimit = 3
-	if len(donors2025) > topDonorLimit {
-		donors2025 = donors2025[:topDonorLimit]
-	}
+	donors2025 := personCache.topDonors2025ByParty[p.PartyID]
 	topDonors := make([]pengerCentralDonor, 0, len(donors2025))
 	for _, d := range donors2025 {
 		topDonors = append(topDonors, pengerCentralDonor{
@@ -634,9 +806,9 @@ func buildPersonDetailView(ds *data.Dataset, p data.Person, snapshotDate string)
 		HistoryEnded:             historyEnded,
 		HistoryNew:               historyNew,
 		Committees:               committees,
-		CommitteeCoverage:        committeeCoverage(),
-		HearingSession:           hs.Session,
-		HearingCoverage:          hearingCoverage,
+		CommitteeCoverage:        personCache.committeeCoverage,
+		HearingSession:           personCache.hearingSession,
+		HearingCoverage:          personCache.hearingCoverage,
 		CrossMatches:             crossMatches,
 		InfluenceDisclaimer:      data.InfluenceDisclaimer,
 		HasVotes:                 hasVotes,
@@ -649,12 +821,12 @@ func buildPersonDetailView(ds *data.Dataset, p data.Person, snapshotDate string)
 		HistoricalDeviationCount: pv.Deviation,
 		RecentDeviations:         recentDevs,
 		SessionsText:             sessionsText,
-		VoteCoverage:             voteCoverage(),
-		ProposalSession:          data.ProposalSession(),
+		VoteCoverage:             personCache.voteCoverage,
+		ProposalSession:          personCache.proposalSession,
 		ProposalSessionsText:     propSessionsText,
 		ProposalSessionsShort:    propSessionsShort,
 		Proposals:                proposals,
-		QuestionSession:          data.QuestionsSummary().Source.Session,
+		QuestionSession:          personCache.questionSession,
 		QuestionsVisible:         questionsVisible,
 		QuestionsExtra:           questionsExtra,
 		QuestionsExtraSummary:    questionsExtraSummary(len(questionsExtra)),

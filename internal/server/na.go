@@ -1,6 +1,7 @@
 package server
 
 import (
+	"fmt"
 	"net/url"
 	"sort"
 	"strings"
@@ -112,6 +113,7 @@ type naView struct {
 
 	DeviationTotal   int
 	DeviationMPCount int
+	DeviationMPText  string
 	DeviationsShown  int
 	Deviations       []naDeviationItem
 
@@ -125,15 +127,21 @@ type naView struct {
 
 	AuditTotal         int
 	AuditRRCount       int
+	AuditRRText        string
 	AuditStortingCount int
+	AuditStortingText  string
 	Audits             []naAuditItem
 
 	HistoryFrom         string
 	HistoryTo           string
 	HistoryPeople       int
+	HistoryPeopleText   string
 	HistoryNewCount     int
+	HistoryNewText      string
 	HistoryEndedCount   int
+	HistoryEndedText    string
 	HistoryCarriedCount int
+	HistoryCarriedText  string
 	HistoryNew          []naVervChangeItem
 	HistoryEnded        []naVervChangeItem
 }
@@ -457,7 +465,7 @@ func buildNaView(ds *data.Dataset, snapshotDate string) naView {
 		histEnded = append(histEnded, makeVervItem("Borte mellom utgaver", c, "sett "+c.Seen+", borte innen "+c.GoneBy))
 	}
 
-	return naView{
+	return withNaInflections(naView{
 		Meta:                 naMeta(),
 		SnapshotDate:         snapshotDate,
 		RegisterDate:         data.VervSnapshotDate(),
@@ -487,5 +495,26 @@ func buildNaView(ds *data.Dataset, snapshotDate string) naView {
 		HistoryCarriedCount:  hist.Counts.RolesCarried,
 		HistoryNew:           histNew,
 		HistoryEnded:         histEnded,
+	})
+}
+
+func formatAuditRRCount(n int) string {
+	if n == 1 {
+		return "1 rapport"
 	}
+	if n == 0 {
+		return "0 rapporter"
+	}
+	return fmt.Sprintf("%s siste rapporter", thousands(n))
+}
+
+func withNaInflections(v naView) naView {
+	v.DeviationMPText = pluralNO(v.DeviationMPCount, "representant", "representanter")
+	v.AuditRRText = formatAuditRRCount(v.AuditRRCount)
+	v.AuditStortingText = pluralNO(v.AuditStortingCount, "Dokument 3-sak", "Dokument 3-saker")
+	v.HistoryPeopleText = pluralNO(v.HistoryPeople, "person", "personer")
+	v.HistoryNewText = pluralNO(v.HistoryNewCount, "ny oppføring", "nye oppføringer")
+	v.HistoryEndedText = pluralNO(v.HistoryEndedCount, "oppføring", "oppføringer")
+	v.HistoryCarriedText = pluralNO(v.HistoryCarriedCount, "uendret oppføring", "uendrede oppføringer")
+	return v
 }

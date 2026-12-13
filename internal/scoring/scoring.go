@@ -389,6 +389,9 @@ func konsistensSummary(items []data.Evidence, years []int, hasPos bool, minPos, 
 			return "Endret posisjon mellom " + span, ConsistencyChangedOrSplit
 		}
 	}
+	if len(years) == 1 && hasPos && minPos != maxPos && !((minPos > 0 && maxPos > 0) || (minPos < 0 && maxPos < 0)) {
+		return "Endret posisjon i " + strconv.Itoa(years[0]), ConsistencyChangedOrSplit
+	}
 	return "Ikke nok data til å vurdere utvikling over tid", ConsistencyInsufficient
 }
 

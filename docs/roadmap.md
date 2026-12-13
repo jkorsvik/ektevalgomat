@@ -21,12 +21,12 @@ written, not today.
   The complete sample, rationales, model identities and method ambiguities are
   published at `/metode#kodingskontroll` and checked against the live cells by
   `internal/scoring/coding_review_test.go`.
-- **60 statements, 836 evidence files.** Memo statements 1-42, two
-  "Tillegg" extras (44, 45), two dimensions the owner approved after
-  user feedback: "Tilgang, integrering og rettsstat" (46-51) and
-  "Finansiering av fellesskapet" (52-58), utsagn-59 in "Norsk
-  handlefrihet", and the two statsbudsjett 2027 statements (60, 61). There is
-  no utsagn 43 (see "Phase 2r").
+- **60 statements, 836 evidence files.** 533 of 540 party×statement cells carry
+  a coded position. Memo statements 1-42, two "Tillegg" extras (44, 45), two
+  dimensions the owner approved after user feedback: "Tilgang, integrering og
+  rettsstat" (46-51) and "Finansiering av fellesskapet" (52-58), utsagn-59 in
+  "Norsk handlefrihet", and the two statsbudsjett 2027 statements (60, 61). There
+  is no utsagn 43 (see "Phase 2r").
 - **57 of 60 statements have a coded position for all 9 parties.** The
   three that do not are: utsagn-06 8/9 (KrF coded -1 from its 2025–2029
   programme and votering 27717; SV left honestly uncoded with Tier-A context
@@ -34,25 +34,60 @@ written, not today.
   (Nødnett: Ap, Sp, MDG, FrP and SV coded; H, KrF, Rødt and V lack specific
   commitments on user-fee vs full state financing), and utsagn-61 7/9
   (Bredbåndsstøtten: Ap, Sp, SV, Rødt, MDG, V and H coded; FrP and KrF lack
-  explicit positions). utsagn-52 (Ap -2), utsagn-55 (Sp +1 from net total tax
-  and fee reductions in its 2026 alternative budget and 2027 settlement) and
-  utsagn-57 (Ap -2) reached 9/9 on 2026-12-12.
+  explicit positions, and innstilling/innstilt rows 924/925/929 carry
+  `evidensstyrke_cap: moderat`, with 924/925 citing 2026 budget votering
+  26584). utsagn-52 (Ap -2), utsagn-55 (Sp +1 from net total tax and fee
+  reductions in its 2026 alternative budget and 2027 settlement) and utsagn-57
+  (Ap -2) reached 9/9 on 2026-12-12.
   Earlier context on utsagn-55 (2026-10-29): Sp's earlier row 774 rested on a
   group-scoped sentence ("ikke store skattelettelser til dem som har aller
   mest"), and the owner ruled that a group-scoped sentence cannot answer a
   statement about the SAMLEDE level. That rule stands; the 2026-12-12
   addition uses Sp's net total tax-and-fee figures (-4,269 mill. kr bokført in
   its 2026 alternative budget and Innst. 2 S / 3 S).
+  utsagn-23 preserves its April 2026 Innst. 225 S coded positions across all 9
+  parties (SV/Rødt/MDG +2, V +1, Ap/FrP/H/Sp/KrF -1); December 2026 Innst. 93 S
+  tilråding I (votering 28945, files 948–956) is kept as `position: null`
+  Tier-A context because integrating health-sector needs into DFD's existing
+  open-source work is narrower than creating a funded national programme.
+  utsagn-19/sp (942) carries `consistency_flag: changed_position` for Sp's
+  2026 intra-year shift (+1 in April -> -1 in December), and
+  `konsistensSummary` now flags any unflagged intra-year reversal or
+  zero-straddling shift (`Endret posisjon i YYYY`).
   utsagn-45 was 7/9 when this block was first written and has since been
   coded for R and Sp, so it is not on this list any more; the phase entries
   below still describe it as it stood on their own date.
+- **`/sagt-og-stemt` and party press coverage (2026-12-12).** 118 rows across
+  all 9 parties (12 `ulik`, 69 `samme`, 37 `koblet`; 10–20 total rows and
+  6–13 coded rows per party), backed by 87 programme-to-statement links across
+  80 programme points and 37 statements (including Høyre's utsagn-34 point
+  kept uncoded as `koblet`, since its "gratis kjernetid og redusert
+  egenbetaling" quote is narrower than full free kindergarten). All 9/9
+  parties carry archived December 2026 `plenumsinnlegg`, and 6/9 (`ap`,
+  `frp`, `h`, `mdg`, `sp`, `v`) carry Nov/Dec 2026 `pressemelding` receipts.
+  Live probes (2026-12-13): `https://krf.no/nyheter/feed/` returned HTTP 200
+  (`Sucuri/Cloudproxy`, 10 items 2026-10-16..2026-12-08), none directly
+  answering an uncoded or specific quiz statement without over-reading (its
+  2026-11-20 budget post addresses only "arbeidende kapital", not full
+  wealth-tax removal or total tax level); `https://roedt.no/nyheter/` returned
+  HTTP 429 (Vercel bot filter), while `data.stortinget.no` returned 54 Rødt
+  written questions in 2026-2027 (10 in December 2026, `qid=131580..131691`),
+  none matching an uncoded or target statement directly (`qid=131684` asks
+  about crypto-mining MW in Statnett's reservation queue rather than a
+  national licensing system, and its `stortinget.no` HTML page returned 302 ->
+  HTTP 500 while `sporsmal?sporsmalid=131684` returned 404).
 - **Every source claim is machine-checked.** `tools/verify/verify_excerpts.py`
   fetches each source (full document) and requires every
-  `verbatim_excerpt` to be in it: 309 checked, 0 failed (2026-10-03).
-  `tools/verify/verify_votes.py` compares every stemte_for/mot with the
-  official record on data.stortinget.no: 410 checked, 0 mismatch, every
-  one cites a vote id. Both need network, so they are not in `go test`.
-  Run both before merging evidence changes.
+  `verbatim_excerpt` to be in it: 511 evidence excerpts and 4 budget quotes
+  checked across 117 sources (504 reachable excerpts and all 4 budget quotes
+  passed; 7 `FETCH` failures on bot-blocked `regjeringen.no` 403 [3] and
+  `roedt.no` 429 [4], 0 excerpt mismatches). Offline
+  `tools/archive/check_archive.py` verifies all 511/511 quoted claims (663
+  fragments) against archived windows. `tools/verify/verify_votes.py` compares
+  every stemte_for/mot with the official record on data.stortinget.no: 549
+  checked (OK 524, MIXED 23, SPLIT 2, MISMATCH 0, every one cites a vote id).
+  Both live verifiers need network, so they stay out of `go test`. Run both
+  before merging evidence changes.
 - **Statement form.** Every statement is one claim, max 200 characters,
   no dash, no "selv om"/"fordi", and has a "Hva betyr et svar i
   praksis?" box (`practical_stakes`). Enforced by

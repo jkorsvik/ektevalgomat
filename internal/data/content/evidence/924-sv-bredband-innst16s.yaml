@@ -19,9 +19,11 @@ verbatim_excerpt: Komiteens flertall, medlemmene fra Arbeiderpartiet, Sosialisti
 status: innstilt
 position: 1
 source_tier: A
+evidensstyrke_cap: moderat
 source_name: Innst. 16 S (2026–2027), kap. 1541 post 60
 source_url: https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-016s/?all=true
 claim_confidence: dokumentert
-context_note: 'Kodet +1: felles flertallsmerknad og budsjettvedtak i både 2026-forliket
-  (+125 mill. kr) og 2027-forliket (+50 mill. kr) uten egen SV-særmerknad.'
+context_note: 'Kodet +1: felles flertallsmerknad i 2027-forliket (+50 mill. kr) og
+  vedtatt budsjettforlik i Innst. 16 S (2025–2026) (+125 mill. kr, votering_id 26584)
+  uten egen SV-særmerknad.'
 retrieved_at: '2026-12-12'

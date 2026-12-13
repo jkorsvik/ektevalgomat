@@ -134,8 +134,6 @@ points:
     quote: "utvide ordningene med gratis kjernetid og redusert egenbetaling for familiene som trenger det mest, i tillegg til at barnehageprisene skal være lave for alle"
     where: "«Barnehage», s. 23"
     statements: ["utsagn-34"]
-    word_positions: {utsagn-34: 1}
-    word_position_note: "Programmet vil utvide gratis kjernetid og redusert egenbetaling for familiene som trenger det mest, mens Høyre i Stortinget stemte mot et pålegg om full gratis barnehageplass for lavinntektsfamilier."
     # begrunnelse: vil utvide gratis kjernetid og redusert egenbetaling for dem som trenger det mest
 
   - dimension: Robusthet / adaptabilitet

@@ -897,3 +897,16 @@ def test_fetch_url_honors_retry_after_header_on_429(monkeypatch):
     assert slept == [7.0]
 
 
+def test_load_statement_keywords_includes_arveavgift_and_every_statement_has_single_word_keyword():
+    statements_dir = REPO_ROOT / "internal/data/content/statements"
+    topics_path = HARVESTER_DIR / "topics.yaml"
+    kw_map = hp.load_statement_keywords(statements_dir, topics_path)
+
+    assert "arveavgift" in kw_map["utsagn-57"]
+    assert "arveskatt" in kw_map["utsagn-57"]
+
+    for stmt_id, kws in sorted(kw_map.items()):
+        single_words = [kw for kw in kws if " " not in kw]
+        assert single_words, f"{stmt_id} produced zero single-word keywords: {kws}"
+
+

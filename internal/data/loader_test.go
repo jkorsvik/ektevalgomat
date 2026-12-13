@@ -311,8 +311,10 @@ func TestStoreLoadsExpectedCounts(t *testing.T) {
 	// +79 evidence files, 899-977 — closing utsagn-06 KrF (-1; SV kept uncoded
 	// with Tier-A context), utsagn-52 Ap (-2), utsagn-55 Sp (+1 via macro net
 	// tax cuts), utsagn-57 Ap (-2), coding utsagn-60 (Nødnett, 5/9) and
-	// utsagn-61 (Bredbåndsstøtten, 7/9), plus Dec 2026 votes/innstillinger on
-	// utsagn-11, 19, 23, 24, 53, 54, and 58.
+	// utsagn-61 (Bredbåndsstøtten, 7/9; innstilling/innstilt rows 924/925/929
+	// capped to moderat), plus Dec 2026 votes/innstillinger on utsagn-11, 19
+	// (including Sp's intra-year shift 942), 23 (948-956 kept as uncoded Tier-A
+	// context so April 2026 coded positions stand), 24, 53, 54, and 58.
 	if got := len(Store.Evidence); got != 836 {
 		t.Errorf("Evidence = %d, want 836", got)
 	}
@@ -1150,6 +1152,56 @@ func TestTransparencyStatementsHaveBalancedPerspectives(t *testing.T) {
 		}
 		if strings.TrimSpace(s.Perspectives.SourceNote) == "" {
 			t.Errorf("%s: Perspectives.SourceNote is empty", id)
+		}
+	}
+}
+
+func TestApenKildekodeUtsagn23PreservesApril2026Positions(t *testing.T) {
+	wantApril := map[string]int{
+		"sv": 2, "rodt": 2, "mdg": 2, "v": 1,
+		"ap": -1, "frp": -1, "h": -1, "sp": -1, "krf": -1,
+	}
+	for pid, wantPos := range wantApril {
+		items := Store.EvidenceForCell("utsagn-23", pid)
+		var coded []Evidence
+		var decContext []Evidence
+		for _, e := range items {
+			if e.Position != nil {
+				coded = append(coded, e)
+			}
+			if strings.HasPrefix(e.ID, "ev-2026-12-11-") && strings.HasSuffix(e.ID, "-apenkildekode-votering") {
+				decContext = append(decContext, e)
+			}
+		}
+		if len(coded) != 1 || *coded[0].Position != wantPos {
+			t.Errorf("utsagn-23/%s coded items = %+v, want 1 item with position %d", pid, coded, wantPos)
+		}
+		if len(decContext) != 1 || decContext[0].Position != nil {
+			t.Errorf("utsagn-23/%s Dec 2026 Innst. 93 S tilråding I must remain uncoded context (position: nil); got %+v", pid, decContext)
+		}
+	}
+}
+
+func TestUtsagn61InnstillingRowsCarryModeratCapAndNoScanSummaryLeaks(t *testing.T) {
+	cappedIDs := map[string]bool{
+		"ev-2026-12-08-sv-bredband-innst16s":   false,
+		"ev-2026-12-08-rodt-bredband-innst16s": false,
+		"ev-2026-12-08-ap-bredband-innst16s":   false,
+	}
+	for _, e := range Store.Evidence {
+		if _, ok := cappedIDs[e.ID]; ok {
+			cappedIDs[e.ID] = true
+			if e.EvidensstyrkeCap != "moderat" {
+				t.Errorf("%s: evidensstyrke_cap = %q, want %q", e.ID, e.EvidensstyrkeCap, "moderat")
+			}
+		}
+		if strings.Contains(e.ScanSummary, "evidence/") {
+			t.Errorf("%s: scan_summary leaks internal file path: %q", e.ID, e.ScanSummary)
+		}
+	}
+	for id, seen := range cappedIDs {
+		if !seen {
+			t.Errorf("expected evidence %s not found", id)
 		}
 	}
 }

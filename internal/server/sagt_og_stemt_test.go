@@ -856,6 +856,10 @@ func TestSagtStemtCoversDecember2026FinansdebattenAndPressSymmetrically(t *testi
 
 func TestSagtStemtAndGapClosurePR38(t *testing.T) {
 	vm := buildSagtStemtView(data.Store, SnapshotDate)
+	if vm.TotalRows != 118 || vm.UlikTotal != 12 || vm.SammeTotal != 69 || vm.KobletTotal != 37 {
+		t.Errorf("/sagt-og-stemt counts = (total=%d ulik=%d samme=%d koblet=%d), want (118, 12, 69, 37)",
+			vm.TotalRows, vm.UlikTotal, vm.SammeTotal, vm.KobletTotal)
+	}
 	for _, ps := range vm.PartySummaries {
 		coded := ps.Ulik + ps.Samme
 		if ps.Total < 10 {
@@ -892,7 +896,9 @@ func TestSagtStemtAndGapClosurePR38(t *testing.T) {
 		}
 	}
 
-	// Verify /utsagn/60 and /utsagn/61 render non-empty party positions without leaks.
+	// Verify /utsagn/60 and /utsagn/61 render non-empty party positions without leaks,
+	// /utsagn/19 shows Sp's intra-year shift explicitly, and /utsagn/23 keeps April 2026
+	// positions while noting 2 kilder, styrken bygger på 1 med posisjon.
 	srv := newTestServer()
 	for _, path := range []string{"/utsagn/11", "/utsagn/19", "/utsagn/23", "/utsagn/60", "/utsagn/61"} {
 		body := bodyOf(t, srv, path)
@@ -903,5 +909,81 @@ func TestSagtStemtAndGapClosurePR38(t *testing.T) {
 		if m := regexp.MustCompile(`\bev-\d{4}-`).FindString(stripped); m != "" {
 			t.Errorf("%s leaked raw evidence ID prefix %q", path, m)
 		}
+		if path == "/utsagn/19" {
+			marker := `id="party-sp"`
+			idx := strings.Index(body, marker)
+			if idx < 0 {
+				t.Fatalf("/utsagn/19 missing %s", marker)
+			}
+			card := body[idx:]
+			if next := strings.Index(card[len(marker):], `class="card party-card"`); next >= 0 {
+				card = card[:len(marker)+next]
+			}
+			if !strings.Contains(card, "Endret standpunkt (eksplisitt)") {
+				t.Errorf("/utsagn/19 #party-sp missing Endret standpunkt (eksplisitt)")
+			}
+			if strings.Contains(card, "Ikke nok data") {
+				t.Errorf("/utsagn/19 #party-sp still shows Ikke nok data alongside ENDRET POSISJON")
+			}
+		}
+		if path == "/utsagn/23" {
+			if got := strings.Count(body, "Sterk (2 kilder, styrken bygger på 1 med posisjon)"); got != 9 {
+				t.Errorf("/utsagn/23 strength basis count = %d, want 9 (all 9 parties have 1 April coded + 1 Dec uncoded context)", got)
+			}
+		}
+	}
+
+	// utsagn-34/h is linked as koblet context (redusert egenbetaling / gratis
+	// kjernetid), NOT numerically coded as supporting full free kindergarten.
+	r34h, ok := rowByKey["utsagn-34:h"]
+	if !ok {
+		t.Fatal("missing expected /sagt-og-stemt row utsagn-34:h")
+	}
+	if r34h.Status != sagtStemtStatusKoblet || r34h.HasCodedWord {
+		t.Errorf("utsagn-34:h Status=%q HasCodedWord=%v, want %q / false",
+			r34h.Status, r34h.HasCodedWord, sagtStemtStatusKoblet)
+	}
+}
+
+func TestSagtStemtDetectsUnflaggedIntraYearReversal(t *testing.T) {
+	intPtr := func(v int) *int { return &v }
+	ds := &data.Dataset{
+		Parties: []data.Party{{ID: "sp", Short: "Sp", Name: "Senterpartiet"}},
+		Statements: []data.Statement{{
+			ID: "utsagn-97", Number: 97, ShortName: "Skifte", Text: "Skifte", Dimension: "Test",
+		}},
+		Programs: []data.Program{{
+			ID: "sp", SourceName: "Program", SourceURL: "https://example.org",
+			Points: []data.ProgramPoint{{
+				Dimension: "Test", Topic: "Punkt", Quote: "Vi er klare.", Where: "s. 1",
+				Statements: []string{"utsagn-97"},
+			}},
+		}},
+		Evidence: []data.Evidence{
+			{
+				ID: "ev-a", StatementID: "utsagn-97", PartyID: "sp", Date: "2026-04-28",
+				EvidenceType: "innstilling", SourceTier: "A", Position: intPtr(1),
+				ScanSummary: "Første votering.", SourceName: "Innst. A",
+			},
+			{
+				ID: "ev-b", StatementID: "utsagn-97", PartyID: "sp", Date: "2026-12-11",
+				EvidenceType: "voteringsspor", SourceTier: "A", Position: intPtr(-1),
+				ScanSummary: "Andre votering.", SourceName: "Innst. B",
+			},
+		},
+	}
+	vm := buildSagtStemtView(ds, SnapshotDate)
+	if len(vm.Rows) != 1 {
+		t.Fatalf("got %d rows, want 1", len(vm.Rows))
+	}
+	r := vm.Rows[0]
+	if r.Status != sagtStemtStatusUlik {
+		t.Errorf("Status = %q, want %q", r.Status, sagtStemtStatusUlik)
+	}
+	if strings.Contains(r.ContextNote, "Ikke nok data") {
+		t.Errorf("ContextNote contradicted intra-year reversal with Ikke nok data: %q", r.ContextNote)
+	}
+	if !strings.Contains(r.ContextNote, "Endret posisjon i 2026") {
+		t.Errorf("ContextNote missing Endret posisjon i 2026: %q", r.ContextNote)
 	}
 }

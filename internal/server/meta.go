@@ -128,6 +128,17 @@ func personMeta(p data.Person, party data.Party, county string) pageMeta {
 	return m
 }
 
+func naMeta() pageMeta {
+	m := meta(
+		"Hva skjer nå på Stortinget · 2026–2027 · Ekte valgomat",
+		"Siste delte voteringer, avvik fra partilinjen, nye forslag, skriftlige spørsmål, Riksrevisjonens rapporter og endringer i vervregisteret for 2026–2027.",
+		"/na",
+	)
+	m.Image = siteBase + "/og/na.png"
+	m.ImageAlt = ogNaCard.Alt
+	return m
+}
+
 // navLink is one destination in the site's navigation.
 type navLink struct {
 	Href  string
@@ -148,9 +159,10 @@ var navLinks = []navLink{
 	{"/sammenlign", "Sammenlign", "core"},
 	{"/partier", "Partiene", "core"},
 	{"/resultat", "Resultat", "core"},
-	// Utforsk starts at a question-led hub. The nine deeper analysis pages remain
+	// Utforsk starts at a question-led hub. The deeper analysis pages remain
 	// directly available in the menu, grouped by the question they answer.
 	{"/utforsk", "Utforsk", "explore"},
+	{"/na", "Hva skjer nå", "explore"},
 	{"/kart", "Kartet", "explore"},
 	{"/rommet", "Uenigheter", "explore"},
 	{"/stemmer", "Stemmemønster", "explore"},

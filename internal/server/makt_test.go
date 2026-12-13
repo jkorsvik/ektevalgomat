@@ -2,13 +2,16 @@ package server
 
 import (
 	"html"
+	"html/template"
 	"log/slog"
 	"net/http/httptest"
 	"os"
+	"regexp"
 	"strings"
 	"testing"
 
 	"github.com/jkorsvik/ektevalgomat/internal/data"
+	"github.com/jkorsvik/ektevalgomat/web"
 )
 
 func getMakt(t *testing.T) string {
@@ -125,6 +128,12 @@ func TestMaktStatesTheEdgesOfTheMap(t *testing.T) {
 		seats += len(r.Members)
 	}
 	audits := data.AuditReports()
+	rrCount := 0
+	for _, a := range audits {
+		if strings.Contains(a.URL, "riksrevisjonen.no") {
+			rrCount++
+		}
+	}
 
 	for _, want := range []string{
 		"Komitéplasser",
@@ -136,8 +145,9 @@ func TestMaktStatesTheEdgesOfTheMap(t *testing.T) {
 		itoa(seats) + " plasser",
 		"/personer",
 		"øyeblikksbilde",
-		itoa(len(audits)) + " siste rapportene",
+		itoa(rrCount) + " siste rapportene",
 		"Riksrevisjonens nettside",
+		"Dokument 3",
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("page does not state %q", truncate(want, 60))
@@ -266,4 +276,118 @@ func truncate(s string, n int) string {
 		return s
 	}
 	return s[:n] + "…"
+}
+
+func TestMaktOralAndWrittenHearingsAndAccurateAuditSessionCopy(t *testing.T) {
+	raw := getMakt(t)
+	body := squash(raw)
+	hs := data.HearingsSummary()
+
+	// Both oral and written hearing metrics must be shown distinctly, plus combined 743 orgs and 106 HTTP 500 gap.
+	for _, want := range []string{
+		itoa(hs.OralHearings) + " høringer med muntlig høringsprogram",
+		thousands(hs.OralAppearances) + " muntlige høringsopptredener",
+		thousands(hs.OralOrgs) + " ulike organisasjoner",
+		itoa(hs.HearingsWithWritten) + " høringer med publiserte skriftlige innspill",
+		thousands(hs.Submissions) + " skriftlige innspill",
+		thousands(hs.WrittenOrgs) + " ulike organisasjoner",
+		thousands(hs.CombinedOrgs) + " samlet ulike organisasjoner",
+		itoa(hs.HearingsHTTP500NoData) + " høringer mangler skriftlig innspillsliste",
+		"HTTP 500",
+		"Muntlig",
+		"Skriftlig",
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/makt missing oral/written hearing datum %q", want)
+		}
+	}
+
+	// Accurate 10 riksrevisjonen.no + 11 Stortinget Dokument 3 split in Riksrevisjonen intro.
+	for _, want := range []string{
+		"10 siste rapporter fra riksrevisjonen.no",
+		"11 Dokument 3-saker fra Stortinget",
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/makt Riksrevisjonen section missing %q", want)
+		}
+	}
+
+	// Accurate distinction between 2025-2026 representative roster, 2026-2027 committees, and multi-session proposals.
+	for _, want := range []string{
+		"Representantliste 2025-2026",
+		"2026-2027 og 2025-2026",
+		"Komiteer og høringer 2026-2027",
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/makt missing session distinction %q", want)
+		}
+	}
+}
+
+func TestMaktSingularHearingAndAuditInflections(t *testing.T) {
+	tmpl := template.Must(template.New("makt.html.tmpl").Funcs(template.FuncMap{
+		"year":              currentYear,
+		"asset":             withVersion,
+		"coreNav":           coreNavLinks,
+		"isNavDropdownPath": isNavDropdownPath,
+		"exploreMenu":       exploreMenuGroups,
+		"metaNav":           metaNavLinks,
+		"explore":           exploreInfo,
+	}).ParseFS(web.Templates, "templates/makt.html.tmpl", "templates/partials.tmpl"))
+
+	vm := withMaktInflections(maktView{
+		Meta:                       meta("Makt", "Makt", "/makt"),
+		SnapshotDate:               SnapshotDate,
+		Session:                    "2025-2026",
+		AuditCount:                 2,
+		RiksrevisjonenCount:        1,
+		StortingetAuditCount:       1,
+		HearingSession:             "2026-2027",
+		HearingCount:               1,
+		HearingWithOralCount:       1,
+		HearingOralAppearances:     "1",
+		HearingOralAppearancesRaw:  1,
+		HearingOralOrgCount:        "1",
+		HearingOralOrgCountRaw:     1,
+		HearingWithSubsCount:       1,
+		HearingHTTP500Count:        1,
+		HearingSubmissionCount:     "1",
+		HearingSubmissionCountRaw:  1,
+		HearingOrgCount:            "1",
+		HearingOrgCountRaw:         1,
+		HearingCombinedOrgCount:    "1",
+		HearingCombinedOrgCountRaw: 1,
+	})
+
+	var buf strings.Builder
+	if err := tmpl.ExecuteTemplate(&buf, "makt.html.tmpl", vm); err != nil {
+		t.Fatalf("execute makt.html.tmpl: %v", err)
+	}
+	plain := squash(regexp.MustCompile(`<[^>]+>`).ReplaceAllString(html.UnescapeString(buf.String()), " "))
+	for _, bad := range []string{
+		"1 muntlige høringsopptredener",
+		"1 ulike organisasjoner",
+		"1 skriftlige innspill",
+		"1 høringer",
+		"1 komitéhøringer",
+		"1 siste rapporter",
+		"1 Dokument 3-saker",
+	} {
+		if strings.Contains(plain, bad) {
+			t.Errorf("makt.html.tmpl with count=1 rendered ungrammatical %q", bad)
+		}
+	}
+	for _, want := range []string{
+		"1 muntlig høringsopptreden",
+		"1 ulik organisasjon",
+		"1 samlet ulik organisasjon",
+		"1 skriftlig innspill",
+		"1 komitéhøring",
+		"1 rapport fra riksrevisjonen.no",
+		"1 Dokument 3-sak",
+	} {
+		if !strings.Contains(plain, want) {
+			t.Errorf("makt.html.tmpl with count=1 missing singular %q", want)
+		}
+	}
 }

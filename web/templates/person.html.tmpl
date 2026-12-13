@@ -76,7 +76,7 @@
       <div class="viz-stat-card">
         <p class="viz-stat-num">{{.ProposalCount}} / {{.QuestionCount}}</p>
         <p class="viz-stat-label">Forslag / spørsmål</p>
-        <p class="viz-stat-desc">Saker {{.ProposalSession}} · spørsmål {{.QuestionSession}}</p>
+        <p class="viz-stat-desc">Saker {{.ProposalSessionsShort}} · spørsmål {{.QuestionSession}}</p>
       </div>
     </div>
   </section>
@@ -201,6 +201,41 @@
       {{if .HasActiveGov}}<p class="vote-note">Regjeringsmedlemmer møter ikke i Stortingets fagkomiteer mens de sitter i regjering.</p>{{end}}
     </div>
     {{end}}
+
+    <h3>Sammenfall mellom registrerte verv, høringer og partibidrag</h3>
+    <p class="vote-note">{{.InfluenceDisclaimer}}</p>
+    {{if .CrossMatches}}
+    <div class="person-match-list">
+      {{range .CrossMatches}}
+      <article class="person-match-card{{if .SameCommittee}} is-same-committee{{end}}">
+        <div class="person-match-head">
+          <div>
+            <strong>{{.OrgName}}</strong>
+            <span class="role-org">{{.RoleLabel}}{{if .Post}} · {{.Post}}{{end}}</span>
+          </div>
+          {{if .SameCommittee}}
+          <span class="person-meta-pill person-match-same-committee">Samme komité som representanten sitter i ({{.SharedCommitteesText}})</span>
+          {{end}}
+        </div>
+        {{if .MatchedDonor}}
+        <p class="person-match-line">
+          <strong>Partibidrag (Partiloven, {{.DonorYears}}):</strong>
+          {{.TotalDonatedKr}} kr samlet —
+          {{range $i, $dp := .DonorParties}}{{if $i}}, {{end}}{{$dp.PartyShort}}: {{$dp.TotalKr}} kr{{if $dp.HasRegionalLocal}} (sentralledd {{$dp.CentralKr}} kr · fylkes-/lokal-/ungdomslag {{$dp.RegionalLocalKr}} kr){{end}}{{end}}.
+        </p>
+        {{end}}
+        {{if .MatchedHearing}}
+        <p class="person-match-line">
+          <strong>Stortingets åpne høringer (2026–2027):</strong>
+          {{.HearingSummaryText}}{{if .CommitteesText}} i {{.CommitteesText}}{{end}}.
+        </p>
+        {{end}}
+      </article>
+      {{end}}
+    </div>
+    {{else}}
+    <p class="vote-note">Ingen registrerte verv eller selskapsinteresser for {{.DisplayName}} sammenfaller med navngitte partigivere (2024–2025) eller høringsdeltakere (2026–2027).</p>
+    {{end}}
   </section>
 
   <section class="person-section" id="stemmegivning" aria-labelledby="stemmegivning-title">
@@ -231,6 +266,40 @@
       </div>
     </div>
     {{if .SessionsText}}<p class="vote-note">Sesjoner med registrerte stemmer: {{.SessionsText}}. Manglende rad og fravær (f.eks. permisjon, bytteordning eller regjeringssete) ser likt ut i kilden og vises derfor ikke som fraværstall.</p>{{end}}
+    <h3>Registrerte avvik fra partilinjen i sesjonen 2026-2027</h3>
+    {{if .RecentDeviations}}
+    <p class="vote-note">
+      Navngitte voteringer i sesjonen 2026-2027 der {{.DisplayName}} stemte «for» eller «mot»
+      motsatt av eget partis flertallslinje.
+    </p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Dato</th>
+            <th>Stemme</th>
+            <th>Partilinje</th>
+            <th>Forslag / sak</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .RecentDeviations}}
+          <tr>
+            <td class="date-cell">{{.Date}}</td>
+            <td class="date-cell"><strong>{{.VoteLabel}}</strong></td>
+            <td class="date-cell">{{.PartyLineLabel}}</td>
+            <td>
+              {{.Forslag}}
+              {{if .SakURL}}<br><a href="{{.SakURL}}" rel="noopener">Sak {{.SakID}} på stortinget.no <span aria-hidden="true">→</span></a>{{end}}
+            </td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+    {{else}}
+    <p class="vote-note">Ingen registrerte avvik fra eget partis linje i sesjonen 2026-2027{{if eq .HistoricalDeviationCount 1}} (det ene registrerte avviket ovenfor gjelder en tidligere sesjon){{else if gt .HistoricalDeviationCount 1}} (alle de {{.DeviationText}} registrerte avvikene ovenfor gjelder tidligere sesjoner){{end}}.</p>
+    {{end}}
     {{else}}
     <div class="empty-state">
       <p>Ingen navngitte stemmer er registrert for {{.DisplayName}} i det innebygde voteringsgrunnlaget.</p>
@@ -244,11 +313,12 @@
 
     <h3>Representantforslag og saker ({{.ProposalCount}})</h3>
     {{if .Proposals}}
-    <p class="vote-note">Saker i sesjonen {{.ProposalSession}} der {{.DisplayName}} står som forslagsstiller i Stortingets åpne data.</p>
+    <p class="vote-note">Saker i {{.ProposalSessionsText}} der {{.DisplayName}} står som forslagsstiller i Stortingets åpne data, nyeste sesjon først.</p>
     <div class="table-scroll">
       <table class="data-table">
         <thead>
           <tr>
+            <th>Sesjon</th>
             <th>Referanse</th>
             <th>Sak</th>
             <th>Komité / tema</th>
@@ -257,6 +327,7 @@
         <tbody>
           {{range .Proposals}}
           <tr>
+            <td class="date-cell">{{.Session}}</td>
             <td class="date-cell">{{.Reference}}</td>
             <td>
               <a href="{{.URL}}" rel="noopener">{{.Title}}</a>
@@ -272,7 +343,7 @@
       </table>
     </div>
     {{else}}
-    <p class="vote-note">Ingen registrerte saker med {{.DisplayName}} som forslagsstiller i sesjonen {{.ProposalSession}}.</p>
+    <p class="vote-note">Ingen registrerte saker med {{.DisplayName}} som forslagsstiller i {{.ProposalSessionsText}}.</p>
     {{end}}
 
     <h3>Skriftlige spørsmål ({{.QuestionCount}})</h3>

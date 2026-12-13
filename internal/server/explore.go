@@ -2,6 +2,7 @@ package server
 
 import (
 	"fmt"
+	"strings"
 	"sync"
 
 	"github.com/jkorsvik/ektevalgomat/internal/data"
@@ -64,6 +65,11 @@ var explorePages = []exploreStep{
 		Href:     "/personer",
 		Label:    "Personer",
 		Question: "Hvem sitter på hvilke verv, i hvilke komiteer, og hvordan stemmer de?",
+	},
+	{
+		Href:     "/na",
+		Label:    "Hva skjer nå",
+		Question: "Hvilke delte voteringer, partiavvik, forslag, spørsmål, kontrollrapporter og vervendringer skjedde sist i 2026–2027?",
 	},
 	{
 		Href:     "/makt",
@@ -199,16 +205,23 @@ func exploreSource(href string) string {
 			thousands(len(data.People())), thousands(countRoles()),
 			pluralNO(ci.Counts["memberships"], "komitéplass", "komitéplasser"),
 			thousands(pv.RepresentativeRows))
+	case "/na":
+		props2627 := len(data.ProposalsForSession("2026-2027"))
+		qs := data.QuestionsSummary()
+		audits := data.AuditReports()
+		return formatExploreNaSource(props2627, qs.Counts.Questions, len(audits))
 	case "/makt":
-		return fmt.Sprintf("Stortingssalen og regjeringsapparatet: %s representanter, %s statsråd, %s partier.",
-			thousands(len(data.People())), thousands(countPost("statsrad")), thousands(len(data.Store.Parties)))
+		return fmt.Sprintf("Stortingssalen (%s representanter fra %s) og regjeringsapparatet: %s statsråd, %s partier, saker i %s og høringer i %s.",
+			thousands(len(data.People())), data.StortingSession(), thousands(countPost("statsrad")),
+			thousands(len(data.Store.Parties)), strings.Join(data.ProposalSessions(), " og "),
+			data.HearingsSummary().Session)
 	case "/folg-pengene":
 		return fmt.Sprintf("SSB tabell 11233, %s representanter, %s voteringer, statsbudsjettet for %d (Innst. 2 S) og statens eieroversikt (%d selskaper).",
 			thousands(len(data.People())), thousands(len(data.Votes())), data.BudgetFrames2027Data().Year, data.SummariseOwnership().Companies)
 	case "/budsjett":
 		return "Partienes egne budsjettforslag og regjeringens forslag, per departement."
 	case "/penger":
-		return "SSB tabell 11233 (statlig støtte og bidrag per parti og år) og Partiloven-registrerte enkeltbidrag over lovens terskel til sentralleddet (partifinansiering.no)."
+		return "SSB tabell 11233 (statlig støtte og bidrag per givertype og parti) og Partiloven-registrerte bidrag for sentralleddet og fylkes-, lokal- og ungdomslag (partifinansiering.no)."
 	case "/eierskap":
 		return "Statens eierposter per departement og næring, fra regjeringens eierrapport og Brønnøysundregistrene."
 	}
@@ -241,8 +254,12 @@ func exploreGap(href string) string {
 				len(ci.Unpublished))
 		}
 		return "Komitéplass er et øyeblikksbilde uten start- eller sluttdato."
+	case "/na":
+		hs := data.HearingsSummary()
+		return formatExploreNaGap(SnapshotDate, hs.HearingsHTTP500NoData)
 	case "/makt":
-		return "Antall seter sier ingenting om hva makten faktisk brukes til."
+		hs := data.HearingsSummary()
+		return formatExploreMaktGap(hs.HearingsHTTP500NoData)
 	case "/folg-pengene":
 		return "Norge har ingen offentlig logg over lobbyvirksomhet — hvem som betaler for å påvirke statsråder og stortingskomiteer er ikke synlig i åpne registre."
 	case "/budsjett":
@@ -255,7 +272,7 @@ func exploreGap(href string) string {
 		} else if len(donorYears) == 1 {
 			span = donorYears[0]
 		}
-		return fmt.Sprintf("Navngitte givere over lovens terskel vises for partienes sentralledd (%s), mens bidrag under terskelen samt givere til lokallag og ungdomspartier ikke er med her.", span)
+		return fmt.Sprintf("Navngitte enkeltgivere til sentralleddet (%s) vises over lovens terskel, og fylkes-/lokallag samt ungdomspartier vises som nivåsummer og tverrgående treff; bidrag under terskelen er ikke offentlige.", span)
 	case "/eierskap":
 		return "En eierpost sier ikke hvordan selskapet styres i praksis."
 	}
@@ -269,6 +286,23 @@ func pluralNO(n int, singular, plural string) string {
 		return thousands(n) + " " + singular
 	}
 	return thousands(n) + " " + plural
+}
+
+func formatExploreNaSource(props, questions, audits int) string {
+	return fmt.Sprintf("Stortinget 2026–2027: delte voteringer, partiavvik, %s, %s, %s og vervendringer.",
+		pluralNO(props, "nytt forslag", "nye forslag"),
+		pluralNO(questions, "skriftlig spørsmål", "skriftlige spørsmål"),
+		pluralNO(audits, "kontrollrapport", "kontrollrapporter"))
+}
+
+func formatExploreNaGap(snapshotDate string, http500 int) string {
+	return fmt.Sprintf("Viser registrerte hendelser til og med %s. %s mangler skriftlig innspillsliste hos Stortinget (HTTP 500), og eldre revisjonsrapporter krever søk hos kilden.",
+		snapshotDate, pluralNO(http500, "komitéhøring", "komitéhøringer"))
+}
+
+func formatExploreMaktGap(http500 int) string {
+	return fmt.Sprintf("Antall seter sier ingenting om hva makten faktisk brukes til, og %s mangler skriftlig innspillsliste hos Stortinget (HTTP 500).",
+		pluralNO(http500, "komitéhøring", "komitéhøringer"))
 }
 
 // countRoles is the number of dated roles across all person records.

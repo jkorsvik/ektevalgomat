@@ -9,8 +9,10 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"reflect"
 	"regexp"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/jkorsvik/ektevalgomat/internal/data"
@@ -44,6 +46,14 @@ func TestPersonDossierAll169SittingMPsRenderCleanly(t *testing.T) {
 	tableRe := regexp.MustCompile(`<table\b[^>]*class="[^"]*\bdata-table\b`)
 	headingRe := regexp.MustCompile(`<h([1-6])\b[^>]*>`)
 	copyBtnRe := regexp.MustCompile(`<button type="button" class="receipt-copy-btn" data-copy-fragment="dossier" data-copy-message="Lenke til representantsiden er kopiert\." aria-label="([^"]+)">Kopier lenke</button>`)
+	styleAttrRe := regexp.MustCompile(`(?i)\bstyle\s*=`)
+	onAttrRe := regexp.MustCompile(`(?i)\bon[a-z]+\s*=`)
+	badInterestRe := regexp.MustCompile(`(?:^|[^0-9])1 selskapsinteresser`)
+	badExtraQRe := regexp.MustCompile(`(?:^|[^0-9])1 skriftlige spørsmålene`)
+	badHistDevRe := regexp.MustCompile(`(?:^|[^0-9])1 registrerte avvikene`)
+	badHearingCountRe := regexp.MustCompile(`(?:^|[^0-9])1 høringer`)
+	badOralCountRe := regexp.MustCompile(`(?:^|[^0-9])1 muntlige innlegg`)
+	badWrittenCountRe := regexp.MustCompile(`(?:^|[^0-9])1 skriftlige innspill`)
 
 	for _, p := range ppl {
 		escaped := url.PathEscape(p.ID)
@@ -161,10 +171,10 @@ func TestPersonDossierAll169SittingMPsRenderCleanly(t *testing.T) {
 		if len(scripts) != 1 || !strings.Contains(scripts[0], `/static/js/receipt-copy.js?v=`) {
 			t.Errorf("%s: unexpected <script> tags: %v", path, scripts)
 		}
-		if regexp.MustCompile(`(?i)\bstyle\s*=`).MatchString(body) {
+		if styleAttrRe.MatchString(body) {
 			t.Errorf("%s: contains inline style=", path)
 		}
-		if regexp.MustCompile(`(?i)\bon[a-z]+\s*=`).MatchString(body) {
+		if onAttrRe.MatchString(body) {
 			t.Errorf("%s: contains inline on*=", path)
 		}
 
@@ -209,11 +219,23 @@ func TestPersonDossierAll169SittingMPsRenderCleanly(t *testing.T) {
 				t.Errorf("%s: leaked internal English source_note %q", path, leakedNote)
 			}
 		}
-		if regexp.MustCompile(`(?:^|[^0-9])1 selskapsinteresser`).MatchString(body) {
+		if badInterestRe.MatchString(body) {
 			t.Errorf("%s: plural '1 selskapsinteresser' should be singular '1 selskapsinteresse'", path)
 		}
-		if regexp.MustCompile(`(?:^|[^0-9])1 skriftlige spørsmålene`).MatchString(body) {
+		if badExtraQRe.MatchString(body) {
 			t.Errorf("%s: plural '1 skriftlige spørsmålene' should be singular", path)
+		}
+		if badHistDevRe.MatchString(body) {
+			t.Errorf("%s: plural '1 registrerte avvikene' should use singular inflection", path)
+		}
+		if badHearingCountRe.MatchString(body) {
+			t.Errorf("%s: plural '1 høringer' should be singular '1 høring'", path)
+		}
+		if badOralCountRe.MatchString(body) {
+			t.Errorf("%s: plural '1 muntlige innlegg' should be singular '1 muntlig innlegg'", path)
+		}
+		if badWrittenCountRe.MatchString(body) {
+			t.Errorf("%s: plural '1 skriftlige innspill' should be singular '1 skriftlig innspill'", path)
 		}
 
 		// 8. Unified footer landmark.
@@ -607,4 +629,239 @@ func TestPersonDossierStickyContextClearanceAndNorwegianInflections(t *testing.T
 	if !strings.Contains(renderedExtra, "Vis det siste skriftlige spørsmålet (16 totalt)") {
 		t.Errorf("1 extra question summary missing 'Vis det siste skriftlige spørsmålet (16 totalt)'")
 	}
+}
+
+func TestPersonDossierMultiSessionProposals20262027DeviationsAndCrossRegisterMatches(t *testing.T) {
+	h := New(slog.New(slog.NewTextHandler(io.Discard, nil)))
+
+	// 1. Multi-session proposals (2026-2027 ahead of 2025-2026, plural "sesjonene", session column).
+	rawOBT := bodyOf(t, h, "/person/OBT")
+	obtBody := html.UnescapeString(rawOBT)
+	if strings.Contains(obtBody, "Saker i sesjonen 2026-2027, 2025-2026") {
+		t.Error("/person/OBT still uses singular 'Saker i sesjonen 2026-2027, 2025-2026'")
+	}
+	if !strings.Contains(obtBody, "Saker i sesjonene 2026-2027 og 2025-2026") {
+		t.Error("/person/OBT missing pluralized 'Saker i sesjonene 2026-2027 og 2025-2026'")
+	}
+	obtProps := data.ProposalsForPerson("OBT")
+	var first2627, first2526 string
+	for _, pr := range obtProps {
+		if pr.Session == "2026-2027" && first2627 == "" {
+			first2627 = pr.Reference
+		}
+		if pr.Session == "2025-2026" && first2526 == "" {
+			first2526 = pr.Reference
+		}
+	}
+	if first2627 == "" || first2526 == "" {
+		t.Fatalf("expected OBT to have proposals in both 2026-2027 (%q) and 2025-2026 (%q)", first2627, first2526)
+	}
+	propSecIdx := strings.Index(obtBody, `id="forslag-og-sporsmal"`)
+	if propSecIdx < 0 {
+		t.Fatal("/person/OBT missing #forslag-og-sporsmal")
+	}
+	propSec := obtBody[propSecIdx:]
+	if !strings.Contains(propSec, "<th>Sesjon</th>") {
+		t.Error("/person/OBT proposals table missing <th>Sesjon</th> column")
+	}
+	idx2627 := strings.Index(propSec, first2627)
+	idx2526 := strings.Index(propSec, first2526)
+	if idx2627 < 0 || idx2526 < 0 || idx2627 > idx2526 {
+		t.Errorf("/person/OBT proposals not ordered 2026-2027 (%d) ahead of 2025-2026 (%d)", idx2627, idx2526)
+	}
+
+	// 2. Section 2: 2026-2027 deviations subsection for NA, HASABD, and ABIR (0 in 2026-2027 despite historical 14).
+	naBody := html.UnescapeString(bodyOf(t, h, "/person/NA"))
+	for _, want := range []string{
+		"Registrerte avvik fra partilinjen i sesjonen 2026-2027",
+		"Sak/?p=200350",
+		"Stemte for",
+		"Partilinje mot",
+	} {
+		if !strings.Contains(naBody, want) {
+			t.Errorf("/person/NA missing 2026-2027 deviation item %q", want)
+		}
+	}
+
+	hasBody := html.UnescapeString(bodyOf(t, h, "/person/HASABD"))
+	for _, want := range []string{
+		"Registrerte avvik fra partilinjen i sesjonen 2026-2027",
+		"Sak/?p=200476",
+		"Sak/?p=200468",
+	} {
+		if !strings.Contains(hasBody, want) {
+			t.Errorf("/person/HASABD missing 2026-2027 deviation item %q", want)
+		}
+	}
+
+	abirBody := html.UnescapeString(bodyOf(t, h, "/person/ABIR"))
+	if !strings.Contains(abirBody, "Registrerte avvik fra partilinjen i sesjonen 2026-2027") {
+		t.Error("/person/ABIR missing 2026-2027 deviations subsection")
+	}
+	if !strings.Contains(abirBody, "Ingen registrerte avvik fra eget partis linje i sesjonen 2026-2027") {
+		t.Error("/person/ABIR missing clear empty note for 0 deviations in 2026-2027")
+	}
+
+	// 3. Section 1: Cross-register matches + InfluenceDisclaimer on NA, ABIR, BLA, HASABD.
+	for _, tc := range []struct {
+		id   string
+		body string
+		want []string
+	}{
+		{
+			"NA", naBody,
+			[]string{
+				"Sammenfall mellom registrerte verv, høringer og partibidrag",
+				"Pactum Sigma AS",
+				"Pactum Theta AS",
+				data.InfluenceDisclaimer,
+			},
+		},
+		{
+			"ABIR", abirBody,
+			[]string{
+				"Sammenfall mellom registrerte verv, høringer og partibidrag",
+				"Redd Barna",
+				"Samme komité som representanten sitter i",
+				"Finanskomiteen",
+				data.InfluenceDisclaimer,
+			},
+		},
+		{
+			"BLA", html.UnescapeString(bodyOf(t, h, "/person/BLA")),
+			[]string{
+				"Sammenfall mellom registrerte verv, høringer og partibidrag",
+				"Nordland Fylkeskommune",
+				"Samme komité som representanten sitter i",
+				"Kommunal- og forvaltningskomiteen",
+				data.InfluenceDisclaimer,
+			},
+		},
+		{
+			"HASABD", hasBody,
+			[]string{
+				"Sammenfall mellom registrerte verv, høringer og partibidrag",
+				data.InfluenceDisclaimer,
+			},
+		},
+	} {
+		for _, w := range tc.want {
+			if !strings.Contains(tc.body, w) {
+				t.Errorf("/person/%s missing cross-register requirement %q", tc.id, w)
+			}
+		}
+	}
+}
+
+func TestPersonDossierHistoricalDeviationAndHearingInflections(t *testing.T) {
+	h := New(slog.New(slog.NewTextHandler(io.Discard, nil)))
+
+	for _, id := range []string{"ISABUS", "ANNREF"} {
+		body := html.UnescapeString(bodyOf(t, h, "/person/"+id))
+		if strings.Contains(body, "1 registrerte avvikene") {
+			t.Errorf("/person/%s still renders ungrammatical '1 registrerte avvikene'", id)
+		}
+		if !strings.Contains(body, "(det ene registrerte avviket ovenfor gjelder en tidligere sesjon)") {
+			t.Errorf("/person/%s missing singular historical deviation text '(det ene registrerte avviket ovenfor gjelder en tidligere sesjon)'", id)
+		}
+	}
+
+	abirBody := html.UnescapeString(bodyOf(t, h, "/person/ABIR"))
+	if !strings.Contains(abirBody, "(alle de 14 registrerte avvikene ovenfor gjelder tidligere sesjoner)") {
+		t.Error("/person/ABIR missing plural historical deviation text '(alle de 14 registrerte avvikene ovenfor gjelder tidligere sesjoner)'")
+	}
+
+	for _, id := range []string{"HEA", "FES"} {
+		body := html.UnescapeString(bodyOf(t, h, "/person/"+id))
+		for _, bad := range []string{"1 høringer", "1 muntlige innlegg", "1 skriftlige innspill"} {
+			if regexp.MustCompile(`(?:^|[^0-9])` + regexp.QuoteMeta(bad)).MatchString(body) {
+				t.Errorf("/person/%s still renders ungrammatical %q", id, bad)
+			}
+		}
+		matches := data.PersonCrossRegisterMatches(id)
+		foundHearing := false
+		for _, m := range matches {
+			if !m.MatchedHearing {
+				continue
+			}
+			foundHearing = true
+			want := fmt.Sprintf("%s (%s, %s)",
+				pluralNO(m.HearingCount, "høring", "høringer"),
+				pluralNO(m.OralCount, "muntlig innlegg", "muntlige innlegg"),
+				pluralNO(m.WrittenCount, "skriftlig innspill", "skriftlige innspill"),
+			)
+			if !strings.Contains(body, want) {
+				t.Errorf("/person/%s missing grammatical hearing summary %q", id, want)
+			}
+		}
+		if !foundHearing {
+			t.Fatalf("expected /person/%s to have at least one MatchedHearing entry", id)
+		}
+	}
+}
+
+func TestPersonCrossRegisterMatchesPrecomputedOrderAndConcurrencySafety(t *testing.T) {
+	if got := personCrossMatches(""); got != nil {
+		t.Errorf("personCrossMatches(empty) = %v, want nil", got)
+	}
+	if got := personCrossMatches("UKJENT99"); got != nil {
+		t.Errorf("personCrossMatches(UKJENT99) = %v, want nil", got)
+	}
+
+	// Verify exact parity (both content and deterministic order) across all 169 MPs
+	// against AllPersonCrossRegisterMatches, plus direct PersonCrossRegisterMatches spot-checks.
+	byPerson := map[string][]data.PersonRegisterMatch{}
+	for _, m := range data.AllPersonCrossRegisterMatches() {
+		byPerson[m.PersonID] = append(byPerson[m.PersonID], m)
+	}
+	for _, p := range data.People() {
+		got := personCrossMatches(p.ID)
+		want := byPerson[p.ID]
+		if len(got) == 0 && len(want) == 0 {
+			continue
+		}
+		if !reflect.DeepEqual(got, want) {
+			t.Fatalf("personCrossMatches(%s) diverged from AllPersonCrossRegisterMatches:\n got: %+v\nwant: %+v", p.ID, got, want)
+		}
+	}
+	for _, id := range []string{"NA", "ABIR", "BLA", "HEA", "FES", "ISABUS", "HASABD"} {
+		got := personCrossMatches(id)
+		want := data.PersonCrossRegisterMatches(id)
+		if !reflect.DeepEqual(got, want) {
+			t.Fatalf("personCrossMatches(%s) diverged from data.PersonCrossRegisterMatches:\n got: %+v\nwant: %+v", id, got, want)
+		}
+	}
+
+	// Verify returned slice is a defensive copy: mutating it must not affect future lookups.
+	orig := personCrossMatches("NA")
+	if len(orig) == 0 {
+		t.Fatal("expected NA to have cross-register matches")
+	}
+	firstOrg := orig[0].OrgName
+	orig[0].OrgName = "MUTATED"
+	again := personCrossMatches("NA")
+	if again[0].OrgName != firstOrg {
+		t.Fatalf("personCrossMatches mutated cached slice: got %q, want %q", again[0].OrgName, firstOrg)
+	}
+
+	// Verify concurrent requests to /person/{id} under -race return deterministic results.
+	h := New(slog.New(slog.NewTextHandler(io.Discard, nil)))
+	ids := []string{"NA", "ABIR", "BLA", "HEA", "ISABUS"}
+	baseline := make(map[string]string, len(ids))
+	for _, id := range ids {
+		baseline[id] = bodyOf(t, h, "/person/"+id)
+	}
+	var wg sync.WaitGroup
+	for g := 0; g < 6; g++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for _, id := range ids {
+				if got := bodyOf(t, h, "/person/"+id); got != baseline[id] {
+					t.Errorf("concurrent /person/%s diverged from baseline", id)
+				}
+			}
+		}()
+	}
+	wg.Wait()
 }

@@ -39,9 +39,12 @@ ROUTES = (
     "/folg-pengene",
     "/sagt-og-stemt",
     "/penger",
+    "/makt",
+    "/na",
     "/personer",
     "/person/ABIR",
     "/person/B%C3%85H",
+    "/person/NA",
     "/metode",
     "/resultat",
 )
@@ -363,6 +366,33 @@ def check_person_sticky_clearance(page: Page, base_url: str, label: str) -> None
     )
 
 
+def check_na_and_person_na(page: Page, base_url: str, label: str) -> None:
+    page.goto(f"{base_url}/na", wait_until="networkidle")
+    na_text = page.locator("main").inner_text()
+    for want in (
+        "Hva skjer nå på Stortinget",
+        "1. Siste delte voteringer",
+        "2. Siste avvik fra partilinjen",
+        "3. Nye forslag og skriftlige spørsmål",
+        "4. Siste kontrollrapporter fra Riksrevisjonen",
+        "5. Endringer i Stortingets vervregister",
+    ):
+        assert want in na_text, f"[{label}] /na missing {want!r}"
+    assert page.locator(".na-vote-card").count() == 25, (
+        f"[{label}] /na expected 25 .na-vote-card items"
+    )
+
+    page.goto(f"{base_url}/person/NA", wait_until="networkidle")
+    person_text = page.locator("main").inner_text()
+    for want in (
+        "Nikolai Astrup",
+        "Sammenfall mellom registrerte verv, høringer og partibidrag",
+        "Pactum Sigma AS",
+        "Registrerte avvik fra partilinjen i sesjonen 2026-2027",
+    ):
+        assert want in person_text, f"[{label}] /person/NA missing {want!r}"
+
+
 def check_404(page: Page, base_url: str) -> None:
     resp = page.goto(f"{base_url}/nonexistent-404-smoke", wait_until="domcontentloaded")
     assert resp is not None, "404 check: no HTTP response"
@@ -394,6 +424,9 @@ def run_suite(base_url: str) -> None:
 
                     check_person_sticky_clearance(page, base_url, label)
                     print(f"  PASS [{label:7s}] /person/B%C3%85H (#dossier & #stemmegivning clear .sticky-context)")
+
+                    check_na_and_person_na(page, base_url, label)
+                    print(f"  PASS [{label:7s}] /na & /person/NA (sections, headings, cross-register & deviations)")
 
                     if label == "mobile":
                         check_mobile_front_page(page, base_url)

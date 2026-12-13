@@ -2,6 +2,7 @@ package server
 
 import (
 	"net/http/httptest"
+	"os"
 	"strings"
 	"sync"
 	"testing"
@@ -180,5 +181,47 @@ func TestPengerContractStatesBothSourcesAndRemainingGap(t *testing.T) {
 		if !strings.Contains(gap, want) {
 			t.Errorf("exploreGap(/penger) missing %q: %q", want, gap)
 		}
+	}
+}
+
+func TestExploreGapDerivesHTTP500CountAndFormatsInflections(t *testing.T) {
+	srcBytes, err := os.ReadFile("explore.go")
+	if err != nil {
+		t.Fatalf("read explore.go: %v", err)
+	}
+	if strings.Contains(string(srcBytes), "106 komitéhøringer") {
+		t.Error("explore.go still hardcodes '106 komitéhøringer'; derive dynamically from data.HearingsSummary().HearingsHTTP500NoData")
+	}
+
+	hs := data.HearingsSummary()
+	want500 := pluralNO(hs.HearingsHTTP500NoData, "komitéhøring", "komitéhøringer")
+	for _, route := range []string{"/na", "/makt"} {
+		if got := exploreGap(route); !strings.Contains(got, want500) {
+			t.Errorf("exploreGap(%q) = %q, missing dynamic %q", route, got, want500)
+		}
+	}
+
+	naSrc := exploreSource("/na")
+	for _, want := range []string{
+		pluralNO(len(data.ProposalsForSession("2026-2027")), "nytt forslag", "nye forslag"),
+		pluralNO(data.QuestionsSummary().Counts.Questions, "skriftlig spørsmål", "skriftlige spørsmål"),
+		pluralNO(len(data.AuditReports()), "kontrollrapport", "kontrollrapporter"),
+	} {
+		if !strings.Contains(naSrc, want) {
+			t.Errorf("exploreSource(/na) = %q, missing %q", naSrc, want)
+		}
+	}
+
+	if got := formatExploreMaktGap(1); !strings.Contains(got, "1 komitéhøring ") || strings.Contains(got, "1 komitéhøringer") {
+		t.Errorf("formatExploreMaktGap(1) = %q, want singular '1 komitéhøring'", got)
+	}
+	if got := formatExploreNaGap(SnapshotDate, 1); !strings.Contains(got, "1 komitéhøring ") || strings.Contains(got, "1 komitéhøringer") {
+		t.Errorf("formatExploreNaGap(..., 1) = %q, want singular '1 komitéhøring'", got)
+	}
+	if got := formatExploreNaSource(1, 1, 1); !strings.Contains(got, "1 nytt forslag, 1 skriftlig spørsmål, 1 kontrollrapport") {
+		t.Errorf("formatExploreNaSource(1, 1, 1) = %q", got)
+	}
+	if got := formatExploreNaSource(0, 0, 0); !strings.Contains(got, "0 nye forslag, 0 skriftlige spørsmål, 0 kontrollrapporter") {
+		t.Errorf("formatExploreNaSource(0, 0, 0) = %q", got)
 	}
 }

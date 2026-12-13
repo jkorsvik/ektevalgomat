@@ -13,7 +13,11 @@
 {{template "header" .}}
 
 <main id="main-content">
-  <span class="snapshot-badge">Stortingssesjonen {{.Session}}</span>
+  <div class="person-badges">
+    <span class="snapshot-badge">Representantliste {{.Session}}</span>
+    <span class="snapshot-badge">Saker {{.ProposalSessionsLabel}}</span>
+    <span class="snapshot-badge">Komiteer og høringer {{.HearingSession}}</span>
+  </div>
 
   {{/* Derived, never hand-written: every figure is computed from the storting,
        proposals and audits indexes at request time. 2026-10-27. */}}
@@ -22,17 +26,18 @@
   {{template "explore-contract" (explore "/makt")}}
   <p class="prose-lede">
     Setene er ressursen et parti fikk, forslagene er hva det gjorde med den.
-    {{.SeatTotal}} representanter og {{.ProposalTotal}} saker med navngitte
-    forslagstillere i sesjonen. Tallene står sammen fordi ingen av dem betyr noe
-    alene: et parti med mange seter og få forslag bruker mandatet sitt annerledes
+    {{.SeatTotal}} representanter (fra Stortingets representantliste {{.Session}}) og
+    {{.ProposalTotal}} saker med navngitte forslagstillere på tvers av sesjonene
+    {{.ProposalSessionsLabel}} ({{.ProposalBreakdownText}}). Tallene står sammen fordi ingen av dem
+    betyr noe alene: et parti med mange seter og få forslag bruker mandatet sitt annerledes
     enn et parti med få seter og mange forslag.
   </p>
 
   <section class="viz-panel" aria-label="Stortingssalen og mandatfordeling">
     <div class="viz-head">
-      <p class="viz-kicker">Mandatfordeling · {{.SeatTotal}} seter</p>
+      <p class="viz-kicker">Mandatfordeling · {{.SeatTotal}} seter ({{.Session}})</p>
       <h2 class="viz-title">Stortingssalen etter partistørrelse</h2>
-      <p class="viz-subtitle">Hver sirkel er ett av de {{.SeatTotal}} mandatene i sesjonen {{.Session}}. Flertall krever 85 seter.</p>
+      <p class="viz-subtitle">Hver sirkel er ett av de {{.SeatTotal}} mandatene fra Stortingets representantliste {{.Session}}. Flertall krever 85 seter.</p>
     </div>
     <div class="hemicycle-wrap">
       <svg class="hemicycle-svg" viewBox="0 0 400 212" role="img" aria-label="Halvsirkeldiagram med {{.SeatTotal}} stortingsseter fordelt på 9 partier">
@@ -81,7 +86,7 @@
       </div>
       {{end}}
     </div>
-    <p class="viz-caption">Kilde: Stortingets åpne data ({{.Session}}). Regjeringspartiet fremmer sine saker som proposisjoner fra Kongen i statsråd; opposisjonspartiene fremmer representantforslag (Dokument 8).</p>
+    <p class="viz-caption">Kilde: Stortingets åpne data — representantliste {{.Session}}, forslag fra sesjonene {{.ProposalSessionsLabel}}. Regjeringspartiet fremmer sine saker som proposisjoner fra Kongen i statsråd; opposisjonspartiene fremmer representantforslag (Dokument 8).</p>
   </section>
 
   <h3>Seter og forslag per parti</h3>
@@ -117,16 +122,19 @@
 
   <h3>Riksrevisjonen</h3>
   <p class="prose-lede">
-    {{.AuditCount}} siste rapporter fra statens revisor, nyeste først. Dette er
+    {{.AuditCountText}} fra statens revisor, nyeste først:
+    {{.RiksrevisjonenText}} fra riksrevisjonen.no kombinert med
+    {{.StortingetAuditText}} fra Stortinget (2026–2027). Dette er
     kontrollen med makten de andre tallene beskriver.
   </p>
   <div class="table-scroll">
     <table class="data-table">
-      <thead><tr><th>Publisert</th><th>Rapport</th><th>Kategori</th></tr></thead>
+      <thead><tr><th>Publisert</th><th>Kilde</th><th>Rapport</th><th>Kategori</th></tr></thead>
       <tbody>
         {{range .Audits}}
         <tr>
-          <td>{{.Published}}</td>
+          <td class="date-cell">{{.Published}}</td>
+          <td class="date-cell">{{.SourceLabel}}</td>
           <th><a href="{{.URL}}">{{.Title}}</a></th>
           <td>{{if .Categories}}{{.Categories}}{{else}}<span class="muted">–</span>{{end}}</td>
         </tr>
@@ -137,12 +145,17 @@
 
   <h3 id="horinger">Hvem møter i Stortingets høringer?</h3>
   <p class="prose-lede">
-    I sesjonen {{.HearingSession}} er {{.HearingCount}} komitéhøringer registrert i
-    Stortingets åpne data. {{.HearingWithSubsCount}} av dem har publiserte skriftlige
-    innspill ({{.HearingSubmissionCount}} innspill fra {{.HearingOrgCount}} ulike
-    organisasjoner), mens {{.HearingHTTP500Count}} høringer mangler innspillsliste hos
-    kilden (HTTP 500). Bare organisasjonsnavn og dato lagres her — fritekst fra
-    innsendte notater tas aldri med.
+    I sesjonen {{.HearingSession}} er {{.HearingCountText}} registrert i
+    Stortingets åpne data. {{.HearingWithOralText}} med muntlig høringsprogram
+    omfatter <strong>{{.HearingOralAppearancesText}}</strong> fra
+    <strong>{{.HearingOralOrgText}}</strong>, mens
+    {{.HearingWithSubsText}} med publiserte skriftlige innspill omfatter
+    <strong>{{.HearingSubmissionText}}</strong> fra
+    <strong>{{.HearingOrgText}}</strong> — til sammen
+    <strong>{{.HearingCombinedOrgText}}</strong> på tvers av
+    muntlig og skriftlig deltakelse. {{.HearingHTTP500Text}} mangler skriftlig innspillsliste hos
+    kilden (HTTP 500). Muntlige opptredener og skriftlige innspill holdes adskilt under; fritekst
+    fra innsendte notater lagres aldri.
   </p>
   <div class="table-scroll">
     <table class="data-table donor-table">
@@ -150,7 +163,8 @@
         <tr>
           <th>Organisasjon (topp 10 etter høringer)</th>
           <th class="num-col">Høringer</th>
-          <th class="num-col">Innspill</th>
+          <th class="num-col">Muntlig</th>
+          <th class="num-col">Skriftlig</th>
           <th>Omfang</th>
         </tr>
       </thead>
@@ -159,7 +173,8 @@
         <tr>
           <th>{{.Name}}</th>
           <td class="num-col">{{.Hearings}}</td>
-          <td class="num-col">{{.Submissions}}</td>
+          <td class="num-col">{{.OralCount}}</td>
+          <td class="num-col">{{.WrittenCount}}</td>
           <td><span class="kart-bar" aria-hidden="true"><span class="kart-bar-fill {{.BarClass}}"></span></span></td>
         </tr>
         {{end}}
@@ -167,16 +182,17 @@
     </table>
   </div>
 
-  <p class="prose-lede">Høringer og innspill per stortingskomité ({{.HearingSession}}):</p>
+  <p class="prose-lede">Høringer, muntlige opptredener og skriftlige innspill per stortingskomité ({{.HearingSession}}):</p>
   <div class="table-scroll">
     <table class="data-table donor-table">
       <thead>
         <tr>
           <th>Komité</th>
           <th class="num-col">Høringer</th>
-          <th class="num-col">Med innspill</th>
-          <th class="num-col">Innspill i alt</th>
-          <th class="num-col">Ulike organisasjoner</th>
+          <th class="num-col">Muntlig (opptredener)</th>
+          <th class="num-col">Med skriftlig</th>
+          <th class="num-col">Skriftlige innspill</th>
+          <th class="num-col">Ulike org. (skriftlig)</th>
         </tr>
       </thead>
       <tbody>
@@ -184,6 +200,7 @@
         <tr>
           <th>{{.Name}}</th>
           <td class="num-col">{{.Hearings}}</td>
+          <td class="num-col">{{.HearingsWithOral}} ({{.OralAppearances}})</td>
           <td class="num-col">{{.HearingsWithSubs}}</td>
           <td class="num-col">{{.Submissions}}</td>
           <td class="num-col">{{.DistinctOrganisations}}</td>

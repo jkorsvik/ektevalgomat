@@ -1,6 +1,7 @@
 package server
 
 import (
+	"fmt"
 	"math"
 	"strings"
 
@@ -44,6 +45,15 @@ type frontReceipts struct {
 	BudgetAltCount     int
 	BudgetAltParties   []string
 	BudgetAltText      string
+
+	// Compact "Hva skjer på Stortinget nå?" strip (/na)
+	NowSession     string
+	NowVotes       int
+	NowDeviations  int
+	NowProposals   int
+	NowQuestions   int
+	NowAudits      int
+	NowSummaryText string
 }
 
 // frontPartyProseName formats a party for running Norwegian prose:
@@ -177,7 +187,7 @@ func buildFrontReceipts(ds *data.Dataset) frontReceipts {
 		seenAlt[c.Key] = true
 	}
 
-	return frontReceipts{
+	return withFrontNowInflections(frontReceipts{
 		PartyCount: len(ds.Parties),
 
 		FinanceYear:      latestYear,
@@ -205,5 +215,45 @@ func buildFrontReceipts(ds *data.Dataset) frontReceipts {
 		BudgetAltCount:     len(altParties),
 		BudgetAltParties:   altParties,
 		BudgetAltText:      strings.Join(altParties, ", "),
+
+		NowSession:    "2026-2027",
+		NowVotes:      countNonUnanimousVotesForSession(votes, "2026-2027"),
+		NowDeviations: countRecentDeviations(),
+		NowProposals:  len(data.ProposalsForSession("2026-2027")),
+		NowQuestions:  data.QuestionsSummary().Counts.Questions,
+		NowAudits:     len(data.AuditReports()),
+	})
+}
+
+func formatFrontNowSummary(votes, deviations, proposals, questions, audits int) string {
+	return fmt.Sprintf("%s, %s, %s, %s og %s.",
+		pluralNO(votes, "delt votering", "delte voteringer"),
+		pluralNO(deviations, "avvik fra partilinjen", "avvik fra partilinjen"),
+		pluralNO(proposals, "nytt forslag", "nye forslag"),
+		pluralNO(questions, "skriftlig spørsmål", "skriftlige spørsmål"),
+		pluralNO(audits, "kontrollrapport", "kontrollrapporter"),
+	)
+}
+
+func withFrontNowInflections(r frontReceipts) frontReceipts {
+	r.NowSummaryText = formatFrontNowSummary(r.NowVotes, r.NowDeviations, r.NowProposals, r.NowQuestions, r.NowAudits)
+	return r
+}
+
+func countNonUnanimousVotesForSession(votes []data.Vote, session string) int {
+	n := 0
+	for _, v := range votes {
+		if !v.Unanimous && v.Session == session {
+			n++
+		}
 	}
+	return n
+}
+
+func countRecentDeviations() int {
+	n := 0
+	for _, pv := range data.PersonVoteSummary().Persons {
+		n += len(pv.RecentDeviations)
+	}
+	return n
 }

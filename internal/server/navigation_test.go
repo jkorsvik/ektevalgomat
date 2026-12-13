@@ -12,17 +12,17 @@ func TestNavigationGroupsAreExplicitAndMarkExploreCurrent(t *testing.T) {
 	if got := len(coreNavLinks()); got != 6 {
 		t.Errorf("core navigation has %d links, want 6", got)
 	}
-	// The hub plus nine deeper analytical pages remain inside Utforsk;
+	// The hub plus ten deeper analytical pages remain inside Utforsk;
 	// /sagt-og-stemt, /folg-pengene, and /sammenlign are promoted to core nav
 	// while still linked from the /utforsk hub.
-	if got := len(exploreNavLinks()); got != 10 {
-		t.Errorf("explore navigation has %d links, want 10", got)
+	if got := len(exploreNavLinks()); got != 11 {
+		t.Errorf("explore navigation has %d links, want 11", got)
 	}
 	if got := len(metaNavLinks()); got != 4 {
 		t.Errorf("meta navigation has %d links, want 4", got)
 	}
-	if got := len(navLinks); got != 20 {
-		t.Errorf("total navigation links = %d, want 20", got)
+	if got := len(navLinks); got != 21 {
+		t.Errorf("total navigation links = %d, want 21", got)
 	}
 	for _, link := range navLinks {
 		switch link.Group {

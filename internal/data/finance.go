@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"sort"
+	"strings"
 )
 
 // The party-finance index is generated data, not source: it is fetched from SSB
@@ -43,6 +44,19 @@ type PartyFinance struct {
 	// FromUncategorised is SSB's "Bidrag fra andre, ikke kategoriserte givere":
 	// givers outside the four named categories. It is not an anonymity count.
 	FromUncategorised *int64 `json:"from_uncategorised"`
+}
+
+// SSBContributionBreakdown exposes SSB 11233's five contribution subtypes (A.3.1–A.3.5)
+// alongside A.3 ContributionsTotal for one party-year. Absent posts remain nil.
+type SSBContributionBreakdown struct {
+	PartyID            string
+	Year               string
+	FromPrivatePersons *int64
+	FromCompanies      *int64
+	FromWorkerOrgs     *int64
+	FromOtherOrgs      *int64
+	FromUncategorised  *int64
+	ContributionsTotal *int64
 }
 
 // StateShare is the share of income that came from the state, in percent, or -1
@@ -106,9 +120,8 @@ type registerMismatch struct {
 	SumOfParties int64  `json:"sum_of_parties"`
 }
 
-// RegisterDonor is one statutory central-party contribution reported under
-// Partiloven §§ 18–20 ("Sentral partiorganisasjon"). Street addresses are
-// stripped at ingestion and never stored.
+// RegisterDonor is one statutory contribution reported under Partiloven §§ 18–20.
+// Street addresses (ContributorAddress) are stripped at ingestion and never stored.
 type RegisterDonor struct {
 	ContributorName string `json:"contributor_name"`
 	PartyID         string `json:"party_id"`
@@ -118,18 +131,56 @@ type RegisterDonor struct {
 	Year            string `json:"year"`
 }
 
+type registerLevelSummaryRow struct {
+	PartyID            string `json:"party_id"`
+	Year               string `json:"year"`
+	CentralTotal       int64  `json:"central_total"`
+	RegionalLocalTotal int64  `json:"regional_local_total"`
+	AllLevelTotal      int64  `json:"all_level_total"`
+	CentralCount       int    `json:"central_count"`
+	RegionalLocalCount int    `json:"regional_local_count"`
+	DonorCount         int    `json:"donor_count"`
+}
+
+// PartyLevelTotals compares central-party vs regional/local/youth statutory donations
+// for one canonical party in a given year.
+type PartyLevelTotals struct {
+	PartyID            string
+	Year               string
+	CentralTotal       int64
+	RegionalLocalTotal int64
+	AllLevelTotal      int64
+	CentralCount       int
+	RegionalLocalCount int
+	DonorCount         int
+}
+
+// MultiPartyDonor aggregates statutory donations from one named donor that gave
+// to at least two canonical parties.
+type MultiPartyDonor struct {
+	NormalizedName string
+	DonorName      string
+	PartyTotals    map[string]int64
+	PartyCount     int
+	TotalAmount    int64
+	DonationCount  int
+	Years          []string
+}
+
 // registerBlock is the second money source. It is a separate block from the SSB
 // rows on purpose: SSB reports the parties' annual accounts, the register reports
 // individual contributions above the statutory threshold. Same kroner, two
 // definitions. Adding them, or treating one as a subset of the other, would be
 // wrong, so nothing in this package does.
 type registerBlock struct {
-	Source               registerSource     `json:"source"`
-	TotalsByYear         []RegisterYear     `json:"totals_by_year"`
-	Parties              []RegisterParty    `json:"parties"`
-	CentralDonors        []RegisterDonor    `json:"central_donors"`
-	MismatchedYears      []registerMismatch `json:"mismatched_years"`
-	MissingScoredParties []string           `json:"missing_scored_parties"`
+	Source               registerSource            `json:"source"`
+	TotalsByYear         []RegisterYear            `json:"totals_by_year"`
+	Parties              []RegisterParty           `json:"parties"`
+	CentralDonors        []RegisterDonor           `json:"central_donors"`
+	AllLevelDonors       []RegisterDonor           `json:"all_level_donors"`
+	AllLevelSummary      []registerLevelSummaryRow `json:"all_level_summary"`
+	MismatchedYears      []registerMismatch        `json:"mismatched_years"`
+	MissingScoredParties []string                  `json:"missing_scored_parties"`
 }
 
 type financeIndexFile struct {
@@ -164,6 +215,9 @@ func mustLoadFinance() financeIndexFile {
 	if len(idx.Register.CentralDonors) == 0 {
 		panic("internal/data/finance/index.json has no register central_donors; run tools/analytics/build_finance_index.py")
 	}
+	if len(idx.Register.AllLevelDonors) == 0 {
+		panic("internal/data/finance/index.json has no register all_level_donors; run tools/analytics/build_finance_index.py")
+	}
 	if len(idx.Register.MismatchedYears) > 0 {
 		// A register that does not reconcile is stored so the defect is visible,
 		// but it must not load silently into a page that prints shares.
@@ -195,6 +249,28 @@ func FinanceFor(partyID, year string) (PartyFinance, bool) {
 		}
 	}
 	return PartyFinance{}, false
+}
+
+// SSBContributionSubtypes returns SSB 11233's contribution breakdown (A.3.1–A.3.5
+// and total A.3) for one party and year, preserving nil for absent posts.
+func SSBContributionSubtypes(partyID, year string) (SSBContributionBreakdown, bool) {
+	if partyID == "" || year == "" {
+		return SSBContributionBreakdown{}, false
+	}
+	f, ok := FinanceFor(partyID, year)
+	if !ok {
+		return SSBContributionBreakdown{}, false
+	}
+	return SSBContributionBreakdown{
+		PartyID:            f.Party,
+		Year:               f.Year,
+		FromPrivatePersons: f.FromPrivatePersons,
+		FromCompanies:      f.FromCompanies,
+		FromWorkerOrgs:     f.FromWorkerOrgs,
+		FromOtherOrgs:      f.FromOtherOrgs,
+		FromUncategorised:  f.FromUncategorised,
+		ContributionsTotal: f.Contributions,
+	}, true
 }
 
 // RegisterTotals returns the published contribution total per year, oldest first.
@@ -236,7 +312,13 @@ func sortRegisterDonors(donors []RegisterDonor) {
 		if donors[i].Amount != donors[j].Amount {
 			return donors[i].Amount > donors[j].Amount
 		}
-		return donors[i].ContributorName < donors[j].ContributorName
+		if donors[i].ContributorName != donors[j].ContributorName {
+			return donors[i].ContributorName < donors[j].ContributorName
+		}
+		if donors[i].PartyLevel != donors[j].PartyLevel {
+			return donors[i].PartyLevel < donors[j].PartyLevel
+		}
+		return donors[i].PartyName < donors[j].PartyName
 	})
 }
 
@@ -275,6 +357,207 @@ func RegisterCentralDonorsByYear(year string) []RegisterDonor {
 		}
 	}
 	sortRegisterDonors(out)
+	return out
+}
+
+// RegisterAllLevelDonors returns statutory donations across all party levels
+// (central, county, municipal, and youth branches) for one party and year
+// (or all donor years when year is empty), ordered deterministically.
+func RegisterAllLevelDonors(partyID, year string) []RegisterDonor {
+	if partyID == "" {
+		return nil
+	}
+	var out []RegisterDonor
+	for _, d := range financeIndexDoc.Register.AllLevelDonors {
+		if d.PartyID != partyID {
+			continue
+		}
+		if year != "" && d.Year != year {
+			continue
+		}
+		out = append(out, d)
+	}
+	sortRegisterDonors(out)
+	return out
+}
+
+// RegisterAllLevelDonorsByYear returns all statutory donations across all party
+// levels for a given year, ordered deterministically.
+func RegisterAllLevelDonorsByYear(year string) []RegisterDonor {
+	if year == "" {
+		return nil
+	}
+	var out []RegisterDonor
+	for _, d := range financeIndexDoc.Register.AllLevelDonors {
+		if d.Year == year {
+			out = append(out, d)
+		}
+	}
+	sortRegisterDonors(out)
+	return out
+}
+
+// RegisterLevelTotals derives central vs regional/local/youth statutory totals
+// per party for a given year from all_level_donors, ordered by AllLevelTotal
+// descending then PartyID ascending.
+func RegisterLevelTotals(year string) []PartyLevelTotals {
+	if year == "" {
+		return nil
+	}
+	const centralLevel = "Sentral partiorganisasjon"
+	grouped := map[string]*PartyLevelTotals{}
+	for _, d := range financeIndexDoc.Register.AllLevelDonors {
+		if d.Year != year || d.PartyID == "" {
+			continue
+		}
+		rec := grouped[d.PartyID]
+		if rec == nil {
+			rec = &PartyLevelTotals{PartyID: d.PartyID, Year: year}
+			grouped[d.PartyID] = rec
+		}
+		if d.PartyLevel == centralLevel {
+			rec.CentralTotal += d.Amount
+			rec.CentralCount++
+		} else {
+			rec.RegionalLocalTotal += d.Amount
+			rec.RegionalLocalCount++
+		}
+		rec.AllLevelTotal += d.Amount
+		rec.DonorCount++
+	}
+	if len(grouped) == 0 {
+		return nil
+	}
+	out := make([]PartyLevelTotals, 0, len(grouped))
+	for _, rec := range grouped {
+		out = append(out, *rec)
+	}
+	sort.Slice(out, func(i, j int) bool {
+		if out[i].AllLevelTotal != out[j].AllLevelTotal {
+			return out[i].AllLevelTotal > out[j].AllLevelTotal
+		}
+		return out[i].PartyID < out[j].PartyID
+	})
+	return out
+}
+
+func normalizeDonorName(raw string) string {
+	return strings.ToLower(strings.Join(strings.Fields(strings.TrimSpace(raw)), " "))
+}
+
+// MultiPartyDonors aggregates named statutory donors that gave to >= 2 canonical
+// parties across the specified years (or all register donor years when years is empty).
+func MultiPartyDonors(years []string, includeLocalLevels bool) []MultiPartyDonor {
+	yearFilter := map[string]bool{}
+	for _, y := range years {
+		if strings.TrimSpace(y) != "" {
+			yearFilter[strings.TrimSpace(y)] = true
+		}
+	}
+
+	source := financeIndexDoc.Register.CentralDonors
+	if includeLocalLevels {
+		source = financeIndexDoc.Register.AllLevelDonors
+	}
+
+	type variantStats struct {
+		amount int64
+		count  int
+	}
+	type agg struct {
+		partyTotals   map[string]int64
+		totalAmount   int64
+		donationCount int
+		years         map[string]bool
+		variants      map[string]*variantStats
+	}
+
+	byNorm := map[string]*agg{}
+	for _, d := range source {
+		if len(yearFilter) > 0 && !yearFilter[d.Year] {
+			continue
+		}
+		if d.PartyID == "" || d.Amount <= 0 {
+			continue
+		}
+		norm := normalizeDonorName(d.ContributorName)
+		if norm == "" {
+			continue
+		}
+		a := byNorm[norm]
+		if a == nil {
+			a = &agg{
+				partyTotals: map[string]int64{},
+				years:       map[string]bool{},
+				variants:    map[string]*variantStats{},
+			}
+			byNorm[norm] = a
+		}
+		a.partyTotals[d.PartyID] += d.Amount
+		a.totalAmount += d.Amount
+		a.donationCount++
+		if d.Year != "" {
+			a.years[d.Year] = true
+		}
+		disp := strings.Join(strings.Fields(strings.TrimSpace(d.ContributorName)), " ")
+		vs := a.variants[disp]
+		if vs == nil {
+			vs = &variantStats{}
+			a.variants[disp] = vs
+		}
+		vs.amount += d.Amount
+		vs.count++
+	}
+
+	var out []MultiPartyDonor
+	for norm, a := range byNorm {
+		if len(a.partyTotals) < 2 {
+			continue
+		}
+		bestName := ""
+		var bestAmt int64
+		bestCount := 0
+		for cand, vs := range a.variants {
+			if bestName == "" ||
+				vs.amount > bestAmt ||
+				(vs.amount == bestAmt && vs.count > bestCount) ||
+				(vs.amount == bestAmt && vs.count == bestCount && cand < bestName) {
+				bestName = cand
+				bestAmt = vs.amount
+				bestCount = vs.count
+			}
+		}
+		yrs := make([]string, 0, len(a.years))
+		for y := range a.years {
+			yrs = append(yrs, y)
+		}
+		sort.Sort(sort.Reverse(sort.StringSlice(yrs)))
+		out = append(out, MultiPartyDonor{
+			NormalizedName: norm,
+			DonorName:      bestName,
+			PartyTotals:    a.partyTotals,
+			PartyCount:     len(a.partyTotals),
+			TotalAmount:    a.totalAmount,
+			DonationCount:  a.donationCount,
+			Years:          yrs,
+		})
+	}
+
+	sort.Slice(out, func(i, j int) bool {
+		if out[i].TotalAmount != out[j].TotalAmount {
+			return out[i].TotalAmount > out[j].TotalAmount
+		}
+		if out[i].PartyCount != out[j].PartyCount {
+			return out[i].PartyCount > out[j].PartyCount
+		}
+		if out[i].DonationCount != out[j].DonationCount {
+			return out[i].DonationCount > out[j].DonationCount
+		}
+		if out[i].DonorName != out[j].DonorName {
+			return out[i].DonorName < out[j].DonorName
+		}
+		return out[i].NormalizedName < out[j].NormalizedName
+	})
 	return out
 }
 

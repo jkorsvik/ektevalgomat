@@ -162,3 +162,184 @@ func TestHearingsForCommitteeAndTopOrganisationsForCommittee(t *testing.T) {
 		t.Errorf("TopOrganisationsForCommittee(FINANS, 0) = %v, want empty", got)
 	}
 }
+
+func TestHearingsOralProgramsAreCapturedWithoutLeakingTekstOrNames(t *testing.T) {
+	s := HearingsSummary()
+	if s.HearingsWithWritten != s.HearingsWithSubmissions {
+		t.Errorf("HearingsWithWritten=%d != HearingsWithSubmissions=%d", s.HearingsWithWritten, s.HearingsWithSubmissions)
+	}
+	if s.DistinctOrgs != s.DistinctOrganisations || s.WrittenOrgs != s.DistinctOrganisations {
+		t.Errorf("DistinctOrgs=%d WrittenOrgs=%d DistinctOrganisations=%d", s.DistinctOrgs, s.WrittenOrgs, s.DistinctOrganisations)
+	}
+	if s.FailedCount != s.HearingsHTTP500NoData {
+		t.Errorf("FailedCount=%d != HearingsHTTP500NoData=%d", s.FailedCount, s.HearingsHTTP500NoData)
+	}
+	if s.HearingsWithOral < 15 || s.OralHearings != s.HearingsWithOral {
+		t.Errorf("HearingsWithOral=%d OralHearings=%d, want >= 15", s.HearingsWithOral, s.OralHearings)
+	}
+	if s.OralAppearances < 1000 {
+		t.Errorf("OralAppearances=%d, want >= 1000", s.OralAppearances)
+	}
+	if s.OralOrgs < 400 {
+		t.Errorf("OralOrgs=%d, want >= 400", s.OralOrgs)
+	}
+	if s.CombinedOrgs < s.DistinctOrganisations {
+		t.Errorf("CombinedOrgs=%d < written DistinctOrganisations=%d", s.CombinedOrgs, s.DistinctOrganisations)
+	}
+	if s.OralFailedCount != 0 {
+		t.Errorf("OralFailedCount=%d, want 0", s.OralFailedCount)
+	}
+
+	stored := hearingsIndexDoc.Summary
+	if stored.HearingsWithOral != s.HearingsWithOral {
+		t.Errorf("stored hearings_with_oral=%d, derived=%d", stored.HearingsWithOral, s.HearingsWithOral)
+	}
+	if stored.OralAppearances != s.OralAppearances {
+		t.Errorf("stored oral_appearances=%d, derived=%d", stored.OralAppearances, s.OralAppearances)
+	}
+	if stored.DistinctOralOrgs != s.OralOrgs {
+		t.Errorf("stored distinct_oral_organisasjoner=%d, derived=%d", stored.DistinctOralOrgs, s.OralOrgs)
+	}
+	if stored.DistinctAllOrgs != s.CombinedOrgs {
+		t.Errorf("stored distinct_all_organisasjoner=%d, derived=%d", stored.DistinctAllOrgs, s.CombinedOrgs)
+	}
+
+	var foundFinans bool
+	var foundNHO bool
+	for _, h := range HearingsForCommittee("FINANS") {
+		if h.HearingID != 10005954 {
+			continue
+		}
+		foundFinans = true
+		if h.NOral < 40 || h.NOral != len(h.OralOrganisations) {
+			t.Errorf("FINANS 10005954 n_oral=%d len=%d, want >= 40", h.NOral, len(h.OralOrganisations))
+		}
+		for _, o := range h.OralOrganisations {
+			if o.Organisation == "NÆRINGSLIVETS HOVEDORGANISASJON (NHO)" {
+				foundNHO = true
+			}
+			for _, leaked := range []string{";", "Per Øyvind", "Langeland", "Pause", "Felles spørsmålsrunde", "Bisitter"} {
+				if strings.Contains(o.Organisation, leaked) {
+					t.Errorf("FINANS 10005954 oral org %q leaked %q", o.Organisation, leaked)
+				}
+			}
+		}
+	}
+	if !foundFinans {
+		t.Fatal("FINANS hearing 10005954 missing")
+	}
+	if !foundNHO {
+		t.Error(`FINANS 10005954 missing oral org "NÆRINGSLIVETS HOVEDORGANISASJON (NHO)"`)
+	}
+
+	forbiddenOralSubstrings := []string{
+		"forsvarssjef",
+		"general eirik",
+		"eirik johan kristoffersen",
+		"statsråd",
+		"minister",
+		";",
+		"v/",
+		"pause",
+		"felles spørsmålsrunde",
+		"har meldt forfall",
+		"møter ikke",
+		"bisitter",
+		"tidl.",
+		"tidligere ",
+		"generalmajor",
+		"generalløytnant",
+		"admiral ",
+		"riksrevisor ",
+		"politimester ",
+		"sivilombud ",
+		"professor ",
+		"førsteamanuensis ",
+		"dr. ",
+		"privatperson",
+		"høyesterettsjustitiarius",
+	}
+	checkOralOrg := func(scope, org string) {
+		low := strings.ToLower(org)
+		if org == "" {
+			t.Errorf("%s has empty oral org", scope)
+			return
+		}
+		for _, bad := range forbiddenOralSubstrings {
+			if strings.Contains(low, bad) {
+				t.Errorf("%s oral org %q leaked forbidden token %q", scope, org, bad)
+			}
+		}
+	}
+
+	for _, h := range hearingsIndexDoc.Hearings {
+		if h.NOral != len(h.OralOrganisations) {
+			t.Errorf("hearing %d: n_oral=%d != len(oral_organisations)=%d", h.HearingID, h.NOral, len(h.OralOrganisations))
+		}
+		for _, o := range h.OralOrganisations {
+			checkOralOrg("hearing", o.Organisation)
+		}
+	}
+	for _, o := range hearingsIndexDoc.TopOralOrganisasjoner {
+		checkOralOrg("top_oral_organisasjoner", o.Organisation)
+	}
+	for _, c := range hearingsIndexDoc.Committees {
+		for _, o := range c.TopOralOrgs {
+			checkOralOrg("committee:"+c.KomiteID, o.Organisation)
+		}
+	}
+	for _, c := range CommitteeHearingStats() {
+		for _, o := range c.TopOralOrgs {
+			checkOralOrg("CommitteeHearingStats:"+c.KomiteID, o.Organisation)
+		}
+	}
+}
+
+func TestTopHearingOrganisationsWithModeIsDeterministic(t *testing.T) {
+	if got := TopHearingOrganisationsWithMode("all", 0); len(got) != 0 {
+		t.Errorf("TopHearingOrganisationsWithMode(all, 0) = %v, want empty", got)
+	}
+	if got := TopHearingOrganisationsWithMode("unknown", 10); len(got) != 0 {
+		t.Errorf("TopHearingOrganisationsWithMode(unknown, 10) = %v, want empty", got)
+	}
+
+	written := TopHearingOrganisationsWithMode("written", 10)
+	if len(written) != 10 {
+		t.Fatalf("written len = %d, want 10", len(written))
+	}
+	for _, o := range written {
+		if o.WrittenCount <= 0 || o.WrittenHearings <= 0 || o.HearingCount != o.WrittenHearings {
+			t.Errorf("invalid written mode entry: %+v", o)
+		}
+	}
+
+	oral := TopHearingOrganisationsWithMode("oral", 10)
+	if len(oral) != 10 {
+		t.Fatalf("oral len = %d, want 10", len(oral))
+	}
+	for _, o := range oral {
+		if o.OralCount <= 0 || o.OralHearings <= 0 || o.HearingCount != o.OralHearings || len(o.Committees) == 0 {
+			t.Errorf("invalid oral mode entry: %+v", o)
+		}
+	}
+
+	combined := TopHearingOrganisationsWithMode("all", 25)
+	if len(combined) != 25 {
+		t.Fatalf("all len = %d, want 25", len(combined))
+	}
+	for i, o := range combined {
+		if o.Organisation == "" || o.HearingCount <= 0 || (o.WrittenCount+o.OralCount) < o.HearingCount || len(o.Committees) == 0 {
+			t.Errorf("combined[%d] invalid: %+v", i, o)
+		}
+		if i > 0 {
+			prev := combined[i-1]
+			prevTot := prev.WrittenCount + prev.OralCount
+			curTot := o.WrittenCount + o.OralCount
+			if prev.HearingCount < o.HearingCount ||
+				(prev.HearingCount == o.HearingCount && prevTot < curTot) ||
+				(prev.HearingCount == o.HearingCount && prevTot == curTot && prev.Organisation >= o.Organisation) {
+				t.Errorf("combined not deterministically sorted at %d: prev=%+v cur=%+v", i, prev, o)
+			}
+		}
+	}
+}

@@ -111,6 +111,9 @@ CENTRAL_PARTY_CODES = {
 }
 
 CENTRAL_DONOR_YEARS = ("2024", "2025")
+CENTRAL_PARTY_LEVEL_ID = "4"
+ALL_LEVEL_PARTY_LEVEL_ID = "-1"
+CENTRAL_PARTY_LEVEL_NAME = "Sentral partiorganisasjon"
 
 
 def _prefer_ipv4(results: list[tuple]) -> list[tuple]:
@@ -185,13 +188,14 @@ def post_register_page(
     central_party_list_code: str,
     page_number: int = 1,
     page_size: int = 100,
+    party_level_id: str = CENTRAL_PARTY_LEVEL_ID,
 ) -> dict:
     body = urllib.parse.urlencode(
         {
             "year": str(year),
             "name": "",
             "centralPartyListCode": central_party_list_code,
-            "partyLevelId": "4",
+            "partyLevelId": str(party_level_id),
             "countyId": "-1",
             "municipalityId": "-1",
             "pageNumber": str(page_number),
@@ -238,14 +242,11 @@ def sanitize_donor_entry(entry: dict, *, party_id: str, year: str) -> dict:
     }
 
 
-def fetch_central_donors(
-    years: tuple[str, ...] = CENTRAL_DONOR_YEARS,
-    codes: dict[str, str] = CENTRAL_PARTY_CODES,
-    post_page=None,
+def _fetch_donors_with_post(
+    years: tuple[str, ...],
+    codes: dict[str, str],
+    post_page,
 ) -> list[dict]:
-    """Fetch statutory central-party contributions (Sentral partiorganisasjon) across all 9 parties."""
-    if post_page is None:
-        post_page = post_register_page
     donors: list[dict] = []
     for year in years:
         for list_code, party_id in codes.items():
@@ -263,11 +264,118 @@ def fetch_central_donors(
                 )
             for entry in entries:
                 donors.append(sanitize_donor_entry(entry, party_id=party_id, year=str(year)))
-    donors.sort(key=lambda d: (-int(d["year"]), d["party_id"], -d["amount"], d["contributor_name"]))
+    donors.sort(
+        key=lambda d: (
+            -int(d["year"]),
+            d["party_id"],
+            -d["amount"],
+            d["contributor_name"],
+            d["party_level"],
+            d["party_name"],
+        )
+    )
     return donors
 
 
-def fetch_register(post_page=None) -> dict:
+def fetch_central_donors(
+    years: tuple[str, ...] = CENTRAL_DONOR_YEARS,
+    codes: dict[str, str] = CENTRAL_PARTY_CODES,
+    post_page=None,
+) -> list[dict]:
+    """Fetch statutory central-party contributions (Sentral partiorganisasjon) across all 9 parties."""
+    if post_page is None:
+        post_page = post_register_page
+    return _fetch_donors_with_post(years, codes, post_page)
+
+
+def fetch_all_level_donors(
+    years: tuple[str, ...] = CENTRAL_DONOR_YEARS,
+    codes: dict[str, str] = CENTRAL_PARTY_CODES,
+    post_page=None,
+) -> list[dict]:
+    """Fetch statutory contributions across ALL party levels (partyLevelId=-1: central, county, municipal, youth)."""
+    if post_page is None:
+
+        def post_all_levels(year: str, list_code: str, page_number: int = 1, page_size: int = 100) -> dict:
+            return post_register_page(
+                year,
+                list_code,
+                page_number=page_number,
+                page_size=page_size,
+                party_level_id=ALL_LEVEL_PARTY_LEVEL_ID,
+            )
+
+        post_page = post_all_levels
+    return _fetch_donors_with_post(years, codes, post_page)
+
+
+def build_all_level_summary(all_level_donors: list[dict]) -> list[dict]:
+    """Summarize all-level donors per party and year with central vs regional/local split."""
+    grouped: dict[tuple[str, str], dict] = {}
+    for d in all_level_donors:
+        key = (str(d["year"]), d["party_id"])
+        rec = grouped.get(key)
+        if rec is None:
+            rec = {
+                "party_id": d["party_id"],
+                "year": str(d["year"]),
+                "central_total": 0,
+                "regional_local_total": 0,
+                "all_level_total": 0,
+                "central_count": 0,
+                "regional_local_count": 0,
+                "donor_count": 0,
+                "by_level": {},
+            }
+            grouped[key] = rec
+        amt = int(d["amount"])
+        lvl = d["party_level"] or "Ukjent"
+        if lvl == CENTRAL_PARTY_LEVEL_NAME:
+            rec["central_total"] += amt
+            rec["central_count"] += 1
+        else:
+            rec["regional_local_total"] += amt
+            rec["regional_local_count"] += 1
+        rec["all_level_total"] += amt
+        rec["donor_count"] += 1
+        lvl_entry = rec["by_level"].setdefault(lvl, {"count": 0, "amount": 0})
+        lvl_entry["count"] += 1
+        lvl_entry["amount"] += amt
+
+    out = list(grouped.values())
+    for rec in out:
+        rec["by_level"] = {k: rec["by_level"][k] for k in sorted(rec["by_level"])}
+    out.sort(key=lambda r: (-int(r["year"]), r["party_id"]))
+    return out
+
+
+def reconcile_all_level_donors(
+    all_level_donors: list[dict],
+    parties: list[dict],
+    years: tuple[str, ...] = CENTRAL_DONOR_YEARS,
+) -> None:
+    """Verify all_level_donors sums reconcile exactly with published per-party yearly totals."""
+    sums: dict[tuple[str, str], int] = {}
+    for d in all_level_donors:
+        key = (d["party_id"], str(d["year"]))
+        sums[key] = sums.get(key, 0) + int(d["amount"])
+    for p in parties:
+        pid = p.get("party_id") or ""
+        if not pid:
+            continue
+        by_y = {str(r["year"]): int(r["amount"]) for r in p.get("by_year") or []}
+        for yr in years:
+            if yr not in by_y:
+                continue
+            expected = by_y[yr]
+            got = sums.get((pid, yr), 0)
+            if got != expected:
+                raise RuntimeError(
+                    f"all_level_donors mismatch for {pid} {yr}: sum={got}, register party total={expected}"
+                )
+
+
+def fetch_register(post_page=None, post_all_level_page=None) -> dict:
     """Per-party and total contributions per year, cross-checked against each other.
 
     The register publishes both a per-party breakdown and a yearly total. They must
@@ -311,6 +419,9 @@ def fetch_register(post_page=None) -> dict:
         print(f"scored parties absent from the register: {missing}", file=sys.stderr)
 
     central_donors = fetch_central_donors(post_page=post_page)
+    all_level_donors = fetch_all_level_donors(post_page=post_all_level_page)
+    reconcile_all_level_donors(all_level_donors, parties, years=CENTRAL_DONOR_YEARS)
+    all_level_summary = build_all_level_summary(all_level_donors)
 
     return {
         "source": {
@@ -324,12 +435,16 @@ def fetch_register(post_page=None) -> dict:
                 "Not the same measure as SSB 11233 A.3 and never added to it. "
                 "register.central_donors holds individual statutory contributions to central party "
                 "organisations (Sentral partiorganisasjon, partyLevelId=4) for 2024–2025; "
-                "local/youth branches and street addresses are omitted."
+                "register.all_level_donors captures all party levels (partyLevelId=-1: central, "
+                "county, municipal, and youth organisations) for 2024–2025. Street addresses "
+                "and postal codes are stripped across every level."
             ),
         },
         "totals_by_year": [{"year": str(y), "amount": by_year[y]} for y in sorted(by_year)],
         "parties": sorted(parties, key=lambda p: p["name"]),
         "central_donors": central_donors,
+        "all_level_donors": all_level_donors,
+        "all_level_summary": all_level_summary,
         "mismatched_years": mismatched,
         "missing_scored_parties": missing,
     }
@@ -454,6 +569,7 @@ def main() -> int:
         f"register: {len(reg['parties'])} parties, "
         f"{len(reg['totals_by_year'])} years, "
         f"{len(reg['central_donors'])} central-party donors, "
+        f"{len(reg['all_level_donors'])} all-level donors, "
         f"{len(reg['mismatched_years'])} unreconciled years, "
         f"{len(reg['missing_scored_parties'])} scored parties missing"
     )
@@ -463,8 +579,9 @@ def main() -> int:
 def _write_json_atomic(path: pathlib.Path, data: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
-    if "ContributorAddress" in payload:
-        raise RuntimeError("privacy invariant violated: ContributorAddress found in output payload")
+    for forbidden in ("ContributorAddress", "contributor_address", "PostCode", "post_code"):
+        if forbidden in payload:
+            raise RuntimeError(f"privacy invariant violated: {forbidden} found in output payload")
     fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
     tmp = pathlib.Path(tmp_name)
     try:

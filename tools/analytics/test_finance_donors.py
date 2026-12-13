@@ -334,3 +334,139 @@ def test_fetch_central_donors_validates_total_results_strictly():
         return {"LastPageNumber": 1, "TotalResults": 0, "PageEntries": []}
 
     assert bfi.fetch_central_donors(years=("2025",), codes={"H": "h"}, post_page=zero_total_empty) == []
+
+
+def test_post_register_page_supports_all_levels_parameter(monkeypatch):
+    captured = {}
+
+    class FakeResp:
+        def __init__(self, payload: dict):
+            self.payload = payload
+
+        def read(self) -> bytes:
+            return json.dumps(self.payload).encode("utf-8")
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    def fake_urlopen(req, timeout=60):
+        captured["body"] = urllib.parse.parse_qs(req.data.decode("utf-8"), keep_blank_values=True)
+        return FakeResp({"LastPageNumber": 1, "TotalResults": 0, "PageEntries": []})
+
+    monkeypatch.setattr(bfi.urllib.request, "urlopen", fake_urlopen)
+
+    bfi.post_register_page("2025", "A", page_number=1, page_size=100, party_level_id="-1")
+    assert captured["body"]["partyLevelId"] == ["-1"]
+
+    bfi.post_register_page("2025", "A", page_number=1, page_size=100)
+    assert captured["body"]["partyLevelId"] == ["4"]
+
+
+def test_fetch_all_level_donors_captures_all_levels_and_strips_addresses():
+    def fake_all_levels_post(year: str, code: str, page_number: int = 1, page_size: int = 100) -> dict:
+        if code == "A" and year == "2025":
+            return {
+                "LastPageNumber": 1,
+                "TotalResults": 5,
+                "PageEntries": [
+                    {
+                        "PartyName": "Arbeiderpartiet",
+                        "PartyLevel": "Sentral partiorganisasjon",
+                        "ContributorName": "LO",
+                        "ContributorAddress": "Youngsgata 11, 0181 Oslo",
+                        "PostCode": "0181",
+                        "Amount": 29280037,
+                    },
+                    {
+                        "PartyName": "ARBEIDERPARTIET I BERGEN",
+                        "PartyLevel": "Kommuneparti",
+                        "ContributorName": "Trond Mohn",
+                        "ContributorAddress": "Hemmelig vei 7, 5000 Bergen",
+                        "PostCode": "5000",
+                        "Amount": 1000000,
+                    },
+                    {
+                        "PartyName": "ROGALAND ARBEIDERPARTI",
+                        "PartyLevel": "Fylkesparti",
+                        "ContributorName": "Fagforbundet Rogaland",
+                        "ContributorAddress": "Skjult gate 2, 4000 Stavanger",
+                        "Amount": 350000,
+                    },
+                    {
+                        "PartyName": "ARBEIDERNES UNGDOMSFYLKING",
+                        "PartyLevel": "Sentral ungdomsorganisasjon",
+                        "ContributorName": "LNU",
+                        "ContributorAddress": "Kolstadgata 1",
+                        "Amount": 2680200,
+                    },
+                    {
+                        "PartyName": "AUF i Oslo",
+                        "PartyLevel": "Fylkesungdomsorganisasjon",
+                        "ContributorName": "Fagforbundet",
+                        "ContributorAddress": "Møllergata 10",
+                        "Amount": 35000,
+                    },
+                ],
+            }
+        if code == "RØDT" and year == "2024":
+            return {
+                "LastPageNumber": 1,
+                "TotalResults": 1,
+                "PageEntries": [
+                    {
+                        "PartyName": "Rødt Oslo",
+                        "PartyLevel": "Fylkesparti",
+                        "ContributorName": "Fellesforbundet Avd 1",
+                        "ContributorAddress": "Privat adresse 99",
+                        "Amount": 40000,
+                    }
+                ],
+            }
+        return {"LastPageNumber": 1, "TotalResults": 0, "PageEntries": []}
+
+    donors = bfi.fetch_all_level_donors(
+        years=("2024", "2025"),
+        codes={"A": "ap", "RØDT": "rodt"},
+        post_page=fake_all_levels_post,
+    )
+    assert len(donors) == 6
+    levels = {d["party_level"] for d in donors}
+    assert levels == {
+        "Sentral partiorganisasjon",
+        "Kommuneparti",
+        "Fylkesparti",
+        "Sentral ungdomsorganisasjon",
+        "Fylkesungdomsorganisasjon",
+    }
+    assert any(d["party_id"] == "rodt" and d["year"] == "2024" for d in donors)
+
+    blob = json.dumps(donors, ensure_ascii=False)
+    for forbidden in ("ContributorAddress", "PostCode", "Youngsgata", "Hemmelig vei", "Skjult gate", "Kolstadgata", "Møllergata", "Privat adresse"):
+        assert forbidden not in blob
+
+    summary = bfi.build_all_level_summary(donors)
+    ap25 = next(s for s in summary if s["party_id"] == "ap" and s["year"] == "2025")
+    assert ap25["central_total"] == 29280037
+    assert ap25["regional_local_total"] == 1000000 + 350000 + 2680200 + 35000
+    assert ap25["all_level_total"] == ap25["central_total"] + ap25["regional_local_total"]
+    assert ap25["donor_count"] == 5
+
+
+def test_reconcile_all_level_donors_rejects_party_total_mismatch():
+    donors = [
+        {
+            "contributor_name": "Giver A",
+            "party_id": "ap",
+            "party_name": "Arbeiderpartiet",
+            "party_level": "Sentral partiorganisasjon",
+            "amount": 100000,
+            "year": "2025",
+        }
+    ]
+    parties = [{"party_id": "ap", "by_year": [{"year": "2025", "amount": 200000}]}]
+    with pytest.raises(RuntimeError, match="mismatch"):
+        bfi.reconcile_all_level_donors(donors, parties, years=("2025",))
+

@@ -1,7 +1,6 @@
 // Package server wires ektevalgomat's data, scoring, and templates into
 // an http.Handler. Stdlib net/http only — no router dependency, no ORM,
-// no session store. The only state is the read-only Dataset loaded once
-// at startup (internal/data); nothing here is mutable at runtime.
+// no session store. The dataset is read-only and loaded once at startup.
 package server
 
 import (
@@ -647,6 +646,12 @@ func renderHTML(w http.ResponseWriter, logger *slog.Logger, name string, tmpl *t
 // build-time bugs, not runtime conditions, so failing fast at startup
 // beats serving a half-broken evidence page.
 func New(logger *slog.Logger) http.Handler {
+	metrics, _ := NewMetrics("")
+	return NewWithMetrics(logger, metrics)
+}
+
+// NewWithMetrics connects the HTTP handler to the given daily counters.
+func NewWithMetrics(logger *slog.Logger, metrics *Metrics) http.Handler {
 	ds := data.Store
 	funcs := template.FuncMap{
 		"year":          currentYear,
@@ -808,8 +813,14 @@ func New(logger *slog.Logger) http.Handler {
 		renderHTML(w, logger, "index", indexTmpl, data)
 	})
 
+	mux.HandleFunc("GET /internal/metrics", metrics.serveSnapshot)
+	mux.HandleFunc("POST /api/event", metrics.event)
+
 	mux.HandleFunc("GET /utforsk", func(w http.ResponseWriter, r *http.Request) {
 		view := buildExploreHub(ds, r.URL.Query().Get("q"), r.URL.Query().Get("tema"))
+		if r.Method == http.MethodGet && view.Query != "" && view.ResultCount == 0 {
+			metrics.record(func(day *dailyMetrics) { day.ZeroResultSearches++ })
+		}
 		renderHTML(w, logger, "explore hub", exploreHubTmpl, view)
 	})
 
@@ -1153,10 +1164,8 @@ func New(logger *slog.Logger) http.Handler {
 	logger.Info(fmt.Sprintf("loaded dataset: %d statements, %d parties, %d evidence items",
 		len(ds.Statements), len(ds.Parties), len(ds.Evidence)))
 
-	// No per-request log, on purpose: /personvern promises visitors that
-	// nothing they do on the site is stored by us. Only errors are logged.
-	// TestNoVisitLog holds that promise.
-	return withSecurityHeaders(mux)
+	// Daily counters are aggregate. TestNoVisitLog guards against request logs.
+	return withSecurityHeaders(metrics.countPageViews(mux))
 }
 
 type startupState struct {

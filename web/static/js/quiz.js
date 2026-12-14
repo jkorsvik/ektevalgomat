@@ -1,8 +1,6 @@
 // Ekte valgomat — quiz client. Vanilla JS, no build step, no framework.
-// Everything the quiz needs (statements, parties, precomputed cells) is
-// injected server-side as a JSON script tag — this file never fetches
-// anything and never sends anything: the user's answers live only in
-// this tab's memory plus localStorage, never a server request.
+// Statements, parties and cells are injected as JSON. Answers stay in
+// browser memory and localStorage. A completed track emits a fixed event.
 (function () {
   "use strict";
 
@@ -565,6 +563,26 @@
     }
   }
 
+  function quizTrackComplete() {
+    var statements = activeStatements();
+    return statements.every(function (st) {
+      return isPosition(answers[st.id]) || answers[st.id] === SKIP;
+    }) && statements.some(function (st) {
+      return isPosition(answers[st.id]) && hasAnyPartyPosition(st.id);
+    });
+  }
+
+  function recordQuizCompletion(wasComplete) {
+    if (wasComplete || !quizTrackComplete() || typeof window.fetch !== "function") return;
+    window.fetch("/api/event", { // network-allowlist: fixed completion event, no quiz answers
+      method: "POST",
+      headers: { "X-Funnel-Event": "quiz_complete" },
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      keepalive: true
+    }).catch(function () {});
+  }
+
   // clearAllAnswers wipes the stored answers from this browser: the
   // in-memory object AND the localStorage entry. Answers are political
   // opinions — sensitive personal data — and this site's stated stance is
@@ -792,8 +810,10 @@
       // (2026-09-26 review; the site's "never colour alone" rule, WCAG 1.4.1).
       btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
       btn.addEventListener("click", function () {
+        var wasComplete = quizTrackComplete();
         answers[st.id] = opt.value;
         saveAnswers(answers);
+        recordQuizCompletion(wasComplete);
         // Update in place — NOT renderQuiz() — so the button the user just
         // activated keeps focus and its visible pressed state. Choosing an
         // answer never auto-advances: the visitor must be able to change
@@ -816,8 +836,10 @@
     if (skipSelected) skipBtn.classList.add("selected");
     skipBtn.setAttribute("aria-pressed", skipSelected ? "true" : "false");
     skipBtn.addEventListener("click", function () {
+      var wasComplete = quizTrackComplete();
       answers[st.id] = SKIP;
       saveAnswers(answers);
+      recordQuizCompletion(wasComplete);
       // In place, not renderQuiz(): the skip button keeps focus too.
       markAnswered(st, SKIP);
       updateProgress();

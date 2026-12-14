@@ -7,9 +7,7 @@ import "net/http"
 // is loaded by <script src>, so script-src 'self' needs no 'unsafe-inline'.
 // The <script id="ektevalgomat-data" type="application/json"> block is a
 // non-executable JSON data block and is unaffected by script-src. Forms
-// may target only this origin: /utforsk has a read-only GET search form,
-// and there are no POST routes or writes. form-action 'none' silently
-// blocked that search.
+// may target only this origin, including the GET search form on /utforsk.
 func withSecurityHeaders(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		h := w.Header()

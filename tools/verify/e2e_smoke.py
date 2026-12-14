@@ -222,11 +222,20 @@ def check_mobile_transparency_track(page: Page, base_url: str) -> None:
         for idx in range(5):
             answer_btn = page.locator("#quiz-region .scale button:not(.scale-skip)").first
             answer_btn.wait_for(state="visible", timeout=5000)
-            answer_btn.click()
             if idx < 4:
+                answer_btn.click()
                 next_btn = page.locator("#quiz-nav button.quiz-next")
                 next_btn.wait_for(state="visible", timeout=5000)
                 next_btn.click()
+            else:
+                with page.expect_response(
+                    lambda r: r.request.method == "POST" and r.url.endswith("/api/event"),
+                    timeout=5000,
+                ) as event_resp_info:
+                    answer_btn.click()
+                assert event_resp_info.value.status == 204, (
+                    f"[mobile] track: expected HTTP 204 from POST /api/event, got {event_resp_info.value.status}"
+                )
 
         banner = page.locator("#quiz-complete-banner")
         banner.wait_for(state="visible", timeout=5000)

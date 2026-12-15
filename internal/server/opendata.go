@@ -213,6 +213,7 @@ type openDataBundle struct {
 	evidensJSON    openDataAsset
 	evidensCSV     openDataAsset
 	kildetekstJSON openDataAsset
+	moterJSON      openDataAsset
 }
 
 func newOpenDataAsset(body []byte, contentType, contentDisposition string) openDataAsset {
@@ -401,6 +402,35 @@ func buildWindowsJSONAsset() (openDataAsset, error) {
 	return newOpenDataAsset(body, "application/json; charset=utf-8", ""), nil
 }
 
+// lobbyLicenceNote keeps the parties' meeting text distinct from this project's
+// own AGPL content. Source metadata and original CSV links travel in sources.
+const lobbyLicenceNote = "møteteksten tilhører partiene; se sources"
+
+func buildLobbyJSONAsset() (openDataAsset, error) {
+	index := data.Lobby()
+	body, err := marshalIndentedJSON(struct {
+		SchemaVersion int                 `json:"schema_version"`
+		SnapshotDate  string              `json:"snapshot_date"`
+		Dataset       string              `json:"dataset"`
+		Licence       string              `json:"licence"`
+		Count         int                 `json:"count"`
+		Sources       []data.LobbySource  `json:"sources"`
+		Items         []data.LobbyMeeting `json:"items"`
+	}{
+		SchemaVersion: openDataSchemaVersion,
+		SnapshotDate:  index.GeneratedAt,
+		Dataset:       "moter",
+		Licence:       lobbyLicenceNote,
+		Count:         len(index.Meetings),
+		Sources:       index.Sources,
+		Items:         index.Meetings,
+	})
+	if err != nil {
+		return openDataAsset{}, err
+	}
+	return newOpenDataAsset(body, "application/json; charset=utf-8", ""), nil
+}
+
 // cellExport is one derived (statement, party) cell as the quiz and statement
 // pages see it: the newest coded position, the min/max range across all coded
 // rows, the evidence strength, the multi-year consistency summary, and the IDs
@@ -489,11 +519,16 @@ func buildOpenDataBundle(ds *data.Dataset) openDataBundle {
 	if err != nil {
 		panic("server: building /data/kildetekst.json: " + err.Error())
 	}
+	moter, err := buildLobbyJSONAsset()
+	if err != nil {
+		panic("server: building /data/moter.json: " + err.Error())
+	}
 	return openDataBundle{
 		utsagnJSON:     utsagn,
 		cellerJSON:     celler,
 		evidensJSON:    evidensJSON,
 		evidensCSV:     evidensCSV,
 		kildetekstJSON: kildetekst,
+		moterJSON:      moter,
 	}
 }

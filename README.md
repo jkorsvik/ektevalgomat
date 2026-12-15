@@ -96,10 +96,14 @@ live pages, so run them locally before a PR that changes evidence.
 
 `/healthz` returns 200 once the server is up. `/utforsk` is the question-led
 index: a server-rendered search and topic filter over all statements, plus the
-nine analysis pages grouped by reader question. It works without JavaScript.
+analysis pages grouped by reader question. It works without JavaScript.
 `/rommet` is labelled **Uenigheter**: concrete statements with topic and party-pair
 filters, plain-language position groups and direct evidence links. It also works
-without JavaScript. `/utsagn/{number}` renders the evidence-chain page for each statement. `/om` explains why this
+without JavaScript. `/lobby` is labelled **Møter**: 1 368 meetings from Rødt and
+MDG's own public registers, searchable by participant, organisation, topic, party
+and year. The page says explicitly that two-party, self-reported coverage is not
+a national lobby register. `/data/moter.json` exposes the same snapshot.
+`/utsagn/{number}` renders the evidence-chain page for each statement. `/om` explains why this
 exists, `/metode` explains the methodology (source tiers, attribution),
 `/personvern` is the privacy page. `/data` lists the whole dataset and
 links it as files: `/data/utsagn.json`, `/data/celler.json`,

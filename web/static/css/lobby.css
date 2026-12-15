@@ -1,0 +1,84 @@
+/* /lobby: a public meeting ledger. The list stays editorial and text-first;
+   names and participant roles are content, not nodes in an influence diagram. */
+main.lobby-page { max-width: 1080px; }
+.lobby-hero { max-width: 790px; margin-bottom: var(--sp-7); }
+.lobby-kicker { margin: 0 0 var(--sp-2); color: var(--accent-strong); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.lobby-hero h1 { margin: 0 0 var(--sp-5); font-size: var(--fs-4xl); }
+.lobby-lede { color: var(--muted); font-size: var(--fs-2xl); line-height: 1.55; }
+.lobby-limit { margin: var(--sp-6) 0; padding: var(--sp-5); border-left: 3px solid var(--accent); background: var(--surface); }
+.lobby-limit strong { display: block; margin-bottom: var(--sp-2); font-family: var(--serif); font-size: var(--fs-xl); }
+.lobby-limit p { margin: 0; color: var(--muted); line-height: 1.6; }
+
+.lobby-source-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); margin-bottom: var(--sp-8); }
+.lobby-source-card { padding: var(--sp-5); border-top: 2px solid var(--accent); background: var(--surface); }
+.lobby-source-count { margin: 0; color: var(--accent-strong); font-family: var(--serif); font-size: var(--fs-3xl); font-variant-numeric: tabular-nums; }
+.lobby-source-card h2 { margin: var(--sp-1) 0 var(--sp-2); font-size: var(--fs-xl); }
+.lobby-source-card > p:not(.lobby-source-count):not(.lobby-source-links) { margin: 0; color: var(--muted); font-size: var(--fs-md); }
+.lobby-source-links { display: flex; flex-wrap: wrap; gap: var(--sp-4); margin: var(--sp-3) 0 0; font-size: var(--fs-sm); }
+.lobby-source-links a { display: inline-flex; align-items: center; min-height: 36px; }
+
+.lobby-finder { margin: var(--sp-7) 0 var(--sp-8); padding: var(--sp-5); border: 1px solid var(--line); background: var(--card); }
+.lobby-finder h2 { margin: 0 0 var(--sp-4); font-size: var(--fs-2xl); }
+.lobby-controls { display: grid; grid-template-columns: minmax(15rem, 2fr) minmax(9rem, 0.8fr) minmax(7rem, 0.6fr) auto; gap: var(--sp-4); align-items: end; }
+.lobby-control { display: flex; flex-direction: column; gap: var(--sp-2); font-size: var(--fs-sm); font-weight: 600; }
+.lobby-control input, .lobby-control select { width: 100%; min-height: 48px; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: 0; background: var(--card); color: var(--ink); font: inherit; font-weight: 400; }
+.lobby-submit { min-height: 48px; padding: var(--sp-3) var(--sp-5); border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.lobby-submit:hover { border-color: var(--accent-strong); background: var(--accent-strong); }
+.lobby-reset { margin: var(--sp-3) 0 0; font-size: var(--fs-md); }
+
+.lobby-results { scroll-margin-top: var(--sp-6); }
+.lobby-results-heading { display: flex; justify-content: space-between; align-items: end; gap: var(--sp-6); margin-bottom: var(--sp-5); }
+.lobby-results-heading h2 { margin: 0; font-size: var(--fs-3xl); }
+.lobby-result-count { max-width: 20rem; text-align: right; }
+.lobby-result-count p { margin: 0 0 var(--sp-1); color: var(--accent-strong); font-size: var(--fs-md); font-weight: 700; }
+.lobby-result-count span { color: var(--muted); font-size: var(--fs-sm); }
+.lobby-meetings { border-top: 1px solid var(--line); }
+.lobby-meeting { padding: var(--sp-5) 0; border-bottom: 1px solid var(--line); }
+.lobby-meeting-head { display: grid; grid-template-columns: 8rem minmax(0, 1fr) auto; gap: var(--sp-5); align-items: start; }
+.lobby-meeting-date { color: var(--accent-strong); font-size: var(--fs-md); font-variant-numeric: tabular-nums; font-weight: 700; }
+.lobby-meeting-title > p { margin: 0 0 var(--sp-1); color: var(--muted); font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; }
+.lobby-meeting-title h3 { margin: 0; font-size: var(--fs-xl); line-height: 1.35; }
+.lobby-original { display: inline-flex; align-items: center; gap: var(--sp-1); min-height: 44px; font-size: var(--fs-sm); white-space: nowrap; }
+.lobby-participants { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--sp-6); margin: var(--sp-4) 0 0; }
+.lobby-participants div { min-width: 0; }
+.lobby-participants dt { margin-bottom: var(--sp-1); color: var(--muted); font-size: var(--fs-xs); font-weight: 700; }
+.lobby-participants dd { margin: 0; font-size: var(--fs-md); line-height: 1.6; overflow-wrap: anywhere; }
+.lobby-pagination { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--sp-4); margin-top: var(--sp-6); }
+.lobby-pagination a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.lobby-pagination a:last-child { justify-self: end; }
+.lobby-pagination > span { color: var(--muted); font-size: var(--fs-sm); text-align: center; }
+.lobby-empty { padding: var(--sp-7); border: 1px solid var(--line); background: var(--surface); }
+.lobby-empty h3 { margin-top: 0; }
+.lobby-method { margin: var(--sp-9) 0 var(--sp-6); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.lobby-method summary { min-height: 52px; padding: var(--sp-4) 0; font-weight: 700; cursor: pointer; }
+.lobby-method-body { max-width: 780px; padding-bottom: var(--sp-5); color: var(--muted); }
+.lobby-method-body .explore-contract { margin-top: var(--sp-6); }
+
+@media (max-width: 900px) {
+  .lobby-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lobby-control-query { grid-column: 1 / -1; }
+  .lobby-submit { width: 100%; }
+  .lobby-participants { margin-left: 0; }
+}
+
+@media (max-width: 680px) {
+  .lobby-hero h1 { font-size: var(--fs-3xl); }
+  .lobby-lede { font-size: var(--fs-lg); }
+  .lobby-source-strip { grid-template-columns: 1fr; }
+  .lobby-results-heading { align-items: start; flex-direction: column; gap: var(--sp-3); }
+  .lobby-results-heading h2 { font-size: var(--fs-2xl); }
+  .lobby-result-count { max-width: none; text-align: left; }
+  .lobby-meeting-head { grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-4); }
+  .lobby-meeting-date { grid-column: 1 / -1; }
+  .lobby-meeting-title h3 { font-size: var(--fs-lg); }
+  .lobby-participants { grid-template-columns: 1fr; gap: var(--sp-4); }
+  .lobby-pagination { grid-template-columns: 1fr 1fr; }
+  .lobby-pagination > span { grid-column: 1 / -1; grid-row: 1; }
+}
+
+@media (max-width: 480px) {
+  .lobby-controls { grid-template-columns: 1fr; }
+  .lobby-control-query { grid-column: auto; }
+  .lobby-finder { padding: var(--sp-4); }
+  .lobby-source-links a { min-height: 44px; }
+}

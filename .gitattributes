@@ -1,0 +1,3 @@
+# Raw publisher snapshots are evidence. Preserve their exact bytes and do not
+# treat source-field whitespace or mixed line endings as code-style errors.
+research/raw/lobby/*.csv -whitespace

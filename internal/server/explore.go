@@ -82,6 +82,11 @@ var explorePages = []exploreStep{
 		Question: "Hvordan henger partifinansiering, verv, voteringer og statsbudsjettet sammen på tvers av ni partier?",
 	},
 	{
+		Href:     "/lobby",
+		Label:    "Møter",
+		Question: "Hvem har møtt hvem, om hva og når, ifølge partienes egne lobbyregistre?",
+	},
+	{
 		Href:     "/budsjett",
 		Label:    "Budsjettet",
 		Question: "Hva vil partiene bruke penger på?",
@@ -218,6 +223,9 @@ func exploreSource(href string) string {
 	case "/folg-pengene":
 		return fmt.Sprintf("SSB tabell 11233, %s representanter, %s voteringer, statsbudsjettet for %d (Innst. 2 S) og statens eieroversikt (%d selskaper).",
 			thousands(len(data.People())), thousands(len(data.Votes())), data.BudgetFrames2027Data().Year, data.SummariseOwnership().Companies)
+	case "/lobby":
+		return fmt.Sprintf("%s møter fra Rødt og MDGs egne offentlige registre, hentet %s.",
+			thousands(len(data.Lobby().Meetings)), data.Lobby().GeneratedAt)
 	case "/budsjett":
 		return "Partienes egne budsjettforslag og regjeringens forslag, per departement."
 	case "/penger":
@@ -262,6 +270,8 @@ func exploreGap(href string) string {
 		return formatExploreMaktGap(hs.HearingsHTTP500NoData)
 	case "/folg-pengene":
 		return "Norge har ingen offentlig logg over lobbyvirksomhet — hvem som betaler for å påvirke statsråder og stortingskomiteer er ikke synlig i åpne registre."
+	case "/lobby":
+		return "Bare Rødt og MDG har publisert disse registrene. De er selvrapporterte, og MDG bruker ofte uke og fornavn. Andre partier og andre møter kan mangle."
 	case "/budsjett":
 		return "Rammevedtaket for 2027 ble vedtatt 7. desember 2026 (52–49), mens fagkomiteenes innstillinger (Innst. 3 S–16 S) og endelig saldering gjenstår; partienes detaljerte postforslag under gjelder 2025–2026."
 	case "/penger":

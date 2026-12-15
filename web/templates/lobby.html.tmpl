@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{template "head" .Meta}}
+<link rel="stylesheet" href="{{asset "/static/css/lobby.css"}}">
+</head>
+<body>
+
+{{template "header" .}}
+
+<main id="main-content" class="lobby-page">
+  <header class="lobby-hero">
+    <p class="lobby-kicker">Møter og påvirkning</p>
+    <h1>Hvem møter hvem?</h1>
+    <p class="lobby-lede">
+      Søk i {{.TotalRecordsText}} møter som Rødt og MDG selv har registrert.
+      Se deltakere, tema og tidspunkt, og kontroller oppføringen i originalregisteret.
+    </p>
+  </header>
+
+  <aside class="lobby-limit" aria-labelledby="lobby-limit-title">
+    <strong id="lobby-limit-title">Dette er ikke et nasjonalt lobbyregister.</strong>
+    <p>
+      To partier publiserer disse møtene selv. De andre partiene mangler fra denne
+      oversikten. Det betyr ikke at de ikke har møter eller kontakt med lobbyister.
+      Registrene forteller hva partiene har valgt å publisere, ikke alt som skjer.
+    </p>
+  </aside>
+
+  <section class="lobby-source-strip" aria-label="Kildedekning">
+    {{range .Sources}}
+    <div class="lobby-source-card">
+      <p class="lobby-source-count">{{.Records}} møter</p>
+      <h2>{{.PartyName}}</h2>
+      <p>{{.Coverage}} <span aria-hidden="true">·</span> {{.Precision}}</p>
+      <p class="lobby-source-links"><a href="{{.LandingURL}}">Partiets register</a> <a href="{{.CSVURL}}">Last ned CSV</a></p>
+    </div>
+    {{end}}
+  </section>
+
+  <section class="lobby-finder" aria-labelledby="lobby-finder-title">
+    <h2 id="lobby-finder-title">Finn et møte</h2>
+    <form class="lobby-controls" action="/lobby#moter" method="get">
+      <label class="lobby-control lobby-control-query">
+        <span>Navn, organisasjon eller tema</span>
+        <input id="lobby-query" name="q" type="search" value="{{.Query}}" placeholder="For eksempel NHO, tannhelse eller Moxnes">
+      </label>
+      <label class="lobby-control">
+        <span>Parti</span>
+        <select id="lobby-party" name="parti">
+          <option value="">Begge partiene</option>
+          {{range .Parties}}<option value="{{.ID}}"{{if .Active}} selected{{end}}>{{.Name}}</option>{{end}}
+        </select>
+      </label>
+      <label class="lobby-control">
+        <span>År</span>
+        <select id="lobby-year" name="aar">
+          <option value="">Alle år</option>
+          {{range .Years}}<option value="{{.Value}}"{{if .Active}} selected{{end}}>{{.Value}}</option>{{end}}
+        </select>
+      </label>
+      <button class="lobby-submit" type="submit">Vis møter</button>
+    </form>
+    {{if .Filtered}}<p class="lobby-reset"><a href="/lobby#moter">Nullstill søket</a></p>{{end}}
+  </section>
+
+  <section class="lobby-results" id="moter" aria-labelledby="lobby-results-title">
+    <div class="lobby-results-heading">
+      <div>
+        <p class="lobby-kicker">Registrerte møter</p>
+        <h2 id="lobby-results-title">Hvem deltok, og hva gjaldt det?</h2>
+      </div>
+      <div class="lobby-result-count">
+        <p role="status">{{.Summary}}</p>
+        <span>{{.PageLabel}}</span>
+      </div>
+    </div>
+
+    {{if .Meetings}}
+    <div class="lobby-meetings">
+      {{range .Meetings}}
+      <article class="lobby-meeting">
+        <header class="lobby-meeting-head">
+          <div class="lobby-meeting-date">{{.DateLabel}}</div>
+          <div class="lobby-meeting-title">
+            <p>{{.PartyName}}</p>
+            <h3>{{.Topic}}</h3>
+          </div>
+          <a class="lobby-original" href="{{.SourceURL}}" aria-label="Se møtet i {{.SourceName}}">Original <span aria-hidden="true">↗</span></a>
+        </header>
+        <dl class="lobby-participants">
+          <div>
+            <dt>{{.ExternalLabel}}</dt>
+            <dd>{{.ExternalText}}</dd>
+          </div>
+          <div>
+            <dt>{{.PartyParticipantsLabel}}</dt>
+            <dd>{{.PartyParticipants}}</dd>
+          </div>
+        </dl>
+      </article>
+      {{end}}
+    </div>
+
+    {{if or .PreviousHref .NextHref}}
+    <nav class="lobby-pagination" aria-label="Flere møter">
+      {{if .PreviousHref}}<a href="{{.PreviousHref}}"><span aria-hidden="true">←</span> Nyere møter</a>{{else}}<span></span>{{end}}
+      <span>{{.PageLabel}}</span>
+      {{if .NextHref}}<a href="{{.NextHref}}">Eldre møter <span aria-hidden="true">→</span></a>{{end}}
+    </nav>
+    {{end}}
+    {{else}}
+    <div class="lobby-empty">
+      <h3>Ingen møter å vise</h3>
+      <p>Prøv et kortere søkeord, et annet år eller begge partiene. Hvis et parti mangler her, har vi ikke et publisert register fra partiet.</p>
+      <a href="/lobby#moter">Se alle {{.TotalRecordsText}} registrerte møter</a>
+    </div>
+    {{end}}
+  </section>
+
+  <details class="lobby-method">
+    <summary>Hva betyr disse møteoppføringene?</summary>
+    <div class="lobby-method-body">
+      <p>En oppføring viser at partiet har registrert et møte i sitt eget lobbyregister. Den beviser ikke hva som ble sagt, om deltakerne var enige, eller om møtet påvirket et vedtak.</p>
+      <p>Navn og organisasjoner står slik partiet har skrevet dem. Derfor kan MDG-rader ha fornavn eller initialer. Vi gjettet ikke hvem personene er. MDGs ukeoppføringer blir heller ikke gjort om til en eksakt dag.</p>
+      <p><a href="https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2025-2026/inns-202526-135s/?all=true">Stortinget ba i 2026 om en utredning av et nasjonalt lobbyregister</a>. Denne siden bruker de offentlige registrene som finnes i mellomtiden.</p>
+      {{template "explore-contract" (explore "/lobby")}}
+    </div>
+  </details>
+
+  {{template "explore-next" (explore "/lobby")}}
+</main>
+
+{{template "sitefooter"}}
+</body>
+</html>

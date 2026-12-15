@@ -1,5 +1,5 @@
 /* Progressive enhancement for "Kopier lenke" on receipt cards.
-   Zero network requests, zero tracking, strict CSP-safe (no inline styles). */
+   Records successful copies with a fixed event and no clipboard contents. */
 (function () {
   "use strict";
 
@@ -111,6 +111,15 @@
     copyWithFallback(url).then(
       function () {
         showCopied(btn);
+        if (typeof window.fetch === "function") {
+          window.fetch("/api/event", { // network-allowlist: fixed copy event, no copied link
+            method: "POST",
+            headers: { "X-Funnel-Event": "share_copy" },
+            credentials: "omit",
+            referrerPolicy: "no-referrer",
+            keepalive: true
+          }).catch(function () {});
+        }
       },
       function () {
         announce("Kunne ikke kopiere lenken automatisk.");

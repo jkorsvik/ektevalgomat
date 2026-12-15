@@ -1,6 +1,6 @@
 // Command server runs the ektevalgomat HTTP server. Single static binary,
-// no config files, no database — the only inputs are two optional env
-// vars (PORT, defaults to 8080; ADDR, defaults to all interfaces).
+// no database. PORT defaults to 8080 and ADDR to all interfaces.
+// METRICS_PATH optionally persists daily aggregates to a local JSONL file.
 //
 // ektevalgomat — a sourced, evidence-based Norwegian election guide.
 // Copyright (C) 2026  Jon-Mikkel Korsvik
@@ -60,9 +60,21 @@ func main() {
 
 	addr := envOr("ADDR", "") + ":" + envOr("PORT", "8080")
 
+	metricsPath := os.Getenv("METRICS_PATH")
+	metrics, err := server.NewMetrics(metricsPath)
+	if err != nil {
+		logger.Error("load metrics", "err", err)
+		os.Exit(1)
+	}
+	flushMetrics := func() {
+		if err := metrics.Flush(); err != nil {
+			logger.Error("flush metrics", "err", err)
+		}
+	}
+
 	srv := &http.Server{
 		Addr:              addr,
-		Handler:           server.New(logger),
+		Handler:           server.NewWithMetrics(logger, metrics),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,
@@ -80,7 +92,19 @@ func main() {
 		}
 	}()
 
-	<-ctx.Done()
+	if metricsPath != "" {
+		ticker := time.NewTicker(time.Minute)
+		defer ticker.Stop()
+		for ctx.Err() == nil {
+			select {
+			case <-ticker.C:
+				flushMetrics()
+			case <-ctx.Done():
+			}
+		}
+	} else {
+		<-ctx.Done()
+	}
 	logger.Info("shutting down")
 
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
@@ -88,6 +112,7 @@ func main() {
 	if err := srv.Shutdown(shutdownCtx); err != nil {
 		logger.Error("shutdown", "err", err)
 	}
+	flushMetrics()
 }
 
 func envOr(key, fallback string) string {

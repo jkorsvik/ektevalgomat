@@ -21,9 +21,9 @@
 #
 # Everything — statement/party/evidence YAML, HTML templates, CSS, JS —
 # is go:embed'd into the binary at compile time (see internal/data/loader.go
-# and web/embed.go), so the final image has nothing on disk but the one
-# binary. No shell, no package manager, no libc, no "inside" to get a
-# shell in even with code execution. The one external dependency
+# and web/embed.go). The final image carries the binary and an empty
+# /data directory for the metrics volume. No shell, no package manager,
+# and no libc. The one external dependency
 # (gopkg.in/yaml.v3, for parsing the evidence tree) is resolved from
 # go.sum in the builder stage only — never present in the final image.
 
@@ -67,9 +67,11 @@ COPY research/raw/programs ./research/raw/programs
 # load its own dataset.
 RUN go test ./...
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
+RUN install -d -m 0755 -o 65532 -g 65532 /out/data
 
 FROM scratch
 COPY --from=builder /out/server /server
+COPY --from=builder --chown=65532:65532 /out/data /data
 USER 65532:65532
 EXPOSE 8080
 ENTRYPOINT ["/server"]

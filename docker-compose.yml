@@ -8,11 +8,9 @@
 # `build: .` — poll-deploy.sh builds the image on the host itself, so
 # there is no registry to push to and no cross-compilation to get wrong.
 #
-# The content (statement/party/evidence YAML under
-# internal/data/content/) is fully go:embed'd at compile time, so it
-# needs no writable volume and read_only:true still holds. Editing
-# evidence means: change the YAML, open a pull request, and poll-deploy
-# rebuilds within a few minutes — see README.md.
+# Content under internal/data/content/ stays embedded in the binary.
+# METRICS_PATH persists cookie-free daily counters in the named volume
+# mounted at /data. The root filesystem remains read_only: true.
 
 services:
   ektevalgomat:
@@ -20,6 +18,8 @@ services:
     container_name: ektevalgomat
     restart: unless-stopped
     read_only: true
+    environment: ["METRICS_PATH=/data/metrics.jsonl"]
+    volumes: ["ektevalgomat_metrics:/data"]
     security_opt:
       - no-new-privileges:true
     cap_drop:
@@ -40,6 +40,9 @@ services:
       - traefik.http.routers.ektevalgomat.rule=Host(`ektevalgomat.${PUBLIC_DOMAIN}`)
       - traefik.http.routers.ektevalgomat.entrypoints=web
       - traefik.http.services.ektevalgomat.loadbalancer.server.port=8080
+
+volumes:
+  ektevalgomat_metrics:
 
 networks:
   proxy:

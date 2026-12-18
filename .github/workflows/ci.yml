@@ -113,13 +113,79 @@ jobs:
             node "$t"
           done
 
-      # Verify the production Dockerfile builds cleanly on PRs so missing COPY
-      # paths, broken go:embed assets, or build-stage test regressions fail
-      # before merge rather than at deploy time.
-      - name: docker build verifies the production Dockerfile
+      - name: validate production compose configuration
+        env:
+          PUBLIC_DOMAIN: example.org
+        run: docker compose config -q
+
+      - name: build production image and smoke test metrics persistence
         run: |
           set -euo pipefail
           docker build -t ektevalgomat:ci .
+
+          volume="ektevalgomat-metrics-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          first="${volume}-first"
+          second="${volume}-second"
+          response=$(mktemp)
+          cleanup() {
+            if [ "$?" -ne 0 ]; then
+              docker logs "$first" >&2 || true
+              docker logs "$second" >&2 || true
+            fi
+            docker rm -f "$first" "$second" >/dev/null 2>&1 || true
+            docker volume rm "$volume" >/dev/null 2>&1 || true
+            rm -f "$response"
+          }
+          trap cleanup EXIT
+          docker volume create "$volume"
+
+          start_server() {
+            local container=$1
+            docker run -d --name "$container" --read-only --cap-drop ALL \
+              --security-opt no-new-privileges:true -e METRICS_PATH=/data/metrics.jsonl \
+              -v "$volume:/data" -p 127.0.0.1:18080:8080 ektevalgomat:ci
+            for attempt in {1..30}; do
+              if docker exec "$container" /server healthcheck; then
+                return 0
+              fi
+              sleep 1
+            done
+            echo "::error::$container failed its healthcheck"
+            return 1
+          }
+
+          expect_status() {
+            local expected=$1 actual
+            shift
+            actual=$("$@" --noproxy '*' -sS --max-time 5 -o "$response" -w '%{http_code}')
+            if [ "$actual" != "$expected" ]; then
+              echo "::error::expected HTTP $expected, got $actual from $*"
+              return 1
+            fi
+          }
+
+          start_server "$first"
+          url=http://127.0.0.1:18080
+          expect_status 200 curl "$url/"
+          expect_status 204 curl -X POST -H 'X-Funnel-Event: quiz_complete' "$url/api/event"
+
+          # A request through the published port reaches Go from the Docker
+          # bridge. Join the container network namespace to test loopback.
+          pid=$(docker inspect --format '{{.State.Pid}}' "$first")
+          metrics_url=http://127.0.0.1:8080/internal/metrics
+          loopback_curl=(sudo nsenter --target "$pid" --net -- curl)
+          expect_status 403 "${loopback_curl[@]}" -H 'X-Forwarded-For: 1.2.3.4' "$metrics_url"
+          expect_status 200 "${loopback_curl[@]}" "$metrics_url"
+          jq -e '.quiz_completions >= 1' "$response"
+
+          docker stop "$first"
+          mountpoint=$(docker volume inspect --format '{{.Mountpoint}}' "$volume")
+          sudo test -s "$mountpoint/metrics.jsonl"
+
+          start_server "$second"
+          pid=$(docker inspect --format '{{.State.Pid}}' "$second")
+          expect_status 200 sudo nsenter --target "$pid" --net -- curl "$metrics_url"
+          jq -e '.quiz_completions >= 1 and .page_views["/"] >= 1' "$response"
 
   e2e:
     runs-on: ubuntu-latest

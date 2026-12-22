@@ -1112,7 +1112,7 @@ items:
   - kap. 1142 post 21
   - kap. 1142 post 80
   method: method/budget.md
-  status: pending
+  status: passed
   note: 'Scout pass 2026-10-29, offline from the fetch cache, leads only and nothing coded. Lead 7 of
     tools/autopilot/staging/scout-alternative-budgets/LEADS.md, the first unread lead with no queue item.
     Innst. 8 S (2025-2026), næringskomiteen, signed 2025-12-12, cache 904ff81f0dc2e39168166e82106469674b114db187f5dddfaf117887188f9ae6
@@ -1142,6 +1142,12 @@ items:
     to the wrong table. Zero results: SV''s +5 000 on post 21 has no prose anywhere, and the forlik''s
     +1 000 on the new post 80 «Beredskapslager matmel» is quotable at a 1 239-character window if a forlik
     row is ever wanted.'
+  result: >-
+    Promoted 2026-12-22 as 978-h-saakorn-beredskap-innst8s.yaml. The gate
+    and independent Qwen review verified Høyre's proposed NOK 6 million for
+    seed-grain reserves with private operators. The evidence is uncoded
+    because the proposal does not specify the nationwide on-farm storage
+    model for both seed grain and food grain in utsagn-38.
 - id: budget-lead-8-dorterskel-innst13s
   kind: budget
   statement: utsagn-29

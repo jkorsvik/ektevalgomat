@@ -7,7 +7,7 @@ source. Built from the research memo in `docs/research-memo.md`
 (2026-09-23) — see `docs/roadmap.md` for the full build history and
 exactly what's deliberately not built yet (an ownership graph,
 double-coding reviewer workflow, and `beneficiaries`/`cost_bearers`
-fields the memo describes but no evidence yet needs). Current state (2026-12-12): 60 statements, 836 evidence
+fields the memo describes but no evidence yet needs). Current state (2026-12-22): 60 statements, 837 evidence
 files (533 of 540 coded cells). That is the memo's 42 (utsagn 1-42), 2 "Tillegg" extras (44, 45),
 two owner-approved dimensions added after user feedback,
 "Tilgang, integrering og rettsstat" (46-51) and "Finansiering av
@@ -23,8 +23,8 @@ opposite direction to hold the acquiescence spread at 12 points (was 41).
 Tests enforce both, see the roadmap. Every verbatim excerpt and every
 "stemte for/mot" is checked against its source by
 `tools/verify/verify_excerpts.py` and `tools/verify/verify_votes.py` (549
-vote files checked, 0 mismatch); 511 of the 836 evidence rows carry such an excerpt
-(all 511 verified offline in `internal/data/archive`), and the rest are
+vote files checked, 0 mismatch); 512 of the 837 evidence rows carry such an excerpt
+(all 512 verified offline in `internal/data/archive`), and the rest are
 votes and documents where the claim is the action itself, not a quotation.
 `/sagt-og-stemt` compares 118 party-statement pairs (12 `ulik`, 69 `samme`,
 37 `koblet`) across 87 programme links and archived parliamentary/press records.

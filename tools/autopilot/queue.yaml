@@ -1159,7 +1159,7 @@ items:
   - Kjøp av posttjenester
   - postlov
   method: method/budget.md
-  status: pending
+  status: passed
   note: 'Scout pass 2026-10-29, offline from the fetch cache, leads only and nothing coded. Lead 8 of
     tools/autopilot/staging/scout-alternative-budgets/LEADS.md, which that pass flagged «weak fit» because
     «no post or merknad mentions dørterskeltjeneste». THAT FLAG IS FALSIFIED: the word occurs exactly
@@ -1188,6 +1188,11 @@ items:
     «omdelingsplikt», «ombæring», «avisdistribusjon», «landsdekkende posttjeneste»; nothing in internal/data/content/evidence
     cites this document today. Do not confuse the Rødt sentence with 375-mdg-avisdistribusjon-splittet.yaml,
     which contains the same word on utsagn-30.'
+  result: >-
+    Promoted 2026-12-25 as 979-rodt-dorterskel-innst13s.yaml. The gate and
+    independent local Qwen review verified the quote in section 3.4 of
+    Innst. 13 S. The remark documents Rødt's interest in local trials. The
+    row is uncoded because utsagn-29 asks about a nationwide inquiry.
 - id: budget-lead-9-ki-norge-innst16s
   kind: budget
   statement: ''

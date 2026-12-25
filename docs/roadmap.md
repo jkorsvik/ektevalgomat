@@ -8,7 +8,7 @@ every claim is honestly sourced, and that discipline has to apply to
 this project's own scope claims too, including its own mistakes (see
 "Correction" below).
 
-## Current state (2026-12-22)
+## Current state (2026-12-25)
 
 Read this section first. The phase entries below are the build log, in
 order, and their "FINAL STATE" lines were true on the day they were
@@ -21,7 +21,7 @@ written, not today.
   The complete sample, rationales, model identities and method ambiguities are
   published at `/metode#kodingskontroll` and checked against the live cells by
   `internal/scoring/coding_review_test.go`.
-- **60 statements, 837 evidence files.** 533 of 540 party×statement cells carry
+- **60 statements, 838 evidence files.** 533 of 540 party×statement cells carry
   a coded position. Memo statements 1-42, two "Tillegg" extras (44, 45), two
   dimensions the owner approved after user feedback: "Tilgang, integrering og
   rettsstat" (46-51) and "Finansiering av fellesskapet" (52-58), utsagn-59 in
@@ -78,11 +78,10 @@ written, not today.
   HTTP 500 while `sporsmal?sporsmalid=131684` returned 404).
 - **Every source claim is machine-checked.** `tools/verify/verify_excerpts.py`
   fetches each source (full document) and requires every
-  `verbatim_excerpt` to be in it: 511 evidence excerpts and 4 budget quotes
-  checked across 117 sources (504 reachable excerpts and all 4 budget quotes
-  passed; 7 `FETCH` failures on bot-blocked `regjeringen.no` 403 [3] and
-  `roedt.no` 429 [4], 0 excerpt mismatches). Offline
-  `tools/archive/check_archive.py` verifies all 511/511 quoted claims (663
+  `verbatim_excerpt` to be in it: 513 evidence excerpts and 4 budget quotes
+  checked across 118 sources (all 513 excerpts and 4 budget quotes passed
+  against the source cache, 0 failures and 0 excerpt mismatches). Offline
+  `tools/archive/check_archive.py` verifies all 513/513 quoted claims (665
   fragments) against archived windows. `tools/verify/verify_votes.py` compares
   every stemte_for/mot with the official record on data.stortinget.no: 549
   checked (OK 524, MIXED 23, SPLIT 2, MISMATCH 0, every one cites a vote id).

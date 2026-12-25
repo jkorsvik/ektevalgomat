@@ -78,11 +78,10 @@ written, not today.
   HTTP 500 while `sporsmal?sporsmalid=131684` returned 404).
 - **Every source claim is machine-checked.** `tools/verify/verify_excerpts.py`
   fetches each source (full document) and requires every
-  `verbatim_excerpt` to be in it: 511 evidence excerpts and 4 budget quotes
-  checked across 117 sources (504 reachable excerpts and all 4 budget quotes
-  passed; 7 `FETCH` failures on bot-blocked `regjeringen.no` 403 [3] and
-  `roedt.no` 429 [4], 0 excerpt mismatches). Offline
-  `tools/archive/check_archive.py` verifies all 511/511 quoted claims (663
+  `verbatim_excerpt` to be in it: 513 evidence excerpts and 4 budget quotes
+  checked across 118 sources (all 513 excerpts and 4 budget quotes passed
+  against the source cache, 0 failures and 0 excerpt mismatches). Offline
+  `tools/archive/check_archive.py` verifies all 513/513 quoted claims (665
   fragments) against archived windows. `tools/verify/verify_votes.py` compares
   every stemte_for/mot with the official record on data.stortinget.no: 549
   checked (OK 524, MIXED 23, SPLIT 2, MISMATCH 0, every one cites a vote id).

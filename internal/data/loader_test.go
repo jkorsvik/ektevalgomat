@@ -315,8 +315,8 @@ func TestStoreLoadsExpectedCounts(t *testing.T) {
 	// capped to moderat), plus Dec 2026 votes/innstillinger on utsagn-11, 19
 	// (including Sp's intra-year shift 942), 23 (948-956 kept as uncoded Tier-A
 	// context so April 2026 coded positions stand), 24, 53, 54, and 58.
-	if got := len(Store.Evidence); got != 837 {
-		t.Errorf("Evidence = %d, want 837", got)
+	if got := len(Store.Evidence); got != 838 {
+		t.Errorf("Evidence = %d, want 838", got)
 	}
 }
 

@@ -19,11 +19,12 @@ import (
 // verified October–December 2026 press releases and 2026 plenary floor
 // speeches entered the dataset, and to 2026-12-12 with the December 2026
 // Finansdebatten (9 parties) and November–December 2026 press releases.
+// The 2026-12-14 cutoff includes the follow-up vote on Prisrådet for havbruk.
 // An event dated after the cutoff would make the badge false, and
 // TestNoEvidenceAfterSnapshotDate exists to enforce exactly that. Advancing
 // the cutoff is the sanctioned way to add a newer observation; history is
 // added, never rewritten in place.
-const SnapshotDate = "2026-12-12"
+const SnapshotDate = "2026-12-14"
 
 // quizPayload is the full dataset the client-side quiz needs, serialized
 // once at startup and embedded directly into index.html — no separate

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12",
+ "generated_at": "2026-12-29",
  "votes": [
   {
    "votering_id": 1461,
@@ -492800,6 +492800,39 @@
    "date": "2026-12-11",
    "sak_id": "200383",
    "sak_tittel": "Representantforslag om bedre oppfølging av overlevende og etterlatte etter katastrofer"
+  },
+  {
+   "votering_id": 28962,
+   "unanimous": false,
+   "forslag": "Stortinget ber regjeringen snarest og senest i forbindelse med revidert nasjonalbudsjett for 2027 følge opp Stortingets vedtak 883 (2025–2026) og avvikle ordningen med normpris og Prisrådet for havbruk, uten at det erstattes av lignende alternativer.",
+   "parties": {
+    "ap": "mot",
+    "frp": "for",
+    "v": "for",
+    "h": "for",
+    "krf": "for",
+    "rodt": "mot",
+    "mdg": "mot",
+    "sp": "mot",
+    "sv": "mot"
+   },
+   "cited_by": [
+    "ev-2026-12-14-ap-prisradet-28962",
+    "ev-2026-12-14-krf-prisradet-28962",
+    "ev-2026-12-14-mdg-prisradet-28962",
+    "ev-2026-12-14-rodt-prisradet-28962",
+    "ev-2026-12-14-sp-prisradet-28962",
+    "ev-2026-12-14-sv-prisradet-28962",
+    "ev-2026-12-14-v-prisradet-28962"
+   ],
+   "coded_parties": [
+    "krf",
+    "v"
+   ],
+   "session": "2026-2027",
+   "date": "2026-12-14",
+   "sak_id": "200450",
+   "sak_tittel": "Skatter og avgifter 2027"
   }
  ]
 }

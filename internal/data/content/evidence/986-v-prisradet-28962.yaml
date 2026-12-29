@@ -1,0 +1,33 @@
+id: ev-2026-12-14-v-prisradet-28962
+statement_id: utsagn-16
+party_id: v
+actor: Venstre (stortingsgruppen)
+date: "2026-12-14"
+evidence_type: voteringsspor
+evidence_class: fakta
+scan_summary: >-
+  Venstre var med på å fremme og stemte for forslaget om å avvikle
+  normprisordningen og Prisrådet for havbruk uten en lignende erstatning.
+claim_action: >-
+  Forslag 3 fra FrP, Høyre, KrF og Venstre ba regjeringen gjennomføre
+  avviklingen snarest og senest i forbindelse med revidert nasjonalbudsjett for
+  2027. Forslaget falt med 49 stemmer for og 52 mot. I Venstre stemte 2 for og
+  0 mot.
+verbatim_excerpt: >-
+  følge opp Stortingets vedtak 883 (2025–2026) og avvikle ordningen med
+  normpris og Prisrådet for havbruk, uten at det erstattes av lignende
+  alternativer.
+status: forslag_avvist_stemte_for
+position: 1
+source_tier: A
+source_name: "Innst. 3 S (2026–2027), punkt 16.2 og forslag 3; votering_id 28962"
+source_url: "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-003s/?all=true"
+claim_confidence: dokumentert
+attribution_confidence: null
+context_note: >-
+  I punkt 16.2 viste FrP, Høyre, KrF og Venstre til vedtak 883 om avvikling. De
+  mente at regjeringen hadde brukt for lang tid på oppfølgingen. Et ja til
+  forslaget er også et ja til avvikling, selv om forslaget i tillegg setter
+  en frist og utelukker lignende ordninger. De fire partiene fremmet
+  forslaget sammen.
+retrieved_at: "2026-12-29"

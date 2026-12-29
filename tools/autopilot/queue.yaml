@@ -1262,3 +1262,652 @@ items:
     a source gap, not an uncollected one: nothing further is owed here, and the corpus floor stays 2011-10-05.
     Do not re-open this by walking the same sessions again; the payloads are cached and they return the
     same nothing.'
+
+# December 2026 intake. One entry per votering_id, including votes listed under several cases.
+# Use votes.py with sak_id and select the exact votering_id. Read all proposals voted on together.
+# Statements are leads. For an empty statement, match the proposal to the existing statements first.
+# Record a zero result when none fits. A unanimous decision supplies no party-level evidence.
+- id: vote-28962
+  kind: voteringsspor
+  statement: utsagn-16
+  method: method/history.md
+  votering_id: 28962
+  sak_id: 200450
+  date: '2026-12-14'
+  source: Innst. 3 S (2026–2027)
+  status: pending
+  note: Check the deadline and replacement clause in proposal 3 against the June decision on Prisrådet.
+- id: vote-28988
+  kind: voteringsspor
+  statement: utsagn-25
+  method: method/history.md
+  votering_id: 28988
+  sak_id: 200442
+  date: '2026-12-15'
+  source: Innst. 11 S (2026–2027)
+  status: pending
+  note: Check the scope of dental care for former substance users and the other proposal in this division.
+- id: vote-29010
+  kind: voteringsspor
+  statement: utsagn-31
+  method: method/history.md
+  votering_id: 29010
+  sak_id: 200445
+  date: '2026-12-17'
+  source: Innst. 14 S (2026–2027)
+  status: pending
+  note: Check how the 2027 child benefit rates were set in the combined budget vote.
+- id: vote-28991
+  kind: voteringsspor
+  statement: utsagn-61
+  method: method/history.md
+  votering_id: 28991
+  sak_id: 200447
+  date: '2026-12-15'
+  source: Innst. 16 S (2026–2027)
+  status: pending
+  note: Check the broadband appropriation within the combined budget vote, including the separate Nødnett
+    line.
+- id: vote-28951
+  kind: voteringsspor
+  statement: utsagn-12
+  method: method/history.md
+  votering_id: 28951
+  sak_id: 200440
+  date: '2026-12-14'
+  source: Innst. 9 S (2026–2027)
+  status: pending
+  note: Check the proposed redesign of Norgespris among the 27 proposals voted on together.
+- id: vote-28954
+  kind: voteringsspor
+  statement: utsagn-12
+  method: method/history.md
+  votering_id: 28954
+  sak_id: 200440
+  date: '2026-12-14'
+  source: Innst. 9 S (2026–2027)
+  status: pending
+  note: Check the Norgespris appropriations and settlement mechanism within the full budget package.
+- id: vote-28956
+  kind: voteringsspor
+  statement: utsagn-38
+  method: method/history.md
+  votering_id: 28956
+  sak_id: 200439
+  date: '2026-12-14'
+  source: Innst. 8 S (2026–2027)
+  status: pending
+  note: Check the grain reserve line for any on-farm storage requirement.
+- id: vote-28972
+  kind: voteringsspor
+  statement: utsagn-52
+  method: method/history.md
+  votering_id: 28972
+  sak_id: 200450
+  date: '2026-12-14'
+  source: Innst. 3 S (2026–2027)
+  status: pending
+  note: Check the scope of the wealth tax provisions in the combined tax decision.
+- id: vote-29006
+  kind: voteringsspor
+  statement: utsagn-32
+  method: method/history.md
+  votering_id: 29006
+  sak_id: 200443
+  date: '2026-12-17'
+  source: Innst. 12 S (2026–2027)
+  status: pending
+  note: Check whether the targeted SFO grant bears on the statutory entitlement.
+- id: vote-29025
+  kind: voteringsspor
+  statement: utsagn-60
+  method: method/history.md
+  votering_id: 29025
+  sak_id: 200437
+  date: '2026-12-18'
+  source: Innst. 6 S (2026–2027)
+  status: pending
+  note: Distinguish Nødnett operating expenses from municipal transition costs.
+- id: vote-29030
+  kind: voteringsspor
+  statement: utsagn-60
+  method: method/history.md
+  votering_id: 29030
+  sak_id: 200560
+  date: '2026-12-18'
+  source: Innst. 112 S (2026–2027)
+  status: pending
+  note: Check the 2026 Nødnett amendment in the revised appropriations.
+- id: vote-28952
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28952
+  sak_id: 200440
+  date: '2026-12-14'
+  source: Innst. 9 S (2026–2027)
+  status: pending
+- id: vote-28953
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28953
+  sak_id: 200440
+  date: '2026-12-14'
+  source: Innst. 9 S (2026–2027)
+  status: pending
+- id: vote-28955
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28955
+  sak_id: 200439
+  date: '2026-12-14'
+  source: Innst. 8 S (2026–2027)
+  status: pending
+- id: vote-28959
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28959
+  sak_id: 200450
+  date: '2026-12-14'
+  source: Innst. 3 S (2026–2027)
+  status: pending
+- id: vote-28960
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28960
+  sak_id: 200450
+  date: '2026-12-14'
+  source: Innst. 3 S (2026–2027)
+  status: pending
+- id: vote-28961
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28961
+  sak_id: 200450
+  date: '2026-12-14'
+  source: Innst. 3 S (2026–2027)
+  status: pending
+- id: vote-28963
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28963
+  sak_id: 200450
+  date: '2026-12-14'
+  source: Innst. 3 S (2026–2027)
+  status: pending
+- id: vote-28964
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28964
+  sak_id: 200450
+  date: '2026-12-14'
+  source: Innst. 3 S (2026–2027)
+  status: pending
+- id: vote-28969
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28969
+  sak_id: 200441
+  date: '2026-12-14'
+  source: Innst. 10 S (2026–2027)
+  status: pending
+- id: vote-28973
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28973
+  sak_id: 200450
+  date: '2026-12-14'
+  source: Innst. 3 S (2026–2027)
+  status: pending
+- id: vote-28974
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28974
+  sak_id: 200450
+  date: '2026-12-14'
+  source: Innst. 3 S (2026–2027)
+  status: pending
+- id: vote-28975
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28975
+  sak_id: 200450
+  date: '2026-12-14'
+  source: Innst. 3 S (2026–2027)
+  status: pending
+- id: vote-28982
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28982
+  sak_id: 200450
+  date: '2026-12-14'
+  source: Innst. 3 S (2026–2027)
+  status: pending
+- id: vote-28983
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28983
+  sak_id: 200442
+  date: '2026-12-15'
+  source: Innst. 11 S (2026–2027)
+  status: pending
+- id: vote-28984
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28984
+  sak_id: 200442
+  date: '2026-12-15'
+  source: Innst. 11 S (2026–2027)
+  status: pending
+- id: vote-28985
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28985
+  sak_id: 200442
+  date: '2026-12-15'
+  source: Innst. 11 S (2026–2027)
+  status: pending
+- id: vote-28986
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28986
+  sak_id: 200442
+  date: '2026-12-15'
+  source: Innst. 11 S (2026–2027)
+  status: pending
+- id: vote-28987
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28987
+  sak_id: 200442
+  date: '2026-12-15'
+  source: Innst. 11 S (2026–2027)
+  status: pending
+- id: vote-28989
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28989
+  sak_id: 200442
+  date: '2026-12-15'
+  source: Innst. 11 S (2026–2027)
+  status: pending
+- id: vote-28990
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28990
+  sak_id: 200442
+  date: '2026-12-15'
+  source: Innst. 11 S (2026–2027)
+  status: pending
+- id: vote-28994
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28994
+  sak_id: 200446
+  date: '2026-12-16'
+  source: Innst. 15 S (2026–2027)
+  status: pending
+- id: vote-28995
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28995
+  sak_id: 200446
+  date: '2026-12-16'
+  source: Innst. 15 S (2026–2027)
+  status: pending
+- id: vote-28996
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28996
+  sak_id: 200446
+  date: '2026-12-16'
+  source: Innst. 15 S (2026–2027)
+  status: pending
+- id: vote-28997
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28997
+  sak_id: 200444
+  date: '2026-12-16'
+  source: Innst. 13 S (2026–2027)
+  status: pending
+- id: vote-28998
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28998
+  sak_id: 200444
+  date: '2026-12-16'
+  source: Innst. 13 S (2026–2027)
+  status: pending
+  note: The proposal text is empty in the export. Resolve it in the official record before attribution.
+- id: vote-28999
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28999
+  sak_id: 200444
+  date: '2026-12-16'
+  source: Innst. 13 S (2026–2027)
+  status: pending
+- id: vote-29000
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29000
+  sak_id: 200444
+  date: '2026-12-16'
+  source: Innst. 13 S (2026–2027)
+  status: pending
+- id: vote-29001
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29001
+  sak_id: 200444
+  date: '2026-12-16'
+  source: Innst. 13 S (2026–2027)
+  status: pending
+- id: vote-29003
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29003
+  sak_id: 200443
+  date: '2026-12-17'
+  source: Innst. 12 S (2026–2027)
+  status: pending
+- id: vote-29004
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29004
+  sak_id: 200443
+  date: '2026-12-17'
+  source: Innst. 12 S (2026–2027)
+  status: pending
+- id: vote-29005
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29005
+  sak_id: 200443
+  date: '2026-12-17'
+  source: Innst. 12 S (2026–2027)
+  status: pending
+- id: vote-29007
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29007
+  sak_id: 200443
+  date: '2026-12-17'
+  source: Innst. 12 S (2026–2027)
+  status: pending
+- id: vote-29008
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29008
+  sak_id: 200445
+  date: '2026-12-17'
+  source: Innst. 14 S (2026–2027)
+  status: pending
+- id: vote-29009
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29009
+  sak_id: 200445
+  date: '2026-12-17'
+  source: Innst. 14 S (2026–2027)
+  status: pending
+- id: vote-29011
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29011
+  sak_id: 200445
+  date: '2026-12-17'
+  source: Innst. 14 S (2026–2027)
+  status: pending
+- id: vote-29012
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29012
+  sak_id: 200445
+  date: '2026-12-17'
+  source: Innst. 14 S (2026–2027)
+  status: pending
+- id: vote-29013
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29013
+  sak_id: 200445
+  date: '2026-12-17'
+  source: Innst. 14 S (2026–2027)
+  status: pending
+- id: vote-29015
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29015
+  sak_id: 200438
+  date: '2026-12-18'
+  source: Innst. 7 S (2026–2027)
+  status: pending
+- id: vote-29016
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29016
+  sak_id: 200438
+  date: '2026-12-18'
+  source: Innst. 7 S (2026–2027)
+  status: pending
+- id: vote-29017
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29017
+  sak_id: 200438
+  date: '2026-12-18'
+  source: Innst. 7 S (2026–2027)
+  status: pending
+- id: vote-29018
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29018
+  sak_id: 200438
+  date: '2026-12-18'
+  source: Innst. 7 S (2026–2027)
+  status: pending
+- id: vote-29019
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29019
+  sak_id: 200438
+  date: '2026-12-18'
+  source: Innst. 7 S (2026–2027)
+  status: pending
+- id: vote-29020
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29020
+  sak_id: 200438
+  date: '2026-12-18'
+  source: Innst. 7 S (2026–2027)
+  status: pending
+- id: vote-29022
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29022
+  sak_id: 200453
+  date: '2026-12-18'
+  source: Innst. 17 S (2026–2027)
+  status: pending
+- id: vote-29024
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29024
+  sak_id: 200437
+  date: '2026-12-18'
+  source: Innst. 6 S (2026–2027)
+  status: pending
+- id: vote-29026
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29026
+  sak_id: 200451
+  date: '2026-12-18'
+  source: Innst. 5 S (2026–2027)
+  status: pending
+- id: vote-29027
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29027
+  sak_id: 200560
+  date: '2026-12-18'
+  source: Innst. 112 S (2026–2027)
+  status: pending
+- id: vote-29028
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29028
+  sak_id: 200560
+  date: '2026-12-18'
+  source: Innst. 112 S (2026–2027)
+  status: pending
+- id: vote-28957
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28957
+  sak_id: 200452
+  date: '2026-12-14'
+  source: Innst. 4 L (2026–2027)
+  status: pending
+  note: Unanimous (type 5), no party tally. Check for institutional evidence only.
+- id: vote-28958
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28958
+  sak_id: 200452
+  date: '2026-12-14'
+  source: Innst. 4 L (2026–2027)
+  status: pending
+  note: Unanimous (type 5), no party tally. Check for institutional evidence only.
+- id: vote-28976
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28976
+  sak_id: 200504
+  date: '2026-12-14'
+  source: Innst. 109 L (2026–2027)
+  status: pending
+  note: Unanimous (type 5), no party tally. Check for institutional evidence only.
+- id: vote-28977
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28977
+  sak_id: 200504
+  date: '2026-12-14'
+  source: Innst. 109 L (2026–2027)
+  status: pending
+  note: Unanimous (type 5), no party tally. Check for institutional evidence only.
+- id: vote-28978
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28978
+  sak_id: 200518
+  date: '2026-12-14'
+  source: Innst. 110 L (2026–2027)
+  status: pending
+  note: Unanimous (type 5), no party tally. Check for institutional evidence only.
+- id: vote-28979
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28979
+  sak_id: 200518
+  date: '2026-12-14'
+  source: Innst. 110 L (2026–2027)
+  status: pending
+  note: Unanimous (type 5), no party tally. Check for institutional evidence only.
+- id: vote-28993
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 28993
+  sak_id: 111694
+  date: '2026-12-16'
+  source: Innst. 111 S (2026–2027)
+  status: pending
+  note: Unanimous (type 5), no party tally. Check for institutional evidence only.
+- id: vote-29021
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29021
+  sak_id: 200438
+  date: '2026-12-18'
+  source: Innst. 7 S (2026–2027)
+  status: pending
+  note: Unanimous (type 5), no party tally. Check for institutional evidence only.
+- id: vote-29023
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29023
+  sak_id: 200453
+  date: '2026-12-18'
+  source: Innst. 17 S (2026–2027)
+  status: pending
+  note: Unanimous (type 5), no party tally. Check for institutional evidence only.
+- id: vote-29029
+  kind: voteringsspor
+  statement: ''
+  method: method/history.md
+  votering_id: 29029
+  sak_id: 200560
+  date: '2026-12-18'
+  source: Innst. 112 S (2026–2027)
+  status: pending
+  note: Unanimous (type 5), no party tally. Check for institutional evidence only.

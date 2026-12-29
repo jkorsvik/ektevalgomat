@@ -1275,8 +1275,15 @@ items:
   sak_id: 200450
   date: '2026-12-14'
   source: Innst. 3 S (2026–2027)
-  status: pending
+  status: passed
   note: Check the deadline and replacement clause in proposal 3 against the June decision on Prisrådet.
+  result: >-
+    Proposal 3 fell 49–52. The roll call records all nine parties. Rows
+    980–986 code KrF and Venstre +1 for abolition. The five votes against
+    are context only because the proposal also set a deadline and ruled
+    out similar replacements. FrP (29 for) and Høyre (14 for) also backed
+    abolition. Hold their +1 rows for owner review under method/history.md
+    because they would lower the published +2 scores from June.
 - id: vote-28988
   kind: voteringsspor
   statement: utsagn-25

@@ -1,0 +1,32 @@
+id: ev-2026-12-14-sp-prisradet-28962
+statement_id: utsagn-16
+party_id: sp
+actor: Senterpartiet (stortingsgruppen)
+date: "2026-12-14"
+evidence_type: voteringsspor
+evidence_class: fakta
+scan_summary: >-
+  Sp stemte mot forslaget om en frist for å avvikle normprisordningen og
+  Prisrådet for havbruk uten en lignende erstatning.
+claim_action: >-
+  Forslag 3 fra FrP, Høyre, KrF og Venstre ba regjeringen gjennomføre
+  avviklingen snarest og senest i forbindelse med revidert nasjonalbudsjett for
+  2027. Forslaget falt med 49 stemmer for og 52 mot. I Sp stemte 0 for og 5
+  mot.
+verbatim_excerpt: >-
+  følge opp Stortingets vedtak 883 (2025–2026) og avvikle ordningen med
+  normpris og Prisrådet for havbruk, uten at det erstattes av lignende
+  alternativer.
+status: forslag_avvist_stemte_mot
+position: null
+source_tier: A
+source_name: "Innst. 3 S (2026–2027), punkt 16.2 og forslag 3; votering_id 28962"
+source_url: "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-003s/?all=true"
+claim_confidence: dokumentert
+attribution_confidence: null
+context_note: >-
+  I punkt 16.2 viste Ap, SV, Sp, Rødt og MDG til vedtaket 7. desember om høring
+  og enklere rapportering. Forslaget satte en frist og utelukket lignende
+  ordninger. Et nei viser derfor ikke i seg selv om partiet vil beholde
+  Prisrådet. Stemmen er ført som kontekst for utsagn 16.
+retrieved_at: "2026-12-29"
